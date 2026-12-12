@@ -84,6 +84,10 @@ button{font:inherit;color:inherit}
 .sort button{border:0;background:none;border-radius:9px;padding:8px 10px;font-weight:600;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
 .sort button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .scroll{overflow-y:auto;flex:1;overscroll-behavior:contain;padding:0 12px calc(16px + var(--safeb))}
+.filters{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+.filters select{flex:none;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b6b75' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink);border-radius:999px;padding:8px 28px 8px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;max-width:170px}
+.filters select.on{border-color:var(--brand);background-color:var(--soft);color:var(--brand)}
+@media(prefers-color-scheme:dark){.filters select.on{color:var(--acc);border-color:var(--acc)}}
 .toggle{display:flex;align-items:center;gap:8px;margin:0 6px 10px;font-size:13px;color:var(--mute);cursor:pointer}
 .toggle input{width:18px;height:18px;accent-color:var(--brand)}
 .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:16px;cursor:pointer;align-items:center}
@@ -226,6 +230,12 @@ button{font:inherit;color:inherit}
     <button type="button" data-s="near" aria-pressed="false">Nearest</button>
     <button type="button" data-s="az" aria-pressed="false">A–Z</button>
    </div>
+   <div class="filters" id="filters" role="group" aria-label="Filters">
+    <select id="fprov" aria-label="Filter by province"><option value="">All provinces</option></select>
+    <select id="fdist" aria-label="Filter by district"><option value="">All districts</option></select>
+    <select id="fnear" aria-label="Filter by distance from you"><option value="">Any distance</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option><option value="100">Within 100 km</option></select>
+    <select id="fmine" aria-label="Filter by your trips"><option value="">All places</option><option value="photo">With photos</option><option value="notbeen">Not visited yet</option><option value="saved">Saved</option><option value="been">Visited</option></select>
+   </div>
   </div>
   <div class="scroll" id="listscroll">
    <div id="explore">
@@ -296,13 +306,23 @@ map.on("load",()=>{
 
 /* ---------- Filtering & list ---------- */
 function visible(){
- const q=$("q").value.trim().toLowerCase(),np=$("nophoto").checked;
- let v=P.filter(p=>(!on.size||on.has(p.category))&&(!np||!p.img)&&(!q||p._s.includes(q)));
- if(me)v.forEach(p=>p.d=km(me[0],me[1],p.lat,p.lon));
+ const q=$("q").value.trim().toLowerCase(),np=$("nophoto").checked,fp=$("fprov").value,fd=$("fdist").value,fn=+$("fnear").value,fm=$("fmine").value;
+ if(me)P.forEach(p=>p.d=km(me[0],me[1],p.lat,p.lon));
+ let v=P.filter(p=>(!on.size||on.has(p.category))&&(!np||!p.img)&&(!q||p._s.includes(q))&&(!fp||p.province===fp)&&(!fd||p.district===fd)&&(!fn||!me||p.d<=fn)
+  &&(!fm||(fm==="photo"?!!p.img:fm==="notbeen"?!BEEN.has(p.id):fm==="saved"?SAVED.has(p.id):BEEN.has(p.id))));
  if(sort==="near"&&me)v.sort((a,b)=>a.d-b.d);
  else if(sort==="az")v.sort((a,b)=>a.name.localeCompare(b.name));
  else v.sort((a,b)=>(b.img?1:0)-(a.img?1:0)||(a.needs_check?1:0)-(b.needs_check?1:0)||a.n-b.n);
  return v;
+}
+function nFilters(){return ["fprov","fdist","fnear","fmine"].filter(i=>$(i).value).length}
+function fillFilters(){
+ const prov=[...new Set(P.map(p=>p.province).filter(Boolean))].sort(),fp=$("fprov").value;
+ $("fprov").innerHTML='<option value="">All provinces</option>'+prov.map(x=>`<option${x===fp?" selected":""}>${esc(x)}</option>`).join("");
+ const fd=$("fdist").value,dist=[...new Set(P.filter(p=>!fp||p.province===fp).map(p=>p.district).filter(Boolean))].sort();
+ $("fdist").innerHTML='<option value="">All districts</option>'+dist.map(x=>`<option${x===fd?" selected":""}>${esc(x)}</option>`).join("");
+ if(fd&&!dist.includes(fd))$("fdist").value="";
+ ["fprov","fdist","fnear","fmine"].forEach(i=>$(i).classList.toggle("on",!!$(i).value));
 }
 function chips(){
  const n={};P.forEach(p=>n[p.category]=(n[p.category]||0)+1);
@@ -318,9 +338,10 @@ function render(){
  cache=visible();
  if(ready)map.getSource("places").setData(fc(cache));
  const photos=P.filter(p=>p.img).length,q=$("q").value.trim();
- $("title").textContent=on.size===1?[...on][0]:q?`Results for “${q}”`:"Explore Sri Lanka";
- $("count").textContent=`${cache.length} place${cache.length===1?"":"s"}`+(on.size||q||$("nophoto").checked?` of ${P.length}`:` · ${P.length-photos} waiting for a first photo`);
- $("clear").hidden=!(on.size||q||$("nophoto").checked);
+ const fdv=$("fdist").value,fpv=$("fprov").value,where=fdv?` in ${fdv}`:fpv?` in ${fpv} Province`:"";
+ $("title").textContent=(on.size===1?[...on][0]:q?`Results for “${q}”`:where?"Places":"Explore Sri Lanka")+where;
+ $("count").textContent=`${cache.length} place${cache.length===1?"":"s"}`+(on.size||q||$("nophoto").checked||nFilters()?` of ${P.length}`:` · ${P.length-photos} waiting for a first photo`);
+ $("clear").hidden=!(on.size||q||$("nophoto").checked||nFilters());
  shown=0;$("list").innerHTML="";more();
  if(!cache.length)$("list").innerHTML=`<p class="empty">No places match yet.<br>Try another word or clear the filters.</p>`;
 }
@@ -402,7 +423,10 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{closePlace();render()},120)});
 $("q").addEventListener("focus",()=>{if(!desktop())setSnap("full")});
 $("nophoto").addEventListener("change",render);
-$("clear").addEventListener("click",()=>{on.clear();$("q").value="";$("nophoto").checked=false;chips();render();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
+function fitShown(){if(!ready||!cache.length||cache.length===P.length)return;const b=new maplibregl.LngLatBounds();cache.forEach(p=>b.extend([p.lon,p.lat]));map.fitBounds(b,{padding:pad(),maxZoom:11,duration:RM?0:700})}
+["fprov","fdist","fmine"].forEach(i=>$(i).addEventListener("change",()=>{if(i==="fprov")$("fdist").value="";fillFilters();closePlace();render();if(i!=="fmine")fitShown()}));
+$("fnear").addEventListener("change",()=>{const go=()=>{fillFilters();closePlace();if(sort!=="near")setSort("near");else render();fitShown()};if($("fnear").value&&!me)locate(go);else go()});
+$("clear").addEventListener("click",()=>{on.clear();$("q").value="";$("nophoto").checked=false;["fprov","fdist","fnear","fmine"].forEach(i=>$(i).value="");fillFilters();chips();render();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
 $("home").addEventListener("click",()=>{closePlace();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
 $("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
 document.querySelector(".sort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -474,7 +498,7 @@ if(!desktop())setSnap("half");else placeFabs();
 fetch("places.json").then(r=>r.json()).then(list=>{
  P=list.map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category).toLowerCase(),p));
  byId=Object.fromEntries(P.map(p=>[p.id,p]));
- chips();render();potd();$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";
+ fillFilters();chips();render();potd();$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";
  const h=location.hash.slice(1);if(h&&byId[h])openPlace(h,true,false);
 }).catch(()=>{$("count").textContent="Couldn't load places. Please refresh."});
 }
