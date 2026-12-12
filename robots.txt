@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/sitemap.xml

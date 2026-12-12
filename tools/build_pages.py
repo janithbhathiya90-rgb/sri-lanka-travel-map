@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Generate search-friendly static pages: one per place, category hubs, blog, sitemap.
+Run from the repo root:  python3 tools/build_pages.py"""
+import json, math, re, html, os, shutil, datetime
+from blog_posts import POSTS
+
+BASE = "https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/"
+SITE = "Lanka Map"
+TODAY = datetime.date.today().isoformat()
+P = json.load(open("places.json", encoding="utf-8"))
+by = {p["id"]: p for p in P}
+CATS = [("Waterfalls","#1f7fd6"),("Beaches","#e08a12"),("Hikes & viewpoints","#9a5b25"),("Camping","#5f7d1f"),("Lakes, rivers & springs","#0f9c9c"),("Caves","#6e5a86"),("Wildlife","#2b8a4e"),("Water sports","#0a97c2"),("Heritage","#8d153a"),("Hill country","#3f8f2f")]
+COL = dict(CATS)
+e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
+
+def slug(s):
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
+    return s or "place"
+for p in P:
+    p["slug"] = f"{slug(p['name'])}-{p['id'].lower()}"
+CSLUG = {c: slug(c) for c, _ in CATS}
+
+def km(a, b, c, d):
+    r = math.pi/180; x = (d-b)*r*math.cos((a+c)/2*r); y = (c-a)*r
+    return math.hypot(x, y)*6371
+def fmt_km(d): return f"{d:.1f} km" if d < 10 else f"{round(d)} km"
+
+def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website"):
+    up = "../"*depth
+    canon = BASE + path
+    og = BASE + og_img if og_img else BASE + "img/cb1cc14b96cb.jpg"
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
+    return f"""<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="{kind}"><meta property="og:site_name" content="{SITE}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{canon}"><meta property="og:image" content="{og}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="{up}assets/site.css">
+{ld}
+</head><body>
+<header class="nav"><div class="wrap"><a class="logo" href="{up}index.html"><i></i>{SITE}</a>
+<nav><a href="{up}index.html">Map</a><a href="{up}explore/">Places</a><a href="{up}blog/">Guides</a></nav></div></header>
+<main>{body}</main>
+<footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
+<p><a href="{up}index.html">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">Travel guides</a></p>
+<p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
+</body></html>"""
+
+def card(p, depth, extra=""):
+    up = "../"*depth
+    th = f'<span class="th" style="background-image:url(\'{up}{e(p["img"])}\')"></span>' if p.get("img") else f'<span class="th np" style="--c:{COL[p["category"]]}"></span>'
+    return f'<a class="card" href="{up}place/{p["slug"]}.html">{th}<span><b>{e(p["name"])}</b><small>{e(p["subcategory"])} · {e(p["district"])}{extra}</small></span></a>'
+
+pages = []  # (path, priority)
+
+def write(path, content):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    open(path, "w", encoding="utf-8").write(content)
+
+# ---------- place pages ----------
+shutil.rmtree("place", ignore_errors=True)
+for p in P:
+    near = sorted(((x, km(p["lat"], p["lon"], x["lat"], x["lon"])) for x in P if x["id"] != p["id"]), key=lambda t: t[1])[:8]
+    same = [x for x, _ in near if x["category"] == p["category"]][:4]
+    facts = [("Best time", p["best_time"].split(".")[0] if p["best_time"] else ""), ("Entry", p["entry_fee"]), ("Height" if p["category"]=="Waterfalls" else "Elevation", f'{p["height_m"]} m' if p.get("height_m") else ""), ("Nearest town", p["nearest_town"]), ("District", p["district"]), ("Province", p["province"])]
+    facts = [f for f in facts if f[1]]
+    hero = (f'<figure class="hero" style="background-image:url(\'../{e(p["img"])}\')"><figcaption><a href="{e(p["photo_page"])}" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>'
+            if p.get("img") else
+            f'<div class="hero np" style="--c:{COL[p["category"]]}"><div><strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one on Lanka Map.</span></div></div>')
+    desc = p["description"]
+    meta = f'{p["name"]}: {desc[:120].rstrip(".")}. {p["subcategory"]} in {p["district"]} District, Sri Lanka, with map, directions and nearby places.'
+    if len(meta) > 160: meta = meta[:157].rsplit(" ", 1)[0] + "…"
+    title = f'{p["name"]} – {p["subcategory"]} in {p["district"]}, Sri Lanka | {SITE}'
+    body = f"""<article class="wrap place">
+<p class="crumbs"><a href="../explore/">Places</a> › <a href="../explore/{CSLUG[p['category']]}.html">{e(p['category'])}</a> › {e(p['name'])}</p>
+{hero}
+<p class="kind" style="--c:{COL[p['category']]}">{e(p['category'])} · {e(p['subcategory'])}</p>
+<h1>{e(p['name'])}</h1>
+<p class="where">{e(p['district'])} District · {e(p['province'])} Province</p>
+<div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../index.html#{p['id']}">Open on the map</a></div>
+{('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
+<p class="lead">{e(desc)}</p>
+{f'<h2>Getting there</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
+{f'<h2>When to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
+{f'<p class="note">Details for this place are still being confirmed ({e(p["needs_check"].lower())}). If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
+<div class="cta"><strong>Been to {e(p['name'])}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../index.html#{p['id']}">Open {e(p['name'])} on Lanka Map</a></div>
+<h2>Nearby places</h2>
+<div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
+{f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1) for x in same)+'</div>' if same else ''}
+<p class="small">Coordinates: {p['lat']:.5f}, {p['lon']:.5f}</p>
+</article>"""
+    ld = [{"@context":"https://schema.org","@type":"TouristAttraction","name":p["name"],"description":desc,
+           "geo":{"@type":"GeoCoordinates","latitude":p["lat"],"longitude":p["lon"]},
+           "address":{"@type":"PostalAddress","addressRegion":f'{p["province"]} Province',"addressLocality":p["nearest_town"] or p["district"],"addressCountry":"LK"},
+           "url":BASE+f'place/{p["slug"]}.html', **({"image":BASE+p["img"]} if p.get("img") else {})},
+          {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+            {"@type":"ListItem","position":1,"name":"Places","item":BASE+"explore/"},
+            {"@type":"ListItem","position":2,"name":p["category"],"item":BASE+f"explore/{CSLUG[p['category']]}.html"},
+            {"@type":"ListItem","position":3,"name":p["name"]}]}]
+    write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "article"))
+    pages.append((f'place/{p["slug"]}.html', "0.6"))
+
+# ---------- category hubs ----------
+shutil.rmtree("explore", ignore_errors=True)
+hub = []
+for c, col in CATS:
+    L = sorted([p for p in P if p["category"] == c], key=lambda p: (not p.get("img"), bool(p["needs_check"]), p["name"]))
+    if not L: continue
+    byd = {}
+    for p in L: byd.setdefault(p["province"] or "Other", []).append(p)
+    photo = next((p for p in L if p.get("img")), None)
+    body = f"""<section class="wrap">
+<p class="crumbs"><a href="./">Places</a> › {e(c)}</p>
+<h1>{len(L)} {e(c.lower())} in Sri Lanka</h1>
+<p class="lead">Every {e(c.lower().rstrip('s') if c!='Hill country' else 'hill country spot')} on Lanka Map, grouped by province. Tap a place for photos, directions, the best time to visit and what's nearby, or <a href="../index.html">see them all on the map</a>.</p>
+{''.join(f'<h2>{e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+'</div>' for pv,xs in sorted(byd.items(), key=lambda t:-len(t[1])))}
+</section>"""
+    write(f"explore/{CSLUG[c]}.html", layout(f"{len(L)} {c} in Sri Lanka: map, photos and guide | {SITE}", f"Explore all {len(L)} {c.lower()} in Sri Lanka by province, with photos, directions, best time to visit and nearby places.", f"explore/{CSLUG[c]}.html", body, 1, photo["img"] if photo else None))
+    pages.append((f"explore/{CSLUG[c]}.html", "0.8"))
+    hub.append((c, col, len(L), photo))
+body = f"""<section class="wrap">
+<h1>Explore {len(P)} places in Sri Lanka</h1>
+<p class="lead">Waterfalls, beaches, hikes, campsites, national parks and ancient cities, all on one free map. Pick a category to browse.</p>
+<div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
+</section>"""
+write("explore/index.html", layout(f"Explore Sri Lanka: {len(P)} waterfalls, beaches, hikes and more | {SITE}", f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, wildlife and heritage sites.", "explore/", body, 1))
+pages.append(("explore/", "0.9"))
+
+# ---------- blog ----------
+shutil.rmtree("blog", ignore_errors=True)
+ctx = dict(P=P, by=by, km=km, fmt_km=fmt_km, e=e, card=card)
+posts = []
+for post in POSTS:
+    items, intro, outro = post["build"](ctx)
+    cover = next((by[i]["img"] for i in post.get("cover", []) if by.get(i, {}).get("img")), None) or next((x["p"]["img"] for x in items if x["p"].get("img")), None)
+    secs = []
+    for n, it in enumerate(items, 1):
+        p = it["p"]
+        img = f'<img src="../{e(p["img"])}" alt="{e(p["name"])}" loading="lazy" width="760" height="420">' if p.get("img") else ""
+        secs.append(f"""<section class="item"><h2>{n if post.get('numbered',True) else ''}{'. ' if post.get('numbered',True) else ''}<a href="../place/{p['slug']}.html">{e(p['name'])}</a></h2>
+{img}<p class="meta">{e(p['subcategory'])} · {e(p['district'])} District{(' · '+e(it['extra'])) if it.get('extra') else ''}</p>
+<p>{e(it.get('text') or p['description'])}</p>
+{f'<p><b>When to go:</b> {e(p["best_time"])}</p>' if p['best_time'] else ''}
+{f'<p><b>Getting there:</b> {e(p["access"])}</p>' if p['access'] else ''}
+<p class="links"><a href="../place/{p['slug']}.html">Full guide</a> · <a href="../index.html#{p['id']}">See on the map</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Directions</a></p></section>""")
+    body = f"""<article class="wrap post">
+<p class="crumbs"><a href="./">Travel guides</a></p>
+<h1>{e(post['title'])}</h1>
+<p class="byline">Lanka Map guides · Updated {TODAY}</p>
+{f'<img class="cover" src="../{e(cover)}" alt="{e(post["title"])}" width="900" height="480">' if cover else ''}
+{''.join(f'<p class="lead">{e(x)}</p>' if i==0 else f'<p>{e(x)}</p>' for i,x in enumerate(intro))}
+{''.join(secs)}
+{''.join(f'<p>{e(x)}</p>' for x in outro)}
+<div class="cta"><strong>Plan it on the map</strong><span>Save the places you like, mark the ones you've visited and unlock badges as you explore Sri Lanka.</span><a class="btn go" href="../index.html">Open Lanka Map</a></div>
+<h2>More guides</h2><ul class="more">{''.join(f'<li><a href="{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS if q is not post)}</ul>
+</article>"""
+    ld = [{"@context":"https://schema.org","@type":"Article","headline":post["title"],"description":post["desc"],"datePublished":post.get("date",TODAY),"dateModified":TODAY,
+           "author":{"@type":"Organization","name":SITE},"publisher":{"@type":"Organization","name":SITE},"mainEntityOfPage":BASE+f"blog/{post['slug']}.html", **({"image":BASE+cover} if cover else {})},
+          {"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{x['p']['slug']}.html","name":x['p']['name']} for i,x in enumerate(items)]}]
+    write(f"blog/{post['slug']}.html", layout(post["title"] + f" | {SITE}", post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article"))
+    pages.append((f"blog/{post['slug']}.html", "0.8"))
+    posts.append((post, cover, len(items)))
+body = f"""<section class="wrap">
+<h1>Sri Lanka travel guides</h1>
+<p class="lead">Practical guides to Sri Lanka's waterfalls, beaches, hikes, wildlife and ancient cities, built from the places on our map.</p>
+<div class="posts">{''.join(f'<a class="postcard" href="{q["slug"]}.html">{f"<span class=th style=\"background-image:url(../{e(c)})\"></span>" if c else "<span class=\"th np\"></span>"}<span><b>{e(q["title"])}</b><small>{e(q["desc"])}</small></span></a>' for q,c,n in posts)}</div>
+</section>"""
+write("blog/index.html", layout(f"Sri Lanka travel guides: waterfalls, beaches, hikes and more | {SITE}", "Free Sri Lanka travel guides: tallest waterfalls, best beaches by season, the Cultural Triangle, national parks, camping and hidden gems.", "blog/", body, 1))
+pages.append(("blog/", "0.9"))
+
+# ---------- sitemap + robots ----------
+urls = [("", "1.0")] + pages
+write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+print(f"{len(P)} place pages, {len(hub)} category pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")

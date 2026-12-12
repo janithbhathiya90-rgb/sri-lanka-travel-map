@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3b4f">
-<title>Sri Lanka travel map</title>
-<meta name="description" content="Explore 396 waterfalls, beaches, hikes, camping spots, wildlife parks, surf breaks, heritage sites and tea-country stops across Sri Lanka on one interactive road map.">
+<title>Lanka Map: Sri Lanka travel map of waterfalls, beaches, hikes and more</title>
+<meta name="description" content="Free interactive map of 700+ places to visit in Sri Lanka: waterfalls, beaches, hikes, viewpoints, campsites, national parks and heritage sites. Save places, track where you've been and get directions.">
+<link rel="canonical" href="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lanka Map">
+<meta property="og:title" content="Lanka Map: explore 700+ places in Sri Lanka">
+<meta property="og:description" content="Waterfalls, beaches, hikes, campsites, wildlife and heritage on one free map. Save places, track where you've been and unlock badges.">
+<meta property="og:url" content="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/">
+<meta property="og:image" content="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/img/cb1cc14b96cb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lanka Map","url":"https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/","description":"Interactive travel map of Sri Lanka"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -130,6 +138,44 @@ button{font:inherit;color:inherit}
  .fabs{bottom:40px!important;right:16px}
  .top .searchbar{max-width:520px}
 }
+/* Engagement: tabs, my trips, badges */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px}
+.tabs button{border:0;background:none;border-radius:10px;padding:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.tabs b{display:inline-block;min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#1b1300;font-size:11px;line-height:18px;margin-left:4px}
+.tabs b:empty{display:none}
+.quick{display:flex;gap:8px;margin:0 6px 12px;flex-wrap:wrap}
+.qbtn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--soft);padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;min-height:40px}
+.qbtn.hot{background:var(--ink);color:var(--bg)}
+.potd{display:block;position:relative;width:100%;border:0;padding:0;margin:0 0 12px;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;height:170px;background:var(--c) center/cover}
+.potd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
+.potd span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
+.potd small{display:inline-block;font-size:11px;font-weight:800;background:var(--acc);color:#1b1300;border-radius:999px;padding:3px 9px;margin-bottom:6px}
+.potd strong{display:block;font-size:20px;line-height:1.15;letter-spacing:-.01em}
+.potd em{font-style:normal;font-size:12.5px;opacity:.9}
+.mine{padding:4px 6px 20px}
+.lvl{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 60%,var(--maroon)));color:#fff;border-radius:20px;padding:16px}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+.ring i{width:58px;height:58px;border-radius:50%;background:var(--brand);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px}
+.lvl strong{display:block;font-size:19px;letter-spacing:-.01em}
+.lvl span{font-size:13px;opacity:.85}
+.mine h3{font-size:13px;color:var(--mute);margin:20px 0 8px;font-weight:700}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px;margin:8px 0}
+.bar u{grid-column:1/-1;height:8px;border-radius:9px;background:var(--soft);overflow:hidden;text-decoration:none}
+.bar u i{display:block;height:100%;background:var(--c);border-radius:9px}
+.bar b{font-weight:600}.bar em{font-style:normal;color:var(--mute)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.badge{background:var(--soft);border-radius:16px;padding:12px 8px;text-align:center;font-size:12px;font-weight:700;line-height:1.25}
+.badge i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 6px;border-radius:50%;background:var(--c);color:#fff;font-style:normal}
+.badge small{display:block;font-weight:500;color:var(--mute);font-size:11px;margin-top:2px}
+.badge.lock{opacity:.45;filter:grayscale(1)}
+.saverow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-6px 0 16px}
+.pbtn[aria-pressed=true].sv{background:color-mix(in srgb,#e0245e 16%,var(--bg));color:#c41e54}
+.pbtn[aria-pressed=true].bn{background:color-mix(in srgb,#1d9b5f 18%,var(--bg));color:#14784a}
+.heart{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;color:#fff}
+.heart.bn{background:#1d9b5f}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -155,21 +201,28 @@ button{font:inherit;color:inherit}
  <div class="handle" id="handle"><i></i></div>
  <div class="list">
   <div class="shead">
-   <div><h1 id="title">Explore Sri Lanka</h1><p id="count">Loading places…</p></div>
-   <div class="sort" role="group" aria-label="Sort">
+   <div class="tabs" role="group" aria-label="View"><button type="button" data-v="explore" aria-pressed="true">Explore</button><button type="button" data-v="mine" aria-pressed="false">My trips<b id="mycount"></b></button></div>
+   <div id="exhead"><h1 id="title">Explore Sri Lanka</h1><p id="count">Loading places…</p></div>
+   <div class="sort" id="sortbar" role="group" aria-label="Sort">
     <button type="button" data-s="top" aria-pressed="true">Top</button>
     <button type="button" data-s="near" aria-pressed="false">Nearest</button>
     <button type="button" data-s="az" aria-pressed="false">A–Z</button>
    </div>
   </div>
   <div class="scroll" id="listscroll">
+   <div id="explore">
+   <div class="quick"><button class="qbtn hot" type="button" id="surprise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>Surprise me</button><a class="qbtn" href="blog/">Travel guides</a><a class="qbtn" href="explore/">All places</a></div>
+   <div id="potd"></div>
    <label class="toggle"><input type="checkbox" id="nophoto"> Only places waiting for their first photo</label>
    <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+   </div>
+   <div class="mine" id="mine" hidden></div>
   </div>
  </div>
  <div class="place" id="place"></div>
 </section>
 <div class="toast" id="toast" role="status"></div>
+<noscript><p style="position:fixed;inset:auto 0 0;background:#fff;padding:16px;z-index:99">Lanka Map needs JavaScript for the map. Browse <a href="explore/">all places</a> or read our <a href="blog/">Sri Lanka travel guides</a>.</p></noscript>
 
 <script src="maplibre-gl.js"></script>
 <script>
@@ -236,7 +289,7 @@ function chips(){
 }
 function cardHTML(p){
  return `<button class="card${cur===p.id?" on":""}" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]}">
- <span class="thumb${p.img?"":" np"}"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":svg(ICO[p.category],30)}</span>
+ <span class="thumb${p.img?"":" np"}"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":svg(ICO[p.category],30)}${BEEN.has(p.id)?`<i class="heart bn">${CHK}</i>`:SAVED.has(p.id)?`<i class="heart">${HRT}</i>`:""}</span>
  <span><h3>${esc(p.name)}</h3><span class="meta">${me&&p.d!=null?`<span class="dist">${fmtKm(p.d)}</span>·`:""}<span class="dot"></span>${esc(p.subcategory)} · ${esc(p.district)}</span>${p.img?"":`<span class="tag">Be the first to add a photo</span>`}</span></button>`;
 }
 let shown=0,cache=[];
@@ -274,6 +327,7 @@ function openPlace(id,fly=true,push=true){
    <a class="pbtn" href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Maps</a>
    <button class="pbtn" type="button" id="zoomto">Show</button>
   </div>
+  <div class="saverow"><button class="pbtn sv" type="button" id="save" aria-pressed="${SAVED.has(p.id)}">${HRT} ${SAVED.has(p.id)?"Saved":"Save"}</button><button class="pbtn bn" type="button" id="been" aria-pressed="${BEEN.has(p.id)}">${CHK} ${BEEN.has(p.id)?"Been here":"I've been here"}</button></div>
   ${facts.length?`<div class="facts">${facts.map(f=>`<div class="fact"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}
   <p class="desc">${esc(p.description)}</p>
   ${p.access?`<div class="block"><h4>Getting there</h4><p>${esc(p.access)}</p></div>`:""}
@@ -295,6 +349,9 @@ $("place").addEventListener("click",async e=>{
  const t=e.target.closest("button,a");if(!t)return;
  if(t.id==="back")closePlace();
  else if(t.id==="zoomto"){const p=byId[cur];map.flyTo({center:[p.lon,p.lat],zoom:15,padding:pad(),duration:RM?0:900});if(!desktop())setSnap("peek")}
+ else if(t.id==="save"){toggle(SAVED,"lm_saved",cur);t.setAttribute("aria-pressed",SAVED.has(cur));t.innerHTML=HRT+(SAVED.has(cur)?" Saved":" Save");t.classList.add("pop");toast(SAVED.has(cur)?"Saved to My trips":"Removed from saved");afterChange()}
+ else if(t.id==="been"){const had=BEEN.has(cur);const before=badges().filter(b=>b.ok).length;toggle(BEEN,"lm_been",cur);t.setAttribute("aria-pressed",!had);t.innerHTML=CHK+(!had?" Been here":" I've been here");t.classList.add("pop");
+  if(!had){const p=byId[cur],tot=P.filter(x=>x.category===p.category).length,got=P.filter(x=>x.category===p.category&&BEEN.has(x.id)).length;const nb=badges().filter(b=>b.ok);toast(nb.length>before?"Badge unlocked: "+nb[nb.length-1].n+"!":`Nice! ${got} of ${tot} ${p.category.toLowerCase()} visited`)}afterChange()}
  else if(t.id==="add")toast("Traveller photo uploads are coming soon. Bookmark this place!");
  else if(t.id==="share"){const p=byId[cur],url=location.href.split("#")[0]+"#"+cur;
   try{if(navigator.share){await navigator.share({title:p.name,text:p.name+" on the Sri Lanka travel map",url})}else{await navigator.clipboard.writeText(url);toast("Link copied")}}catch(_){}}
@@ -341,12 +398,42 @@ function locate(after){
 $("near").addEventListener("click",()=>locate(()=>{setSort("near");closePlace();map.flyTo({center:[me[1],me[0]],zoom:10,padding:pad(),duration:RM?0:900})}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closePlace();if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
 
+/* ---------- Engagement: saved, been there, badges, surprise ---------- */
+const HRT='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+const CHK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const load=k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||"[]"))}catch(_){return new Set}};
+const SAVED=load("lm_saved"),BEEN=load("lm_been");
+function toggle(set,key,id){set.has(id)?set.delete(id):set.add(id);try{localStorage.setItem(key,JSON.stringify([...set]))}catch(_){}}
+const LEVELS=[[0,"New traveller"],[1,"Day tripper"],[5,"Explorer"],[15,"Adventurer"],[40,"Trailblazer"],[100,"Island legend"]];
+function badges(){const c=k=>P.filter(p=>p.category===k&&BEEN.has(p.id)).length,prov=new Set(P.filter(p=>BEEN.has(p.id)).map(p=>p.province)).size;
+ return[["First steps","Visit any place",BEEN.size>=1,"#0b3b4f","peak"],["Chasing waterfalls","5 waterfalls",c("Waterfalls")>=5,"#1f7fd6","drop"],["Waterfall hunter","25 waterfalls",c("Waterfalls")>=25,"#1f7fd6","drop"],["Beach hopper","5 beaches",c("Beaches")>=5,"#e08a12","sun"],["Summit seeker","3 hikes",c("Hikes & viewpoints")>=3,"#9a5b25","peak"],["History buff","5 heritage sites",c("Heritage")>=5,"#8d153a","stupa"],["Wild at heart","3 wildlife spots",c("Wildlife")>=3,"#2b8a4e","paw"],["Happy camper","2 campsites",c("Camping")>=2,"#5f7d1f","tent"],["Island explorer","All 9 provinces",prov>=9,"#f2a007","leaf"]].map(([n,d,ok,c,i])=>({n,d,ok,c,i}))}
+function afterChange(){$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";if(view==="mine")renderMine();const sc=$("listscroll").scrollTop;render();$("listscroll").scrollTop=sc}
+let view="explore";
+function setView(v){view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("exhead").hidden=$("sortbar").hidden=v!=="explore";if(v==="mine")renderMine();$("listscroll").scrollTop=0}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){closePlace();setView(b.dataset.v)}});
+function renderMine(){
+ const n=BEEN.size,lv=[...LEVELS].reverse().find(l=>n>=l[0]),nx=LEVELS.find(l=>l[0]>n),pct=Math.round(n/P.length*100);
+ const saved=P.filter(p=>SAVED.has(p.id)),bd=badges();
+ const route=saved.slice(0,10),url=route.length?"https://www.google.com/maps/dir/?api=1&destination="+route[route.length-1].lat+","+route[route.length-1].lon+(route.length>1?"&waypoints="+route.slice(0,-1).map(p=>p.lat+","+p.lon).join("|"):""):"";
+ $("mine").innerHTML=`<div class="lvl"><div class="ring" style="--p:${Math.max(pct,n?3:0)}"><i>${n}</i></div><div><strong>${esc(lv[1])}</strong><span>${n} of ${P.length} places visited${nx?` · ${nx[0]-n} more to reach ${esc(nx[1])}`:""}</span></div></div>
+ <h3>Badges · ${bd.filter(b=>b.ok).length} of ${bd.length}</h3><div class="badges">${bd.map(b=>`<div class="badge${b.ok?"":" lock"}" style="--c:${b.c}"><i>${svg(b.i,20)}</i>${esc(b.n)}<small>${esc(b.d)}</small></div>`).join("")}</div>
+ <h3>Your progress</h3>${CATS.map(([c,col])=>{const t=P.filter(p=>p.category===c).length,g=P.filter(p=>p.category===c&&BEEN.has(p.id)).length;return`<div class="bar" style="--c:${col}"><b>${esc(c)}</b><em>${g} / ${t}</em><u><i style="width:${t?g/t*100:0}%"></i></u></div>`}).join("")}
+ <h3>Saved for your next trip · ${saved.length}</h3>
+ ${saved.length?`<div class="quick" style="margin:0 0 6px"><a class="qbtn hot" href="${url}" target="_blank" rel="noopener">Plan a route${saved.length>10?" (first 10)":""}</a></div>${saved.map(cardHTML).join("")}`:`<p class="empty" style="padding:14px 6px">Tap Save on any place to build your bucket list, then plan a route in one tap.</p>`}
+ ${n?"":`<p class="empty" style="padding:14px 6px">Mark places you've visited with “I've been here” to level up and unlock badges.</p>`}`;
+}
+$("mine").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
+function potd(){const pool=P.filter(p=>p.img);if(!pool.length)return;const d=new Date(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();const p=pool[k%pool.length];
+ $("potd").innerHTML=`<button class="potd" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]};background-image:url('${esc(p.img)}')"><span><small>Place of the day</small><strong>${esc(p.name)}</strong><em>${esc(p.subcategory)} · ${esc(p.district)}</em></span></button>`}
+$("potd").addEventListener("click",e=>{const b=e.target.closest(".potd");if(b)openPlace(b.dataset.id)});
+$("surprise").addEventListener("click",()=>{const pool=(cache.length?cache:P).filter(p=>p.id!==cur);const ph=pool.filter(p=>p.img),w=ph.length&&Math.random()<.7?ph:pool;openPlace(w[Math.floor(Math.random()*w.length)].id)});
+
 /* ---------- Load ---------- */
 if(!desktop())setSnap("half");else placeFabs();
 fetch("places.json").then(r=>r.json()).then(list=>{
  P=list.map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category).toLowerCase(),p));
  byId=Object.fromEntries(P.map(p=>[p.id,p]));
- chips();render();
+ chips();render();potd();$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";
  const h=location.hash.slice(1);if(h&&byId[h])openPlace(h,true,false);
 }).catch(()=>{$("count").textContent="Couldn't load places. Please refresh."});
 }
