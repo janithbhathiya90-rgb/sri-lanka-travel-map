@@ -228,6 +228,9 @@ button{font:inherit;color:inherit}
 .sheet.notexp #filters{display:none}
 .maperr{position:fixed;left:12px;right:12px;margin-inline:auto;width:fit-content;top:calc(120px + var(--safet));z-index:35;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
 @media(min-width:800px){.maperr{left:436px;right:16px}}@media(min-width:1000px){.maperr{right:280px}}
+.place h2:focus{outline:none}
+.maperr .mx{background:var(--soft);color:var(--ink);padding:0;width:44px;font-size:20px}
+@media(min-width:800px){.toast{top:84px}}
 .maperr button{border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
 /* Welcome intro */
 .skiplink{position:fixed;left:12px;top:-60px;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}.skiplink:focus{top:12px}
@@ -397,7 +400,7 @@ const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.o
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(SNAP[snap]||.5,.6)}catch(_){return .5}}
 function pad(){return desktop()?{top:innerWidth>=1000?90:110,bottom:40,left:440,right:innerWidth>=1000?280:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
-function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}
+function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss">×</button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>d.remove();d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
 
@@ -512,7 +515,7 @@ function openPlace(id,fly=true,push=true){
  document.dispatchEvent(new CustomEvent("lm:place",{detail:id}));
  const h2=el.querySelector("h2");h2.tabIndex=-1;h2.focus({preventScroll:true});
 }
-function closePlace(push=true){const was=!!cur;cur=null;if(was&&lastFocus&&lastFocus.isConnected&&$("sheet").contains(document.activeElement))lastFocus.focus({preventScroll:true});$("sheet").classList.remove("detail");markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search)}
+function closePlace(push=true){const was=!!cur;cur=null;const sh=$("sheet"),had=sh.contains(document.activeElement);sh.classList.remove("detail");if(was&&had&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search)}
 $("place").addEventListener("click",async e=>{
  const t=e.target.closest("button,a");if(!t)return;
  if(t.id==="back")closePlace();
@@ -529,7 +532,7 @@ addEventListener("popstate",()=>{const h=location.hash.slice(1);h&&byId[h]?openP
 
 /* ---------- Bottom sheet (phone) ---------- */
 const SNAP={peek:.2,half:.52,tall:.72,full:.9};let snap="half";
-function setSnap(s){snap=s;$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",Math.round(innerHeight*SNAP[s])+"px");placeFabs()}
+function setSnap(s){snap=s;const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",Math.round(innerHeight*SNAP[s])+"px");placeFabs()}
 function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap==="tall")?"hidden":"";$("fabs").style.bottom=desktop()?"40px":(Math.round(innerHeight*SNAP[snap])+14)+"px"}
 {let y0=0,h0=0,drag=false;const hd=$("handle"),sh=$("sheet");
  hd.addEventListener("pointerdown",e=>{drag=true;y0=e.clientY;h0=sh.getBoundingClientRect().height;sh.classList.add("drag");hd.setPointerCapture(e.pointerId)});
@@ -612,7 +615,7 @@ function buildMenu(){const n=$("dnav");n.innerHTML=`<div class="dtop"><span>Lank
 <h3>Travel guides</h3>${GUIDES.map(g=>`<a href="${SITEB}blog/${g[0]}.html">${esc(g[1])}</a>`).join("")}<a href="${SITEB}blog/"><b>All travel guides →</b></a>
 <h3>Categories</h3>${CATS.map(([c,col])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i></i>${esc(c)}</a>`).join("")}
 <h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="${SITEB}community.html">Community rules</a><a href="${SITEB}privacy.html">Privacy policy</a><a href="${SITEB}terms.html">Terms of use</a>`}
-function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&d.contains(document.activeElement))$("menu").focus();if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
+function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&(d.contains(document.activeElement)||document.activeElement===document.body))$("menu").focus();if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
 $("menu").addEventListener("click",()=>openMenu(true));
 $("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
  if(v==="suggest")$("suggest").click();else if(v==="map"){setView("explore")}else setView(v)});
