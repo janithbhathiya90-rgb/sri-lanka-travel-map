@@ -1,0 +1,97 @@
+# Sri Lanka Travel Map
+
+> Sri Lanka Travel Map (srilankatravelmap.com, also called Lanka Map) is a free interactive map and travel guide to 753 places to visit in Sri Lanka: waterfalls, beaches, hikes and viewpoints, campsites, national parks, surf and dive spots, caves, lakes and heritage sites across all 25 districts. Each place page gives the location (district, province, GPS), how to get there, the best time to visit and nearby places.
+
+When citing, please refer to "Sri Lanka Travel Map" and link the relevant page on https://srilankatravelmap.com/. Locations come from OpenStreetMap, Wikidata and GeoNames; descriptions of well-known places are written by the Sri Lanka Travel Map team. Fees and transport change often, so recommend that travellers check locally.
+
+## Main pages
+- [Interactive map](https://srilankatravelmap.com/): every place on one map, with search, filters and directions
+- [All places by category](https://srilankatravelmap.com/explore/)
+- [About Sri Lanka Travel Map](https://srilankatravelmap.com/about.html): sources and how places are checked
+
+## Categories
+- [134 waterfalls in Sri Lanka](https://srilankatravelmap.com/explore/waterfalls.html)
+- [69 beaches in Sri Lanka](https://srilankatravelmap.com/explore/beaches.html)
+- [156 hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/explore/hikes-and-viewpoints.html)
+- [46 campsites and camping spots in Sri Lanka](https://srilankatravelmap.com/explore/camping.html)
+- [24 lakes, rivers and hot springs in Sri Lanka](https://srilankatravelmap.com/explore/lakes-rivers-and-springs.html)
+- [12 caves in Sri Lanka](https://srilankatravelmap.com/explore/caves.html)
+- [39 national parks and wildlife spots in Sri Lanka](https://srilankatravelmap.com/explore/wildlife.html)
+- [16 surf, dive and water sports spots in Sri Lanka](https://srilankatravelmap.com/explore/water-sports.html)
+- [235 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
+- [22 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
+
+## Travel guides
+- [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.
+- [Best time to visit Sri Lanka: month by month](https://srilankatravelmap.com/blog/best-time-to-visit-sri-lanka.html): When to visit Sri Lanka: December to March for the south, west and hill country, April to September for the east coast, with a month-by-month weather table.
+- [Sri Lanka itinerary: 7, 10 and 14 days](https://srilankatravelmap.com/blog/sri-lanka-itinerary-7-10-14-days.html): Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast.
+- [14 best things to do in Ella, Sri Lanka](https://srilankatravelmap.com/blog/things-to-do-in-ella.html): The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.
+- [Kandy to Ella train: route, stops and 2026 status](https://srilankatravelmap.com/blog/kandy-to-ella-train.html): The Kandy to Ella train: 2026 service status after Cyclone Ditwah, journey time, the best stops, how to book seats and which side to sit.
+- [Horton Plains and World's End: a complete guide](https://srilankatravelmap.com/blog/horton-plains-worlds-end-guide.html): How to visit Horton Plains and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips.
+- [The 15 tallest waterfalls in Sri Lanka](https://srilankatravelmap.com/blog/tallest-waterfalls-in-sri-lanka.html): Sri Lanka's tallest waterfalls ranked by height, from Bambarakanda and Diyaluma to hidden falls, with directions, the best season and nearby places.
+- [Waterfalls near Ella: 15 falls within 25 km](https://srilankatravelmap.com/blog/waterfalls-near-ella.html): The best waterfalls near Ella, Sri Lanka, closest first: Ravana Falls, Diyaluma, Dunhinda and quieter hidden falls, with distances and directions.
+- [Best beaches in Sri Lanka by season](https://srilankatravelmap.com/blog/best-beaches-in-sri-lanka-by-season.html): Which Sri Lankan coast to visit when: south and west beaches from November to April, east coast beaches from April to September, with top picks for each.
+- [Sri Lanka's Cultural Triangle: the essential sites](https://srilankatravelmap.com/blog/cultural-triangle-sri-lanka-guide.html): A guide to the Cultural Triangle: Sigiriya, Anuradhapura, Polonnaruwa, Dambulla, Kandy and quieter ancient sites, with directions and tips.
+- [Where to see wildlife in Sri Lanka: national parks and more](https://srilankatravelmap.com/blog/sri-lanka-national-parks-and-wildlife.html): Where to see elephants, leopards, birds and whales in Sri Lanka: the best national parks, forest reserves and marine wildlife spots.
+- [Camping in Sri Lanka: every campsite on the map](https://srilankatravelmap.com/blog/camping-in-sri-lanka.html): Camping spots across Sri Lanka, from hill country campsites to riverside and national park camping, with access notes and the best season.
+- [Best hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/blog/best-hikes-and-viewpoints-in-sri-lanka.html): Sri Lanka's best hikes and viewpoints: Adam's Peak, Knuckles, Little Adam's Peak, Ella Rock and more, with access notes and seasons.
+- [Jaffna, Delft Island and the islands of the north: a travel guide](https://srilankatravelmap.com/blog/jaffna-delft-island-and-the-north.html): How to visit Delft Island (Neduntheevu), Nainativu and the Jaffna Peninsula: wild ponies, the baobab tree, Dutch forts, Nallur and ferry tips.
+- [20 hidden places in Sri Lanka waiting for their first photo](https://srilankatravelmap.com/blog/hidden-places-waiting-for-a-first-photo.html): Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.
+
+## Popular places
+- [Bambarakanda Falls](https://srilankatravelmap.com/place/bambarakanda-falls-w-001.html): Waterfall in Badulla District. Sri Lanka's tallest waterfall, a thin ribbon dropping 263 m through pine forest in the Haputale range.
+- [Diyaluma Falls](https://srilankatravelmap.com/place/diyaluma-falls-w-002.html): Waterfall in Badulla District. The country's second-highest fall, plunging off a cliff beside the A4 near Koslanda.
+- [Upper Diyaluma Pools](https://srilankatravelmap.com/place/upper-diyaluma-pools-w-003.html): Waterfall in Badulla District. A chain of natural rock pools at the head of Diyaluma Falls with infinity-edge views over the lowlands.
+- [Laxapana Falls](https://srilankatravelmap.com/place/laxapana-falls-w-005.html): Waterfall in Nuwara Eliya District. A 129 m fall on the Maskeliya Oya, close to the Laxapana hydro-power complex.
+- [Aberdeen Falls](https://srilankatravelmap.com/place/aberdeen-falls-w-009.html): Waterfall in Nuwara Eliya District. A powerful 98 m fall on the Kehelgamu Oya with a deep pool at the base, near Ginigathhena.
+- [Dunhinda Falls](https://srilankatravelmap.com/place/dunhinda-falls-w-010.html): Waterfall in Badulla District. Named for the smoky mist ('dun') it throws up, a 63 m fall in a forested gorge just outside Badulla town.
+- [Bomburu Ella](https://srilankatravelmap.com/place/bomburu-ella-w-012.html): Waterfall in Nuwara Eliya District. A broad, many-stranded fall in a remote valley near Uda Pussellawa, often described as one of the widest on the island.
+- [Elgin Falls](https://srilankatravelmap.com/place/elgin-falls-w-015.html): Waterfall in Nuwara Eliya District. A pretty two-step fall best known for the view from the train on the Nanu Oya to Ambewela line.
+- [Pundalu Oya Falls (Dunsinane Falls)](https://srilankatravelmap.com/place/pundalu-oya-falls-dunsinane-falls-w-019.html): Waterfall in Nuwara Eliya District. A wide fall on the Pundalu Oya near the Dunsinane tea estate.
+- [Bopath Falls](https://srilankatravelmap.com/place/bopath-falls-w-056.html): Waterfall in Ratnapura District. A 30 m fall shaped like the leaf of a Bo tree, a popular stop near Kuruwita.
+- [Negombo Beach](https://srilankatravelmap.com/place/negombo-beach-b-003.html): Beach in Gampaha District. A long, lively beach close to the airport, lined with hotels and fishing boats.
+- [Hikkaduwa Beach](https://srilankatravelmap.com/place/hikkaduwa-beach-b-014.html): Beach and surf in Galle District. A lively surf and party beach with a shallow coral reef and sea turtles close to shore.
+- [Mirissa Beach](https://srilankatravelmap.com/place/mirissa-beach-b-025.html): Beach in Matara District. A palm-lined bay famous for whale-watching trips, Parrot Rock and Coconut Tree Hill.
+- [Goyambokka Beach](https://srilankatravelmap.com/place/goyambokka-beach-b-032.html): Beach in Hambantota District. A small, sheltered sandy cove west of Tangalle, good for swimming in season.
+- [Arugam Bay](https://srilankatravelmap.com/place/arugam-bay-b-040.html): Beach and surf in Ampara District. Sri Lanka's top surf destination, with a famous right-hand point break and a relaxed beach village.
+- [Okanda Beach](https://srilankatravelmap.com/place/okanda-beach-b-045.html): Beach in Ampara District. A wild beach by the Okanda temple at the gateway to Kumana National Park.
+- [Pasikudah Beach](https://srilankatravelmap.com/place/pasikudah-beach-b-046.html): Beach in Batticaloa District. A very shallow, calm bay where you can wade far out, lined with resorts.
+- [Nilaveli Beach](https://srilankatravelmap.com/place/nilaveli-beach-b-052.html): Beach in Trincomalee District. A long, white-sand beach and the departure point for Pigeon Island.
+- [Kirigalpotta](https://srilankatravelmap.com/place/kirigalpotta-h-003.html): Hike in Nuwara Eliya District. The island's second-highest peak (2,388 m), a full-day trek across grassland from Horton Plains.
+- [Namunukula](https://srilankatravelmap.com/place/namunukula-h-009.html): Hike in Badulla District. A nine-peaked 2,036 m mountain with a forest trail starting near Spring Valley.
+- [Meemure Village](https://srilankatravelmap.com/place/meemure-village-h-015.html): Village in Kandy District. A remote village deep in the Knuckles range, known for river bathing, homestays and treks.
+- [Hanthana Mountain Range](https://srilankatravelmap.com/place/hanthana-mountain-range-h-016.html): Hike in Kandy District. A range of grassy peaks just south of Kandy, good for a half-day hike.
+- [Ambuluwawa Tower](https://srilankatravelmap.com/place/ambuluwawa-tower-h-019.html): Viewpoint in Kandy District. A multi-faith tower on a mountain top near Gampola with a narrow spiral climb and big views.
+- [Pidurangala Rock](https://srilankatravelmap.com/place/pidurangala-rock-h-020.html): Hike in Matale District. A rock beside Sigiriya with the best view of the Lion Rock itself, especially at sunrise.
+- [Ritigala Forest Monastery](https://srilankatravelmap.com/place/ritigala-forest-monastery-h-022.html): Hike in Anuradhapura District. Ruins of an ancient forest monastery on a mountain wrapped in rare dry-zone cloud forest.
+- [Madulsima Mini World's End](https://srilankatravelmap.com/place/madulsima-mini-world-s-end-h-027.html): Viewpoint in Badulla District. A dramatic cliff-edge viewpoint above the clouds at Madulsima, with camping nearby.
+- [Beira Lake](https://srilankatravelmap.com/place/beira-lake-h-037.html): Lake in Colombo District. A city lake in Colombo with the Seema Malaka temple floating on its waters.
+- [Madunagala Hot Springs](https://srilankatravelmap.com/place/madunagala-hot-springs-h-049.html): Hot spring in Hambantota District. Hot springs in the Hambantota dry zone, with bathing tanks.
+- [Horton Plains Campsites](https://srilankatravelmap.com/place/horton-plains-campsites-c-001.html): Camping in Nuwara Eliya District. Campsites on the Horton Plains plateau; nights can drop near freezing.
+- [Meemure Riverside Camping](https://srilankatravelmap.com/place/meemure-riverside-camping-c-005.html): Camping in Kandy District. Camping by the Heen Ganga river in remote Meemure village.
+- [Wilpattu National Park](https://srilankatravelmap.com/place/wilpattu-national-park-wl-007.html): National park in Puttalam District. Sri Lanka's largest park, a quiet wilderness of natural lakes ('villus') with leopards and sloth bears.
+- [Horton Plains National Park](https://srilankatravelmap.com/place/horton-plains-national-park-wl-014.html): National park in Nuwara Eliya District. A high, misty plateau of grassland and cloud forest, home to sambar deer and endemic birds; part of a UNESCO site.
+- [Galway's Land National Park](https://srilankatravelmap.com/place/galway-s-land-national-park-wl-019.html): Bird watching in Nuwara Eliya District. A small montane forest in Nuwara Eliya town, good for birding.
+- [Pinnawala Elephant Orphanage](https://srilankatravelmap.com/place/pinnawala-elephant-orphanage-wl-031.html): Wildlife centre in Kegalle District. A government elephant orphanage known for its herd bathing in the Maha Oya river.
+- [Sigiriya Rock Fortress](https://srilankatravelmap.com/place/sigiriya-rock-fortress-he-001.html): Rock fortress in Matale District. UNESCO World Heritage site. A 5th-century palace on top of a 200 m rock, with frescoes, the Mirror Wall and giant lion's paws.
+- [Jaya Sri Maha Bodhi](https://srilankatravelmap.com/place/jaya-sri-maha-bodhi-he-003.html): Temple in Anuradhapura District. A sacred fig tree grown from a cutting of the tree under which the Buddha gained enlightenment, planted in 288 BC.
+- [Ruwanwelisaya](https://srilankatravelmap.com/place/ruwanwelisaya-he-004.html): Temple in Anuradhapura District. A huge, gleaming white stupa built by King Dutugemunu, one of the most revered in Sri Lanka.
+- [Isurumuniya](https://srilankatravelmap.com/place/isurumuniya-he-007.html): Temple in Anuradhapura District. A rock temple famous for its 'Lovers' stone carving and a pond beside the rock.
+- [Mihintale](https://srilankatravelmap.com/place/mihintale-he-008.html): Temple in Anuradhapura District. The mountain where Buddhism was introduced to Sri Lanka, with long stone stairways and a hilltop stupa.
+- [Avukana Buddha Statue](https://srilankatravelmap.com/place/avukana-buddha-statue-he-009.html): Temple in Anuradhapura District. A 12 m standing Buddha carved from a single rock in the 5th century.
+- [Polonnaruwa Ancient City](https://srilankatravelmap.com/place/polonnaruwa-ancient-city-he-010.html): Ancient city in Polonnaruwa District. UNESCO World Heritage site. The medieval royal capital, with palaces, temples and the famous Gal Vihara rock statues.
+- [Dambulla Cave Temple](https://srilankatravelmap.com/place/dambulla-cave-temple-he-012.html): Temple in Matale District. UNESCO World Heritage site. Five caves filled with Buddha statues and painted ceilings, on a rock above Dambulla.
+- [Temple of the Sacred Tooth Relic](https://srilankatravelmap.com/place/temple-of-the-sacred-tooth-relic-he-013.html): Temple in Kandy District. UNESCO World Heritage site. Sri Lanka's most sacred Buddhist temple, home to the tooth relic of the Buddha, beside Kandy Lake.
+- [Gadaladeniya Temple](https://srilankatravelmap.com/place/gadaladeniya-temple-he-014.html): Temple in Kandy District. A 14th-century stone temple with South Indian architectural influence, near Kandy.
+- [Degaldoruwa Cave Temple](https://srilankatravelmap.com/place/degaldoruwa-cave-temple-he-017.html): Temple in Kandy District. A rock cave temple with some of the finest Kandyan-era murals.
+- [Nalanda Gedige](https://srilankatravelmap.com/place/nalanda-gedige-he-019.html): Temple in Matale District. An unusual 8th-century stone temple blending Hindu and Buddhist styles.
+- [Mulkirigala Rock Temple](https://srilankatravelmap.com/place/mulkirigala-rock-temple-he-031.html): Temple in Hambantota District. A rock temple with caves of reclining Buddhas, reached by many steps.
+- [Wolvendaal Church](https://srilankatravelmap.com/place/wolvendaal-church-he-052.html): Church in Colombo District. A Dutch Reformed church from 1757 in Pettah, with old tombstones.
+- [Jaffna Fort](https://srilankatravelmap.com/place/jaffna-fort-he-058.html): Fort in Jaffna District. A large star-shaped Dutch fort by the Jaffna lagoon.
+- [Galle Lighthouse](https://srilankatravelmap.com/place/galle-lighthouse-he-064.html): Lighthouse in Galle District. A white lighthouse on the ramparts of Galle Fort.
+- [Dondra Lighthouse](https://srilankatravelmap.com/place/dondra-lighthouse-he-065.html): Lighthouse in Matara District. The tallest lighthouse in Sri Lanka at the island's southernmost point; you can sometimes climb it.
+- [Batticaloa Lighthouse](https://srilankatravelmap.com/place/batticaloa-lighthouse-he-067.html): Lighthouse in Batticaloa District. A lighthouse at the bar mouth of the Batticaloa lagoon, a popular sunset spot.
+- [Ceylon Tea Museum](https://srilankatravelmap.com/place/ceylon-tea-museum-he-071.html): Museum in Kandy District. A museum in an old tea factory on the Hanthana hills, covering the history of Ceylon tea.
+- [Ussangoda](https://srilankatravelmap.com/place/ussangoda-he-077.html): Nature reserve in Hambantota District. A strange red-earth plateau with stunted vegetation, linked to the Ramayana legend.
+- [Hakgala Botanical Garden](https://srilankatravelmap.com/place/hakgala-botanical-garden-hc-015.html): Botanical garden in Nuwara Eliya District. A cool, hillside garden of roses, ferns and temperate plants below Hakgala Rock.
+- [Haputale Town](https://srilankatravelmap.com/place/haputale-town-hc-020.html): Hill town in Badulla District. A ridge-top town with huge views south to the coast.

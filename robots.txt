@@ -1,4 +1,17 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+
+# AI search and assistants are welcome to read and cite this site.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin.html
+
 Sitemap: https://srilankatravelmap.com/sitemap.xml
