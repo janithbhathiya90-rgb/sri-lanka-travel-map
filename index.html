@@ -14,7 +14,7 @@
 <meta property="og:title" content="Sri Lanka Travel Map: explore 750+ places in Sri Lanka">
 <meta property="og:description" content="Waterfalls, beaches, hikes, campsites, wildlife and heritage on one free map. Save places, track where you've been and unlock badges.">
 <meta property="og:url" content="https://srilankatravelmap.com/">
-<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16323a"><meta name="apple-mobile-web-app-title" content="Sri Lanka Travel Map">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#16323a"><meta name="apple-mobile-web-app-title" content="LK Travel Map"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
 <meta property="og:image" content="https://srilankatravelmap.com/icons/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://srilankatravelmap.com/#org", "name": "Sri Lanka Travel Map", "alternateName": ["Lanka Map", "srilankatravelmap.com"], "url": "https://srilankatravelmap.com/", "logo": {"@type": "ImageObject", "url": "https://srilankatravelmap.com/icons/icon-512.png", "width": 512, "height": 512}, "email": "info@srilankatravelmap.com", "description": "A free interactive travel map and guide to places to visit in Sri Lanka, built for local and visiting travellers."}, {"@type": "WebSite", "@id": "https://srilankatravelmap.com/#website", "name": "Sri Lanka Travel Map", "alternateName": "Lanka Map", "url": "https://srilankatravelmap.com/", "description": "Free interactive travel map of Sri Lanka: waterfalls, beaches, hikes, campsites, wildlife and heritage sites, with directions and travel guides.", "inLanguage": "en", "publisher": {"@id": "https://srilankatravelmap.com/#org"}}]}</script>
@@ -32,6 +32,8 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{font:15px/1.5 "Outfit",system-ui,sans-serif;color:var(--ink);background:var(--brand);overflow:hidden}
+html,body{overscroll-behavior:none}
+html.app{-webkit-user-select:none;user-select:none}html.app input,html.app textarea,html.app .pdesc,html.app .place p{-webkit-user-select:text;user-select:text}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
 #map{position:fixed;inset:0}
@@ -86,7 +88,7 @@ button{font:inherit;color:inherit}
 .shead h1{margin:0;font-size:20px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .shead p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .sort{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:12px;padding:3px}
-.sort button{border:0;background:none;border-radius:9px;padding:8px 10px;min-height:38px;font-weight:600;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.sort button{border:0;background:none;border-radius:9px;padding:8px 10px;min-height:44px;font-weight:600;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
 .sort button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .scroll{overflow-y:auto;flex:1;overscroll-behavior:contain;padding:0 12px calc(16px + var(--safeb))}
 .filters{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
@@ -368,6 +370,7 @@ button{font:inherit;color:inherit}
 <noscript><p style="position:fixed;inset:auto 0 0;background:#fff;padding:16px;z-index:99">Sri Lanka Travel Map needs JavaScript for the map. Browse <a href="explore/">all places</a> or read our <a href="blog/">Sri Lanka travel guides</a>.</p></noscript>
 
 <script src="maplibre-gl.js"></script>
+<script src="pwa.js" defer></script>
 <script src="supabase.js" defer></script>
 <script src="social.js" defer></script>
 <script>
