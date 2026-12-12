@@ -6,8 +6,8 @@ const URL_="https://vcagxbtpwmefsvhkxzkl.supabase.co",KEY="sb_publishable_pCMl0c
 if(!window.supabase||!window.LM)return;
 const sb=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true}});
 const LM=window.LM,esc=LM.esc,$=id=>document.getElementById(id);
-window.LMS=true;window.LMSB=sb;
-let me=null,profile=null;const photoUrl=p=>p?`${URL_}/storage/v1/object/public/photos/${p}`:"";
+window.LMS=true;window.LMSB=sb;const SITEB="";
+let me=null,profile=null;const photoUrl=p=>p?`${URL_}/storage/v1/object/public/photos/${p}`:"";const thumbPath=p=>p.replace(/\.jpg$/,"-t.jpg");
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";if(s<2592e3)return Math.floor(s/86400)+"d ago";return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
 const nameOf=r=>r.display_name||r.username||"Traveller";
 const initials=n=>(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -67,7 +67,7 @@ function authModal(why,mode="signup"){
  <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your name</label><input id="sname" autocomplete="name" maxlength="60"></div>
  <label for="semail">Email</label><input id="semail" type="email" autocomplete="email" required>
  <label for="spw">Password</label><input id="spw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" minlength="6" required>
- <div class="serr" id="serr"></div><button class="sbtn full" id="sgo" type="submit">${mode==="signup"?"Create account":"Sign in"}</button></form>
+ ${mode==="signup"?`<p style="font-size:12px;color:var(--mute);margin:12px 0 0">By creating an account you agree to our <a href="${SITEB}terms.html" target="_blank">terms</a>, <a href="${SITEB}community.html" target="_blank">community rules</a> and <a href="${SITEB}privacy.html" target="_blank">privacy policy</a>.</p>`:""}<div class="serr" id="serr"></div><button class="sbtn full" id="sgo" type="submit">${mode==="signup"?"Create account":"Sign in"}</button></form>
  <p style="text-align:center;margin:12px 0 0;font-size:14px" id="ssw">${mode==="signup"?'Already a member? <button class="slink" type="button" data-m="signin">Sign in</button>':'New here? <button class="slink" type="button" data-m="signup">Create an account</button>'}</p>
  <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot password?</button></p>`,(el,close)=>{
   el.querySelector("#ssw").addEventListener("click",e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){close();authModal(why,m)}});
@@ -93,8 +93,15 @@ function profileModal(){
  <label for="pht">Home town</label><input id="pht" maxlength="60" value="${esc(p.home_town||"")}">
  <label for="pbio">About you</label><textarea id="pbio" maxlength="280">${esc(p.bio||"")}</textarea>
  <div class="serr" id="perr"></div>
- <div class="srow end"><button class="sbtn ghost" type="button" id="pout">Sign out</button><button class="sbtn" type="submit">Save</button></div></form>`,async(el,close)=>{
+ <div class="srow end"><button class="sbtn ghost" type="button" id="pout">Sign out</button><button class="sbtn" type="submit">Save</button></div></form>
+ <p style="font-size:13px;margin:18px 0 0;color:var(--mute)" id="pmore"><a href="${SITEB}privacy.html">Privacy</a> · <a href="${SITEB}terms.html">Terms</a> · <a href="${SITEB}community.html">Community rules</a> · <button class="slink" type="button" id="pdel" style="color:#c0392b">Delete my account</button></p>`,async(el,close)=>{
   el.querySelector("#pout").addEventListener("click",async()=>{await sb.auth.signOut();close();LM.toast("Signed out")});
+  el.querySelector("#pdel").addEventListener("click",async e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Tap again to delete your account, photos, comments and likes forever";return}
+   b.disabled=true;b.textContent="Deleting…";
+   try{const{data:files}=await sb.storage.from("photos").list(me.id,{limit:1000});if(files&&files.length)await sb.storage.from("photos").remove(files.map(f=>`${me.id}/${f.name}`));
+    const{error}=await sb.rpc("delete_my_account");if(error)throw error;await sb.auth.signOut();close();LM.toast("Your account has been deleted")}
+   catch(x){b.disabled=false;b.textContent="Couldn't delete: "+x.message}});
+  sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle().then(({data})=>{if(data){const m=el.querySelector("#pmore");if(m)m.insertAdjacentHTML("afterbegin",`<a href="${SITEB}admin.html"><b>Moderation</b></a> · `)}});
   el.querySelector("#spf").addEventListener("submit",async e=>{e.preventDefault();const er=el.querySelector("#perr");er.textContent="";
    const upd={display_name:el.querySelector("#pdn").value.trim()||null,username:el.querySelector("#pun").value.trim().toLowerCase()||null,home_town:el.querySelector("#pht").value.trim()||null,bio:el.querySelector("#pbio").value.trim()||null};
    const{error}=await sb.from("profiles").update(upd).eq("id",me.id);
@@ -133,7 +140,7 @@ function postHTML(r,showPlace){
  const p=LM.byId[r.place_id];
  return `<article class="spost" data-pid="${r.id}">
  <div class="h">${av(r)}<div style="flex:1;min-width:0"><b>${esc(nameOf(r))}</b><small>${ago(r.created_at)}${r.visited_on?" · visited "+esc(new Date(r.visited_on).toLocaleDateString("en-GB",{month:"short",year:"numeric"})):""}</small></div></div>
- ${r.photo_path?`<img class="ph" loading="lazy" src="${esc(photoUrl(r.photo_path))}" alt="${esc((p?p.name:"Place")+" photo by "+nameOf(r))}">`:""}
+ ${r.photo_path?`<img class="ph" loading="lazy" src="${esc(photoUrl(thumbPath(r.photo_path)))}" data-full="${esc(photoUrl(r.photo_path))}" onerror="if(this.src!==this.dataset.full)this.src=this.dataset.full" alt="${esc((p?p.name:"Place")+" photo by "+nameOf(r))}">`:""}
  ${showPlace&&p?`<button class="pl" type="button" data-open="${esc(p.id)}">📍 ${esc(p.name)} · ${esc(p.district||"")}</button>`:""}
  ${r.caption?`<div class="c">${esc(r.caption)}</div>`:""}
  <div class="a"><button type="button" data-like aria-pressed="${myLikes.has(r.id)}">${HEART}<span>${r.like_count||0}</span></button><button type="button" data-com>${BUBBLE}<span>${r.comment_count||0}</span></button><span class="sp"></span>
@@ -143,7 +150,7 @@ function postHTML(r,showPlace){
 async function onPostClick(e){
  const art=e.target.closest(".spost");if(!art)return;const id=+art.dataset.pid;
  const op=e.target.closest("[data-open]");if(op){LM.setView("explore");LM.openPlace(op.dataset.open);return}
- if(e.target.matches("img.ph")){const l=document.createElement("div");l.className="slight";l.innerHTML=`<img src="${esc(e.target.src)}" alt="">`;l.onclick=()=>l.remove();document.body.appendChild(l);return}
+ if(e.target.matches("img.ph")){const l=document.createElement("div");l.className="slight";l.innerHTML=`<img src="${esc(e.target.dataset.full||e.target.src)}" alt="">`;l.onclick=()=>l.remove();document.body.appendChild(l);return}
  const b=e.target.closest("button");if(!b)return;
  if(b.hasAttribute("data-like")){if(!needAuth("Sign in to like photos."))return;const on=b.getAttribute("aria-pressed")!=="true",n=b.querySelector("span");
   b.setAttribute("aria-pressed",on);n.textContent=+n.textContent+(on?1:-1);
@@ -151,7 +158,7 @@ async function onPostClick(e){
   if(error&&!/duplicate/i.test(error.message)){b.setAttribute("aria-pressed",!on);n.textContent=+n.textContent+(on?-1:1)}else on?myLikes.add(id):myLikes.delete(id)}
  else if(b.hasAttribute("data-com")){const box=art.querySelector(".scom");box.hidden=!box.hidden;if(!box.hidden)loadComments(id,box)}
  else if(b.hasAttribute("data-del")){if(!confirmInline(b))return;const{data}=await sb.from("posts").select("photo_path").eq("id",id).single();
-  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(error.message);if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path]);art.remove();LM.toast("Post deleted")}
+  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(error.message);if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path,thumbPath(data.photo_path)]);art.remove();LM.toast("Post deleted")}
  else if(b.hasAttribute("data-rep")){if(!needAuth("Sign in to report a post."))return;if(!confirmInline(b,"Report?"))return;await sb.from("reports").insert({post_id:id,reason:"Reported from post"});b.textContent="Reported";b.disabled=true}
 }
 function confirmInline(b,label="Sure?"){if(b.dataset.armed){return true}b.dataset.armed=1;const t=b.textContent;b.textContent=label;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return false}
@@ -192,17 +199,17 @@ function resize(file,max=1600){return new Promise((res,rej)=>{const u=URL.create
  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("Could not read that photo")),"image/jpeg",.84)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Could not read that photo"))};im.src=u})}
 function composer(pid){
  const p=LM.byId[pid];if(!p)return;if(!needAuth(`Sign in to share your photo of ${p.name}.`))return;
- let blob=null;
+ let blob=null,thumb=null;
  modal(`<h2>Share ${esc(p.name)}</h2><p class="sub">Your photo helps other travellers decide where to go.</p>
  <label class="spick" id="cpick" for="cfile">Tap to choose a photo</label><input id="cfile" type="file" accept="image/*" hidden>
  <label for="ccap">Caption and tips</label><textarea id="ccap" maxlength="1000" placeholder="Road conditions, best time to visit, entry fee, parking…"></textarea>
  <label for="cwhen">When did you visit?</label><input id="cwhen" type="month" max="${new Date().toISOString().slice(0,7)}">
  <div class="serr" id="cerr"></div><button class="sbtn full" id="cgo" type="button">Post</button>`,(el,close)=>{
   el.querySelector("#cfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const pk=el.querySelector("#cpick");pk.textContent="Preparing photo…";
-   try{blob=await resize(f);pk.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pk.textContent=""}catch(x){pk.textContent=x.message;blob=null}});
+   try{blob=await resize(f);thumb=await resize(f,720);pk.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pk.textContent=""}catch(x){pk.textContent=x.message;blob=null}});
   el.querySelector("#cgo").addEventListener("click",async()=>{const b=el.querySelector("#cgo"),er=el.querySelector("#cerr"),cap=el.querySelector("#ccap").value.trim(),when=el.querySelector("#cwhen").value;
    if(!blob&&!cap){er.textContent="Add a photo or a few words.";return}b.disabled=true;b.textContent="Posting…";er.textContent="";
-   try{let path=null;if(blob){path=`${me.id}/${Date.now()}-${pid}.jpg`;const up=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});if(up.error)throw up.error}
+   try{let path=null;if(blob){path=`${me.id}/${Date.now()}-${pid}.jpg`;const up=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});if(up.error)throw up.error;if(thumb)await sb.storage.from("photos").upload(thumbPath(path),thumb,{contentType:"image/jpeg",cacheControl:"31536000"})}
     const{error}=await sb.from("posts").insert({place_id:pid,caption:cap||null,photo_path:path,visited_on:when?when+"-01":null});if(error)throw error;
     if(!LM.BEEN.has(pid)){LM.BEEN.add(pid);persist();setRow("visits",pid,true);LM.afterChange()}
     close();LM.toast("Posted! Thanks for sharing.");if(LM.cur===pid)renderPlace(pid)}

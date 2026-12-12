@@ -3,6 +3,7 @@
 Run from the repo root:  python3 tools/build_pages.py"""
 import json, math, re, html, os, shutil, datetime
 from blog_posts import POSTS
+from legal_pages import pages as legal_pages
 
 BASE = "https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/"
 SITE = "Lanka Map"
@@ -42,7 +43,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     foot_cats = " · ".join(f'<a href="{up}explore/{CSLUG[c]}.html">{e(c)}</a>' for c,_ in CATS)
     foot_posts = "".join(f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS)
     canon = BASE + path
-    og = BASE + og_img if og_img else BASE + "img/cb1cc14b96cb.jpg"
+    og = BASE + og_img if og_img else BASE + "icons/share.jpg"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -57,6 +58,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
+<link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#0b3b4f">
 {ld}
 </head><body>
 <header class="nav"><div class="wrap"><a class="logo" href="{up}index.html"><i></i>{SITE}</a>
@@ -65,6 +67,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
 <div class="fcols"><div><h3>Explore</h3><p><a href="{up}index.html">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
 <div><h3>Travel guides</h3><ul>{foot_posts}</ul></div></div>
+<p class="small"><a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a></p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
 
@@ -224,6 +227,19 @@ body = f"""<section class="wrap">
 write("blog/index.html", layout(f"Sri Lanka travel guides: waterfalls, beaches, hikes and more | {SITE}", "Free Sri Lanka travel guides: tallest waterfalls, best beaches by season, the Cultural Triangle, national parks, camping and hidden gems.", "blog/", body, 1, None, [cr_ld]))
 pages.append(("blog/", "0.9"))
 
+# ---------- legal pages + 404 ----------
+for fn, t, d, body in legal_pages():
+    write(fn, layout(f"{t} | {SITE}", d, fn, f'<article class="wrap post">{crumbs([(t,None)],0)[0]}{body}</article>', 0))
+    pages.append((fn, "0.2"))
+nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
+<h1>This page took a wrong turn</h1>
+<p class="lead">We couldn't find that page. It may have moved, or the link may be mistyped.</p>
+<div class="btns" style="justify-content:center"><a class="btn go" href="{BASE}">Open the map</a><a class="btn" href="{BASE}explore/">Browse all places</a><a class="btn" href="{BASE}blog/">Travel guides</a></div>
+</section>"""
+html404 = layout(f"Page not found | {SITE}", "This page could not be found on Lanka Map.", "404.html", nf, 0)
+html404 = html404.replace('href="icons/', f'href="{BASE}icons/').replace('href="manifest', f'href="{BASE}manifest').replace('href="assets/', f'href="{BASE}assets/').replace('href="index.html', f'href="{BASE}index.html').replace('href="explore/', f'href="{BASE}explore/').replace('href="blog/', f'href="{BASE}blog/').replace('href="privacy.html', f'href="{BASE}privacy.html').replace('href="terms.html', f'href="{BASE}terms.html').replace('href="community.html', f'href="{BASE}community.html').replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="x-canonical"')
+write("404.html", html404)
+
 # ---------- guides menu inside the map app ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
@@ -233,5 +249,5 @@ if ix2 != ix: open("index.html", "w", encoding="utf-8").write(ix2)
 # ---------- sitemap + robots ----------
 urls = [("", "1.0")] + pages
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls) + "</urlset>\n")
-write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n")
+write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin.html\nSitemap: {BASE}sitemap.xml\n")
 print(f"{len(P)} place pages, {len(hub)} category pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")

@@ -11,7 +11,8 @@
 <meta property="og:title" content="Lanka Map: explore 700+ places in Sri Lanka">
 <meta property="og:description" content="Waterfalls, beaches, hikes, campsites, wildlife and heritage on one free map. Save places, track where you've been and unlock badges.">
 <meta property="og:url" content="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/">
-<meta property="og:image" content="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/img/cb1cc14b96cb.jpg">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3b4f"><meta name="apple-mobile-web-app-title" content="Lanka Map">
+<meta property="og:image" content="https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/icons/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lanka Map","url":"https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/","description":"Interactive travel map of Sri Lanka"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -461,7 +462,7 @@ function buildMenu(){const n=$("dnav");n.innerHTML=`<div class="dtop"><span>Lank
 <h3>Explore</h3><a href="#" data-act="map">🗺️ Map</a><a href="#" data-act="mine">⭐ My trips</a><a href="#" data-act="feed">📷 Traveller feed</a><a href="${SITEB}explore/">📍 All ${P.length} places</a>
 <h3>Travel guides</h3>${GUIDES.map(g=>`<a href="${SITEB}blog/${g[0]}.html">${esc(g[1])}</a>`).join("")}<a href="${SITEB}blog/"><b>All travel guides →</b></a>
 <h3>Categories</h3>${CATS.map(([c,col])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i></i>${esc(c)}</a>`).join("")}
-<h3>Help the map grow</h3><a href="#" data-act="suggest">➕ Add a missing place</a>`}
+<h3>Help the map grow</h3><a href="#" data-act="suggest">➕ Add a missing place</a><h3>About</h3><a href="${SITEB}community.html">Community rules</a><a href="${SITEB}privacy.html">Privacy policy</a><a href="${SITEB}terms.html">Terms of use</a>`}
 function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
 $("menu").addEventListener("click",()=>openMenu(true));
 $("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
