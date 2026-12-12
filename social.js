@@ -180,7 +180,7 @@ async function loadComments(id,box){
 let placeSeq=0;
 async function renderPlace(pid){
  const el=$("social");if(!el)return;const seq=++placeSeq,p=LM.byId[pid];
- el.innerHTML=`<div class="block"><h4>Traveller photos</h4><div class="scta"><div><b>Been to ${esc(p?p.name:"this place")}?</b><span>Share a photo and tips for other travellers.</span></div><button class="sbtn" type="button" id="spost">Share</button></div><div class="sposts" id="splist"><small style="color:var(--mute)">Loading photos…</small></div></div>`;
+ el.innerHTML=`<div class="block"><h3>Traveller photos</h3><div class="scta"><div><b>Been to ${esc(p?p.name:"this place")}?</b><span>Share a photo and tips for other travellers.</span></div><button class="sbtn" type="button" id="spost">Share</button></div><div class="sposts" id="splist"><small style="color:var(--mute)">Loading photos…</small></div></div>`;
  $("spost").onclick=()=>composer(pid);
  const{data,error}=await tmo(sb.from("feed").select("*").eq("place_id",pid).order("created_at",{ascending:false}).limit(30));
  if(seq!==placeSeq)return;const list=$("splist");if(!list)return;
