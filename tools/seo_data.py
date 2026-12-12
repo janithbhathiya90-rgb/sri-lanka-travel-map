@@ -2,8 +2,8 @@
 
 # Well-known towns used for "about X km from ..." statements (approximate town centres).
 TOWNS = [
- ("Colombo", 6.9271, 79.8612), ("Kandy", 7.2906, 80.6337), ("Galle", 6.0535, 80.2210), ("Ella", 6.8667, 81.0466),
- ("Nuwara Eliya", 6.9497, 80.7891), ("Jaffna", 9.6615, 80.0255), ("Trincomalee", 8.5874, 81.2152),
+ ("Colombo", 6.9271, 79.8612), ("Kandy", 7.2906, 80.6337), ("Galle", 6.0329, 80.2168), ("Ella", 6.8667, 81.0466),
+ ("Nuwara Eliya", 6.9697, 80.7672), ("Jaffna", 9.6684, 80.0074), ("Trincomalee", 8.5874, 81.2152),
  ("Anuradhapura", 8.3114, 80.4037), ("Polonnaruwa", 7.9403, 81.0188), ("Batticaloa", 7.7310, 81.6747),
  ("Matara", 5.9549, 80.5550), ("Badulla", 6.9934, 81.0550), ("Ratnapura", 6.6828, 80.3992),
  ("Kurunegala", 7.4863, 80.3647), ("Dambulla", 7.8742, 80.6511), ("Sigiriya", 7.9570, 80.7603),
@@ -26,7 +26,7 @@ SCHEMA = {
  "Temple": "BuddhistTemple", "Buddhist temple": "BuddhistTemple", "Kovil": "HinduTemple", "Hindu temple": "HinduTemple",
  "Church": "Church", "Mosque": "Mosque", "Museum": "Museum", "Landmark": "LandmarksOrHistoricalBuildings",
  "Fort": "LandmarksOrHistoricalBuildings", "Fort ruins": "LandmarksOrHistoricalBuildings", "Ruins": "LandmarksOrHistoricalBuildings",
- "Archaeological site": "LandmarksOrHistoricalBuildings", "Ancient city": "LandmarksOrHistoricalBuildings", "Lighthouse": "LandmarksOrHistoricalBuildings",
+ "Archaeological site": "LandmarksOrHistoricalBuildings", "Ancient city": "LandmarksOrHistoricalBuildings", "Ancient capital": "LandmarksOrHistoricalBuildings", "Rock fortress": "LandmarksOrHistoricalBuildings", "Stupa": "LandmarksOrHistoricalBuildings", "Ancient stupas": "LandmarksOrHistoricalBuildings", "Rock temple": "BuddhistTemple", "Nature reserve": "Park", "Village": "Place", "Lighthouse": "LandmarksOrHistoricalBuildings",
  "Colonial building": "LandmarksOrHistoricalBuildings", "Colonial ruins": "LandmarksOrHistoricalBuildings", "Cave": "Place",
  "Island": "Place", "Hill town": "City",
 }
@@ -35,11 +35,7 @@ SCHEMA = {
 LABEL = {"Waterfalls": "waterfalls", "Beaches": "beaches", "Hikes & viewpoints": "hikes and viewpoints", "Camping": "campsites and camping spots",
          "Lakes, rivers & springs": "lakes, rivers and hot springs", "Caves": "caves", "Wildlife": "national parks and wildlife spots",
          "Water sports": "surf, dive and water sports spots", "Heritage": "heritage sites, temples and ruins", "Hill country": "hill country places"}
-TITLE = {"Waterfalls": "Waterfalls in Sri Lanka: Map, Heights & Best Time", "Beaches": "Beaches in Sri Lanka: Map & Best Season by Coast",
-         "Hikes & viewpoints": "Hikes & Viewpoints in Sri Lanka: Map & Trail Tips", "Camping": "Campsites in Sri Lanka: Camping Map & Tips",
-         "Lakes, rivers & springs": "Lakes, Rivers & Hot Springs in Sri Lanka", "Caves": "Caves in Sri Lanka: Map & Visitor Tips",
-         "Wildlife": "National Parks & Wildlife in Sri Lanka: Map", "Water sports": "Surfing, Diving & Water Sports in Sri Lanka",
-         "Heritage": "Heritage Sites, Temples & Ruins in Sri Lanka", "Hill country": "Sri Lanka Hill Country: Towns, Tea & Trains"}
+TITLE = {'Waterfalls': '{n} Waterfalls in Sri Lanka: Map, Heights & Best Time', 'Beaches': '{n} Beaches in Sri Lanka: Map & Best Season by Coast', 'Hikes & viewpoints': '{n} Hikes & Viewpoints in Sri Lanka: Map & Trail Tips', 'Camping': '{n} Campsites in Sri Lanka: Camping Map & Tips', 'Lakes, rivers & springs': '{n} Lakes, Rivers & Hot Springs in Sri Lanka', 'Caves': '{n} Caves in Sri Lanka: Map & Visitor Tips', 'Wildlife': '{n} National Parks & Wildlife Spots in Sri Lanka', 'Water sports': '{n} Surf, Dive & Water Sports Spots in Sri Lanka', 'Heritage': '{n} Heritage Sites, Temples & Ruins in Sri Lanka', 'Hill country': 'Sri Lanka Hill Country: {n} Towns, Tea Estates & Train Stops'}
 
 # Hand-written category intros. {n} = places in category, {top} = most common province.
 INTRO = {

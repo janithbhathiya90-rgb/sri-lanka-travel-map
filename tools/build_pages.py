@@ -5,6 +5,7 @@ import json, math, re, html, os, shutil, datetime, hashlib
 from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
+from place_notes import NOTES
 try:
     from PIL import Image
 except ImportError:
@@ -50,19 +51,33 @@ def town_ref(p):
     """('about 12 km south-east of Ella', town, km) using the nearest well-known town."""
     t = min(TOWNS, key=lambda t: km(p["lat"], p["lon"], t[1], t[2]))
     d = km(t[1], t[2], p["lat"], p["lon"])
-    if d < 1.5: return f"in {t[0]}", t[0], d
+    if d < 1.5 or (d < 5 and (t[0] in p["name"] or t[0] == p["nearest_town"])): return f"in {t[0]}", t[0], d
     return f"about {fmt_km(d) if d < 10 else str(round(d))+' km'} {compass(t[1], t[2], p['lat'], p['lon'])} of {t[0]}", t[0], d
 TPL = re.compile(r"(mapped (in|by) OpenStreetMap|recorded in OpenStreetMap|listed in OpenStreetMap|^A lesser-known waterfall)")
+DESC_N = {}
+for _p in P: DESC_N[_p["description"]] = DESC_N.get(_p["description"], 0) + 1
 def thin(p):
-    """Template-only pages (no real description, access, season or photo) are kept out of the index until they get real details."""
-    return bool(TPL.search(p["description"])) and not p["access"] and not p["best_time"] and not p.get("img")
-NOUN = {"Ruins": "historic ruins site", "Camping": "camping spot", "Hike": "hiking area", "Scenic train": "scenic train ride", "Natural pool": "natural pool",
+    """Pages kept out of the index until they get real details: open-data template text, or a description shared with another place and no photo."""
+    if p["id"] in NOTES: return False
+    return bool(TPL.search(p["description"])) or (not p.get("img") and DESC_N[p["description"]] > 1)
+FEE = {"Ticket": "Yes, there is an entry ticket.", "Small fee": "Yes, a small entry fee is charged.", "Park ticket": "Yes, you need a national park entry ticket, sold at the entrance.",
+       "Park ticket + jeep": "Yes. You need a national park entry ticket, and safaris are done in a jeep that you hire separately.", "Booking needed": "You need to book in advance before you visit.",
+       "Ticket + guide": "Yes, there is an entry ticket, and a guide is required or recommended."}
+def lead2(t):
+    """First sentence, or the first two when the first is very short (e.g. 'UNESCO World Heritage site.')."""
+    a = first_sentence(t)
+    if len(a) < 50:
+        rest = t.strip()[len(a):].strip()
+        if rest: a = a + " " + first_sentence(rest)
+    return a
+NOUN = {"Ruins": "historic ruin", "Fort ruins": "ruined fort", "Colonial ruins": "colonial ruin", "Ancient stupas": "group of ancient stupas", "Village": "village", "Camping": "camping spot", "Hike": "hiking area", "Scenic train": "scenic train ride", "Natural pool": "natural pool",
         "Beach and surf": "beach and surf spot", "Beach and dunes": "beach with sand dunes", "Beach and kitesurfing": "beach and kitesurfing spot",
         "Island and snorkelling": "island and snorkelling spot", "Wild horses": "wild horse area", "Tea estate": "tea estate", "Hot spring": "hot spring"}
 for k in ("Whale watching", "Bird watching", "Snorkelling", "Kayaking", "Kitesurfing", "Water sports", "Rafting", "Diving", "Surf spot"):
     NOUN.setdefault(k, k.lower().replace(" spot", "") + " spot")
 MONTHS = ("Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec","December","January","Poya","Vesak","Adam")
 def lc(t):
+    t = re.sub(r"^Best (?=[A-Z][a-z]{2} )", "", t)
     return t if t.startswith(MONTHS) or t[:2].isupper() else t[:1].lower() + t[1:]
 def article(sub):
     n = NOUN.get(sub, sub.lower())
@@ -117,8 +132,8 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}blog/"{cur("blog")}>Guides</a></nav></div></header>
 <main>{body}</main>
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
-<div class="fcols"><div><h3>Explore</h3><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
-<div><h3>Travel guides</h3><ul>{foot_posts}</ul></div></div>
+<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
+<div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
 <p class="small"><a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a></p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
@@ -130,10 +145,10 @@ def card(p, depth, extra=""):
 
 pages = []  # (path, priority)
 
-def write(path, content):
+def write(path, content, hkey=None):
     """Writes a page. '%%UPDATED%%' in the content becomes the date the page content last changed."""
     m = re.search(r"<main>.*</main>", content, re.S)
-    h = hashlib.sha1((m.group(0) if m else content).encode()).hexdigest()[:16]
+    h = hashlib.sha1((hkey or (m.group(0) if m else content)).encode()).hexdigest()[:16]
     old = LM.get(path)
     date = old[1] if old and old[0] == h else TODAY
     LM[path] = [h, date]
@@ -201,20 +216,21 @@ for p in P:
     else:
         hero = f'<div class="hero np" style="--c:{COL[p["category"]]}"><div><strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one on {SITE}.</span></div></div>'
     desc = p["description"]
-    summary = f'{p["name"]} is {article(sub)} in {p["district"]} District, {p["province"]} Province, Sri Lanka, {ref}.'
+    where_ = (f'{ref}, {p["district"]} District, {p["province"]} Province, Sri Lanka' if ref.startswith("in ") else f'{p["district"]} District, {p["province"]} Province, Sri Lanka, {ref}')
+    summary = f'{p["name"]} is {article(sub)} {"" if ref.startswith("in ") else "in "}{where_}.'
     if p.get("height_m"):
         summary += f' It is about {p["height_m"]} m {"high" if p["category"]=="Waterfalls" else "above sea level"}.'
     if p["best_time"]: summary += f' Best time to visit: {lc(first_sentence(p["best_time"]).rstrip("."))}.'
-    meta = trim(f'{first_sentence(desc).rstrip(".")}. {sub} in {p["district"]}, Sri Lanka: map, directions & best time.' if not TPL.search(desc) else f'{p["name"]}: {article(sub)} in {p["district"]} District, Sri Lanka, {ref}. Map, GPS location, directions and nearby places.')
+    meta = trim(f'{lead2(desc).rstrip(".")}. {sub} in {p["district"]}, Sri Lanka: map, directions & best time.' if not TPL.search(desc) else f'{p["name"]}: {article(sub)} in {p["district"]} District, Sri Lanka, {ref}. Map, GPS location, directions and nearby places.')
     nm = p["name"]
     s2 = "" if sub.lower() in nm.lower() else f"{sub}, "
     title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', nm)
     cr_html, cr_ld = crumbs([("Places","explore/"),(p["category"],f"explore/{CSLUG[p['category']]}.html"),(p["name"],None)], 1)
     gl = guides_for(p)
-    faq = [(f'Where is {nm}?', f'{nm} is in {p["district"]} District, {p["province"]} Province, Sri Lanka, {ref}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
+    faq = [(f'Where is {nm}?', f'{nm} is {"" if ref.startswith("in ") else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
     if p["access"]: faq.append((f'How do I get to {nm}?', p["access"].rstrip(".") + ". The \"Get directions\" button on this page opens Google Maps directions from where you are."))
     if p["best_time"]: faq.append((f'When is the best time to visit {nm}?', p["best_time"].rstrip(".") + "."))
-    if p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', p["entry_fee"].rstrip(".") + ". Fees change, so check on arrival."))
+    if p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))
     if p.get("height_m") and p["category"] == "Waterfalls": faq.append((f'How tall is {nm}?', f'{nm} is about {p["height_m"]} m tall. Heights differ between sources, so treat this as a guide.'))
     faq.append((f'What is there to see near {nm}?', "The closest places on " + SITE + " are " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:3]) + f' and {near[3][0]["name"]} ({fmt_km(near[3][1])}).'))
     body = f"""<article class="wrap place">
@@ -226,10 +242,10 @@ for p in P:
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Open on the map</a></div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
-<h2>About {e(nm)}</h2><p>{e(desc)}</p>
+<h2>About {e(nm)}</h2><p>{e(desc)}</p>{f'<p>{e(NOTES[p["id"]])}</p>' if p["id"] in NOTES else ''}
 {f'<h2>How to get to {e(nm)}</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
-{f'<p class="note">Details for this place are still being confirmed ({e(p["needs_check"].lower())}). If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] and p['needs_check'] != 'Yes' else ''}
+{f'<p class="note">Some details for this place are still being confirmed{"" if p["needs_check"] == "Yes" else " (" + e(p["needs_check"].lower()) + ")"}. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
@@ -242,7 +258,7 @@ for p in P:
 </article>"""
     st = SCHEMA.get(sub)
     url = BASE + f'place/{p["slug"]}.html'
-    ent = {"@context":"https://schema.org","@type":["TouristAttraction", st] if st and st != "Place" else "TouristAttraction","@id":url+"#place","name":nm,"description":desc,
+    ent = {"@context":"https://schema.org","@type":["TouristAttraction", st] if st and st != "Place" else "TouristAttraction","@id":url+"#place","name":nm,"description":desc + (" " + NOTES[p["id"]] if p["id"] in NOTES else ""),
            "geo":{"@type":"GeoCoordinates","latitude":p["lat"],"longitude":p["lon"]},
            "address":{"@type":"PostalAddress","addressRegion":f'{p["province"]} Province',"addressLocality":p["nearest_town"] or p["district"],"addressCountry":"LK"},
            "containedInPlace":{"@type":"AdministrativeArea","name":f'{p["district"]} District, Sri Lanka'},
@@ -251,18 +267,19 @@ for p in P:
            **({"isAccessibleForFree":True} if re.search(r"\bfree\b", p.get("entry_fee") or "", re.I) else {})}
     ld = [ent, cr_ld, faq_ld(faq)]
     th = thin(p)
-    write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "website", "noindex,follow" if th else None, alt))
+    hkey = json.dumps([p, NOTES.get(p["id"])], sort_keys=True)
+    write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "website", "noindex,follow" if th else None, alt), hkey)
     if not th: pages.append((f'place/{p["slug"]}.html', p.get("img")))
 for old, (oslug, new) in MERGED.items():
     t = by[new]; u = f'{BASE}place/{t["slug"]}.html'
-    write(f"place/{oslug}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(t["name"])}</title><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p>This place has moved to <a href="{u}">{e(t["name"])}</a>.</p></body></html>')
+    write(f"place/{oslug}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(t["name"])}</title><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p>This place has moved to <a href="{u}">{e(t["name"])}</a>.</p></body></html>')
 
 # ---------- category hubs ----------
 BEST = {"Waterfalls": "Most waterfalls are fullest from October to January (north-east monsoon) and around May to July in the south-west hills. In the driest months, February to April and August, many shrink to a trickle.",
         "Beaches": "South and west coast beaches are best from about November to April. East coast beaches such as Trincomalee, Pasikudah and Arugam Bay are best from about April to September.",
         "Hikes & viewpoints": "January to April usually has the clearest skies in the hill country. Start early: views are best before about 10 am, before clouds roll in. The Adam's Peak pilgrimage season runs from December to May.",
         "Camping": "December to April is the driest season in most of the hill country and the south. The east and north are driest from about May to September.",
-        "Wildlife": "Yala and Udawalawe are good all year, with February to July often best for Yala. The elephant Gathering at Minneriya and Kaudulla peaks from about July to September. Whale watching off Mirissa runs from about November to April, and off Trincomalee from about May to September.",
+        "Wildlife": "Yala and Udawalawe are good all year, with February to July often best for Yala. The elephant Gathering at Minneriya and Kaudulla runs from about July to October, peaking in August and September. Whale watching off Mirissa runs from about November to April, and off Trincomalee from about May to September.",
         "Water sports": "Surf the south and west coasts from November to April and Arugam Bay from about April to October. Kitesurfing in Kalpitiya is best from May to September, with a second season from December to February.",
         "Heritage": "The Cultural Triangle is dry and hot most of the year, with heavier rain from October to January. Visit early in the morning or late afternoon to avoid the midday heat.",
         "Hill country": "January to April is the driest, clearest time in the hill country. April is the busy holiday season in Nuwara Eliya. Nights are cool all year, so bring a warm layer.",
@@ -303,7 +320,7 @@ for c, col in CATS:
     top = [p for p in L if not thin(p)][:30]
     coll = {"@context":"https://schema.org","@type":"CollectionPage","name":f"{len(L)} {lab} in Sri Lanka","url":url,"description":intro,"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},
             "mainEntity":{"@type":"ItemList","numberOfItems":len(L),"itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{p['slug']}.html","name":p["name"]} for i,p in enumerate(top)]}}
-    t = f"{len(L)} {CTITLE[c]}"
+    t = CTITLE[c].format(n=len(L))
     write(f"explore/{CSLUG[c]}.html", layout(fit_title(f"{t} | {SITE}", t), trim(f"Explore all {len(L)} {lab} in Sri Lanka by province, with photos, GPS locations, directions, the best time to visit and nearby places."), f"explore/{CSLUG[c]}.html", body, 1, photo["img"] if photo else None, [coll, cr_ld, faq_ld(faq)]))
     pages.append((f"explore/{CSLUG[c]}.html", photo["img"] if photo else None))
     hub.append((c, col, len(L), photo))
@@ -324,16 +341,22 @@ posts = []
 for post, items, intro, outro in BUILT:
     cr_html, cr_ld = crumbs([("Travel guides","blog/"),(post["title"],None)], 1)
     cover = next((by[i]["img"] for i in post.get("cover", []) if by.get(i, {}).get("img")), None) or next((x["p"]["img"] for x in items if x["p"].get("img")), None)
+    cp = next((by[i] for i in post.get("cover", []) if by.get(i, {}).get("img")), None) or next((x["p"] for x in items if x["p"].get("img")), None)
+    cover_alt = f'{cp["name"]}, {cp["district"]} District, Sri Lanka' if cp else ""
+    csz = (img_size(cover) or (900, 480)) if cover else None
     quick = post.get("quick"); quick = quick(items, ctx) if callable(quick) else quick
     pfaq = post.get("faq") or []; pfaq = pfaq(items, ctx) if callable(pfaq) else pfaq
     before = post["before"](ctx) if post.get("before") else ""
     secs = []
     num = post.get('numbered', True)
+    more = [it for it in items if thin(it["p"])]
+    items = [it for it in items if not thin(it["p"])]
+    hx = "h3" if post.get("before") else "h2"
     for n, it in enumerate(items, 1):
         p = it["p"]
         sz = img_size(p["img"]) if p.get("img") else None
         img = f'<img src="../{e(p["img"])}" alt="{e(p["name"])}, {e(p["subcategory"].lower())} in {e(p["district"])} District" loading="lazy" width="{sz[0] if sz else 760}" height="{sz[1] if sz else 420}">' if p.get("img") else ""
-        secs.append(f"""<section class="item"><h2>{str(n)+'. ' if num else ''}<a href="../place/{p['slug']}.html">{e(p['name'])}</a></h2>
+        secs.append(f"""<section class="item"><{hx}>{str(n)+'. ' if num else ''}<a href="../place/{p['slug']}.html">{e(p['name'])}</a></{hx}>
 {img}<p class="meta">{e(p['subcategory'])} · {e(p['district'])} District{(' · '+e(it['extra'])) if it.get('extra') else ''}</p>
 <p>{e(it.get('text') or p['description'])}</p>
 {f'<p><b>When to go:</b> {e(p["best_time"])}</p>' if p['best_time'] else ''}
@@ -350,12 +373,13 @@ for post, items, intro, outro in BUILT:
 {cr_html}
 <h1>{e(post['title'])}</h1>
 <p class="byline">By the <a href="../about.html">{SITE} team</a> · Published {post.get('date', TODAY)} · Updated %%UPDATED%%</p>
-{f'<img class="cover" src="../{e(cover)}" alt="{e(post["title"])}" width="900" height="480" fetchpriority="high">' if cover else ''}
+{f'<img class="cover" src="../{e(cover)}" alt="{e(cover_alt)}" width="{csz[0]}" height="{csz[1]}" fetchpriority="high">' if cover else ''}
 {f'<div class="quick"><strong>Quick answer</strong><p>{e(quick)}</p></div>' if quick else ''}
 {''.join(f'<p class="lead">{e(x)}</p>' if i==0 else f'<p>{e(x)}</p>' for i,x in enumerate(intro))}
 {before}
 {table}
 {''.join(secs)}
+{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li><a href="../place/{it["p"]["slug"]}.html">{e(it["p"]["name"])}</a> · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
 {''.join(f'<p>{e(x)}</p>' for x in outro)}
 {('<h2>Frequently asked questions</h2>' + faq_html(pfaq)) if pfaq else ''}
 <div class="cta"><strong>Plan it on the map</strong><span>Save the places you like, mark the ones you've visited and unlock badges as you explore Sri Lanka.</span><a class="btn go" href="../">Open {SITE}</a></div>
@@ -368,7 +392,7 @@ for post, items, intro, outro in BUILT:
     ld = [art, cr_ld]
     if items: ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{x['p']['slug']}.html","name":x['p']['name']} for i,x in enumerate(items)]})
     if pfaq: ld.append(faq_ld(pfaq))
-    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"], limit=70), post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, post["title"]))
+    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"], limit=70), post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt))
     pages.append((f"blog/{post['slug']}.html", cover))
     posts.append((post, cover, len(items)))
 cr_html, cr_ld = crumbs([("Travel guides",None)], 1)
@@ -420,6 +444,7 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
+LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html"}
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
@@ -457,16 +482,19 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Travel guides
 """ + "".join(f"- [{q['title']}]({BASE}blog/{q['slug']}.html): {q['desc']}\n" for q in G) + """
 ## Popular places
-""" + "".join(f"- [{p['name']}]({BASE}place/{p['slug']}.html): {p['subcategory']} in {p['district']} District. {first_sentence(p['description'])}\n" for p in top[:80])
+""" + "".join(f"- [{p['name']}]({BASE}place/{p['slug']}.html): {p['subcategory']} in {p['district']} District. {lead2(p['description'])}\n" for p in top[:80])
 write("llms.txt", llms)
 
 # ---------- sitemap (with images) + robots ----------
+ixh = hashlib.sha1(re.sub(r"/\*GUIDES\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
+LM["index.html"] = [ixh, LM["index.html"][1] if LM.get("index.html", [None])[0] == ixh else TODAY]
+LMK[""] = "index.html"
 urls = [("", "icons/share.jpg")] + pages
 def _unused(u, img):
     lm = LM.get(u or "index.html", [None, TODAY])[1] if u else TODAY
     im = f"<image:image><image:loc>{BASE}{img}</image:loc></image:image>" if img else ""
     return f"<url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod>{im}</url>\n"
-LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html"}
+
 def sm2(u, img):
     k = LMK.get(u, u)
     lm = LM[k][1] if k in LM else TODAY

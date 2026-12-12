@@ -16,7 +16,7 @@ def near_ella(c):
     P, km, fmt = c["P"], c["km"], c["fmt_km"]
     L = sorted([(p, km(*ELLA, p["lat"], p["lon"])) for p in P if p["category"] == "Waterfalls"], key=lambda t: t[1])
     L = [t for t in L if t[1] <= 25][:15]
-    items = [{"p": p, "extra": f"{fmt(d)} from Ella"} for p, d in L]
+    items = [{"p": p, "extra": f"{fmt(d)} from Ella (straight line)"} for p, d in L]
     intro = ["Ella is the base camp of Sri Lanka's hill country. Most travellers come for Little Adam's Peak and the Nine Arch Bridge, but the hills around the town hide a remarkable number of waterfalls within an easy tuk-tuk ride.",
              f"Here are {len(items)} waterfalls within about 25 km of Ella town, closest first, with directions for each. Distances are straight-line, so allow extra time on the winding hill roads.",
              "Ravana Falls sits right on the main road and gets busy by late morning. For quieter spots, go early or pick one of the smaller falls further down this list."]
@@ -127,7 +127,7 @@ def places_to_visit(c):
 
 def ella(c):
     ids = ["H-030","H-006","H-007","W-011","H-031","HC-002","H-008","HC-001","W-002","W-003","W-010","H-009","HE-037","W-001"]
-    items = [{"p": p, "extra": f'{c["fmt_km"](c["km"](*ELLA, p["lat"], p["lon"]))} from Ella'} for p in _pick(c, ids)]
+    items = [{"p": p, "extra": f'{c["fmt_km"](c["km"](*ELLA, p["lat"], p["lon"]))} from Ella (straight line)'} for p in _pick(c, ids)]
     intro = ["Ella is a small hill-country village at about 1,000 m, surrounded by tea estates, waterfalls and some of Sri Lanka's easiest and most rewarding hikes. Most visitors stay two or three nights, and that is about right.",
              "The classic Ella day is an early walk up Little Adam's Peak, the Nine Arches Bridge mid-morning when a train is due, and Ravana Falls on the way to somewhere else. With a second day, climb Ella Rock or take a tuk-tuk to Lipton's Seat and Diyaluma Falls.",
              "Here are the best things to do in and around Ella, closest first, with distances from the town centre."]
@@ -201,6 +201,25 @@ def train(c):
              "Sit on the right-hand side going towards Ella for the best views of the Ella Gap after Haputale. Bring a jacket: it is cold and often misty at Pattipola and Ohiya."]
     return items, intro, outro
 
+def train_table(c):
+    rows = [("Kandy","about 500 m","Start of the hill country line; Temple of the Tooth"),
+            ("Gampola and Nawalapitiya","about 450 to 600 m","River valleys and the first tea estates"),
+            ("Hatton","about 1,250 m","Station for Adam's Peak via Nallathanni"),
+            ("Talawakele","about 1,200 m","St. Clair's and Devon falls are close to the line"),
+            ("Nanu Oya","about 1,600 m","Station for Nuwara Eliya, 8 km by road"),
+            ("Pattipola","1,898 m","Highest station in Sri Lanka; road to Horton Plains"),
+            ("Ohiya","about 1,770 m","Closest station to Horton Plains; tunnels and cloud forest"),
+            ("Idalgashinna","about 1,600 m","Tiny station with a ridge walk to Haputale"),
+            ("Haputale","about 1,430 m","Lipton's Seat and Dambatenne Tea Factory"),
+            ("Bandarawela","about 1,230 m","Market town with a mild climate"),
+            ("Demodara","about 1,000 m","Demodara Loop, where the line passes under itself"),
+            ("Ella","about 1,000 m","Nine Arches Bridge, Little Adam's Peak, Ella Rock"),
+            ("Badulla","about 680 m","End of the line; Dunhinda Falls")]
+    src = ('<p class="small">Service status as of December 2026, from <a href="https://english.newsfirst.lk/2026/06/20/badullananu-oya-train-services-resume-today" rel="noopener">News 1st (June 2026)</a> and '
+           '<a href="https://www.sundaytimes.lk/261011/plus/back-on-track-to-pera-a-testament-to-local-expertise-and-resilience-660096.html" rel="noopener">The Sunday Times (October 2026)</a>. '
+           'Check the latest timetable with <a href="https://www.railway.gov.lk" rel="noopener">Sri Lanka Railways</a>.</p>')
+    return src + "<h2>Main stops from Kandy to Ella</h2>" + _table("Kandy to Ella train: main stops, approximate elevation and what to see", ["Station","Elevation","What to see"], rows) + "<h2>Places along the line</h2>"
+
 def horton(c):
     ids = ["WL-014","H-005","W-013","V-026","V-024","C-001","HC-005","HC-004","H-003","H-004","W-001"]
     items = [{"p": p} for p in _pick(c, ids)]
@@ -216,34 +235,34 @@ def _tallest_quick(items, c):
     return f"The tallest waterfall in Sri Lanka is {a['name']} at about {a['height_m']} m, near Kalupahana in Badulla District. The next tallest are {b['name']} ({b['height_m']} m) and {d['name']} ({d['height_m']} m). Most of Sri Lanka's tallest falls are in the Uva and Central highlands and are fullest from October to January."
 
 POSTS = [
-    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go and directions for each.", build=places_to_visit, cover=["HE-001"],
+    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.", build=places_to_visit, cover=["HE-001"],
          quick="The best places to visit in Sri Lanka are Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, the hill country around Ella and Nuwara Eliya (Nine Arches Bridge, Horton Plains), Yala National Park, Galle Fort and the beaches of Mirissa, Arugam Bay and Nilaveli. Allow at least 7 to 10 days to see the highlights.",
          faq=[("How many days do you need in Sri Lanka?", "Seven days is enough for the Cultural Triangle and the hill country. Ten days lets you add a safari and the south coast, and two weeks lets you travel at a relaxed pace or add the east coast or Jaffna."),
               ("What is Sri Lanka most famous for?", "Sri Lanka is famous for Ceylon tea, the rock fortress of Sigiriya, ancient Buddhist cities, wildlife such as leopards, elephants and blue whales, the hill country train ride to Ella, and its beaches."),
               ("Which part of Sri Lanka is best for a first visit?", "Most first-time visitors combine the Cultural Triangle (Sigiriya, Dambulla, Polonnaruwa), Kandy, the hill country (Nuwara Eliya and Ella) and the south coast (Mirissa and Galle).")]),
-    dict(slug="best-time-to-visit-sri-lanka", date=D, title="Best time to visit Sri Lanka: month by month", desc="When to visit Sri Lanka: December to March for the south, west and hill country, April to September for the east coast, with a month-by-month weather table and festival dates.", build=best_time, before=best_time_table, table=False, numbered=False,
+    dict(slug="best-time-to-visit-sri-lanka", date=D, title="Best time to visit Sri Lanka: month by month", desc="When to visit Sri Lanka: December to March for the south, west and hill country, April to September for the east coast, with a month-by-month weather table.", build=best_time, before=best_time_table, table=False, numbered=False,
          quick="The best time to visit Sri Lanka is December to March for the south and west coasts, Kandy and the hill country, and April to September for the east coast (Trincomalee, Pasikudah, Arugam Bay) and the north. October and November are the wettest months across most of the island.",
          faq=[("What is the rainy season in Sri Lanka?", "The south-west monsoon brings rain to the west, south and hill country from about May to September. The north-east monsoon brings rain to the north and east from about October to January. October and November often bring storms everywhere."),
               ("What is the cheapest time to visit Sri Lanka?", "May, June and September to November are usually the cheapest months for hotels on the south and west coasts, as they are outside the main season. The east coast is cheapest from November to March."),
               ("When can you see whales in Sri Lanka?", "Blue whales are seen off Mirissa on the south coast from about November to April, and off Trincomalee on the east coast from about May to September."),
-              ("When is the elephant Gathering at Minneriya?", "The Gathering, when hundreds of elephants come to Minneriya and Kaudulla reservoirs, peaks from about July to September, in the dry season.")]),
-    dict(slug="sri-lanka-itinerary-7-10-14-days", date=D, title="Sri Lanka itinerary: 7, 10 and 14 days", desc="Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast, with travel times and tips.", build=itinerary, before=itinerary_table, table=False, cover=["H-030"],
+              ("When is the elephant Gathering at Minneriya?", "The Gathering, when hundreds of elephants come to Minneriya and Kaudulla reservoirs, runs from about July to October in the dry season, peaking in August and September.")]),
+    dict(slug="sri-lanka-itinerary-7-10-14-days", date=D, title="Sri Lanka itinerary: 7, 10 and 14 days", desc="Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast.", build=itinerary, before=itinerary_table, table=False, cover=["H-030"],
          quick="A classic 7-day Sri Lanka itinerary is: Sigiriya and Dambulla (2 days), Polonnaruwa, Kandy (1 day), Nuwara Eliya and Horton Plains (1 day), Ella (2 days), then back to Colombo or the south coast. With 10 days add a Yala safari and Galle or Mirissa; with 14 days add Anuradhapura, more hill country time and the beach.",
          faq=[("Is 7 days enough for Sri Lanka?", "Yes, 7 days is enough for the highlights of the Cultural Triangle, Kandy and the hill country, but it is a busy trip. With a week, choose either the hill country or the beach rather than trying to do everything."),
               ("How do you get around Sri Lanka?", "Most visitors use a private car with driver, which is affordable and saves time. Trains are scenic but slow, and buses are cheap and frequent. Tuk-tuks are good for short trips, and ride-hailing apps work in larger towns."),
               ("Should I start in the hill country or the Cultural Triangle?", "Either works. Starting with the Cultural Triangle and ending at the beach is the most popular route, as it finishes with a few relaxing days near the airport.")]),
-    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with distances, timings and tips.", build=ella, cover=["H-030"], table_col="Distance",
+    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, cover=["H-030"], table_col="Distance from Ella",
          quick="The best things to do in Ella are watching a train cross the Nine Arches Bridge, hiking Little Adam's Peak (45 minutes) and Ella Rock (2 to 3 hours), seeing Ravana Falls, and day trips to Lipton's Seat and Diyaluma Falls. Two to three days in Ella is enough for most travellers.",
          faq=[("How many days do you need in Ella?", "Two full days is enough for Little Adam's Peak, the Nine Arches Bridge, Ella Rock and Ravana Falls. Add a third day for Lipton's Seat or Diyaluma Falls."),
               ("When does the train cross the Nine Arches Bridge?", "Several trains a day cross the bridge in each direction when the line is running. Times change, so ask at your guesthouse or at Ella station on the day."),
               ("Is Little Adam's Peak or Ella Rock better?", "Little Adam's Peak is an easy 45-minute walk with great views, good for anyone. Ella Rock is a harder 2 to 3 hour climb with a bigger view over the Ella Gap.")]),
-    dict(slug="kandy-to-ella-train", date=D, title="Kandy to Ella train: route, stops and 2026 status", desc="The Kandy to Ella train: the 2026 service status after Cyclone Ditwah, journey time, the best stops (Nanu Oya, Pattipola, Ohiya, Nine Arches Bridge), booking seats and which side to sit.", build=train, cover=["HC-002"], numbered=False,
+    dict(slug="kandy-to-ella-train", date=D, title="Kandy to Ella train: route, stops and 2026 status", desc="The Kandy to Ella train: 2026 service status after Cyclone Ditwah, journey time, the best stops, how to book seats and which side to sit.", build=train, before=train_table, table=False, cover=["HC-002"], numbered=False,
          quick="The Kandy to Ella train normally takes about 7 hours over roughly 150 km, through tea country to Pattipola (1,898 m), the highest station in Sri Lanka. After Cyclone Ditwah in late 2025, trains between Nanu Oya and Ella resumed in June 2026, but through trains from Kandy depend on repairs, so check Sri Lanka Railways before you travel.",
          faq=[("How long is the train from Kandy to Ella?", "About 7 hours when the full line is open. Nanu Oya to Ella, the most scenic section, takes about 3 to 3.5 hours."),
               ("Is the Kandy to Ella train running in 2026?", "The Nanu Oya to Badulla section through Ella reopened in June 2026 after cyclone damage, and the line from Colombo reopened to Peradeniya and Gampola in October 2026. Check the latest timetable with Sri Lanka Railways for through trains from Kandy."),
               ("Which side of the train is best from Kandy to Ella?", "The right-hand side, facing the direction of travel, has the best views of the Ella Gap and valleys between Haputale and Ella."),
               ("How do I book the Kandy to Ella train?", "Reserved seats can be booked up to 30 days ahead on the Sri Lanka Railways seat reservation website. Unreserved tickets are sold at the station on the day.")]),
-    dict(slug="horton-plains-worlds-end-guide", date=D, title="Horton Plains and World's End: a complete guide", desc="How to visit Horton Plains National Park and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips for a clear view.", build=horton, cover=["H-005"],
+    dict(slug="horton-plains-worlds-end-guide", date=D, title="Horton Plains and World's End: a complete guide", desc="How to visit Horton Plains and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips.", build=horton, cover=["H-005"],
          quick="Horton Plains National Park is a plateau at about 2,100 m near Nuwara Eliya. Its 9 km loop trail takes 3 to 4 hours and passes World's End, a cliff with a drop of about 870 m, and Baker's Falls. Arrive by 6 am, as mist usually hides the view at World's End by about 10 am.",
          faq=[("How long is the World's End hike?", "The loop trail through Horton Plains to World's End and Baker's Falls is about 9 km and takes 3 to 4 hours at an easy pace."),
               ("What time does Horton Plains open?", "The park opens early in the morning, around 6 am. Arrive at opening time for the best chance of a clear view at World's End."),
@@ -253,7 +272,7 @@ POSTS = [
          faq=[("Which is the tallest waterfall in Sri Lanka?", "Bambarakanda Falls in Badulla District is the tallest waterfall in Sri Lanka, at about 263 m."),
               ("Which is the second tallest waterfall in Sri Lanka?", "Diyaluma Falls near Koslanda is the second tallest, at about 220 m. Its upper pools are a popular place to swim in the dry season."),
               ("When is the best time to see waterfalls in Sri Lanka?", "Most waterfalls are fullest from October to January, after the north-east monsoon, and in May to July on the south-western slopes of the hills.")]),
-    dict(slug="waterfalls-near-ella", date=D, title="Waterfalls near Ella: 15 falls within 25 km", desc="The best waterfalls near Ella, Sri Lanka, closest first: Ravana Falls, Diyaluma, Dunhinda and quieter hidden falls, with distances and directions.", build=near_ella, cover=["W-011"], table_col="Distance",
+    dict(slug="waterfalls-near-ella", date=D, title="Waterfalls near Ella: 15 falls within 25 km", desc="The best waterfalls near Ella, Sri Lanka, closest first: Ravana Falls, Diyaluma, Dunhinda and quieter hidden falls, with distances and directions.", build=near_ella, cover=["W-011"], table_col="Distance from Ella",
          quick="The closest waterfall to Ella is Ravana Falls, about 6 km down the Wellawaya road. Within an hour are Diyaluma Falls (220 m, the second tallest in Sri Lanka) and Dunhinda Falls near Badulla. All are fullest from October to January.",
          faq=[("How far is Ravana Falls from Ella?", "Ravana Falls is about 6 km from Ella town, right beside the main road to Wellawaya. A tuk-tuk takes about 15 minutes."),
               ("Can you swim at waterfalls near Ella?", "The upper pools of Diyaluma Falls are a popular swim spot in the dry season. Never swim near the edge of a drop or after heavy rain, when water levels can rise suddenly.")]),
@@ -266,9 +285,9 @@ POSTS = [
          faq=[("How many days do you need for the Cultural Triangle?", "Two to three days covers Sigiriya, Dambulla and Polonnaruwa. Add a day for Anuradhapura and Mihintale."),
               ("Sigiriya or Pidurangala: which should I climb?", "Do both if you can. Sigiriya has the frescoes, Mirror Wall and palace ruins. Pidurangala, next door, is cheaper and gives the classic view of Sigiriya Rock, best at sunrise or sunset.")]),
     dict(slug="sri-lanka-national-parks-and-wildlife", date=D, title="Where to see wildlife in Sri Lanka: national parks and more", desc="Where to see elephants, leopards, birds and whales in Sri Lanka: the best national parks, forest reserves and marine wildlife spots.", build=wildlife,
-         quick="The best places to see wildlife in Sri Lanka are Yala National Park for leopards, Udawalawe for elephants all year, Minneriya and Kaudulla for the elephant Gathering (July to September), Wilpattu for a quieter safari, Sinharaja rainforest for endemic birds, and Mirissa for blue whales from November to April.",
+         quick="The best places to see wildlife in Sri Lanka are Yala National Park for leopards, Udawalawe for elephants all year, Minneriya and Kaudulla for the elephant Gathering (July to October), Wilpattu for a quieter safari, Sinharaja rainforest for endemic birds, and Mirissa for blue whales from November to April.",
          faq=[("Which national park is best for leopards in Sri Lanka?", "Yala National Park has one of the highest leopard densities in the world. Wilpattu is quieter and also good for leopards."),
-              ("Where can you see elephants in Sri Lanka?", "Udawalawe National Park has elephants all year. Minneriya and Kaudulla host hundreds of elephants during the Gathering from about July to September.")]),
+              ("Where can you see elephants in Sri Lanka?", "Udawalawe National Park has elephants all year. Minneriya and Kaudulla host hundreds of elephants during the Gathering, from about July to October.")]),
     dict(slug="camping-in-sri-lanka", date=D, title="Camping in Sri Lanka: every campsite on the map", desc="Camping spots across Sri Lanka, from hill country campsites to riverside and national park camping, with access notes and the best season.", build=camping,
          quick="The most popular places to camp in Sri Lanka are the Knuckles range, Horton Plains, the riverside camps at Kitulgala, and tented camps near Yala, Udawalawe and Wilpattu. Camping inside national parks and forest reserves needs a permit from the Department of Wildlife Conservation or the Forest Department.",
          faq=[("Is wild camping allowed in Sri Lanka?", "Wild camping is not allowed inside national parks or forest reserves without a permit. On private land, ask the owner first. Organised campsites are the easiest option."),
@@ -277,7 +296,7 @@ POSTS = [
          quick="The best hikes in Sri Lanka are Adam's Peak (Sri Pada, 2,243 m, a night climb of about 5,500 steps), the Horton Plains loop to World's End, Ella Rock and Little Adam's Peak in Ella, Pidurangala Rock near Sigiriya, and the Knuckles range near Kandy. January to April usually has the clearest weather.",
          faq=[("When is the Adam's Peak season?", "The pilgrim season runs from the Unduvap Poya in December to Vesak in May. Outside it the path is quieter, wetter and the stalls are closed."),
               ("What is the easiest hike in Sri Lanka?", "Little Adam's Peak in Ella is one of the easiest and most rewarding, about 45 minutes each way on a good path.")]),
-    dict(slug="jaffna-delft-island-and-the-north", date=D, title="Jaffna, Delft Island and the islands of the north: a travel guide", desc="How to visit Delft Island (Neduntheevu), Nainativu and the Jaffna Peninsula: wild ponies, the baobab tree, Dutch forts, Nagadeepa, Nallur and more, with ferry tips.", build=jaffna, cover=["X-001"], table_col="Where",
+    dict(slug="jaffna-delft-island-and-the-north", date=D, title="Jaffna, Delft Island and the islands of the north: a travel guide", desc="How to visit Delft Island (Neduntheevu), Nainativu and the Jaffna Peninsula: wild ponies, the baobab tree, Dutch forts, Nallur and ferry tips.", build=jaffna, cover=["X-001"], table_col="Where",
          quick="To visit Delft Island (Neduntheevu), drive about an hour from Jaffna across the causeways to Kurikadduwan jetty on Punkudutivu and take the ferry, which takes about an hour. Plan a full day and go early. On the way, Nainativu has the Nagadeepa Purana Viharaya and Nagapooshani Amman Kovil.",
          faq=[("How do you get to Delft Island?", "Take a ferry from Kurikadduwan jetty on Punkudutivu, about an hour's drive from Jaffna. Seats are limited, so arrive early and check that day's ferry times locally."),
               ("What is there to see in Jaffna?", "Highlights include Nallur Kandaswamy Kovil, Jaffna Fort, the Jaffna Public Library, the islands of Nainativu and Delft, and Casuarina Beach.")]),
