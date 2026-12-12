@@ -148,10 +148,12 @@ BUILT = [(post,) + tuple(post["build"](ctx)) for post in POSTS]
 MENTION = {}
 for post, items, _, _ in BUILT:
     for it in items: MENTION.setdefault(it["p"]["id"], []).append(post)
-CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","waterfalls-near-ella"],"Beaches":["best-beaches-in-sri-lanka-by-season"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka"],"Hill country":["best-hikes-and-viewpoints-in-sri-lanka","waterfalls-near-ella"]}
+CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","waterfalls-near-ella"],"Beaches":["best-beaches-in-sri-lanka-by-season"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka"],"Hill country":["kandy-to-ella-train","things-to-do-in-ella"],"Water sports":["best-beaches-in-sri-lanka-by-season"],"Lakes, rivers & springs":["places-to-visit-in-sri-lanka"],"Caves":["places-to-visit-in-sri-lanka"]}
 PBY = {q["slug"]: q for q in POSTS}
 def guides_for(p):
     L = list(MENTION.get(p["id"], []))
+    if km(p["lat"], p["lon"], 6.8667, 81.0466) < 15 and PBY["things-to-do-in-ella"] not in L: L.insert(0, PBY["things-to-do-in-ella"])
+    if km(p["lat"], p["lon"], 6.80, 80.80) < 8 and PBY["horton-plains-worlds-end-guide"] not in L: L.insert(0, PBY["horton-plains-worlds-end-guide"])
     for sl in CATPOST.get(p["category"], []):
         if PBY[sl] not in L: L.append(PBY[sl])
     if p["province"] == "Northern" and PBY.get("jaffna-delft-island-and-the-north") not in L: L.insert(0, PBY["jaffna-delft-island-and-the-north"])
