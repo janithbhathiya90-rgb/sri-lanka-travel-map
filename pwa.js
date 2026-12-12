@@ -32,6 +32,29 @@
     h ? nav.insertBefore(a, h) : nav.appendChild(a);
   }
 
+  /* Phone back button / back swipe closes the open menu, dialog or photo instead of leaving the page. */
+  function overlay() { return document.querySelector(".slight") || document.querySelector(".smodal") || document.querySelector("#drawer.open"); }
+  function shut(o) {
+    if (o.classList.contains("slight")) o.click();
+    else if (o.classList.contains("smodal")) { var x = o.querySelector(".sx"); if (x) x.click(); }
+    else { var d = o.querySelector(".dx"); if (d) d.click(); }
+  }
+  var marked = null;
+  function sync() {
+    var o = overlay();
+    if (o) { if (!marked) history.pushState({ lmOverlay: 1 }, "", location.href); marked = o; }
+    else if (marked) { marked = null; if (history.state && history.state.lmOverlay) history.back(); }
+  }
+  addEventListener("popstate", function (e) {
+    var o = overlay();
+    if (o && !(history.state && history.state.lmOverlay)) { marked = null; shut(o); e.stopImmediatePropagation(); }
+  }, true);
+  new MutationObserver(function () { setTimeout(sync, 0); }).observe(document.body, { childList: true, subtree: false });
+  addEventListener("DOMContentLoaded", function () {
+    var d = document.getElementById("drawer");
+    if (d) new MutationObserver(function () { setTimeout(sync, 0); }).observe(d, { attributes: true, attributeFilter: ["class"] });
+  });
+
   /* Capture phase so the map app's own menu handler never sees the install link. */
   document.addEventListener("click", function (e) {
     if (e.target.closest && e.target.closest("#menu")) setTimeout(addLink, 0);
