@@ -169,12 +169,10 @@ button{font:inherit;color:inherit}
 .quick{display:flex;gap:8px;margin:0 6px 12px;flex-wrap:wrap}
 .qbtn{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--soft);padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;color:var(--ink);text-decoration:none;min-height:40px}
 .qbtn.hot{background:var(--ink);color:var(--bg)}
-.potd{display:block;position:relative;width:100%;border:0;padding:0;margin:0 0 12px;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;color:#fff;height:170px;background:var(--c) center/cover}
-.potd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.72))}
-.potd span{position:absolute;left:14px;right:14px;bottom:12px;z-index:1}
-.potd small{display:inline-block;font-size:11px;font-weight:800;background:var(--acc);color:#1b1300;border-radius:999px;padding:3px 9px;margin-bottom:6px}
-.potd strong{display:block;font-size:20px;line-height:1.15;letter-spacing:-.01em}
-.potd em{font-style:normal;font-size:12.5px;opacity:.9}
+.card.potd{background:color-mix(in srgb,var(--acc) 12%,transparent);margin:6px 0;position:relative}
+.card.potd:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
+.potd .pbadge{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:#1b1300;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick .qbtn{flex:none}
 .mine{padding:4px 6px 20px}
 .lvl{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,var(--brand),color-mix(in srgb,var(--brand) 60%,var(--maroon)));color:#fff;border-radius:20px;padding:16px}
 .ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
@@ -312,14 +310,13 @@ button{font:inherit;color:inherit}
     <select id="fprov" aria-label="Filter by province"><option value="">All provinces</option></select>
     <select id="fdist" aria-label="Filter by district"><option value="">All districts</option></select>
     <select id="fnear" aria-label="Filter by distance from you"><option value="">Any distance</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option><option value="50">Within 50 km</option><option value="100">Within 100 km</option></select>
-    <select id="fmine" aria-label="Filter by your trips"><option value="">All places</option><option value="photo">With photos</option><option value="notbeen">Not visited yet</option><option value="saved">Saved</option><option value="been">Visited</option></select>
+    <select id="fmine" aria-label="Filter by your trips"><option value="">All places</option><option value="photo">With photos</option><option value="nophoto">Waiting for a first photo</option><option value="notbeen">Not visited yet</option><option value="saved">Saved</option><option value="been">Visited</option></select>
    </div>
   </div>
   <div class="scroll" id="listscroll">
    <div id="explore">
-   <div class="quick"><button class="qbtn hot" type="button" id="surprise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>Surprise me</button><a class="qbtn" href="blog/">Travel guides</a><a class="qbtn" href="explore/">All places</a><button class="qbtn" type="button" id="suggest">+ Add a missing place</button></div>
-   <div id="potd"></div>
-   <label class="toggle"><input type="checkbox" id="nophoto"> Only places waiting for their first photo</label>
+   <div class="quick"><button class="qbtn hot" type="button" id="surprise"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>Surprise me</button><a class="qbtn" href="blog/">Travel guides</a><button class="qbtn" type="button" id="suggest">+ Add a place</button></div>
+   <input type="checkbox" id="nophoto" hidden>
    <div id="list"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
    </div>
    <div class="mine" id="mine" hidden></div>
@@ -387,12 +384,16 @@ function visible(){
  const q=$("q").value.trim().toLowerCase(),np=$("nophoto").checked,fp=$("fprov").value,fd=$("fdist").value,fn=+$("fnear").value,fm=$("fmine").value;
  if(me)P.forEach(p=>p.d=km(me[0],me[1],p.lat,p.lon));
  let v=P.filter(p=>(!on.size||on.has(p.category))&&(!np||!p.img)&&(!q||p._s.includes(q))&&(!fp||p.province===fp)&&(!fd||p.district===fd)&&(!fn||!me||p.d<=fn)
-  &&(!fm||(fm==="photo"?!!p.img:fm==="notbeen"?!BEEN.has(p.id):fm==="saved"?SAVED.has(p.id):BEEN.has(p.id))));
+  &&(!fm||(fm==="photo"?!!p.img:fm==="nophoto"?!p.img:fm==="notbeen"?!BEEN.has(p.id):fm==="saved"?SAVED.has(p.id):BEEN.has(p.id))));
  if(sort==="near"&&me)v.sort((a,b)=>a.d-b.d);
  else if(sort==="az")v.sort((a,b)=>a.name.localeCompare(b.name));
- else v.sort((a,b)=>(b.img?1:0)-(a.img?1:0)||(a.needs_check?1:0)-(b.needs_check?1:0)||a.n-b.n);
+ else{v.sort((a,b)=>(b.img?1:0)-(a.img?1:0)||(a.needs_check?1:0)-(b.needs_check?1:0)||a.n-b.n);v=mixTop(v)}
  return v;
 }
+function mixTop(v){/* Top: alternate categories and skip repeated photos so the list feels varied */
+ const seen=new Set(),uniq=[],dup=[],rest=[];v.forEach(p=>!p.img?rest.push(p):seen.has(p.img)?dup.push(p):(seen.add(p.img),uniq.push(p)));
+ const g={};uniq.forEach(p=>(g[p.category]=g[p.category]||[]).push(p));const keys=CATS.map(c=>c[0]).filter(k=>g[k]);const out=[];
+ for(let i=0;out.length<uniq.length;i++)keys.forEach(k=>g[k][i]&&out.push(g[k][i]));return out.concat(dup,rest)}
 function nFilters(){return ["fprov","fdist","fnear","fmine"].filter(i=>$(i).value).length}
 function fillFilters(){
  const prov=[...new Set(P.map(p=>p.province).filter(Boolean))].sort(),fp=$("fprov").value;
@@ -421,6 +422,7 @@ function render(){
  $("count").textContent=`${cache.length} place${cache.length===1?"":"s"}`+(on.size||q||$("nophoto").checked||nFilters()?` of ${P.length}`:` · ${P.length-photos} waiting for a first photo`);
  $("clear").hidden=!(on.size||q||$("nophoto").checked||nFilters());
  shown=0;$("list").innerHTML="";more();
+ if(POTD&&!on.size&&!q&&!nFilters()&&sort==="top"){const c=$("list").children[3];c?c.insertAdjacentHTML("afterend",POTD):0}
  if(!cache.length)$("list").innerHTML=`<p class="empty">No places match yet.<br>Try another word or clear the filters.</p>`;
 }
 function more(){const next=cache.slice(shown,shown+40);shown+=next.length;$("list").insertAdjacentHTML("beforeend",next.map(cardHTML).join(""))}
@@ -506,7 +508,7 @@ function fitShown(){if(!ready||!cache.length||cache.length===P.length)return;con
 $("fnear").addEventListener("change",()=>{const go=()=>{fillFilters();closePlace();if(sort!=="near")setSort("near");else render();fitShown()};if($("fnear").value&&!me)locate(go);else go()});
 $("clear").addEventListener("click",()=>{on.clear();$("q").value="";$("nophoto").checked=false;["fprov","fdist","fnear","fmine"].forEach(i=>$(i).value="");fillFilters();chips();render();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
 $("home").addEventListener("click",()=>{closePlace();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
-$("list").addEventListener("click",e=>{const c=e.target.closest(".icard");if(c)openPlace(c.dataset.id)});
+$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
 document.querySelector(".sort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s==="near"&&!me){locate(()=>setSort("near"));return}setSort(b.dataset.s)});
 function setSort(s){sort=s;document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));render();$("listscroll").scrollTop=0}
@@ -548,10 +550,10 @@ function renderMine(){
  ${saved.length?`<div class="quick" style="margin:0 0 6px"><a class="qbtn hot" href="${url}" target="_blank" rel="noopener">Plan a route${saved.length>10?" (first 10)":""}</a></div>${saved.map(cardHTML).join("")}`:`<p class="empty" style="padding:14px 6px">Tap Save on any place to build your bucket list, then plan a route in one tap.</p>`}
  ${n?"":`<p class="empty" style="padding:14px 6px">Mark places you've visited with “I've been here” to level up and unlock badges.</p>`}`;
 }
-$("mine").addEventListener("click",e=>{const c=e.target.closest(".icard");if(c)openPlace(c.dataset.id)});
+$("mine").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
+let POTD="";
 function potd(){const pool=P.filter(p=>p.img);if(!pool.length)return;const d=new Date(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();const p=pool[k%pool.length];
- $("potd").innerHTML=`<button class="potd" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]};background-image:url('${esc(p.img)}')"><span><small>Place of the day</small><strong>${esc(p.name)}</strong><em>${esc(p.subcategory)} · ${esc(p.district)}</em></span></button>`}
-$("potd").addEventListener("click",e=>{const b=e.target.closest(".potd");if(b)openPlace(b.dataset.id)});
+ POTD=`<button class="card potd" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]}"><span class="thumb" style="background-image:url('${esc(p.img)}')"></span><span><span class="pbadge">Place of the day</span><h3>${esc(p.name)}</h3><span class="meta"><span class="dot"></span>${esc(p.subcategory)} · ${esc(p.district)}</span></span></button>`;render()}
 $("suggest").addEventListener("click",()=>{if(window.LMS)document.dispatchEvent(new CustomEvent("lm:suggest"));else toast("Suggesting places works on the live site.")});
 $("me").addEventListener("click",()=>{if(!window.LMS)toast("Accounts work on the live site.")});
 $("surprise").addEventListener("click",()=>{const pool=(cache.length?cache:P).filter(p=>p.id!==cur);const ph=pool.filter(p=>p.img),w=ph.length&&Math.random()<.7?ph:pool;openPlace(w[Math.floor(Math.random()*w.length)].id)});
