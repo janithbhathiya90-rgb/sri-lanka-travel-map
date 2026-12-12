@@ -21,6 +21,7 @@
 html,body{height:100%;margin:0}
 body{font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--brand);overflow:hidden}
 button{font:inherit;color:inherit}
+[hidden]{display:none!important}
 #map{position:fixed;inset:0}
 .maplibregl-ctrl-attrib{font-size:10px}
 .maplibregl-popup-content{font:600 13px "Plus Jakarta Sans",sans-serif;padding:6px 10px;border-radius:10px;color:#0f1c24;box-shadow:var(--shadow)}
@@ -53,11 +54,11 @@ button{font:inherit;color:inherit}
 .sheet{position:fixed;z-index:30;background:var(--bg);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
 .handle{padding:10px 0 4px;display:grid;place-items:center;cursor:grab;touch-action:none}
 .handle i{width:40px;height:5px;border-radius:9px;background:var(--line)}
-.shead{padding:6px 18px 10px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.shead{padding:6px 18px 10px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .shead h1{margin:0;font-size:20px;line-height:1.15;letter-spacing:-.02em;font-weight:800}
 .shead p{margin:2px 0 0;color:var(--mute);font-size:13px}
-.sort{display:flex;gap:4px;background:var(--soft);border-radius:12px;padding:3px;flex:none}
-.sort button{border:0;background:none;border-radius:9px;padding:6px 10px;font-weight:600;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
+.sort{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:12px;padding:3px}
+.sort button{border:0;background:none;border-radius:9px;padding:8px 10px;font-weight:600;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
 .sort button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .scroll{overflow-y:auto;flex:1;overscroll-behavior:contain;padding:0 12px calc(16px + var(--safeb))}
 .toggle{display:flex;align-items:center;gap:8px;margin:0 6px 10px;font-size:13px;color:var(--mute);cursor:pointer}
