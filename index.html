@@ -42,6 +42,19 @@ button{font:inherit;color:inherit}
 .iconbtn.me{background:var(--brand);color:#fff;font-weight:800;font-size:13px}
 .searchbar input{flex:1;border:0;outline:0;background:none;font:500 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);padding:8px 0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;letter-spacing:-.01em;white-space:nowrap;padding-right:6px;border-right:1px solid var(--line);margin-right:4px}
+.brand{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:800;min-height:40px}
+.drawer{position:fixed;inset:0;z-index:70;display:none}.drawer.open{display:block}
+.drawer .scrim{position:absolute;inset:0;background:rgba(5,15,22,.5)}
+.drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(340px,86vw);background:var(--bg);color:var(--ink);box-shadow:var(--shadow);overflow:auto;padding:calc(18px + var(--safet)) 18px calc(24px + var(--safeb));transform:translateX(-100%);transition:transform .25s}
+.drawer.open nav{transform:none}
+.drawer h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 0 6px}
+.drawer a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 8px;border-radius:12px;min-height:24px}
+.drawer a:hover,.drawer a:focus-visible{background:var(--soft)}
+.drawer a i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.drawer .dtop{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
+.drawer .dx{border:0;background:var(--soft);color:var(--ink);width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 4px;font-size:14px}.plinks a{color:var(--brand);font-weight:700;text-decoration:none}
+@media(prefers-color-scheme:dark){.plinks a{color:var(--acc)}}
 .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--maroon));display:block}
 .iconbtn{width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer;flex:none}
 .iconbtn:focus-visible,.chip:focus-visible,.pbtn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -185,7 +198,7 @@ button{font:inherit;color:inherit}
 
 <div class="top">
  <div class="searchbar">
-  <div class="brand"><i></i><span>Lanka Map</span></div>
+  <button class="brand" id="menu" type="button" aria-label="Open menu: places, travel guides and more" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Lanka Map</span></button>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="q" type="search" placeholder="Search waterfalls, beaches, towns…" autocomplete="off" aria-label="Search places">
   <button class="iconbtn" id="clear" type="button" aria-label="Clear search and filters" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -193,6 +206,8 @@ button{font:inherit;color:inherit}
  </div>
  <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
 </div>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav aria-label="Site menu" id="dnav"></nav></div>
 
 <div class="fabs" id="fabs">
  <button class="fab" id="near" type="button" aria-label="Show places near me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
@@ -338,6 +353,7 @@ function openPlace(id,fly=true,push=true){
   ${p.access?`<div class="block"><h4>Getting there</h4><p>${esc(p.access)}</p></div>`:""}
   ${p.best_time?`<div class="block"><h4>When to go</h4><p>${esc(p.best_time)}</p></div>`:""}
   ${p.needs_check?`<div class="warn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span>Approximate location or details. If you've been here, help us confirm it.</span></div>`:""}
+  <div class="plinks"><a href="${SITEB}place/${pslug(p)}.html">Full guide to ${esc(p.name)}</a><a href="${SITEB}explore/${cslug(p.category)}.html">All ${esc(p.category.toLowerCase())}</a><a href="${SITEB}blog/">Travel guides</a></div>
   <div id="social"></div>
   <div class="block"><h4>Nearby</h4><div class="nearby">${near.map(([x,dd])=>`<button class="mini" type="button" data-id="${esc(x.id)}" style="--c:${COL[x.category]}"><span class="thumb${x.img?"":" np"}"${x.img?` style="background-image:url('${esc(x.img)}')"`:""}>${x.img?"":svg(ICO[x.category],26)}</span><b>${esc(x.name)}</b><small>${fmtKm(dd)} · ${esc(x.subcategory)}</small></button>`).join("")}</div></div>
   <p class="where" style="font-size:12px;margin-top:8px">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>
@@ -437,6 +453,20 @@ $("suggest").addEventListener("click",()=>{if(window.LMS)document.dispatchEvent(
 $("me").addEventListener("click",()=>{if(!window.LMS)toast("Accounts work on the live site.")});
 $("surprise").addEventListener("click",()=>{const pool=(cache.length?cache:P).filter(p=>p.id!==cur);const ph=pool.filter(p=>p.img),w=ph.length&&Math.random()<.7?ph:pool;openPlace(w[Math.floor(Math.random()*w.length)].id)});
 
+
+const SITEB="";const GUIDES=/*GUIDES*/[["tallest-waterfalls-in-sri-lanka", "The 15 tallest waterfalls in Sri Lanka"], ["waterfalls-near-ella", "Waterfalls near Ella: 15 falls within 25 km"], ["best-beaches-in-sri-lanka-by-season", "Best beaches in Sri Lanka by season"], ["cultural-triangle-sri-lanka-guide", "Sri Lanka's Cultural Triangle: the essential sites"], ["sri-lanka-national-parks-and-wildlife", "Where to see wildlife in Sri Lanka: national parks and more"], ["camping-in-sri-lanka", "Camping in Sri Lanka: every campsite on the map"], ["best-hikes-and-viewpoints-in-sri-lanka", "Best hikes and viewpoints in Sri Lanka"], ["jaffna-delft-island-and-the-north", "Jaffna, Delft Island and the islands of the north: a travel guide"], ["hidden-places-waiting-for-a-first-photo", "20 hidden places in Sri Lanka waiting for their first photo"]]/*END*/;
+const slugify=s=>(s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))||"place";
+const pslug=p=>slugify(p.name)+"-"+p.id.toLowerCase(),cslug=c=>slugify(c);
+function buildMenu(){const n=$("dnav");n.innerHTML=`<div class="dtop"><span>Lanka Map</span><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>
+<h3>Explore</h3><a href="#" data-act="map">🗺️ Map</a><a href="#" data-act="mine">⭐ My trips</a><a href="#" data-act="feed">📷 Traveller feed</a><a href="${SITEB}explore/">📍 All ${P.length} places</a>
+<h3>Travel guides</h3>${GUIDES.map(g=>`<a href="${SITEB}blog/${g[0]}.html">${esc(g[1])}</a>`).join("")}<a href="${SITEB}blog/"><b>All travel guides →</b></a>
+<h3>Categories</h3>${CATS.map(([c,col])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i></i>${esc(c)}</a>`).join("")}
+<h3>Help the map grow</h3><a href="#" data-act="suggest">➕ Add a missing place</a>`}
+function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
+$("menu").addEventListener("click",()=>openMenu(true));
+$("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
+ if(v==="suggest")$("suggest").click();else if(v==="map"){setView("explore")}else setView(v)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open"))openMenu(false)});
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
 if(!desktop())setSnap("half");else placeFabs();

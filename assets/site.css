@@ -66,3 +66,10 @@ h2 small{font-size:15px;color:var(--mute);font-weight:600}
 .faq details{border:1px solid var(--line,#e6eaed);border-radius:14px;padding:12px 14px;margin:8px 0}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{margin:8px 0 0}
+.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:4px;padding:0;margin:14px 0 10px}
+.crumbs li{display:flex;align-items:center;gap:4px}
+.crumbs li+li::before{content:"›";color:var(--mute)}
+.crumbs li[aria-current]{color:var(--ink);font-weight:600;max-width:60vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav nav a[aria-current]{background:rgba(255,255,255,.18)}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:10px 0}
+.fcols h3{font-size:14px;margin:0 0 6px}.fcols ul{margin:0;padding-left:18px}.fcols li{margin:4px 0}
