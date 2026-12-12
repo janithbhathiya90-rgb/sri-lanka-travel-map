@@ -90,6 +90,21 @@ def first_photo(c):
     outro = ["Tell someone where you're going, check access with locals, and respect private land and temple rules when photographing."]
     return items, intro, outro
 
+def jaffna(c):
+    P, km, fmt = c["P"], c["km"], c["fmt_km"]
+    JAF = (9.6615, 80.0255)
+    order = ["X-001","X-002","X-004","X-003","X-005","X-006","X-007"]
+    by = {p["id"]: p for p in P}
+    first = [by[i] for i in order if i in by]
+    rest = sorted([p for p in P if p["district"] == "Jaffna" and p["id"] not in order], key=lambda p: (not p.get("img"), km(*JAF, p["lat"], p["lon"])))
+    items = [{"p": p, "extra": "Delft Island" if "Delft" in p["name"] or p["id"]=="X-001" else "Nainativu"} for p in first]
+    items += [{"p": p, "extra": f'{fmt(km(*JAF, p["lat"], p["lon"]))} from Jaffna town'} for p in rest[:16]]
+    intro = ["The Jaffna Peninsula and its islands feel like a different Sri Lanka: palmyra palms, coral-stone walls, Hindu kovils, Dutch forts and a lagoon that turns pink at sunset. Most visitors spend one day in Jaffna town. Give it three and you can reach the islands as well.",
+             "The highlight for many is Delft (Neduntheevu), a remote island of wild ponies, a giant baobab tree and Dutch-era ruins. Ferries leave from Kurikadduwan jetty on Punkudutivu, about an hour's drive from Jaffna over the causeways. Seats are limited and the sea can be rough, so go early and check that day's ferry times locally.",
+             "On the way you can stop at Nainativu, home to both the Nagadeepa Purana Viharaya and the Nagapooshani Amman Kovil, which makes it sacred to Buddhists and Hindus alike. Below are the island sights first, then the best of the peninsula."]
+    outro = ["Carry cash, water and sun protection for the islands, as there are few shops. Dress modestly at temples, and remove shoes and, at many kovils, shirts for men. If you visit one of the places on this list that still has no photo, share yours on Lanka Map and it becomes the picture every other traveller sees."]
+    return items, intro, outro
+
 POSTS = [
     dict(slug="tallest-waterfalls-in-sri-lanka", title="The 15 tallest waterfalls in Sri Lanka", desc="Sri Lanka's tallest waterfalls ranked by height, from Bambarakanda and Diyaluma to hidden falls, with directions, the best season and nearby places.", build=tallest, cover=["W-001"]),
     dict(slug="waterfalls-near-ella", title="Waterfalls near Ella: 15 falls within 25 km", desc="The best waterfalls near Ella, Sri Lanka, closest first: Ravana Falls, Diyaluma, Dunhinda and quieter hidden falls, with distances and directions.", build=near_ella, cover=["W-011"]),
@@ -98,5 +113,6 @@ POSTS = [
     dict(slug="sri-lanka-national-parks-and-wildlife", title="Where to see wildlife in Sri Lanka: national parks and more", desc="Where to see elephants, leopards, birds and whales in Sri Lanka: the best national parks, forest reserves and marine wildlife spots.", build=wildlife),
     dict(slug="camping-in-sri-lanka", title="Camping in Sri Lanka: every campsite on the map", desc="Camping spots across Sri Lanka, from hill country campsites to riverside and national park camping, with access notes and the best season.", build=camping),
     dict(slug="best-hikes-and-viewpoints-in-sri-lanka", title="Best hikes and viewpoints in Sri Lanka", desc="Sri Lanka's best hikes and viewpoints: Adam's Peak, Knuckles, Little Adam's Peak, Ella Rock and more, with access notes and seasons.", build=hikes),
+    dict(slug="jaffna-delft-island-and-the-north", title="Jaffna, Delft Island and the islands of the north: a travel guide", desc="How to visit Delft Island (Neduntheevu), Nainativu and the Jaffna Peninsula: wild ponies, the baobab tree, Dutch forts, Nagadeepa, Nallur and more, with ferry tips.", build=jaffna, cover=["X-001"]),
     dict(slug="hidden-places-waiting-for-a-first-photo", title="20 hidden places in Sri Lanka waiting for their first photo", desc="Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.", build=first_photo, numbered=True),
 ]

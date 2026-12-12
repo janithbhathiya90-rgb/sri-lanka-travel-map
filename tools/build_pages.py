@@ -78,6 +78,11 @@ for p in P:
     meta = f'{p["name"]}: {desc[:120].rstrip(".")}. {p["subcategory"]} in {p["district"]} District, Sri Lanka, with map, directions and nearby places.'
     if len(meta) > 160: meta = meta[:157].rsplit(" ", 1)[0] + "…"
     title = f'{p["name"]} – {p["subcategory"]} in {p["district"]}, Sri Lanka | {SITE}'
+    faq = [(f'Where is {p["name"]}?', f'{p["name"]} is in {p["district"]} District, {p["province"]} Province, Sri Lanka' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"]!=p["district"] and p["nearest_town"] not in p["name"] else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
+    faq.append((f'How do I get to {p["name"]}?', (p["access"].rstrip(".") + ". " if p["access"] else "") + f'Use the "Get directions" button on this page to open Google Maps directions from wherever you are.'))
+    if p["best_time"]: faq.append((f'When is the best time to visit {p["name"]}?', p["best_time"].rstrip(".") + "."))
+    if p.get("entry_fee"): faq.append((f'Is there an entry fee for {p["name"]}?', p["entry_fee"].rstrip(".") + ". Fees change, so check on arrival."))
+    faq.append((f'What is there to see near {p["name"]}?', "Nearby places include " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:4]) + "."))
     body = f"""<article class="wrap place">
 <p class="crumbs"><a href="../explore/">Places</a> › <a href="../explore/{CSLUG[p['category']]}.html">{e(p['category'])}</a> › {e(p['name'])}</p>
 {hero}
@@ -93,6 +98,8 @@ for p in P:
 <div class="cta"><strong>Been to {e(p['name'])}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../index.html#{p['id']}">Open {e(p['name'])} on Lanka Map</a></div>
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
+<h2>Questions travellers ask</h2>
+<div class="faq">{''.join(f'<details><summary>{e(q)}</summary><p>{e(an)}</p></details>' for q,an in faq)}</div>
 {f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1) for x in same)+'</div>' if same else ''}
 <p class="small">Coordinates: {p['lat']:.5f}, {p['lon']:.5f}</p>
 </article>"""
@@ -103,7 +110,8 @@ for p in P:
           {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
             {"@type":"ListItem","position":1,"name":"Places","item":BASE+"explore/"},
             {"@type":"ListItem","position":2,"name":p["category"],"item":BASE+f"explore/{CSLUG[p['category']]}.html"},
-            {"@type":"ListItem","position":3,"name":p["name"]}]}]
+            {"@type":"ListItem","position":3,"name":p["name"]}]},
+          {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":an}} for q,an in faq]}]
     write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "article"))
     pages.append((f'place/{p["slug"]}.html', "0.6"))
 

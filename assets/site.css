@@ -63,3 +63,6 @@ h2 small{font-size:15px;color:var(--mute);font-weight:600}
 .more{padding-left:20px}
 .foot{background:var(--soft);padding:26px 0;font-size:15px}
 .foot .small{font-size:13px}
+.faq details{border:1px solid var(--line,#e6eaed);border-radius:14px;padding:12px 14px;margin:8px 0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
