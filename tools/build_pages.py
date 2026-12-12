@@ -22,6 +22,11 @@ MERGED = {"PK-035": ("hunnasgiriya-pk-035", "H-025")}
 # Last-modified dates, kept per page and only bumped when the page content changes.
 LMF = "tools/lastmod.json"
 LM = json.load(open(LMF)) if os.path.exists(LMF) else {}
+def photo_caption(p):
+    who = p.get("photo_credit") or ""
+    if not who or who.startswith("See Wikimedia"): return "Photo: Wikimedia Commons"
+    lic = p.get("photo_license") or ""
+    return f"Photo: {who}" + (f" ({lic})" if lic and not lic.startswith("Free licence") else "") + ", Wikimedia Commons"
 def img_size(path):
     try:
         with Image.open(path) as im: return im.size
@@ -226,7 +231,7 @@ for p in P:
     alt = f'{p["name"]}, {sub.lower()} in {p["district"]} District, Sri Lanka'
     if p.get("img"):
         sz = img_size(p["img"]) or (500, 375)
-        hero = f'<figure class="hero"><img src="../{e(p["img"])}" alt="{e(alt)}" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(p["photo_page"])}" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>'
+        hero = f'<figure class="hero"><img src="../{e(p["img"])}" alt="{e(alt)}" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(p["photo_page"])}" rel="noopener">{e(photo_caption(p))}</a></figcaption></figure>'
     else:
         hero = f'<div class="hero np" style="--c:{COL[p["category"]]}"><div>{icon(p["category"],40)}<strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one.</span><a class="btn addph" href="../#{p["id"]}">Add the first photo</a></div></div>'
     desc = p["description"]
