@@ -1,4 +1,4 @@
-/* Lanka Map community layer: accounts, photo posts, likes, comments, feed, leaderboard, suggestions.
+/* Sri Lanka Travel Map community layer: accounts, photo posts, likes, comments, feed, leaderboard, suggestions.
    Uses Supabase (public URL + publishable key; all access is protected by row level security). */
 (function(){
 "use strict";
@@ -63,7 +63,7 @@ function needAuth(why){if(me)return true;authModal(why);return false}
 
 /* ---------- auth ---------- */
 function authModal(why,mode="signup"){
- modal(`<h2 id="sat">${mode==="signup"?"Join Lanka Map":"Welcome back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
+ modal(`<h2 id="sat">${mode==="signup"?"Join Sri Lanka Travel Map":"Welcome back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
  <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your name</label><input id="sname" autocomplete="name" maxlength="60"></div>
  <label for="semail">Email</label><input id="semail" type="email" autocomplete="email" required>
  <label for="spw">Password</label><input id="spw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" minlength="6" required>
@@ -79,7 +79,7 @@ function authModal(why,mode="signup"){
     else r=await sb.auth.signInWithPassword({email,password});
     if(r.error)throw r.error;
     if(!r.data.session){er.textContent="Check your email to confirm your account, then sign in.";b.disabled=false;return}
-    close();LM.toast(mode==="signup"?"Welcome to Lanka Map!":"Signed in")}
+    close();LM.toast(mode==="signup"?"Welcome to Sri Lanka Travel Map!":"Signed in")}
    catch(x){er.textContent=/Invalid login/i.test(x.message)?"Email or password is not right.":/already registered/i.test(x.message)?"That email already has an account. Try signing in.":x.message;b.disabled=false}});
  });
 }
@@ -221,7 +221,7 @@ function composer(pid){
 let feedMode="latest";
 async function renderFeed(){
  const el=$("feed");if(!el)return;
- el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Lanka Map community"}</b><span>${me?"Share a photo from any place page.":"Join to share photos, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join</button>'}</div>
+ el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Join to share photos, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join</button>'}</div>
  <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});
