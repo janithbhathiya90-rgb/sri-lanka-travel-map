@@ -29,6 +29,9 @@ const css=`
 .srow{display:flex;gap:8px;align-items:center}.srow.end{justify-content:flex-end;margin-top:16px}
 .slink{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer;padding:6px 0;font:inherit;font-weight:700}
 @media(prefers-color-scheme:dark){.slink{color:var(--acc)}}
+.sgoogle{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border:1px solid var(--line);background:#fff;color:#1f1f1f;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;padding:10px 18px;box-shadow:0 1px 2px rgba(120,70,30,.08)}
+.sgoogle:hover{background:#fff7ee}.sgoogle:disabled{opacity:.6;cursor:default}.sgoogle svg{flex:none}
+.sor{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;font-weight:700;margin:14px 0 2px;text-transform:uppercase;letter-spacing:.06em}.sor:before,.sor:after{content:"";flex:1;height:1px;background:var(--line)}
 .serr{color:#c0392b;font-size:13px;margin-top:10px;min-height:1em}
 .sx{float:right;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
 .sav{display:inline-grid;place-items:center;border-radius:50%;background:var(--maroon);color:#fff;font-size:12px;font-weight:800;flex:none;object-fit:cover}
@@ -67,12 +70,17 @@ function needAuth(why){if(me)return true;authModal(why);return false}
 /* ---------- auth ---------- */
 function authModal(why,mode="signup"){
  modal(`<h2 id="sat">${mode==="signup"?"Join Sri Lanka Travel Map":"Welcome back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
+ <button class="sgoogle" type="button" id="sgoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>Continue with Google</button><div class="sor">or use email</div>
  <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your name</label><input id="sname" autocomplete="name" maxlength="60"></div>
  <label for="semail">Email</label><input id="semail" type="email" autocomplete="email" required>
  <label for="spw">Password</label><input id="spw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" minlength="6" required>
  ${mode==="signup"?`<p style="font-size:12px;color:var(--mute);margin:12px 0 0">By creating an account you agree to our <a href="${SITEB}terms.html" target="_blank">terms</a>, <a href="${SITEB}community.html" target="_blank">community rules</a> and <a href="${SITEB}privacy.html" target="_blank">privacy policy</a>.</p>`:""}<div class="serr" id="serr"></div><button class="sbtn full" id="sgo" type="submit">${mode==="signup"?"Create account":"Sign in"}</button></form>
  <p style="text-align:center;margin:12px 0 0;font-size:14px" id="ssw">${mode==="signup"?'Already a member? <button class="slink" type="button" data-m="signin">Sign in</button>':'New here? <button class="slink" type="button" data-m="signup">Create an account</button>'}</p>
  <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot password?</button></p>`,(el,close)=>{
+  el.querySelector("#sgoogle").addEventListener("click",async e=>{const b=e.currentTarget,er=el.querySelector("#serr");b.disabled=true;er.textContent="";
+   try{sessionStorage.setItem("lm_auth_back",location.hash||"")}catch(_){}
+   const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
+   if(error){er.textContent=/not enabled|Unsupported provider/i.test(error.message)?"Google sign-in isn't switched on yet. Please use email for now.":nice(error);b.disabled=false}});
   el.querySelector("#ssw").addEventListener("click",e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){close();authModal(why,m)}});
   el.querySelector("#sforgot").addEventListener("click",async()=>{const em=el.querySelector("#semail").value.trim();if(!em){el.querySelector("#serr").textContent="Type your email first.";return}
    const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});el.querySelector("#serr").textContent=error?nice(error):"If that email has an account, a reset link is on its way."});
@@ -259,7 +267,12 @@ document.addEventListener("lm:suggest",()=>{
 
 /* ---------- session ---------- */
 async function loadProfile(){if(!me){profile=null;return}const{data}=await sb.from("profiles").select("*").eq("id",me.id).maybeSingle();profile=data||{display_name:(me.user_metadata||{}).full_name}}
-sb.auth.onAuthStateChange((ev,session)=>{const was=me&&me.id;me=session?session.user:null;
+/* back from Google: show errors, reopen the place the visitor was on */
+(function(){const q=new URLSearchParams(location.search+"&"+location.hash.slice(1));const d=q.get("error_description");
+ if(d){history.replaceState(null,"",location.pathname);try{sessionStorage.removeItem("lm_auth_back")}catch(_){}setTimeout(()=>LM.toast(/cancel|denied/i.test(d)?"Google sign-in was cancelled":"Google sign-in didn't work. Please try again."),300)}})();
+function backAfterAuth(){let h="";try{h=sessionStorage.getItem("lm_auth_back");if(h===null)return;sessionStorage.removeItem("lm_auth_back")}catch(_){return}
+ LM.toast("Signed in with Google");const id=(h||"").slice(1);if(id&&LM.byId&&LM.byId[id]){history.replaceState(null,"",location.pathname+h);LM.openPlace(id,true,false)}}
+sb.auth.onAuthStateChange((ev,session)=>{const was=me&&me.id;me=session?session.user:null;if(ev==="SIGNED_IN"&&me)setTimeout(backAfterAuth,0);
  if((me&&me.id)!==was){myLikes=new Set();setTimeout(async()=>{await loadProfile();paintMe();await sync();if(LM.cur)renderPlace(LM.cur);if(!$("feed").hidden)renderFeed()},0)}});
 paintMe();
 if(LM.cur)renderPlace(LM.cur);
