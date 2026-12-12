@@ -5,7 +5,7 @@ import json, math, re, html, os, shutil, datetime
 from blog_posts import POSTS
 from legal_pages import pages as legal_pages
 
-BASE = "https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/"
+BASE = "https://srilankatravelmap.com/"
 SITE = "Lanka Map"
 TODAY = datetime.date.today().isoformat()
 P = json.load(open("places.json", encoding="utf-8"))

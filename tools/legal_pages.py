@@ -1,6 +1,6 @@
 """Privacy policy, terms and community rules for Lanka Map. Plain-English, kept short.
 Set CONTACT to the site's contact email once it exists."""
-CONTACT = ""
+CONTACT = "info@srilankatravelmap.com"
 UPDATED = "12 December 2026"
 
 def _contact():

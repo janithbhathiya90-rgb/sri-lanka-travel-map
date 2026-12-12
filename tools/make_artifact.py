@@ -1,7 +1,7 @@
 """Port index.html to the Claude artifact build in /home/user/site2 (offline map tiles, no outside requests)."""
 import re, json, shutil, sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else "/home/user/site2"
-LIVE = "https://janithbhathiya90-rgb.github.io/sri-lanka-travel-map/"
+LIVE = "https://srilankatravelmap.com/"
 s = open("index.html", encoding="utf-8").read()
 def r(a, b):
     global s
