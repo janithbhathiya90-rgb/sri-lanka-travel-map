@@ -84,7 +84,7 @@ def first_photo(c):
     P = c["P"]
     L = [p for p in P if not p.get("img") and not p["needs_check"] and p["category"] in ("Waterfalls", "Hikes & viewpoints", "Caves", "Lakes, rivers & springs", "Camping")][:20]
     items = [{"p": p} for p in L]
-    intro = [f"More than {len([p for p in P if not p.get('img')])} places on Sri Lanka Travel Map are still waiting for their first traveller photo. Some are well known locally but barely documented online. Others need a long walk, a local guide or a lucky day with the weather.",
+    intro = [f"{len([p for p in P if not p.get('img')])} of the {len(P)} places on Sri Lanka Travel Map are still waiting for their first traveller photo. Some are well known locally but barely documented online. Others need a long walk, a local guide or a lucky day with the weather.",
              "If you love finding places that haven't been photographed to death, this list is for you. Each one has a confirmed location and directions, but no picture yet.",
              "Visit one, take a photo, and be the first to share it on Sri Lanka Travel Map. Your photo will be the one every future traveller sees."]
     outro = ["Tell someone where you're going, check access with locals, and respect private land and temple rules when photographing."]

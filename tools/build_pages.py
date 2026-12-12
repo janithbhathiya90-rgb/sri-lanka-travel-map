@@ -281,7 +281,7 @@ for p in P:
     if not th: pages.append((f'place/{p["slug"]}.html', p.get("img")))
 for old, (oslug, new) in MERGED.items():
     t = by[new]; u = f'{BASE}place/{t["slug"]}.html'
-    write(f"place/{oslug}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(t["name"])}</title><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p>This place has moved to <a href="{u}">{e(t["name"])}</a>.</p></body></html>')
+    write(f"place/{oslug}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(t["name"])}</title><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url={u}"></head><body><p>This place has moved to <a href="{u}">{e(t["name"])}</a>.</p></body></html>')
 
 # ---------- category hubs ----------
 BEST = {"Waterfalls": "Most waterfalls are fullest from October to January (north-east monsoon) and around May to July in the south-west hills. In the driest months, February to April and August, many shrink to a trickle.",
