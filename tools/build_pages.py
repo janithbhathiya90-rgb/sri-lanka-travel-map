@@ -58,8 +58,13 @@ DESC_N = {}
 for _p in P: DESC_N[_p["description"]] = DESC_N.get(_p["description"], 0) + 1
 def thin(p):
     """Pages kept out of the index until they get real details: open-data template text, or a description shared with another place and no photo."""
-    if p["id"] in NOTES: return False
-    return bool(TPL.search(p["description"])) or (not p.get("img") and DESC_N[p["description"]] > 1)
+    if p["id"] in NOTES or p["id"] in KEEP: return False
+    if TPL.search(p["description"]): return True
+    if p.get("img"): return False
+    if DESC_N[p["description"]] > 1: return True
+    # very short, unconfirmed and not featured in any guide
+    return bool(p["needs_check"]) and len(p["description"].split()) < 12 and p["id"] not in MENTION
+KEEP = {"WL-024", "B-042", "B-047", "B-059", "H-057", "H-053"}
 FEE = {"Ticket": "Yes, there is an entry ticket.", "Small fee": "Yes, a small entry fee is charged.", "Park ticket": "Yes, you need a national park entry ticket, sold at the entrance.",
        "Park ticket + jeep": "Yes. You need a national park entry ticket, and safaris are done in a jeep that you hire separately.", "Booking needed": "You need to book in advance before you visit.",
        "Ticket + guide": "Yes, there is an entry ticket, and a guide is required or recommended."}
@@ -188,7 +193,10 @@ def trim(s, n=158):
     cut = s[:n]
     k = max(cut.rfind(". "), cut.rfind("; "))
     if k > 90: return cut[:k+1]
-    return cut.rsplit(" ", 1)[0].rstrip(",;:–-") + "."
+    out = cut.rsplit(" ", 1)[0].rstrip(",;:–-")
+    while out.rsplit(" ", 1)[-1].lower() in ("and", "with", "the", "or", "of", "a", "an", "to", "in", "for", "&amp;", "&"):
+        out = out.rsplit(" ", 1)[0].rstrip(",;:–-")
+    return out + "."
 def first_sentence(t):
     m = re.match(r"(.+?[.!?])(\s|$)", t.strip())
     return (m.group(1) if m else t).strip()
@@ -216,8 +224,9 @@ for p in P:
     else:
         hero = f'<div class="hero np" style="--c:{COL[p["category"]]}"><div><strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one on {SITE}.</span></div></div>'
     desc = p["description"]
-    where_ = (f'{ref}, {p["district"]} District, {p["province"]} Province, Sri Lanka' if ref.startswith("in ") else f'{p["district"]} District, {p["province"]} Province, Sri Lanka, {ref}')
-    summary = f'{p["name"]} is {article(sub)} {"" if ref.startswith("in ") else "in "}{where_}.'
+    intown = ref.startswith("in ") and town.lower() not in p["name"].lower()
+    where_ = f'{ref}, {p["district"]} District, {p["province"]} Province, Sri Lanka' if intown else (f'{p["district"]} District, {p["province"]} Province, Sri Lanka' + ("" if ref.startswith("in ") else f', {ref}'))
+    summary = f'{p["name"]} is {article(sub)} {"" if intown else "in "}{where_}.'
     if p.get("height_m"):
         summary += f' It is about {p["height_m"]} m {"high" if p["category"]=="Waterfalls" else "above sea level"}.'
     if p["best_time"]: summary += f' Best time to visit: {lc(first_sentence(p["best_time"]).rstrip("."))}.'
@@ -227,7 +236,7 @@ for p in P:
     title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', nm)
     cr_html, cr_ld = crumbs([("Places","explore/"),(p["category"],f"explore/{CSLUG[p['category']]}.html"),(p["name"],None)], 1)
     gl = guides_for(p)
-    faq = [(f'Where is {nm}?', f'{nm} is {"" if ref.startswith("in ") else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
+    faq = [(f'Where is {nm}?', f'{nm} is {"" if intown else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
     if p["access"]: faq.append((f'How do I get to {nm}?', p["access"].rstrip(".") + ". The \"Get directions\" button on this page opens Google Maps directions from where you are."))
     if p["best_time"]: faq.append((f'When is the best time to visit {nm}?', p["best_time"].rstrip(".") + "."))
     if p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))

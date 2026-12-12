@@ -14,7 +14,8 @@ TOWNS = [
  ("Ampara", 7.2975, 81.6820), ("Kegalle", 7.2513, 80.3464), ("Matale", 7.4675, 80.6234),
  ("Bentota", 6.4210, 80.0005), ("Mirissa", 5.9483, 80.4716), ("Kilinochchi", 9.3803, 80.3770),
  ("Mullaitivu", 9.2671, 80.8142), ("Chilaw", 7.5758, 79.7953), ("Kalutara", 6.5854, 79.9607),
- ("Embilipitiya", 6.3439, 80.8490), ("Mahiyanganaya", 7.3195, 81.0034), ("Bandarawela", 6.8259, 80.9982),
+ ("Embilipitiya", 6.3439, 80.8490), ("Mahiyanganaya", 7.3195, 81.0034), ("Bandarawela", 6.8259, 80.9982), ("Weligama", 5.9750, 80.4297), ("Tangalle", 6.0243, 80.7941), ("Hikkaduwa", 6.1395, 80.1063),
+ ("Unawatuna", 6.0100, 80.2490), ("Nilaveli", 8.6900, 81.1900), ("Pasikudah", 7.9290, 81.5610), ("Habarana", 8.0350, 80.7490), ("Wellawaya", 6.7370, 81.1020), ("Dickwella", 5.9660, 80.6970),
 ]
 
 # schema.org types per subcategory (always combined with TouristAttraction).
