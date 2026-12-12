@@ -110,7 +110,7 @@ button{font:inherit;color:inherit}
 @keyframes sk{to{background-position:-200% 0}}
 
 /* Place detail */
-.place{display:none;flex-direction:column;flex:1;overflow:hidden}
+.place{display:none;flex-direction:column;flex:1;overflow-y:auto;overscroll-behavior:contain}
 .sheet.detail .list{display:none}.sheet.detail .place{display:flex}
 .list{display:flex;flex-direction:column;flex:1;overflow:hidden}
 .hero{position:relative;flex:none;height:230px;background:var(--c);background-size:cover;background-position:center}
@@ -122,7 +122,7 @@ button{font:inherit;color:inherit}
 .hero .top2{position:absolute;left:12px;right:12px;top:12px;display:flex;justify-content:space-between}
 .round{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,20,26,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
 .credit{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
-.pbody{overflow-y:auto;flex:1;padding:16px 18px calc(20px + var(--safeb))}
+.pbody{flex:none;padding:16px 18px calc(20px + var(--safeb))}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute);text-transform:none}.kind svg{color:var(--c);flex:none}
 .pbody h2{margin:4px 0 2px;font-size:26px;line-height:1.1;letter-spacing:-.02em;font-weight:800}
 .where{color:var(--mute);font-size:13.5px;margin:0}
@@ -144,8 +144,8 @@ button{font:inherit;color:inherit}
 .mini .thumb{width:150px;height:96px}
 .mini b{display:block;font-size:13px;margin-top:6px;line-height:1.25}
 .mini small{color:var(--mute);font-size:12px}
-.toast{position:fixed;left:50%;top:calc(16px + var(--safet));transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-weight:600;font-size:14px;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:calc(16px + var(--safet));transform:translate(-50%,calc(-100% - 60px));visibility:hidden;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-weight:600;font-size:14px;z-index:60;transition:transform .3s;max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0);visibility:visible}
 
 /* Phone: bottom sheet */
 @media(max-width:799px){
@@ -180,7 +180,7 @@ button{font:inherit;color:inherit}
  .rpanel .chip b{margin-left:auto}
  .top{right:280px}
 }
-.rpanel[hidden]{display:none}
+.rpanel[hidden],body.notexp .rpanel{display:none}
 /* Engagement: tabs, my trips, badges */
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px}
 .tabs button{border:0;background:none;border-radius:10px;padding:9px;min-height:40px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--mute)}
@@ -226,8 +226,8 @@ button{font:inherit;color:inherit}
 @media(max-width:999px){.sheet:not(.fopen) #filters{display:none}}
 @media(min-width:1000px){.ftog{display:none}}
 .sheet.notexp #filters{display:none}
-.maperr{position:fixed;left:50%;top:calc(120px + var(--safet));transform:translateX(-50%);z-index:25;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
-@media(min-width:800px){.maperr{left:calc(50% + 210px)}}
+.maperr{position:fixed;left:12px;right:12px;margin-inline:auto;width:fit-content;top:calc(120px + var(--safet));z-index:35;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
+@media(min-width:800px){.maperr{left:436px;right:16px}}@media(min-width:1000px){.maperr{right:280px}}
 .maperr button{border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
 /* Welcome intro */
 .skiplink{position:fixed;left:12px;top:-60px;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}.skiplink:focus{top:12px}
@@ -397,7 +397,7 @@ const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.o
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(SNAP[snap]||.5,.6)}catch(_){return .5}}
 function pad(){return desktop()?{top:innerWidth>=1000?90:110,bottom:40,left:440,right:innerWidth>=1000?280:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
-function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d);if(!desktop())setSnap("full")}
+function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button>';d.querySelector("button").onclick=()=>location.reload();document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
 
@@ -471,8 +471,9 @@ $("listscroll").addEventListener("scroll",e=>{const s=e.target;if(s.scrollTop+s.
 
 /* ---------- Place page ---------- */
 function markSel(p){if(ready)map.getSource("sel").setData(fc(p?[p]:[]))}
+let lastFocus=null;
 function openPlace(id,fly=true,push=true){
- const p=byId[id];if(!p)return;cur=id;const c=COL[p.category];
+ const p=byId[id];if(!p)return;if(!cur&&document.activeElement&&document.activeElement!==document.body)lastFocus=document.activeElement;cur=id;const c=COL[p.category];
  const d=me?km(me[0],me[1],p.lat,p.lon):null;
  const facts=[["Best time",p.best_time.split(".")[0]],["Entry",p.entry_fee],["Height",p.height_m?p.height_m+" m":""],["From you",d!=null?fmtKm(d)+" away":""],["Nearest town",p.nearest_town]].filter(f=>f[1]);
  const near=P.filter(x=>x.id!==id).map(x=>[x,km(p.lat,p.lon,x.lat,x.lon)]).sort((a,b)=>a[1]-b[1]).slice(0,8);
@@ -501,7 +502,7 @@ function openPlace(id,fly=true,push=true){
   <div class="block"><h4>Nearby</h4><div class="nearby">${near.map(([x,dd])=>`<button class="mini" type="button" data-id="${esc(x.id)}" style="--c:${COL[x.category]}"><span class="thumb${x.img?"":" np"}"${x.img?` style="background-image:url('${esc(x.img)}')"`:""}>${x.img?"":svg(ICO[x.category],26)}</span><b>${esc(x.name)}</b><small>${fmtKm(dd)} · ${esc(x.subcategory)}</small></button>`).join("")}</div></div>
   <p class="where" style="font-size:12px;margin-top:8px">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>
  </div>`;
- el.querySelector(".pbody").scrollTop=0;
+ el.scrollTop=0;
  $("sheet").classList.add("detail");
  if(!desktop()&&snap!=="full")setSnap("tall");
  markSel(p);
@@ -509,8 +510,9 @@ function openPlace(id,fly=true,push=true){
  if(fly)map.flyTo({center:[p.lon,p.lat],zoom:Math.max(map.getZoom(),12.5),padding:pad(),duration:RM?0:900,essential:true});
  if(push&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
  document.dispatchEvent(new CustomEvent("lm:place",{detail:id}));
+ const h2=el.querySelector("h2");h2.tabIndex=-1;h2.focus({preventScroll:true});
 }
-function closePlace(push=true){cur=null;$("sheet").classList.remove("detail");markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search)}
+function closePlace(push=true){const was=!!cur;cur=null;if(was&&lastFocus&&lastFocus.isConnected&&$("sheet").contains(document.activeElement))lastFocus.focus({preventScroll:true});$("sheet").classList.remove("detail");markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search)}
 $("place").addEventListener("click",async e=>{
  const t=e.target.closest("button,a");if(!t)return;
  if(t.id==="back")closePlace();
@@ -538,7 +540,7 @@ function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap
 }
 addEventListener("resize",()=>{if(!desktop())setSnap(snap);else placeFabs()});
 /* Scrolling the list or a place while the sheet is low pulls it up */
-$("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="tall")return;const t=e.target;if(t.scrollTop>24&&(t.id==="listscroll"||t.classList.contains("pbody")))setSnap($("sheet").classList.contains("detail")?"tall":"full")},true);
+$("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="tall")return;const t=e.target;if(t.scrollTop>24&&(t.id==="listscroll"||t.id==="place"))setSnap($("sheet").classList.contains("detail")?"tall":"full")},true);
 
 /* ---------- Controls ---------- */
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2800)}
@@ -580,7 +582,7 @@ function badges(){const c=k=>P.filter(p=>p.category===k&&BEEN.has(p.id)).length,
  return[["First steps","Visit any place",BEEN.size>=1,"#0b3b4f","peak"],["Chasing waterfalls","5 waterfalls",c("Waterfalls")>=5,"#1f7fd6","drop"],["Waterfall hunter","25 waterfalls",c("Waterfalls")>=25,"#1f7fd6","drop"],["Beach hopper","5 beaches",c("Beaches")>=5,"#e08a12","sun"],["Summit seeker","3 hikes",c("Hikes & viewpoints")>=3,"#9a5b25","peak"],["History buff","5 heritage sites",c("Heritage")>=5,"#8d153a","stupa"],["Wild at heart","3 wildlife spots",c("Wildlife")>=3,"#2b8a4e","paw"],["Happy camper","2 campsites",c("Camping")>=2,"#5f7d1f","tent"],["Island explorer","All 9 provinces",prov>=9,"#f2a007","leaf"]].map(([n,d,ok,c,i])=>({n,d,ok,c,i}))}
 function afterChange(){$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";if(view==="mine")renderMine();const sc=$("listscroll").scrollTop;render();$("listscroll").scrollTop=sc}
 let view="explore";
-function setView(v){view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0}
+function setView(v){view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");document.body.classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){closePlace();setView(b.dataset.v)}});
 function renderMine(){
  const n=BEEN.size,lv=[...LEVELS].reverse().find(l=>n>=l[0]),nx=LEVELS.find(l=>l[0]>n),pct=Math.round(n/P.length*100);
@@ -610,7 +612,7 @@ function buildMenu(){const n=$("dnav");n.innerHTML=`<div class="dtop"><span>Lank
 <h3>Travel guides</h3>${GUIDES.map(g=>`<a href="${SITEB}blog/${g[0]}.html">${esc(g[1])}</a>`).join("")}<a href="${SITEB}blog/"><b>All travel guides →</b></a>
 <h3>Categories</h3>${CATS.map(([c,col])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i></i>${esc(c)}</a>`).join("")}
 <h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="${SITEB}community.html">Community rules</a><a href="${SITEB}privacy.html">Privacy policy</a><a href="${SITEB}terms.html">Terms of use</a>`}
-function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
+function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&d.contains(document.activeElement))$("menu").focus();if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
 $("menu").addEventListener("click",()=>openMenu(true));
 $("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
  if(v==="suggest")$("suggest").click();else if(v==="map"){setView("explore")}else setView(v)});
@@ -634,7 +636,7 @@ if(!desktop())setSnap("half");else placeFabs();
   clearInterval(rt);el.classList.add("out");document.removeEventListener("keydown",key);
   setTimeout(()=>{el.hidden=true;el.remove()},RM?0:650);
   if(!RM&&!then){map.jumpTo({center:[80.7,7.85],zoom:5.2});map.fitBounds(LK,{padding:pad(),duration:2200,essential:true})}
-  then&&then();}
+  if(then)then();else setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:650);}
  function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
  document.addEventListener("keydown",key);
  el.addEventListener("click",e=>{const c=e.target.closest(".icard");if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}

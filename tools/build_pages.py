@@ -144,7 +144,7 @@ for p in P:
 <p class="lead">{e(desc)}</p>
 {f'<h2>Getting there</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
 {f'<h2>When to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
-{f'<p class="note">Details for this place are still being confirmed ({e(p["needs_check"].lower())}). If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
+{f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(p['name'])}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../index.html#{p['id']}">Open {e(p['name'])} on Lanka Map</a></div>
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
