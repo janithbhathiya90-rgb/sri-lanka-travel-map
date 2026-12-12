@@ -9,6 +9,9 @@ const LM=window.LM,esc=LM.esc,$=id=>document.getElementById(id);
 window.LMS=true;window.LMSB=sb;const SITEB="";
 let me=null,profile=null;const photoUrl=p=>p?`${URL_}/storage/v1/object/public/photos/${p}`:"";const thumbPath=p=>p.replace(/\.jpg$/,"-t.jpg");
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";if(s<2592e3)return Math.floor(s/86400)+"d ago";return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
+const nice=x=>{const m=(x&&x.message)||String(x||"");return /fetch|network|timeout|Load failed|NetworkError/i.test(m)?"Couldn't connect. Check your internet and try again.":m||"Something went wrong. Please try again."};
+const tmo=(q,ms=12000)=>Promise.race([q,new Promise(r=>setTimeout(()=>r({data:null,error:{message:"timeout"}}),ms))]);
+const retryBox=(msg,id)=>`<div class="sempty">${msg}<br><button class="sbtn ghost" type="button" id="${id}" style="margin-top:10px">Try again</button></div>`;
 const nameOf=r=>r.display_name||r.username||"Traveller";
 const initials=n=>(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const av=(r,s=34)=>r&&r.avatar_url?`<img class="sav" src="${esc(r.avatar_url)}" alt="" style="width:${s}px;height:${s}px">`:`<span class="sav" style="width:${s}px;height:${s}px">${esc(initials(nameOf(r||{})))}</span>`;
@@ -27,7 +30,7 @@ const css=`
 .slink{background:none;border:0;color:var(--brand);font-weight:700;cursor:pointer;padding:6px 0;font:inherit;font-weight:700}
 @media(prefers-color-scheme:dark){.slink{color:var(--acc)}}
 .serr{color:#c0392b;font-size:13px;margin-top:10px;min-height:1em}
-.sx{float:right;border:0;background:var(--soft);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.sx{float:right;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
 .sav{display:inline-grid;place-items:center;border-radius:50%;background:var(--maroon);color:#fff;font-size:12px;font-weight:800;flex:none;object-fit:cover}
 .spick{display:grid;place-items:center;border:2px dashed var(--line);border-radius:16px;min-height:170px;cursor:pointer;background:var(--soft) center/cover no-repeat;color:var(--mute);font-weight:600;text-align:center;padding:10px}
 .sposts{display:grid;gap:12px}.spost{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg)}
@@ -72,7 +75,7 @@ function authModal(why,mode="signup"){
  <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot password?</button></p>`,(el,close)=>{
   el.querySelector("#ssw").addEventListener("click",e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){close();authModal(why,m)}});
   el.querySelector("#sforgot").addEventListener("click",async()=>{const em=el.querySelector("#semail").value.trim();if(!em){el.querySelector("#serr").textContent="Type your email first.";return}
-   const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});el.querySelector("#serr").textContent=error?error.message:"If that email has an account, a reset link is on its way."});
+   const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});el.querySelector("#serr").textContent=error?nice(error):"If that email has an account, a reset link is on its way."});
   el.querySelector("#saf").addEventListener("submit",async e=>{e.preventDefault();const b=el.querySelector("#sgo"),er=el.querySelector("#serr");b.disabled=true;er.textContent="";
    const email=el.querySelector("#semail").value.trim(),password=el.querySelector("#spw").value;
    try{let r;if(mode==="signup"){const full_name=el.querySelector("#sname").value.trim();r=await sb.auth.signUp({email,password,options:{data:{full_name}}})}
@@ -80,7 +83,7 @@ function authModal(why,mode="signup"){
     if(r.error)throw r.error;
     if(!r.data.session){er.textContent="Check your email to confirm your account, then sign in.";b.disabled=false;return}
     close();LM.toast(mode==="signup"?"Welcome to Lanka Map!":"Signed in")}
-   catch(x){er.textContent=/Invalid login/i.test(x.message)?"Email or password is not right.":/already registered/i.test(x.message)?"That email already has an account. Try signing in.":x.message;b.disabled=false}});
+   catch(x){er.textContent=/Invalid login/i.test(x.message)?"Email or password is not right.":/already registered/i.test(x.message)?"That email already has an account. Try signing in.":nice(x);b.disabled=false}});
  });
 }
 function profileModal(){
@@ -100,12 +103,12 @@ function profileModal(){
    b.disabled=true;b.textContent="Deleting…";
    try{const{data:files}=await sb.storage.from("photos").list(me.id,{limit:1000});if(files&&files.length)await sb.storage.from("photos").remove(files.map(f=>`${me.id}/${f.name}`));
     const{error}=await sb.rpc("delete_my_account");if(error)throw error;await sb.auth.signOut();close();LM.toast("Your account has been deleted")}
-   catch(x){b.disabled=false;b.textContent="Couldn't delete: "+x.message}});
+   catch(x){b.disabled=false;b.textContent="Couldn't delete: "+nice(x)}});
   sb.from("admins").select("user_id").eq("user_id",me.id).maybeSingle().then(({data})=>{if(data){const m=el.querySelector("#pmore");if(m)m.insertAdjacentHTML("afterbegin",`<a href="${SITEB}admin.html"><b>Moderation</b></a> · `)}});
   el.querySelector("#spf").addEventListener("submit",async e=>{e.preventDefault();const er=el.querySelector("#perr");er.textContent="";
    const upd={display_name:el.querySelector("#pdn").value.trim()||null,username:el.querySelector("#pun").value.trim().toLowerCase()||null,home_town:el.querySelector("#pht").value.trim()||null,bio:el.querySelector("#pbio").value.trim()||null};
    const{error}=await sb.from("profiles").update(upd).eq("id",me.id);
-   if(error){er.textContent=/duplicate|unique/i.test(error.message)?"That username is taken.":/check/i.test(error.message)?"Usernames are 3 to 24 letters, numbers or _.":error.message;return}
+   if(error){er.textContent=/duplicate|unique/i.test(error.message)?"That username is taken.":/check/i.test(error.message)?"Usernames are 3 to 24 letters, numbers or _.":nice(error);return}
    profile={...profile,...upd};paintMe();close();LM.toast("Profile saved")});
   const[a,b]=await Promise.all([sb.from("posts").select("id",{count:"exact",head:true}).eq("user_id",me.id),sb.from("visits").select("place_id",{count:"exact",head:true}).eq("user_id",me.id)]);
   const s=el.querySelector("#sstats");if(s)s.textContent=`${b.count||0} places visited · ${a.count||0} photos shared`;
@@ -158,18 +161,18 @@ async function onPostClick(e){
   if(error&&!/duplicate/i.test(error.message)){b.setAttribute("aria-pressed",!on);n.textContent=+n.textContent+(on?-1:1)}else on?myLikes.add(id):myLikes.delete(id)}
  else if(b.hasAttribute("data-com")){const box=art.querySelector(".scom");box.hidden=!box.hidden;if(!box.hidden)loadComments(id,box)}
  else if(b.hasAttribute("data-del")){if(!confirmInline(b))return;const{data}=await sb.from("posts").select("photo_path").eq("id",id).single();
-  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(error.message);if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path,thumbPath(data.photo_path)]);art.remove();LM.toast("Post deleted")}
+  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(nice(error));if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path,thumbPath(data.photo_path)]);art.remove();LM.toast("Post deleted")}
  else if(b.hasAttribute("data-rep")){if(!needAuth("Sign in to report a post."))return;if(!confirmInline(b,"Report?"))return;await sb.from("reports").insert({post_id:id,reason:"Reported from post"});b.textContent="Reported";b.disabled=true}
 }
 function confirmInline(b,label="Sure?"){if(b.dataset.armed){return true}b.dataset.armed=1;const t=b.textContent;b.textContent=label;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return false}
 async function loadComments(id,box){
  box.innerHTML='<small>Loading…</small>';
  const{data,error}=await sb.from("comments").select("id,body,created_at,user_id,profiles(display_name,username)").eq("post_id",id).eq("hidden",false).order("created_at").limit(100);
- if(error){box.innerHTML=`<small>${esc(error.message)}</small>`;return}
+ if(error){box.innerHTML=`<small>${esc(nice(error))}</small>`;return}
  box.innerHTML=data.map(c=>`<div><b>${esc(nameOf(c.profiles||{}))}</b>${esc(c.body)} <small>${ago(c.created_at)}</small></div>`).join("")+
   `<form><input maxlength="500" placeholder="${me?"Add a comment…":"Sign in to comment"}" aria-label="Add a comment"><button class="sbtn" style="padding:8px 14px;min-height:38px">Post</button></form>`;
  box.querySelector("form").addEventListener("submit",async e=>{e.preventDefault();if(!needAuth("Sign in to comment."))return;const i=e.target.querySelector("input"),body=i.value.trim();if(!body)return;
-  const{error}=await sb.from("comments").insert({post_id:id,body});if(error)return LM.toast(error.message);
+  const{error}=await sb.from("comments").insert({post_id:id,body});if(error)return LM.toast(nice(error));
   const cnt=box.parentElement.querySelector("[data-com] span");cnt.textContent=+cnt.textContent+1;loadComments(id,box)});
 }
 
@@ -179,9 +182,9 @@ async function renderPlace(pid){
  const el=$("social");if(!el)return;const seq=++placeSeq,p=LM.byId[pid];
  el.innerHTML=`<div class="block"><h4>Traveller photos</h4><div class="scta"><div><b>Been to ${esc(p?p.name:"this place")}?</b><span>Share a photo and tips for other travellers.</span></div><button class="sbtn" type="button" id="spost">Share</button></div><div class="sposts" id="splist"><small style="color:var(--mute)">Loading photos…</small></div></div>`;
  $("spost").onclick=()=>composer(pid);
- const{data,error}=await sb.from("feed").select("*").eq("place_id",pid).order("created_at",{ascending:false}).limit(30);
+ const{data,error}=await tmo(sb.from("feed").select("*").eq("place_id",pid).order("created_at",{ascending:false}).limit(30));
  if(seq!==placeSeq)return;const list=$("splist");if(!list)return;
- if(error){list.innerHTML="";return}
+ if(error){list.innerHTML=retryBox("Couldn't load traveller photos right now.","sretry");$("sretry").onclick=()=>renderPlace(pid);return}
  await loadLikes(data.map(r=>r.id));if(seq!==placeSeq)return;
  list.innerHTML=data.length?data.map(r=>postHTML(r,false)).join(""):`<div class="sempty">No traveller photos yet. Be the first!</div>`;
  list.onclick=onPostClick;
@@ -213,7 +216,7 @@ function composer(pid){
     const{error}=await sb.from("posts").insert({place_id:pid,caption:cap||null,photo_path:path,visited_on:when?when+"-01":null});if(error)throw error;
     if(!LM.BEEN.has(pid)){LM.BEEN.add(pid);persist();setRow("visits",pid,true);LM.afterChange()}
     close();LM.toast("Posted! Thanks for sharing.");if(LM.cur===pid)renderPlace(pid)}
-   catch(x){er.textContent=x.message;b.disabled=false;b.textContent="Post"}});
+   catch(x){er.textContent=nice(x);b.disabled=false;b.textContent="Post"}});
  });
 }
 
@@ -226,10 +229,10 @@ async function renderFeed(){
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});
  const body=$("fbody");
- if(feedMode==="top"){const{data,error}=await sb.from("leaderboard").select("*").limit(50);if(error){body.innerHTML=`<div class="sempty">${esc(error.message)}</div>`;return}
+ if(feedMode==="top"){const{data,error}=await tmo(sb.from("leaderboard").select("*").limit(50));if(error){body.innerHTML=retryBox("Couldn't load the leaderboard. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
   body.className="slb";body.innerHTML=data.length?data.map((r,i)=>`<div><i>${i+1}</i>${av(r,30)}<b>${esc(nameOf(r))}</b><em>${r.places_visited}</em></div>`).join(""):`<div class="sempty">No travellers on the board yet. Mark places as visited to climb it.</div>`;return}
- const{data,error}=await sb.from("feed").select("*").order("created_at",{ascending:false}).limit(40);
- if(error){body.innerHTML=`<div class="sempty">${esc(error.message)}</div>`;return}
+ const{data,error}=await tmo(sb.from("feed").select("*").order("created_at",{ascending:false}).limit(40));
+ if(error){body.innerHTML=retryBox("Couldn't load traveller photos. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
  await loadLikes(data.map(r=>r.id));
  body.innerHTML=data.length?data.map(r=>postHTML(r,true)).join(""):`<div class="sempty">No posts yet. Open any place and tap <b>Share</b> to post the very first photo.</div>`;
  body.onclick=onPostClick;
@@ -250,7 +253,7 @@ document.addEventListener("lm:suggest",()=>{
   el.querySelector("#ggo").onclick=async()=>{const er=el.querySelector("#gerr"),name=el.querySelector("#gname").value.trim();if(name.length<2){er.textContent="Add the place name.";return}
    if(ll.lat<5.5||ll.lat>10.2||ll.lon<79.3||ll.lon>82.2){er.textContent="That location is outside Sri Lanka. Move the map to the place.";return}
    const{error}=await sb.from("place_suggestions").insert({name,category:el.querySelector("#gcat").value,lat:ll.lat,lon:ll.lon,note:el.querySelector("#gnote").value.trim()||null});
-   if(error){er.textContent=error.message;return}close();LM.toast("Thanks! We'll review your suggestion.")};
+   if(error){er.textContent=nice(error);return}close();LM.toast("Thanks! We'll review your suggestion.")};
  });
 });
 
