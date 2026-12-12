@@ -27,6 +27,7 @@ r('},()=>toast("Location permission was declined")', '},()=>toast("Location is b
 r('.maplibregl-ctrl-attrib{', '.cn{pointer-events:none;color:#fff;font:800 13px "Plus Jakarta Sans",sans-serif}\n.maplibregl-ctrl-attrib{')
 r('href="blog/"', f'href="{LIVE}blog/"'); r('href="explore/"', f'href="{LIVE}explore/"')
 s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
+s = re.sub(r'<script src="(supabase|social)\.js" defer></script>', '', s)
 s = s.replace('</title>', '</title>\n<meta name="claude:search" content="An interactive map of Sri Lanka travel places: waterfalls, beaches, hikes, camping, heritage sites and more. Search or filter by category, save places, mark where you have been and earn badges. Full-screen road map with a draggable bottom sheet on phones.">', 1)
 open(OUT + "/index.html", "w", encoding="utf-8").write(s)
 shutil.copy("places.json", OUT + "/places.json")
