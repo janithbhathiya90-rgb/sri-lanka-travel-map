@@ -160,6 +160,19 @@ button{font:inherit;color:inherit}
  .fabs{bottom:40px!important;right:16px}
  .top .searchbar{max-width:520px}
 }
+@media(min-width:1000px){
+ .rpanel{position:fixed;top:16px;right:16px;width:248px;z-index:20;display:flex;flex-direction:column;gap:6px;padding:14px 12px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:22px;box-shadow:var(--shadow);max-height:calc(100vh - 190px);overflow-y:auto;color:var(--ink)}
+ .rpanel h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:4px 6px 2px}
+ .rpanel .filters{display:grid;grid-template-columns:1fr;gap:6px;margin:0;padding:0;overflow:visible}
+ .rpanel .filters select{max-width:none;width:100%}
+ .rpanel .chips{flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:0;overflow:visible}
+ .rpanel .chip{box-shadow:none;background:transparent;border-radius:14px;justify-content:flex-start;text-align:left;padding:8px 10px;font-size:14px}
+ .rpanel .chip:hover{background:var(--soft)}
+ .rpanel .chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .rpanel .chip b{margin-left:auto}
+ .top{right:280px}
+}
+.rpanel[hidden]{display:none}
 /* Engagement: tabs, my trips, badges */
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px}
 .tabs button{border:0;background:none;border-radius:10px;padding:9px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--mute)}
@@ -290,6 +303,7 @@ button{font:inherit;color:inherit}
 
 <div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav aria-label="Site menu" id="dnav"></nav></div>
 
+<aside class="rpanel" id="rpanel" aria-label="Filters" hidden><h2>Categories</h2><div id="rcats"></div><h2>Filter places</h2><div id="rfil"></div></aside>
 <div class="fabs" id="fabs">
  <button class="fab" id="near" type="button" aria-label="Show places near me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
  <button class="fab" id="home" type="button" aria-label="Show all of Sri Lanka"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -360,7 +374,7 @@ const LK=[[79.5,5.85],[82.0,9.9]];
 /* ---------- Map ---------- */
 const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[77,4.3],[84.5,11.4]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
-function pad(){return desktop()?{top:110,bottom:40,left:440,right:40}:{top:130,bottom:Math.round(innerHeight*.45),left:24,right:24}}
+function pad(){return desktop()?{top:innerWidth>=1000?90:110,bottom:40,left:440,right:innerWidth>=1000?280:40}:{top:130,bottom:Math.round(innerHeight*.45),left:24,right:24}}
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
 
 function fc(list){return{type:"FeatureCollection",features:list.map(p=>({type:"Feature",id:p.n,properties:{id:p.id,name:p.name,c:COL[p.category]},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}))}}
@@ -576,6 +590,11 @@ window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openP
 /* ---------- Load ---------- */
 if(!desktop())setSnap("half");else placeFabs();
 
+/* Desktop: categories and filters live in a right-hand panel */
+(function(){const mq=matchMedia("(min-width:1000px)"),chipsHome=$("chips").parentNode,chipsNext=$("chips").nextSibling,filHome=$("filters").parentNode,filNext=$("filters").nextSibling;
+ function place(){if(mq.matches){$("rcats").appendChild($("chips"));$("rfil").appendChild($("filters"));$("rpanel").hidden=false}
+  else{chipsHome.insertBefore($("chips"),chipsNext);filHome.insertBefore($("filters"),filNext);$("rpanel").hidden=true}}
+ place();mq.addEventListener("change",()=>{place();map.resize()});})();
 /* Welcome intro */
 (function(){const el=$("intro");if(!el||el.hidden)return;
  const words=[...el.querySelectorAll(".rot span")];let wi=0;
