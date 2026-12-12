@@ -30,6 +30,9 @@ P = json.load(open("places.json", encoding="utf-8"))
 by = {p["id"]: p for p in P}
 CATS = [("Waterfalls","#1f7fd6"),("Beaches","#e08a12"),("Hikes & viewpoints","#9a5b25"),("Camping","#5f7d1f"),("Lakes, rivers & springs","#0f9c9c"),("Caves","#6e5a86"),("Wildlife","#2b8a4e"),("Water sports","#0a97c2"),("Heritage","#8d153a"),("Hill country","#3f8f2f")]
 COL = dict(CATS)
+ICON = {'drop': '<path d="M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z" fill="currentColor"/>', 'sun': '<circle cx="12" cy="10" r="4" fill="currentColor"/><path d="M3 19c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>', 'peak': '<path d="M2 20 9 7l4 6 3-4 6 11z" fill="currentColor"/>', 'tent': '<path d="M12 4 3 20h18zM12 11l-3 9h6z" fill="currentColor" fill-rule="evenodd"/>', 'wave': '<path d="M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>', 'cave': '<path d="M2 20C3 10 7 5 12 5s9 5 10 15h-6c0-3-2-6-4-6s-4 3-4 6z" fill="currentColor"/>', 'paw': '<circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="12" cy="6.5" r="2.2" fill="currentColor"/><circle cx="17" cy="9" r="2.2" fill="currentColor"/><path d="M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z" fill="currentColor"/>', 'surf': '<path d="M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z" fill="currentColor"/>', 'stupa': '<path d="M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linecap="round"/>', 'leaf': '<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z" fill="currentColor"/>'}
+CICO = dict(zip([c for c,_ in CATS], ["drop","sun","peak","tent","wave","cave","paw","surf","stupa","leaf"]))
+def icon(cat, size=24): return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true">{ICON[CICO[cat]]}</svg>'
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
 def slug(s):
@@ -143,9 +146,11 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
 
+SHARE = '<button class="btn" type="button" onclick="var t=this,u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
+
 def card(p, depth, extra=""):
     up = "../"*depth
-    th = f'<span class="th" style="background-image:url(\'{up}{e(p["img"])}\')"></span>' if p.get("img") else f'<span class="th np" style="--c:{COL[p["category"]]}"></span>'
+    th = f'<img class="th" src="{up}{e(p["img"])}" alt="" loading="lazy" decoding="async" width="84" height="66">' if p.get("img") else f'<span class="th np" style="--c:{COL[p["category"]]}">{icon(p["category"],26)}</span>'
     return f'<a class="card" href="{up}place/{p["slug"]}.html">{th}<span><b>{e(p["name"])}</b><small>{e(p["subcategory"])} · {e(p["district"])}{extra}</small></span></a>'
 
 pages = []  # (path, priority)
@@ -211,7 +216,8 @@ INDEXED = [p for p in P if not thin(p)]
 shutil.rmtree("place", ignore_errors=True)
 for p in P:
     near = sorted(((x, km(p["lat"], p["lon"], x["lat"], x["lon"])) for x in P if x["id"] != p["id"]), key=lambda t: t[1])[:8]
-    same = [x for x, _ in near if x["category"] == p["category"]][:4]
+    nids = {x["id"] for x, _ in near}
+    same = sorted(((x, km(p["lat"], p["lon"], x["lat"], x["lon"])) for x in P if x["id"] != p["id"] and x["category"] == p["category"] and x["id"] not in nids), key=lambda t: t[1])[:4]
     ref, town, _ = town_ref(p)
     cmb = km(p["lat"], p["lon"], 6.9271, 79.8612)
     sub = p["subcategory"]
@@ -222,7 +228,7 @@ for p in P:
         sz = img_size(p["img"]) or (500, 375)
         hero = f'<figure class="hero"><img src="../{e(p["img"])}" alt="{e(alt)}" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(p["photo_page"])}" rel="noopener">Photo: Wikimedia Commons</a></figcaption></figure>'
     else:
-        hero = f'<div class="hero np" style="--c:{COL[p["category"]]}"><div><strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one on {SITE}.</span></div></div>'
+        hero = f'<div class="hero np" style="--c:{COL[p["category"]]}"><div>{icon(p["category"],40)}<strong>No photo of {e(p["name"])} yet</strong><span>Be the first traveller to share one.</span><a class="btn addph" href="../#{p["id"]}">Add the first photo</a></div></div>'
     desc = p["description"]
     intown = ref.startswith("in ") and town.lower() not in p["name"].lower()
     where_ = f'{ref}, {p["district"]} District, {p["province"]} Province, Sri Lanka' if intown else (f'{p["district"]} District, {p["province"]} Province, Sri Lanka' + ("" if ref.startswith("in ") else f', {ref}'))
@@ -245,22 +251,22 @@ for p in P:
     body = f"""<article class="wrap place">
 {cr_html}
 {hero}
-<p class="kind" style="--c:{COL[p['category']]}">{e(p['category'])} · {e(sub)}</p>
+<p class="kind" style="--c:{COL[p['category']]}">{icon(p['category'],16)} {e(p['category'])} · {e(sub)}</p>
 <h1>{e(nm)}</h1>
 <p class="where">{e(p['district'])} District · {e(p['province'])} Province</p>
-<div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Open on the map</a></div>
+<div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Open on the map</a>{SHARE}</div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
 <h2>About {e(nm)}</h2><p>{e(desc)}</p>{f'<p>{e(NOTES[p["id"]])}</p>' if p["id"] in NOTES else ''}
 {f'<h2>How to get to {e(nm)}</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
-{f'<p class="note">Some details for this place are still being confirmed{"" if p["needs_check"] == "Yes" else " (" + e(p["needs_check"].lower()) + ")"}. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
+{f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
 <h2>Questions travellers ask about {e(nm)}</h2>
 {faq_html(faq)}
-{f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1) for x in same)+'</div>' if same else ''}
+{f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in same)+'</div>' if same else ''}
 <h2>Travel guides for your trip</h2>
 <ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <p class="small">Coordinates: {p['lat']:.5f}, {p['lon']:.5f} · Last updated %%UPDATED%% · <a href="../explore/{CSLUG[p['category']]}.html">All {e(p['category'].lower())}</a> · <a href="../about.html">How we check places</a></p>
@@ -318,7 +324,8 @@ for c, col in CATS:
 <h1>{len(L)} {e(lab)} in Sri Lanka</h1>
 <p class="lead">{e(intro)}</p>
 <p>Tap a place for photos, directions, the best time to visit and what's nearby, or <a href="../">see them all on the map</a>.</p>
-<p class="small">Jump to: {' · '.join(f'<a href="#{slug(pv)}">{e(pv)} ({len(xs)})</a>' for pv,xs in provs)}</p>
+<div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a></div>
+<nav class="jump" aria-label="Jump to province">{''.join(f'<a href="#{slug(pv)}">{e(pv)} <small>{len(xs)}</small></a>' for pv,xs in provs)}</nav>
 {''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+'</div>' for pv,xs in provs)}
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
@@ -459,10 +466,10 @@ ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
 menu = (f'<div class="dtop"><span>{SITE}</span><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
-        f'<h3>Explore</h3><a href="#" data-act="map">🗺️ Map</a><a href="#" data-act="mine">⭐ My trips</a><a href="#" data-act="feed">📷 Traveller feed</a><a href="explore/">📍 All {len(P)} places</a>'
+        f'<h3>Explore</h3><a href="#" data-act="map">Map</a><a href="#" data-act="mine">My trips and badges</a><a href="#" data-act="feed">Traveller photo feed</a><a href="explore/">All {len(P)} places</a>'
         '<h3>Travel guides</h3>' + "".join(f'<a href="blog/{q["slug"]}.html">{e(q["title"])}</a>' for q,_,_ in posts) + '<a href="blog/"><b>All travel guides →</b></a>'
         '<h3>Categories</h3>' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i></i>{e(c)}</a>' for c,col in CATS) +
-        '<h3>Help the map grow</h3><a href="#" data-act="suggest">➕ Add a missing place</a><h3>About</h3><a href="about.html">About us</a><a href="community.html">Community rules</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>')
+        '<h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="about.html">About us</a><a href="community.html">Community rules</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>')
 ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav">).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
 def icard(m):
     pid = m.group(1); p = by.get(pid)
