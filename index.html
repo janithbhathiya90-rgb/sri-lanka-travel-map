@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b3b4f">
@@ -195,10 +198,85 @@ button{font:inherit;color:inherit}
 .heart.bn{background:#1d9b5f}
 .pop{animation:pop .5s}
 @keyframes pop{40%{transform:scale(1.12)}}
+
+/* Welcome intro */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.intro{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:100%;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#14607d 0%,#0b3b4f 45%,#071f2a 100%);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.intro[hidden]{display:none}
+.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.intro .glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none}
+.intro .g1{background:#f2a007;left:-20vmax;bottom:-30vmax;animation:drift 14s ease-in-out infinite alternate}
+.intro .g2{background:#8d153a;right:-25vmax;top:-30vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
+.intro .copy{position:relative;z-index:2;align-self:center;padding:calc(32px + var(--safet)) clamp(24px,6vw,88px) calc(32px + var(--safeb));max-width:680px}
+.intro .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;opacity:0;animation:rise .7s .1s forwards}
+.intro .eyebrow i{width:8px;height:8px;border-radius:50%;background:#f2a007;box-shadow:0 0 0 0 rgba(242,160,7,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(242,160,7,0)}100%{box-shadow:0 0 0 0 rgba(242,160,7,0)}}
+.intro h2{font-size:clamp(36px,5.6vw,68px);line-height:1.04;letter-spacing:-.03em;font-weight:800;margin:18px 0 0;opacity:0;animation:rise .8s .25s forwards}
+.intro .rot{display:inline-grid;vertical-align:bottom;height:1.08em;overflow:hidden}
+.intro .rot span{grid-area:1/1;color:#f2a007;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.intro .rot span.on{transform:none;opacity:1}
+.intro .rot span.off{transform:translateY(-110%);opacity:0}
+.intro .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:rgba(255,255,255,.82);margin:18px 0 0;max-width:520px;opacity:0;animation:rise .8s .4s forwards}
+.intro .stats{display:flex;gap:clamp(18px,3vw,36px);margin:26px 0 0;opacity:0;animation:rise .8s .55s forwards}
+.intro .stats b{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.intro .stats span{font-size:13px;color:rgba(255,255,255,.66);font-weight:600}
+.intro .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;opacity:0;animation:rise .8s .7s forwards}
+.intro .go{border:0;cursor:pointer;font:800 16px "Plus Jakarta Sans",sans-serif;border-radius:16px;padding:16px 24px;display:inline-flex;align-items:center;gap:10px;min-height:52px}
+.intro .go.pri{background:#f2a007;color:#1b1300;box-shadow:0 10px 30px rgba(242,160,7,.35)}
+.intro .go.pri:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(242,160,7,.45)}
+.intro .go.pri svg{transition:transform .2s}.intro .go.pri:hover svg{transform:translateX(3px)}
+.intro .go.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.intro .go.sec:hover{background:rgba(255,255,255,.16)}
+.intro .more{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.7);opacity:0;animation:rise .8s .85s forwards}
+.intro .more a{color:#fff;font-weight:700}
+.intro .go:focus:not(:focus-visible){outline:none}
+.intro .skip{position:absolute;z-index:3;top:calc(14px + var(--safet));right:16px;border:0;background:rgba(255,255,255,.12);color:#fff;font:700 14px "Plus Jakarta Sans",sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.intro .wall{position:relative;z-index:1;min-height:0;height:100%;align-self:start;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 0 0;transform:rotate(-8deg) scale(1.18);transform-origin:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.intro .col{display:flex;flex-direction:column;gap:16px;animation:up var(--d,40s) linear infinite}
+.intro .col:nth-child(2){--d:52s;animation-direction:reverse}.intro .col:nth-child(3){--d:46s}
+@keyframes up{to{transform:translateY(-50%)}}
+.intro .icard{position:relative;border:0;padding:0;cursor:pointer;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#0e2f3d;box-shadow:0 18px 40px rgba(0,0,0,.35);flex:none}
+.intro .icard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.intro .icard:hover img{transform:scale(1.06)}
+.intro .icard span{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;text-align:left;font:700 13px/1.25 "Plus Jakarta Sans",sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.intro .icard span small{display:block;font-weight:600;font-size:11px;color:rgba(255,255,255,.75)}
+.intro .wall:hover .col{animation-play-state:paused}
+@media(max-width:820px){
+ .intro{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}
+ .intro .wall{grid-row:1;grid-column:1;padding:0;transform:rotate(-8deg) scale(1.25) translateY(-6%);gap:10px;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+ .intro .col{gap:10px}.intro .icard{border-radius:14px}.intro .icard span{font-size:11px;padding:20px 8px 7px}.intro .icard span small{display:none}
+ .intro .copy{grid-row:2;align-self:start;padding-top:8px}
+ .intro h2{margin-top:12px}.intro .stats{margin-top:18px}.intro .ctas{margin-top:22px}
+ .intro .go{flex:1 1 auto;justify-content:center}
+}
+@media(max-width:820px) and (max-height:760px){.intro{grid-template-rows:24vh 1fr}.intro h2{font-size:34px}.intro .lede{font-size:15px;margin-top:12px}.intro .stats b{font-size:24px}.intro .stats{margin-top:14px}.intro .ctas{margin-top:18px}.intro .more{margin-top:12px}}
+@media(max-width:820px) and (max-height:620px){.intro .lede{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introh" hidden>
+ <div class="glow g1"></div><div class="glow g2"></div>
+ <button class="skip" type="button" data-go="map">Skip</button>
+ <div class="copy">
+  <span class="eyebrow"><i></i>Sri Lanka travel map</span>
+  <h2 id="introh">Find your next<br><span class="rot" aria-hidden="true"><span class="on">waterfall</span><span>beach</span><span>hike</span><span>temple</span><span>campsite</span><span>train ride</span></span><span class="sr">place to explore</span><br>in Sri Lanka</h2>
+  <p class="lede">Every waterfall, beach, trail and temple on one free map, from Delft Island to Dondra Head. Save the places you love and share your photos with fellow travellers.</p>
+  <div class="stats"><div><b data-n="754" id="istatp">754</b><span>places</span></div><div><b data-n="25">25</b><span>districts</span></div><div><b data-n="10">10</b><span>categories</span></div></div>
+  <div class="ctas">
+   <button class="go pri" type="button" data-go="map">Start exploring <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <button class="go sec" type="button" data-go="near"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Places near me</button>
+  </div>
+  <p class="more">New here? Read the <a href="blog/">travel guides</a> or <a href="#" data-go="surprise">surprise me</a>.</p>
+ </div>
+ <div class="wall" aria-hidden="true"><div class="col"><button class="icard" type="button" data-id="HE-001" tabindex="-1"><img src="img/4cffa47da516.jpg" alt="" decoding="async"><span>Sigiriya Rock Fortress<small>Matale</small></span></button><button class="icard" type="button" data-id="B-025" tabindex="-1"><img src="img/a599d3e8a382.jpg" alt="" decoding="async"><span>Mirissa Beach<small>Matara</small></span></button><button class="icard" type="button" data-id="W-010" tabindex="-1"><img src="img/2935aef0f0a5.jpg" alt="" decoding="async"><span>Dunhinda Falls<small>Badulla</small></span></button><button class="icard" type="button" data-id="H-010" tabindex="-1"><img src="img/9d9233642e0c.jpg" alt="" decoding="async"><span>Knuckles Peak<small>Kandy</small></span></button><button class="icard" type="button" data-id="H-001" tabindex="-1"><img src="img/b3f088a88204.jpg" alt="" decoding="async"><span>Adam's Peak<small>Nuwara Eliya</small></span></button><button class="icard" type="button" data-id="HE-001" tabindex="-1"><img src="img/4cffa47da516.jpg" alt="" loading="lazy" decoding="async"><span>Sigiriya Rock Fortress<small>Matale</small></span></button><button class="icard" type="button" data-id="B-025" tabindex="-1"><img src="img/a599d3e8a382.jpg" alt="" loading="lazy" decoding="async"><span>Mirissa Beach<small>Matara</small></span></button><button class="icard" type="button" data-id="W-010" tabindex="-1"><img src="img/2935aef0f0a5.jpg" alt="" loading="lazy" decoding="async"><span>Dunhinda Falls<small>Badulla</small></span></button><button class="icard" type="button" data-id="H-010" tabindex="-1"><img src="img/9d9233642e0c.jpg" alt="" loading="lazy" decoding="async"><span>Knuckles Peak<small>Kandy</small></span></button><button class="icard" type="button" data-id="H-001" tabindex="-1"><img src="img/b3f088a88204.jpg" alt="" loading="lazy" decoding="async"><span>Adam's Peak<small>Nuwara Eliya</small></span></button></div><div class="col"><button class="icard" type="button" data-id="HC-002" tabindex="-1"><img src="img/564bbf4bdad6.jpg" alt="" decoding="async"><span>Demodara Loop<small>Badulla</small></span></button><button class="icard" type="button" data-id="H-005" tabindex="-1"><img src="img/b86684021ebf.jpg" alt="" decoding="async"><span>World's End<small>Nuwara Eliya</small></span></button><button class="icard" type="button" data-id="HE-013" tabindex="-1"><img src="img/eb8974ee0cd2.jpg" alt="" decoding="async"><span>Temple of the Tooth<small>Kandy</small></span></button><button class="icard" type="button" data-id="H-020" tabindex="-1"><img src="img/f38ba877a7a6.jpg" alt="" decoding="async"><span>Pidurangala Rock<small>Matale</small></span></button><button class="icard" type="button" data-id="HE-064" tabindex="-1"><img src="img/54520a0aeaa2.jpg" alt="" decoding="async"><span>Galle Lighthouse<small>Galle</small></span></button><button class="icard" type="button" data-id="HC-002" tabindex="-1"><img src="img/564bbf4bdad6.jpg" alt="" loading="lazy" decoding="async"><span>Demodara Loop<small>Badulla</small></span></button><button class="icard" type="button" data-id="H-005" tabindex="-1"><img src="img/b86684021ebf.jpg" alt="" loading="lazy" decoding="async"><span>World's End<small>Nuwara Eliya</small></span></button><button class="icard" type="button" data-id="HE-013" tabindex="-1"><img src="img/eb8974ee0cd2.jpg" alt="" loading="lazy" decoding="async"><span>Temple of the Tooth<small>Kandy</small></span></button><button class="icard" type="button" data-id="H-020" tabindex="-1"><img src="img/f38ba877a7a6.jpg" alt="" loading="lazy" decoding="async"><span>Pidurangala Rock<small>Matale</small></span></button><button class="icard" type="button" data-id="HE-064" tabindex="-1"><img src="img/54520a0aeaa2.jpg" alt="" loading="lazy" decoding="async"><span>Galle Lighthouse<small>Galle</small></span></button></div><div class="col"><button class="icard" type="button" data-id="W-002" tabindex="-1"><img src="img/b699be3fa6a8.jpg" alt="" decoding="async"><span>Diyaluma Falls<small>Badulla</small></span></button><button class="icard" type="button" data-id="B-040" tabindex="-1"><img src="img/0c7775c3848b.jpg" alt="" decoding="async"><span>Arugam Bay<small>Ampara</small></span></button><button class="icard" type="button" data-id="B-052" tabindex="-1"><img src="img/394bd16b61ec.jpg" alt="" decoding="async"><span>Nilaveli Beach<small>Trincomalee</small></span></button><button class="icard" type="button" data-id="HE-043" tabindex="-1"><img src="img/ae40ec9c19a5.jpg" alt="" decoding="async"><span>Nallur Kovil<small>Jaffna</small></span></button><button class="icard" type="button" data-id="HC-005" tabindex="-1"><img src="img/efd25bddf782.jpg" alt="" decoding="async"><span>Ohiya Station<small>Badulla</small></span></button><button class="icard" type="button" data-id="W-002" tabindex="-1"><img src="img/b699be3fa6a8.jpg" alt="" loading="lazy" decoding="async"><span>Diyaluma Falls<small>Badulla</small></span></button><button class="icard" type="button" data-id="B-040" tabindex="-1"><img src="img/0c7775c3848b.jpg" alt="" loading="lazy" decoding="async"><span>Arugam Bay<small>Ampara</small></span></button><button class="icard" type="button" data-id="B-052" tabindex="-1"><img src="img/394bd16b61ec.jpg" alt="" loading="lazy" decoding="async"><span>Nilaveli Beach<small>Trincomalee</small></span></button><button class="icard" type="button" data-id="HE-043" tabindex="-1"><img src="img/ae40ec9c19a5.jpg" alt="" loading="lazy" decoding="async"><span>Nallur Kovil<small>Jaffna</small></span></button><button class="icard" type="button" data-id="HC-005" tabindex="-1"><img src="img/efd25bddf782.jpg" alt="" loading="lazy" decoding="async"><span>Ohiya Station<small>Badulla</small></span></button></div></div>
+</div>
+<script>(function(){try{var k="lm_intro",t=+localStorage.getItem(k)||0;if(!location.hash&&Date.now()-t>3*864e5)document.getElementById("intro").hidden=false}catch(e){document.getElementById("intro").hidden=false}})()</script>
 <div id="map" aria-label="Map of Sri Lanka"></div>
 
 <div class="top">
@@ -428,7 +506,7 @@ function fitShown(){if(!ready||!cache.length||cache.length===P.length)return;con
 $("fnear").addEventListener("change",()=>{const go=()=>{fillFilters();closePlace();if(sort!=="near")setSort("near");else render();fitShown()};if($("fnear").value&&!me)locate(go);else go()});
 $("clear").addEventListener("click",()=>{on.clear();$("q").value="";$("nophoto").checked=false;["fprov","fdist","fnear","fmine"].forEach(i=>$(i).value="");fillFilters();chips();render();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
 $("home").addEventListener("click",()=>{closePlace();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
-$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
+$("list").addEventListener("click",e=>{const c=e.target.closest(".icard");if(c)openPlace(c.dataset.id)});
 document.querySelector(".sort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s==="near"&&!me){locate(()=>setSort("near"));return}setSort(b.dataset.s)});
 function setSort(s){sort=s;document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));render();$("listscroll").scrollTop=0}
@@ -470,7 +548,7 @@ function renderMine(){
  ${saved.length?`<div class="quick" style="margin:0 0 6px"><a class="qbtn hot" href="${url}" target="_blank" rel="noopener">Plan a route${saved.length>10?" (first 10)":""}</a></div>${saved.map(cardHTML).join("")}`:`<p class="empty" style="padding:14px 6px">Tap Save on any place to build your bucket list, then plan a route in one tap.</p>`}
  ${n?"":`<p class="empty" style="padding:14px 6px">Mark places you've visited with “I've been here” to level up and unlock badges.</p>`}`;
 }
-$("mine").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
+$("mine").addEventListener("click",e=>{const c=e.target.closest(".icard");if(c)openPlace(c.dataset.id)});
 function potd(){const pool=P.filter(p=>p.img);if(!pool.length)return;const d=new Date(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();const p=pool[k%pool.length];
  $("potd").innerHTML=`<button class="potd" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]};background-image:url('${esc(p.img)}')"><span><small>Place of the day</small><strong>${esc(p.name)}</strong><em>${esc(p.subcategory)} · ${esc(p.district)}</em></span></button>`}
 $("potd").addEventListener("click",e=>{const b=e.target.closest(".potd");if(b)openPlace(b.dataset.id)});
@@ -495,6 +573,24 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classLi
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
 if(!desktop())setSnap("half");else placeFabs();
+
+/* Welcome intro */
+(function(){const el=$("intro");if(!el||el.hidden)return;
+ const words=[...el.querySelectorAll(".rot span")];let wi=0;
+ const rt=RM?0:setInterval(()=>{const a=words[wi];a.classList.remove("on");a.classList.add("off");wi=(wi+1)%words.length;const b=words[wi];b.classList.remove("off");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("off"),650)},2200);
+ if(!RM)el.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now()+600;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1400));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)});
+ const prev=document.activeElement;el.querySelector(".go.pri").focus({preventScroll:true});
+ function close(then){if(el.classList.contains("out"))return;try{localStorage.setItem("lm_intro",String(Date.now()))}catch(_){}
+  clearInterval(rt);el.classList.add("out");document.removeEventListener("keydown",key);
+  setTimeout(()=>{el.hidden=true;el.remove()},RM?0:650);
+  if(!RM&&!then){map.jumpTo({center:[80.7,7.85],zoom:5.2});map.fitBounds(LK,{padding:pad(),duration:2200,essential:true})}
+  then&&then();}
+ function key(e){if(e.key==="Escape")close()}
+ document.addEventListener("keydown",key);
+ el.addEventListener("click",e=>{const c=e.target.closest(".icard");if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}
+  const g=e.target.closest("[data-go]");if(!g)return;e.preventDefault();const v=g.dataset.go;
+  if(v==="near")close(()=>$("near").click());else if(v==="surprise")close(()=>{const b=$("surprise")||document.querySelector("[data-surprise]");b?b.click():0});else close();});
+})();
 fetch("places.json").then(r=>r.json()).then(list=>{
  P=list.map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category).toLowerCase(),p));
  byId=Object.fromEntries(P.map(p=>[p.id,p]));

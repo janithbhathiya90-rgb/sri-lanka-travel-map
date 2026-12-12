@@ -47,6 +47,9 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
+<!-- End Google Tag Manager -->
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -61,6 +64,9 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#0b3b4f">
 {ld}
 </head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 <header class="nav"><div class="wrap"><a class="logo" href="{up}index.html"><i></i>{SITE}</a>
 <nav aria-label="Main"><a href="{up}index.html">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}blog/"{cur("blog")}>Guides</a></nav></div></header>
 <main>{body}</main>
