@@ -1,4 +1,4 @@
-"""Blog posts for Lanka Map. Each post lists real places from places.json; intros are hand written."""
+"""Blog posts for Sri Lanka Travel Map. Each post lists real places from places.json; intros are hand written."""
 ELLA = (6.8667, 81.0466)
 KANDY = (7.2936, 80.6413)
 
@@ -7,7 +7,7 @@ def tallest(c):
     L = sorted([p for p in P if p["category"] == "Waterfalls" and p.get("height_m")], key=lambda p: -p["height_m"])[:15]
     items = [{"p": p, "extra": f'{p["height_m"]} m'} for p in L]
     intro = ["Sri Lanka's central highlands catch the rain of two monsoons, and the water has to go somewhere. The result is a remarkable number of waterfalls for an island its size, from thin ribbons that drop hundreds of metres off escarpments to wide curtains you can swim beneath.",
-             f"These are the {len(L)} tallest waterfalls on Lanka Map, ranked by height. Heights for waterfalls are often measured differently by different sources, so treat them as a guide rather than a final word.",
+             f"These are the {len(L)} tallest waterfalls on Sri Lanka Travel Map, ranked by height. Heights for waterfalls are often measured differently by different sources, so treat them as a guide rather than a final word.",
              "Most of them are at their fullest from October to January, after the north-east monsoon, and again around May to June in the south-west of the hills. In the dry months some shrink to a trickle, so it is worth checking recent photos before a long drive."]
     outro = ["Waterfall pools can be deep and currents strong after rain. Never swim above a drop, and avoid the base of a fall during heavy rain, when rocks and debris can come over the edge."]
     return items, intro, outro
@@ -20,7 +20,7 @@ def near_ella(c):
     intro = ["Ella is the base camp of Sri Lanka's hill country. Most travellers come for Little Adam's Peak and the Nine Arch Bridge, but the hills around the town hide a remarkable number of waterfalls within an easy tuk-tuk ride.",
              f"Here are {len(items)} waterfalls within about 25 km of Ella town, closest first, with directions for each. Distances are straight-line, so allow extra time on the winding hill roads.",
              "Ravana Falls sits right on the main road and gets busy by late morning. For quieter spots, go early or pick one of the smaller falls further down this list."]
-    outro = ["Combine two or three of these in a day by tuk-tuk, and save the ones you want to visit on Lanka Map. Tap “Plan a route” in My trips to open them as one Google Maps route."]
+    outro = ["Combine two or three of these in a day by tuk-tuk, and save the ones you want to visit on Sri Lanka Travel Map. Tap “Plan a route” in My trips to open them as one Google Maps route."]
     return items, intro, outro
 
 def beaches(c):
@@ -33,7 +33,7 @@ def beaches(c):
              [{"p": p, "extra": "East coast · best Apr to Sep"} for p in pick(ea, 6)] +
              [{"p": p, "extra": "North-west coast"} for p in pick(nw, 2)])
     intro = ["Sri Lanka has beach weather all year, but not on every coast at once. The south-west monsoon brings rough seas to the west and south coasts from about May to September, while the east coast is calm and sunny. From roughly November to April it flips, and the south and west are at their best.",
-             "So the real question is not which beach is best, but which beach is best this month. This guide picks highlights from both coasts on Lanka Map, so you can choose by season.",
+             "So the real question is not which beach is best, but which beach is best this month. This guide picks highlights from both coasts on Sri Lanka Travel Map, so you can choose by season.",
              f"In total the map has {len(sw)} beaches on the south and west coasts, {len(ea)} in the east and north, and {len(nw)} on the north-west coast around Kalpitiya."]
     outro = ["Swimming conditions change quickly. Look for flags and lifeguards, ask locals about rip currents, and stay out of the water when the sea is rough, even on a sunny day."]
     return items, intro, outro
@@ -56,7 +56,7 @@ def wildlife(c):
     items = [{"p": p} for p in parks[:14]] + [{"p": p} for p in other[:5]]
     intro = ["For a small island, Sri Lanka packs in an extraordinary range of wildlife: Asian elephants, leopards, sloth bears, crocodiles, hundreds of bird species, and blue whales offshore.",
              "Most wildlife watching happens on jeep safaris in the national parks, which are run by the Department of Wildlife Conservation with fixed entry fees and opening hours. Rainforest reserves like Sinharaja are explored on foot with a guide.",
-             f"These are the {len(items)} best places on Lanka Map to see Sri Lanka's wildlife, from the famous parks to marine encounters on the coast."]
+             f"These are the {len(items)} best places on Sri Lanka Travel Map to see Sri Lanka's wildlife, from the famous parks to marine encounters on the coast."]
     outro = ["Choose operators who keep their distance from animals, stay on the tracks and don't crowd sightings. Never feed wild animals, especially elephants at roadside stops."]
     return items, intro, outro
 
@@ -65,7 +65,7 @@ def camping(c):
     L = sorted([p for p in P if p["category"] == "Camping"], key=lambda p: (not p.get("img"), p["name"]))
     items = [{"p": p} for p in L]
     intro = ["Camping in Sri Lanka has grown fast, from rustic riverside pitches to organised campsites with tents and meals provided. Nights in the hill country can be surprisingly cold, while lowland sites are warm and humid, so pack for where you are going.",
-             f"Here are all {len(items)} camping spots currently on Lanka Map, with access notes and the best season for each.",
+             f"Here are all {len(items)} camping spots currently on Sri Lanka Travel Map, with access notes and the best season for each.",
              "Many campsites near national parks and forest reserves need advance booking or a permit. Contact the site or the relevant authority before you go, and never light fires where it isn't allowed."]
     outro = ["Leave no trace: carry out all rubbish, keep noise down at night and use existing toilets or dig well away from streams."]
     return items, intro, outro
@@ -75,7 +75,7 @@ def hikes(c):
     L = sorted([p for p in P if p["category"] == "Hikes & viewpoints"], key=lambda p: (not p.get("img"), -(p.get("height_m") or 0)))[:15]
     items = [{"p": p, "extra": f'{p["height_m"]} m' if p.get("height_m") else ""} for p in L]
     intro = ["From the pre-dawn pilgrimage up Adam's Peak to short sunrise walks above tea estates, Sri Lanka's hill country is made for hiking. Trails range from easy strolls to full-day climbs through cloud forest.",
-             f"These are {len(items)} of the best hikes and viewpoints on Lanka Map, with access notes and the best season for each.",
+             f"These are {len(items)} of the best hikes and viewpoints on Sri Lanka Travel Map, with access notes and the best season for each.",
              "Weather in the mountains changes quickly. Start early, carry water and rain gear, and hire a local guide for longer or remote trails such as those in the Knuckles range."]
     outro = ["Leeches are common on wet trails. Long socks, leech socks or a little salt or soap on your shoes help keep them off."]
     return items, intro, outro
@@ -84,9 +84,9 @@ def first_photo(c):
     P = c["P"]
     L = [p for p in P if not p.get("img") and not p["needs_check"] and p["category"] in ("Waterfalls", "Hikes & viewpoints", "Caves", "Lakes, rivers & springs", "Camping")][:20]
     items = [{"p": p} for p in L]
-    intro = [f"More than {len([p for p in P if not p.get('img')])} places on Lanka Map are still waiting for their first traveller photo. Some are well known locally but barely documented online. Others need a long walk, a local guide or a lucky day with the weather.",
+    intro = [f"More than {len([p for p in P if not p.get('img')])} places on Sri Lanka Travel Map are still waiting for their first traveller photo. Some are well known locally but barely documented online. Others need a long walk, a local guide or a lucky day with the weather.",
              "If you love finding places that haven't been photographed to death, this list is for you. Each one has a confirmed location and directions, but no picture yet.",
-             "Visit one, take a photo, and be the first to share it on Lanka Map. Your photo will be the one every future traveller sees."]
+             "Visit one, take a photo, and be the first to share it on Sri Lanka Travel Map. Your photo will be the one every future traveller sees."]
     outro = ["Tell someone where you're going, check access with locals, and respect private land and temple rules when photographing."]
     return items, intro, outro
 
@@ -102,7 +102,7 @@ def jaffna(c):
     intro = ["The Jaffna Peninsula and its islands feel like a different Sri Lanka: palmyra palms, coral-stone walls, Hindu kovils, Dutch forts and a lagoon that turns pink at sunset. Most visitors spend one day in Jaffna town. Give it three and you can reach the islands as well.",
              "The highlight for many is Delft (Neduntheevu), a remote island of wild ponies, a giant baobab tree and Dutch-era ruins. Ferries leave from Kurikadduwan jetty on Punkudutivu, about an hour's drive from Jaffna over the causeways. Seats are limited and the sea can be rough, so go early and check that day's ferry times locally.",
              "On the way you can stop at Nainativu, home to both the Nagadeepa Purana Viharaya and the Nagapooshani Amman Kovil, which makes it sacred to Buddhists and Hindus alike. Below are the island sights first, then the best of the peninsula."]
-    outro = ["Carry cash, water and sun protection for the islands, as there are few shops. Dress modestly at temples, and remove shoes and, at many kovils, shirts for men. If you visit one of the places on this list that still has no photo, share yours on Lanka Map and it becomes the picture every other traveller sees."]
+    outro = ["Carry cash, water and sun protection for the islands, as there are few shops. Dress modestly at temples, and remove shoes and, at many kovils, shirts for men. If you visit one of the places on this list that still has no photo, share yours on Sri Lanka Travel Map and it becomes the picture every other traveller sees."]
     return items, intro, outro
 
 POSTS = [

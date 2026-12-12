@@ -1,4 +1,4 @@
-"""Privacy policy, terms and community rules for Lanka Map. Plain-English, kept short.
+"""Privacy policy, terms and community rules for Sri Lanka Travel Map. Plain-English, kept short.
 Set CONTACT to the site's contact email once it exists."""
 CONTACT = "info@srilankatravelmap.com"
 UPDATED = "12 December 2026"
@@ -11,7 +11,7 @@ def _contact():
 def pages():
     c = _contact()
     privacy = f"""<h1>Privacy policy</h1><p class="byline">Last updated {UPDATED}</p>
-<p class="lead">Lanka Map is a free travel map of Sri Lanka. This page explains what we collect, why, and the choices you have. We keep it as short and plain as we can.</p>
+<p class="lead">Sri Lanka Travel Map is a free travel map of Sri Lanka. This page explains what we collect, why, and the choices you have. We keep it as short and plain as we can.</p>
 <h2>If you just browse</h2>
 <p>You can use the map, place pages and guides without an account. Places you save or mark as visited are stored only in your own browser (local storage) until you sign in. If you tap "Near me", your location is used in your browser to sort places by distance and is not sent to us.</p>
 <p>To show the site we rely on a few services that receive your IP address and browser details like any website does: GitHub Pages (hosting), OpenFreeMap (map tiles), Google Fonts (fonts) and Wikimedia Commons (some photos). Directions links open Google Maps, which has its own privacy policy.</p>
@@ -23,7 +23,7 @@ def pages():
 <li><b>Your map activity:</b> places you save (private to you) and places you mark as visited (counted on the public leaderboard).</li>
 <li><b>Place suggestions and reports</b> you send, which only our moderators can see.</li>
 </ul>
-<p>We use this only to run Lanka Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
+<p>We use this only to run Sri Lanka Travel Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
 <p>Photos are resized in your browser before upload. Resizing usually removes hidden photo details such as GPS location, but check your photo if that matters to you.</p>
 <h2>Where it's stored</h2>
 <p>Account data and photos are stored with Supabase, our database and login provider, on servers that may be outside Sri Lanka. Access is limited by security rules, so other users can only change their own content.</p>
@@ -33,25 +33,25 @@ def pages():
 <li>Delete your account from your profile ("Delete my account"). This permanently removes your account, photos, posts, comments, likes, visits and saves.</li>
 <li>For any other privacy question or request, {c}.</li>
 </ul>
-<h2>Children</h2><p>Lanka Map is not meant for children under 13. If you are under 18, ask a parent or guardian before creating an account.</p>
+<h2>Children</h2><p>Sri Lanka Travel Map is not meant for children under 13. If you are under 18, ask a parent or guardian before creating an account.</p>
 <h2>Changes</h2><p>If we change this policy we'll update the date above, and tell signed-in users about important changes.</p>"""
     terms = f"""<h1>Terms of use</h1><p class="byline">Last updated {UPDATED}</p>
-<p class="lead">By using Lanka Map you agree to these terms. If you don't agree, please don't use the site.</p>
+<p class="lead">By using Sri Lanka Travel Map you agree to these terms. If you don't agree, please don't use the site.</p>
 <h2>Travel information</h2>
 <p>Place details, directions, seasons and fees are a guide only. They come from open data, public sources and travellers, and can be wrong or out of date. Places can be dangerous: rivers rise quickly, trails can be unmarked, and some areas need permits. Check local conditions, follow official advice and signs, and use your own judgement. You visit places at your own risk.</p>
 <h2>Your account</h2>
 <p>Give accurate details, keep your password safe, and use only one account. You're responsible for what you post. We may suspend or remove accounts that break these terms or the <a href="community.html">community rules</a>.</p>
 <h2>What you post</h2>
-<p>You keep ownership of your photos and words. By posting, you give Lanka Map a free, worldwide licence to show, resize and share them on the site and in Lanka Map's own promotion, with credit to your name where practical. You can remove your content at any time, which ends this licence for future use. Only post photos you took yourself or have the right to share.</p>
+<p>You keep ownership of your photos and words. By posting, you give Sri Lanka Travel Map a free, worldwide licence to show, resize and share them on the site and in Sri Lanka Travel Map's own promotion, with credit to your name where practical. You can remove your content at any time, which ends this licence for future use. Only post photos you took yourself or have the right to share.</p>
 <h2>Moderation</h2>
 <p>We may hide or remove content that breaks the rules, and we're not obliged to review everything. If you see something wrong, use Report.</p>
 <h2>Third-party content</h2>
 <p>Some photos come from Wikimedia Commons under their own licences and are credited on each page. Map data is © OpenStreetMap contributors. Directions are provided by Google Maps.</p>
 <h2>No warranty</h2>
-<p>Lanka Map is provided free and "as is". To the extent the law allows, we aren't liable for losses arising from using the site or relying on its information.</p>
+<p>Sri Lanka Travel Map is provided free and "as is". To the extent the law allows, we aren't liable for losses arising from using the site or relying on its information.</p>
 <h2>Contact</h2><p>To get in touch, {c}.</p>"""
     community = f"""<h1>Community rules</h1><p class="byline">Last updated {UPDATED}</p>
-<p class="lead">Lanka Map is a place for travellers to help each other discover Sri Lanka. Keep it friendly, useful and real.</p>
+<p class="lead">Sri Lanka Travel Map is a place for travellers to help each other discover Sri Lanka. Keep it friendly, useful and real.</p>
 <h2>Do</h2>
 <ul>
 <li>Share your own photos and honest, practical tips: road conditions, the best time to go, fees, parking, safety.</li>
@@ -68,6 +68,6 @@ def pages():
 </ul>
 <h2>What happens if rules are broken</h2>
 <p>Use Report on any post. Moderators may hide or remove content and, for serious or repeated problems, remove accounts. To appeal a decision, {c}.</p>"""
-    return [("privacy.html", "Privacy policy", "How Lanka Map collects, uses and protects your information, and how to delete your account.", privacy),
-            ("terms.html", "Terms of use", "The terms for using Lanka Map, the free travel map of Sri Lanka.", terms),
-            ("community.html", "Community rules", "How to share photos and tips on Lanka Map, and what isn't allowed.", community)]
+    return [("privacy.html", "Privacy policy", "How Sri Lanka Travel Map collects, uses and protects your information, and how to delete your account.", privacy),
+            ("terms.html", "Terms of use", "The terms for using Sri Lanka Travel Map, the free travel map of Sri Lanka.", terms),
+            ("community.html", "Community rules", "How to share photos and tips on Sri Lanka Travel Map, and what isn't allowed.", community)]
