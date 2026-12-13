@@ -23,7 +23,7 @@ const css=`
 .smodal h2{margin:0 0 4px;font-size:21px}.smodal p.sub{margin:0 0 16px;color:var(--mute);font-size:14px}
 .smodal label{display:block;font-size:12px;font-weight:700;color:var(--mute);margin:12px 0 5px}
 .smodal input,.smodal textarea,.smodal select{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
-.smodal textarea{min-height:84px;resize:vertical}
+.smodal textarea{min-height:84px;resize:vertical} .smodal a{color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:2px;font-weight:600}
 .sbtn{border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;padding:12px 18px;min-height:44px;cursor:pointer;font:inherit;font-weight:700}
 .sbtn.ghost{background:var(--soft);color:var(--ink)}.sbtn.full{width:100%;margin-top:16px}.sbtn:disabled{opacity:.55;cursor:default}
 .srow{display:flex;gap:8px;align-items:center}.srow.end{justify-content:flex-end;margin-top:16px}
@@ -60,8 +60,8 @@ const st=document.createElement("style");st.textContent=css;document.head.append
 function modal(html,onMount){
  const w=document.createElement("div");w.className="smodal";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");
  w.innerHTML=`<div><button class="sx" type="button" aria-label="Close">×</button>${html}</div>`;
- const close=()=>{w.remove();document.removeEventListener("keydown",k)};const k=e=>{if(e.key==="Escape")close()};
- w.addEventListener("click",e=>{if(e.target===w||e.target.classList.contains("sx"))close()});document.addEventListener("keydown",k);
+ const close=()=>{w.remove();document.removeEventListener("keydown",k,true)};const k=e=>{if(e.key==="Escape"){e.stopPropagation();close()}};
+ w.addEventListener("click",e=>{if(e.target===w||e.target.classList.contains("sx"))close()});document.addEventListener("keydown",k,true);
  document.body.appendChild(w);const f=w.querySelector("input,textarea");if(f&&matchMedia("(pointer:fine)").matches)f.focus();
  onMount&&onMount(w.firstElementChild,close);return close;
 }

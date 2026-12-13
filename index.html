@@ -239,7 +239,9 @@ button{font:inherit;color:inherit}
 @media(min-width:1000px){.ftog{display:none}}
 .sheet.notexp #filters{display:none}
 .maperr{position:fixed;left:12px;right:12px;margin-inline:auto;width:fit-content;top:calc(120px + var(--safet));z-index:35;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;max-width:calc(100vw - 24px)}
-@media(min-width:800px),(min-width:640px) and (max-height:500px){.maperr{left:436px;right:16px}}@media(min-width:1000px){.maperr{right:280px}}
+@media(min-width:800px),(min-width:640px) and (max-height:500px){.maperr{left:436px;right:16px}}
+/* Phones turned sideways: narrower panel so the map keeps room */
+@media(min-width:640px) and (max-width:999px) and (max-height:500px){.sheet{width:min(404px,50vw)}.top,.maperr{left:calc(min(404px,50vw) + 32px)}}@media(min-width:1000px){.maperr{right:280px}}
 .place h2:focus{outline:none}
 .maperr .mx{background:var(--soft);color:var(--ink);padding:0;width:44px;display:grid;place-items:center}
 @media(min-width:800px),(min-width:640px) and (max-height:500px){.toast{top:84px}}
@@ -416,10 +418,10 @@ const fmtKm=d=>d<1?Math.round(d*1000)+" m":d<10?d.toFixed(1)+" km":Math.round(d)
 const LK=[[79.5,5.85],[82.0,9.9]];
 
 /* ---------- Map ---------- */
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[77,4.3],[84.5,11.4]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[74,2.5],[87.5,13]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(sheetPx(snap)/innerHeight||.5,.6)}catch(_){return .5}}
-function pad(){return desktop()?{top:innerWidth>=1000?90:110,bottom:40,left:440,right:innerWidth>=1000?280:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
+function pad(){const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
 function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
@@ -709,6 +711,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classLi
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
 if(!desktop())setSnap("low");else placeFabs();
+/* The map's first fit ran before the sheet size was known: fit again so the island fills the free space */
+if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 
 /* Desktop: categories and filters live in a right-hand panel */
 (function(){const mq=matchMedia("(min-width:1000px)"),chipsHome=$("chips").parentNode,chipsNext=$("chips").nextSibling,filHome=$("filters").parentNode,filNext=$("filters").nextSibling;
