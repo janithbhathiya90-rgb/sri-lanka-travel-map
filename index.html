@@ -584,7 +584,7 @@ function closePlace(push=true){clearRoute();const was=!!cur;cur=null;const sh=$(
 $("place").addEventListener("click",async e=>{
  const t=e.target.closest("button,a");if(!t)return;
  if(t.id==="back")closePlace();
- else if(t.id==="dirs")directions();
+ else if(t.id==="dirs"||t.id==="rretry")directions();
  else if(t.dataset.rmode){rmode=t.dataset.rmode;directions()}
  else if(t.id==="rclear"){clearRoute();$("route").hidden=true}
  else if(t.id==="zoomto"){const p=byId[cur];map.flyTo({center:[p.lon,p.lat],zoom:15,padding:pad(),duration:RM?0:900});if(!desktop())setSnap("low")}
@@ -644,7 +644,12 @@ function placeMe(pos){me=[pos.coords.latitude,pos.coords.longitude];$("near").cl
  if(meMarker)meMarker.remove();
  const el=document.createElement("div");el.style.cssText="width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.22)";
  meMarker=new maplibregl.Marker({element:el}).setLngLat([me[1],me[0]]).addTo(map)}
-const getMe=()=>new Promise(res=>{if(!navigator.geolocation)return res(false);navigator.geolocation.getCurrentPosition(pos=>{placeMe(pos);res(true)},()=>res(false),{timeout:12000,maximumAge:60000,enableHighAccuracy:false})});
+/* Location for directions. Resolves true, or a reason: "none" (no location API, e.g. some in-app browsers),
+   "denied" (blocked for this site), "lost" (phone Location off, or no fix in time). A quick network fix first, then one GPS try. */
+const geo1=o=>new Promise(res=>navigator.geolocation.getCurrentPosition(pos=>{placeMe(pos);res(true)},e=>res(e&&e.code===1?"denied":"lost"),o));
+const getMe=async()=>{if(!navigator.geolocation||!window.isSecureContext)return"none";
+ const r=await geo1({timeout:6000,maximumAge:300000,enableHighAccuracy:false});
+ return r==="lost"?geo1({timeout:12000,maximumAge:0,enableHighAccuracy:true}):r};
 
 /* ---------- In-site directions ----------
    Routes come from the free OSRM servers run by FOSSGIS (routing.openstreetmap.de, the same ones openstreetmap.org uses).
@@ -676,8 +681,10 @@ function drawRoute(geo){if(!ready)return;const data={type:"Feature",geometry:geo
  map.fitBounds([[a[0],a[1]],[a[2],a[3]]],{padding:pad(),maxZoom:15,duration:RM?0:900})}
 function clearRoute(){rseq++;if(ready&&map.getSource("route"))map.getSource("route").setData({type:"FeatureCollection",features:[]})}
 async function directions(){const p=byId[cur];if(!p)return;const box=$("route"),seq=++rseq;box.hidden=false;
- box.innerHTML=rHead()+'<p class="msg">Finding your location…</p>';
- if(!me&&!(await getMe())){if(seq!==rseq)return;box.innerHTML=`<p class="msg">To draw the route here, allow location for this site. Or open it in Google Maps.</p>`+rGo(p,"Open in Google Maps");return}
+ box.innerHTML=rHead()+'<p class="msg">Finding your location… If your phone asks, tap <b>Allow</b>.</p>'+rGo(p,"Open in Google Maps");
+ if(!me){const why=await getMe();if(why!==true){if(seq!==rseq)return;
+  box.innerHTML=`<p class="msg">${why==="denied"?"Location is blocked for this site, so we can't draw the route here. To fix it, allow location for srilankatravelmap.com in your browser settings, then tap Try again.":why==="none"?"This browser can't share your location (apps like WhatsApp or Facebook often block it). Open the page in Chrome or Safari, or use Google Maps.":"We couldn't find your location. Check that Location is turned on in your phone settings, then tap Try again."}</p>`+rGo(p,"Open in Google Maps")+(why==="none"?"":'<button class="pbtn" type="button" id="rretry" style="width:100%;margin-top:8px">Try again</button>');
+  if(typeof dataLayer!=="undefined")dataLayer.push({event:"directions_fail",place_id:p.id,reason:why});return}}
  if(seq!==rseq)return;
  if(!inLK(me)){box.innerHTML=`<p class="msg">You seem to be outside Sri Lanka, so we can't draw a route from where you are.</p>`+rGo(p,"Open in Google Maps");return}
  box.innerHTML=rHead()+'<p class="msg">Finding the best route…</p>';
