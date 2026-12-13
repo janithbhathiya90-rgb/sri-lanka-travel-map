@@ -106,7 +106,16 @@ def crumbs(trail, depth):
         {"@type":"ListItem","position":i+1,"name":n, **({"item":BASE+("" if pth=="index.html" else pth)} if pth and i < len(full)-1 else {})} for i,(n,pth) in enumerate(full)]}
     return h, ld
 
-def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None):
+# Link-preview cards (1200x630) for WhatsApp, Facebook, X etc. build_pages.py lists them in
+# tools/share_cards.json; tools/share_cards.js renders img/share/<key>.jpg. Run build -> cards -> build.
+CARDS = {}
+def share_card(path, og_img, card):
+    key = path.replace(".html", "").strip("/").replace("/", "-")
+    CARDS[key] = {**card, "img": og_img or ""}
+    f = f"img/share/{key}.jpg"
+    return f if os.path.exists(f) else og_img
+def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None):
+    if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
     home = up or "./"
     sec = path.split("/")[0]
@@ -288,7 +297,8 @@ for p in P:
     ld = [ent, cr_ld, faq_ld(faq)]
     th = thin(p)
     hkey = json.dumps([p, NOTES.get(p["id"])], sort_keys=True)
-    write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "website", "noindex,follow" if th else None, alt), hkey)
+    write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "website", "noindex,follow" if th else None, alt,
+        {"title": nm, "kicker": p["subcategory"] or p["category"], "sub": f'{p["district"]} District, {p["province"]} Province', "color": COL[p["category"]], "icon": ICON[CICO[p["category"]]]}), hkey)
     if not th: pages.append((f'place/{p["slug"]}.html', p.get("img")))
 for old, (oslug, new) in MERGED.items():
     t = by[new]; u = f'{BASE}place/{t["slug"]}.html'
@@ -342,7 +352,8 @@ for c, col in CATS:
     coll = {"@context":"https://schema.org","@type":"CollectionPage","name":f"{len(L)} {lab} in Sri Lanka","url":url,"description":intro,"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},
             "mainEntity":{"@type":"ItemList","numberOfItems":len(L),"itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{p['slug']}.html","name":p["name"]} for i,p in enumerate(top)]}}
     t = CTITLE[c].format(n=len(L))
-    write(f"explore/{CSLUG[c]}.html", layout(fit_title(f"{t} | {SITE}", t), trim(f"Explore all {len(L)} {lab} in Sri Lanka by province, with photos, GPS locations, directions, the best time to visit and nearby places."), f"explore/{CSLUG[c]}.html", body, 1, photo["img"] if photo else None, [coll, cr_ld, faq_ld(faq)]))
+    write(f"explore/{CSLUG[c]}.html", layout(fit_title(f"{t} | {SITE}", t), trim(f"Explore all {len(L)} {lab} in Sri Lanka by province, with photos, GPS locations, directions, the best time to visit and nearby places."), f"explore/{CSLUG[c]}.html", body, 1, photo["img"] if photo else None, [coll, cr_ld, faq_ld(faq)],
+        card={"title": f"{c} in Sri Lanka", "kicker": f"{len(L)} places on the map", "sub": "Photos, directions and the best time to visit", "color": COL[c], "icon": ICON[CICO[c]]}))
     pages.append((f"explore/{CSLUG[c]}.html", photo["img"] if photo else None))
     hub.append((c, col, len(L), photo))
 cr_html, cr_ld = crumbs([("Places",None)], 1)
@@ -413,7 +424,8 @@ for post, items, intro, outro in BUILT:
     ld = [art, cr_ld]
     if items: ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{x['p']['slug']}.html","name":x['p']['name']} for i,x in enumerate(items)]})
     if pfaq: ld.append(faq_ld(pfaq))
-    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"], limit=70), post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt))
+    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"], limit=70), post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt,
+        {"title": post["title"], "kicker": "Travel guide", "sub": "", "color": "#c8452a", "icon": ""}))
     pages.append((f"blog/{post['slug']}.html", cover))
     posts.append((post, cover, len(items)))
 cr_html, cr_ld = crumbs([("Travel guides",None)], 1)
@@ -527,4 +539,5 @@ def sm2(u, img):
 open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(sm2(u, img) for u, img in urls) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin.html\n\n# AI search and assistants are welcome to read and cite this site.\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
 json.dump(LM, open(LMF, "w"), indent=0, sort_keys=True)
+json.dump(CARDS, open("tools/share_cards.json", "w"), indent=0, sort_keys=True, ensure_ascii=False)
 print(f"{len(P)} place pages ({len(P)-len(INDEXED)} kept out of the index), {len(hub)} category pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")

@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PF;src:url(fonts/PlayfairDisplay.ttf);font-weight:400 900}
+@font-face{font-family:Lato;src:url(fonts/Lato-Regular.ttf);font-weight:400}
+@font-face{font-family:Lato;src:url(fonts/Lato-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#fffaf3;color:#16323a;font-family:Lato,sans-serif;display:flex}
+.l{width:560px;height:630px;padding:56px 50px 48px 60px;display:flex;flex-direction:column;position:relative}
+.l:before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:var(--c)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:25px;letter-spacing:.2px}
+.brand i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#ff9f43,#c8452a);display:grid;place-items:center}
+.k{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:10px;background:var(--c);color:#fff;font-weight:700;font-size:24px;padding:9px 20px 9px 14px;border-radius:99px}
+.k svg{width:28px;height:28px;color:#fff}
+.k.noi{padding-left:20px}
+h1{font-family:PF;font-weight:700;font-size:var(--fs,64px);line-height:1.08;margin:22px 0 0;letter-spacing:-.5px}
+.s{font-size:26px;color:#6b5a4a;margin-top:16px}
+.u{margin-top:auto;padding-top:24px;font-size:22px;font-weight:700;color:#c8452a}
+.r{flex:1;height:630px;position:relative;overflow:hidden;background:var(--c)}
+.r img{width:100%;height:100%;object-fit:cover;display:block}
+.np{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:22px;color:#fff;text-align:center;padding:40px;
+ background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 55%),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#16323a))}
+.np svg{width:170px;height:170px;opacity:.95}
+.np b{font-size:34px;font-family:PF;font-weight:700}
+.np span{font-size:24px;opacity:.92}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;height:100%;background:#fffaf3}
+.grid img{width:100%;height:100%;object-fit:cover}
+</style></head><body><div class="l"><div class="brand"><i><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="12" cy="9" r="2.6" fill="#c8452a"/></svg></i>Sri Lanka Travel Map</div>
+<div class="k" id="k"></div><h1 id="t"></h1><p class="s" id="s"></p><div class="u">srilankatravelmap.com</div></div><div class="r" id="r"></div>
+<script>
+window.fill=d=>{document.body.style.setProperty("--c",d.color);
+ const k=document.getElementById("k");k.className="k"+(d.icon?"":" noi");k.innerHTML=(d.icon?`<svg viewBox="0 0 24 24">${d.icon}</svg>`:"")+"";k.append(d.kicker);
+ const t=document.getElementById("t");t.textContent=d.title;const n=d.title.length;t.style.setProperty("--fs",(n>60?44:n>42?50:n>26?58:66)+"px");
+ const s=document.getElementById("s");s.textContent=d.sub||"";s.hidden=!d.sub;
+ const r=document.getElementById("r");
+ if(d.grid)r.innerHTML=`<div class="grid">${d.grid.map(x=>`<img src="../${x}">`).join("")}</div>`;
+ else if(d.img)r.innerHTML=`<img src="../${d.img}">`;
+ else r.innerHTML=`<div class="np">${d.icon?`<svg viewBox="0 0 24 24" style="color:#fff">${d.icon}</svg>`:""}<b>No photo yet</b><span>Be the first traveller to share one</span></div>`;
+ return Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))]);
+};
+</script></body></html>
