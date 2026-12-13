@@ -262,7 +262,7 @@ for p in P:
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Open on the map</a>{SHARE}</div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
-<h2>About {e(nm)}</h2><p>{e(desc)}</p>{f'<p>{e(NOTES[p["id"]])}</p>' if p["id"] in NOTES else ''}
+<h2>About {e(nm)}</h2><p>{e(NOTES.get(p["id"], desc))}</p>
 {f'<h2>How to get to {e(nm)}</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
 {f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}

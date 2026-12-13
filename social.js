@@ -235,7 +235,7 @@ function composer(pid){
 let feedMode="latest";
 async function renderFeed(){
  const el=$("feed");if(!el)return;
- el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Join to share photos, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join</button>'}</div>
+ el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Photos from travellers around Sri Lanka. Sign up free to post your own, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join to post</button>'}</div>
  <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});

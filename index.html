@@ -428,10 +428,13 @@ const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12
 
 function fc(list){return{type:"FeatureCollection",features:list.map(p=>({type:"Feature",id:p.n,properties:{id:p.id,name:p.name,c:COL[p.category]},geometry:{type:"Point",coordinates:[p.lon,p.lat]}}))}}
 map.on("load",()=>{
- map.addSource("places",{type:"geojson",data:fc([]),cluster:true,clusterRadius:42,clusterMaxZoom:10});
+ /* Clusters: light fill tinted with the most common category inside, ring in that category's colour */
+ const CC=CATS.map(c=>c[1]),tint=h=>{const n=parseInt(h.slice(1),16),m=v=>Math.round(v+(255-v)*.82);return`rgb(${m(n>>16)},${m(n>>8&255)},${m(n&255)})`};
+ const cnt=i=>["get","k"+i],mx=["max",...CC.map((_,i)=>cnt(i))],dom=f=>["case",...CC.flatMap((c,i)=>[["==",cnt(i),mx],f(c)]),f("#16323a")];
+ map.addSource("places",{type:"geojson",data:fc([]),cluster:true,clusterRadius:42,clusterMaxZoom:10,clusterProperties:Object.fromEntries(CC.map((c,i)=>["k"+i,["+",["case",["==",["get","c"],c],1,0]]]))});
  map.addSource("sel",{type:"geojson",data:fc([])});
- map.addLayer({id:"clusters",type:"circle",source:"places",filter:["has","point_count"],paint:{"circle-color":"#16323a","circle-opacity":.92,"circle-radius":["step",["get","point_count"],16,10,20,40,26],"circle-stroke-color":"#fff","circle-stroke-width":3}});
- map.addLayer({id:"cluster-n",type:"symbol",source:"places",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["Noto Sans Bold"],"text-size":13,"text-allow-overlap":true},paint:{"text-color":"#fff"}});
+ map.addLayer({id:"clusters",type:"circle",source:"places",filter:["has","point_count"],paint:{"circle-color":dom(tint),"circle-opacity":.96,"circle-radius":["step",["get","point_count"],15,10,18,40,23],"circle-stroke-color":dom(c=>c),"circle-stroke-width":3}});
+ map.addLayer({id:"cluster-n",type:"symbol",source:"places",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["Noto Sans Bold"],"text-size":13,"text-allow-overlap":true},paint:{"text-color":"#16323a"}});
  map.addLayer({id:"pts",type:"circle",source:"places",filter:["!",["has","point_count"]],paint:{"circle-color":["get","c"],"circle-radius":["interpolate",["linear"],["zoom"],7,6,13,9],"circle-stroke-color":"#fff","circle-stroke-width":2.2}});
  map.addLayer({id:"sel-halo",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-opacity":.25,"circle-radius":22}});
  map.addLayer({id:"sel-pt",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-radius":11,"circle-stroke-color":"#fff","circle-stroke-width":3.5}});
@@ -673,7 +676,7 @@ function badges(){const c=k=>P.filter(p=>p.category===k&&BEEN.has(p.id)).length,
 function afterChange(){$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";if(view==="mine")renderMine();const sc=$("listscroll").scrollTop;render();$("listscroll").scrollTop=sc}
 let view="explore";
 function gate(why,then,v){return !window.LMAUTH||window.LMAUTH.require(why,then,v)}
-function setView(v){if(v==="mine"&&!gate("Sign in to see your trips, saved places and badges.",()=>setView("mine"),"mine"))return;if(v==="feed"&&!gate("Sign in to see the traveller photo feed.",()=>setView("feed"),"feed"))return;view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");document.body.classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0}
+function setView(v){if(v==="mine"&&!gate("Sign in to see your trips, saved places and badges.",()=>setView("mine"),"mine"))return;view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");document.body.classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){closePlace();setView(b.dataset.v);if(!desktop()&&snap==="low")setSnap("half")}});
 function renderMine(){
  const n=BEEN.size,lv=[...LEVELS].reverse().find(l=>n>=l[0]),nx=LEVELS.find(l=>l[0]>n),pct=Math.round(n/P.length*100);
