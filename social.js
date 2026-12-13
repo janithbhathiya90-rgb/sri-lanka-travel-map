@@ -65,10 +65,13 @@ function modal(html,onMount){
  document.body.appendChild(w);const f=w.querySelector("input,textarea");if(f&&matchMedia("(pointer:fine)").matches)f.focus();
  onMount&&onMount(w.firstElementChild,close);return close;
 }
-function needAuth(why){if(me)return true;authModal(why);return false}
+function needAuth(why,then){if(me)return true;authModal(why,"signup",then);return false}
+/* lets the map app ask for sign-in before personal or contributing actions */
+window.LMAUTH={signedIn:()=>!!me,require:(why,then,view)=>{if(me)return true;pendingView=view||null;authModal(why,"signup",then);return false}};
+let pendingView=null;
 
 /* ---------- auth ---------- */
-function authModal(why,mode="signup"){
+function authModal(why,mode="signup",then){
  modal(`<h2 id="sat">${mode==="signup"?"Join Sri Lanka Travel Map":"Welcome back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
  <button class="sgoogle" type="button" id="sgoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>Continue with Google</button><div class="sor">or use email</div>
  <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your name</label><input id="sname" autocomplete="name" maxlength="60"></div>
@@ -78,10 +81,10 @@ function authModal(why,mode="signup"){
  <p style="text-align:center;margin:12px 0 0;font-size:14px" id="ssw">${mode==="signup"?'Already a member? <button class="slink" type="button" data-m="signin">Sign in</button>':'New here? <button class="slink" type="button" data-m="signup">Create an account</button>'}</p>
  <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot password?</button></p>`,(el,close)=>{
   el.querySelector("#sgoogle").addEventListener("click",async e=>{const b=e.currentTarget,er=el.querySelector("#serr");b.disabled=true;er.textContent="";
-   try{sessionStorage.setItem("lm_auth_back",location.hash||"")}catch(_){}
+   try{sessionStorage.setItem("lm_auth_back",location.hash||"");if(pendingView)sessionStorage.setItem("lm_auth_view",pendingView)}catch(_){}
    const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
    if(error){er.textContent=/not enabled|Unsupported provider/i.test(error.message)?"Google sign-in isn't switched on yet. Please use email for now.":nice(error);b.disabled=false}});
-  el.querySelector("#ssw").addEventListener("click",e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){close();authModal(why,m)}});
+  el.querySelector("#ssw").addEventListener("click",e=>{const m=e.target.dataset&&e.target.dataset.m;if(m){close();authModal(why,m,then)}});
   el.querySelector("#sforgot").addEventListener("click",async()=>{const em=el.querySelector("#semail").value.trim();if(!em){el.querySelector("#serr").textContent="Type your email first.";return}
    const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});el.querySelector("#serr").textContent=error?nice(error):"If that email has an account, a reset link is on its way."});
   el.querySelector("#saf").addEventListener("submit",async e=>{e.preventDefault();const b=el.querySelector("#sgo"),er=el.querySelector("#serr");b.disabled=true;er.textContent="";
@@ -90,7 +93,7 @@ function authModal(why,mode="signup"){
     else r=await sb.auth.signInWithPassword({email,password});
     if(r.error)throw r.error;
     if(!r.data.session){er.textContent="Check your email to confirm your account, then sign in.";b.disabled=false;return}
-    close();LM.toast(mode==="signup"?"Welcome to Sri Lanka Travel Map!":"Signed in")}
+    me=r.data.session.user;close();LM.toast(mode==="signup"?"Welcome to Sri Lanka Travel Map!":"Signed in");pendingView=null;then&&then()}
    catch(x){er.textContent=/Invalid login/i.test(x.message)?"Email or password is not right.":/already registered/i.test(x.message)?"That email already has an account. Try signing in.":nice(x);b.disabled=false}});
  });
 }
@@ -270,9 +273,10 @@ async function loadProfile(){if(!me){profile=null;return}const{data}=await sb.fr
 /* back from Google: show errors, reopen the place the visitor was on */
 (function(){const q=new URLSearchParams(location.search+"&"+location.hash.slice(1));const d=q.get("error_description");
  if(d){history.replaceState(null,"",location.pathname);try{sessionStorage.removeItem("lm_auth_back")}catch(_){}setTimeout(()=>LM.toast(/cancel|denied/i.test(d)?"Google sign-in was cancelled":"Google sign-in didn't work. Please try again."),300)}})();
-function backAfterAuth(){let h="";try{h=sessionStorage.getItem("lm_auth_back");if(h===null)return;sessionStorage.removeItem("lm_auth_back")}catch(_){return}
+function backAfterAuth(){let h="",v=null;try{h=sessionStorage.getItem("lm_auth_back");v=sessionStorage.getItem("lm_auth_view");sessionStorage.removeItem("lm_auth_view");if(h===null)return;sessionStorage.removeItem("lm_auth_back")}catch(_){return}
+ if(v&&LM.setView)LM.setView(v);
  LM.toast("Signed in with Google");const id=(h||"").slice(1);if(id&&LM.byId&&LM.byId[id]){history.replaceState(null,"",location.pathname+h);LM.openPlace(id,true,false)}}
-sb.auth.onAuthStateChange((ev,session)=>{const was=me&&me.id;me=session?session.user:null;if(ev==="SIGNED_IN"&&me)setTimeout(backAfterAuth,0);
+sb.auth.onAuthStateChange((ev,session)=>{const was=me&&me.id;me=session?session.user:null;if(!me&&was&&LM.setView&&($("mine")&&!$("mine").hidden||$("feed")&&!$("feed").hidden))LM.setView("explore");if(ev==="SIGNED_IN"&&me)setTimeout(backAfterAuth,0);
  if((me&&me.id)!==was){myLikes=new Set();setTimeout(async()=>{await loadProfile();paintMe();await sync();if(LM.cur)renderPlace(LM.cur);if(!$("feed").hidden)renderFeed()},0)}});
 paintMe();
 if(LM.cur)renderPlace(LM.cur);
