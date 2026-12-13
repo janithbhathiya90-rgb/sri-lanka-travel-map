@@ -47,7 +47,7 @@ const css=`
 .scom{padding:0 12px 12px}.scom div{font-size:13px;padding:5px 0;border-top:1px solid var(--line)}.scom div b{margin-right:6px}.scom small{color:var(--mute)}
 .scom form{display:flex;gap:6px;margin-top:6px}.scom input{flex:1;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:9px 12px;font:inherit;font-size:16px}
 .scta{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:16px;padding:12px 14px;margin:8px 0}
-.scta span{font-size:13px;color:var(--mute)}.scta b{display:block;color:var(--ink);font-size:14px}
+.scta span{font-size:13px;color:var(--mute)} #fjoin{flex:none;white-space:nowrap}.scta b{display:block;color:var(--ink);font-size:14px}
 .sfirst{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;font-weight:600}
 .slb{display:grid;gap:6px}.slb div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px}.slb div i{font-style:normal;font-weight:800;width:22px;color:var(--mute)}.slb div b{flex:1}.slb div em{font-style:normal;font-weight:700}
 .sfeedtop{display:flex;gap:8px;margin:6px 0 4px}.sfeedtop button{flex:1}
@@ -235,7 +235,7 @@ function composer(pid){
 let feedMode="latest";
 async function renderFeed(){
  const el=$("feed");if(!el)return;
- el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Join to share photos, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join</button>'}</div>
+ el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Photos from travellers around Sri Lanka. Sign up free to post your own, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join to post</button>'}</div>
  <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});
