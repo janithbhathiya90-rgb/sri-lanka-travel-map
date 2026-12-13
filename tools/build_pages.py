@@ -151,7 +151,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
 
-SHARE = '<button class="btn" type="button" onclick="var t=this,u=location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
+SHARE = '<button class="btn" type="button" onclick="var t=this,c=document.querySelector(\'link[rel=canonical]\'),u=c?c.href:location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
 
 def card(p, depth, extra=""):
     up = "../"*depth
@@ -259,7 +259,7 @@ for p in P:
 <p class="kind" style="--c:{COL[p['category']]}">{icon(p['category'],16)} {e(p['category'])} · {e(sub)}</p>
 <h1>{e(nm)}</h1>
 <p class="where">{e(p['district'])} District · {e(p['province'])} Province</p>
-<div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Open on the map</a>{SHARE}</div>
+<div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Show on map</a>{SHARE}</div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
 <h2>About {e(nm)}</h2><p>{e(NOTES.get(p["id"], desc))}</p>
