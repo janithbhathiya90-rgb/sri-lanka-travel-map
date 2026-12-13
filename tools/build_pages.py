@@ -133,7 +133,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{og}">{ogx}<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#16323a">
 {ld}
@@ -470,12 +470,15 @@ LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html"}
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
-menu = (f'<div class="dtop"><span>{SITE}</span><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
-        f'<h3>Explore</h3><a href="#" data-act="map">Map</a><a href="#" data-act="mine">My trips and badges</a><a href="#" data-act="feed">Traveller photo feed</a><a href="explore/">All {len(P)} places</a>'
-        '<h3>Travel guides</h3>' + "".join(f'<a href="blog/{q["slug"]}.html">{e(q["title"])}</a>' for q,_,_ in posts[:4]) + f'<a href="blog/"><b>All {len(posts)} travel guides →</b></a>'
-        '<h3>Categories</h3>' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i></i>{e(c)}</a>' for c,col in CATS) +
-        '<h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="about.html">About us</a><a href="community.html">Community rules</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a>')
-ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav">).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
+MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
+menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
+        '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
+        f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
+        '<h3>Categories</h3><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
+        f'<h3>Travel guides <a href="blog/">All {len(posts)} →</a></h3>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
+        '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
+        '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>')
+ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
 def icard(m):
     pid = m.group(1); p = by.get(pid)
     href = f'place/{p["slug"]}.html' if p else "#"

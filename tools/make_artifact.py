@@ -24,7 +24,7 @@ r('/* ---------- Filtering & list ---------- */', '''const CM={};function counts
 /* ---------- Filtering & list ---------- */''')
 r('}else{await navigator.clipboard.writeText(url);toast("Link copied")}}catch(_){}}', '}else throw 0}catch(_){try{await navigator.clipboard.writeText(url);toast("Link copied")}catch(__){toast("Sharing works on the live site")}}}')
 r('},()=>toast("Location permission was declined")', '},()=>toast("Location is blocked in this preview. Near me works on the live site.")')
-r('.maplibregl-ctrl-attrib{', '.cn{pointer-events:none;color:#fff;font:800 13px "Outfit",sans-serif}\n.maplibregl-ctrl-attrib{')
+r('.maplibregl-ctrl-attrib{', '.cn{pointer-events:none;color:#fff;font:800 13px "Lato",sans-serif}\n.maplibregl-ctrl-attrib{')
 r('href="blog/"', f'href="{LIVE}blog/"'); r('href="explore/"', f'href="{LIVE}explore/"')
 s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
 s = re.sub(r'<script src="(supabase|social)\.js" defer></script>', '', s)
