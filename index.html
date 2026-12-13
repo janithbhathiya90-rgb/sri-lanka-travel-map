@@ -462,7 +462,7 @@ const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.o
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(sheetPx(snap)/innerHeight||.5,.6)}catch(_){return .5}}
 function pad(){const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
-function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
+function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();if(desktop())$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
 
@@ -787,7 +787,7 @@ if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
   clearInterval(rt);el.classList.add("out");document.removeEventListener("keydown",key);
   setTimeout(()=>{el.hidden=true;el.remove()},RM?0:650);
   if(!RM&&!then){map.jumpTo({center:[80.7,7.85],zoom:5.2});map.fitBounds(LK,{padding:pad(),duration:2200,essential:true})}
-  if(then)then();else setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:650);}
+  if(then)then();else if(desktop())setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:650);/* not on phones: focusing search opens the list full screen */}
  function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]:not([tabindex='-1'])")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
  document.addEventListener("keydown",key);
  el.addEventListener("click",e=>{const c=e.target.closest(".icard");if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}
