@@ -53,14 +53,39 @@ button{font:inherit;color:inherit}
 .brand{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:800;min-height:44px;min-width:44px}
 .drawer{position:fixed;inset:0;z-index:70;display:none}.drawer.open{display:block}
 .drawer .scrim{position:absolute;inset:0;background:rgba(5,15,22,.5)}
-.drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(340px,86vw);background:var(--bg);color:var(--ink);box-shadow:var(--shadow);overflow:auto;padding:calc(18px + var(--safet)) 18px calc(24px + var(--safeb));transform:translateX(-100%);transition:transform .25s}
+.drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(360px,88vw);background:var(--bg);color:var(--ink);box-shadow:var(--shadow);overflow:auto;padding:calc(14px + var(--safet)) 16px calc(20px + var(--safeb));transform:translateX(-100%);transition:transform .25s;border-radius:0 28px 28px 0;outline:0}
 .drawer.open nav{transform:none}
-.drawer h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:20px 0 6px}
-.drawer a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 8px;border-radius:12px;min-height:24px}
-.drawer a:hover,.drawer a:focus-visible{background:var(--soft)}
-.drawer a i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.drawer .dtop{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:18px}
-.drawer .dx{border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer}
+.drawer a,.drawer button{font:inherit;color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.drawer a:focus-visible,.drawer button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.drawer i{display:grid;place-items:center;flex:none;font-style:normal}
+.drawer h3{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:20px 4px 8px}
+.drawer h3 a{font-size:13px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--coral)}
+.drawer .dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.drawer .dlogo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;line-height:1.15}
+.drawer .dlogo i{width:36px;height:36px;border-radius:12px;background:var(--coral);color:#fff}
+.drawer .dx{border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.drawer .dme{display:flex;align-items:center;gap:12px;width:100%;border:0;cursor:pointer;text-align:left;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#16323a,#24515c);color:#fff}
+.drawer .dme .dav{width:42px;height:42px;border-radius:14px;background:var(--sun);color:#1b1300;font-weight:800;font-size:15px;overflow:hidden}
+.drawer .dme .dav img{width:100%;height:100%;object-fit:cover}
+.drawer .dme span{flex:1;display:flex;flex-direction:column;line-height:1.25}
+.drawer .dme b{font-size:15px;color:#fff}.drawer .dme small{font-size:12.5px;color:rgba(255,255,255,.75)}
+.drawer .dme .dgo{flex:none;font-size:22px;color:var(--sun)}
+.drawer .dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.drawer .dgrid a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:var(--soft);font-weight:600;font-size:14px;line-height:1.2;min-height:56px;transition:transform .15s,background .15s}
+.drawer .dgrid a:hover{background:var(--line)}.drawer .dgrid a:active{transform:scale(.97)}
+.drawer .dgrid i{width:32px;height:32px;border-radius:11px;background:var(--c);color:#fff}
+.drawer .dgrid a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.drawer .dcats{display:flex;flex-wrap:wrap;gap:6px}
+.drawer .dcats a{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:13.5px;min-height:38px;transition:background .15s,border-color .15s}
+.drawer .dcats a:hover{background:var(--soft);border-color:var(--c)}
+.drawer .dcats i{width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff}
+.drawer .dguide{display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;font-weight:600;font-size:14px;line-height:1.3}
+.drawer .dguide:hover{background:var(--soft)}
+.drawer .dguide i{width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--coral)}
+.drawer .dadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;border:0;cursor:pointer;background:var(--coral);color:#fff!important;font-weight:700;font-size:15px;padding:12px;border-radius:18px;min-height:48px}
+.drawer .dadd:hover{filter:brightness(1.06)}
+.drawer .dfoot{margin:16px 4px 0;font-size:12.5px;color:var(--mute);line-height:1.9}
+.drawer .dfoot a{color:var(--mute);font-weight:500}.drawer .dfoot a:hover{color:var(--ink);text-decoration:underline}
 .plinks{display:flex;flex-wrap:wrap;gap:0 16px;margin:12px 0 4px;font-size:14px}.plinks a{color:var(--brand);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
 @media(prefers-color-scheme:dark){.plinks a{color:var(--acc)}}
 .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--acc),var(--maroon));display:block}
@@ -345,7 +370,7 @@ button{font:inherit;color:inherit}
  <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav aria-label="Site menu" id="dnav"><div class="dtop"><span>Sri Lanka Travel Map</span><button class="dx" type="button" data-close aria-label="Close menu">×</button></div><h3>Explore</h3><a href="#" data-act="map">Map</a><a href="#" data-act="mine">My trips and badges</a><a href="#" data-act="feed">Traveller photo feed</a><a href="explore/">All 753 places</a><h3>Travel guides</h3><a href="blog/places-to-visit-in-sri-lanka.html">25 best places to visit in Sri Lanka</a><a href="blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka: month by month</a><a href="blog/sri-lanka-itinerary-7-10-14-days.html">Sri Lanka itinerary: 7, 10 and 14 days</a><a href="blog/things-to-do-in-ella.html">14 best things to do in Ella, Sri Lanka</a><a href="blog/"><b>All 15 travel guides →</b></a><h3>Categories</h3><a href="explore/waterfalls.html" style="--c:#1f7fd6"><i></i>Waterfalls</a><a href="explore/beaches.html" style="--c:#e08a12"><i></i>Beaches</a><a href="explore/hikes-and-viewpoints.html" style="--c:#9a5b25"><i></i>Hikes &amp; viewpoints</a><a href="explore/camping.html" style="--c:#5f7d1f"><i></i>Camping</a><a href="explore/lakes-rivers-and-springs.html" style="--c:#0f9c9c"><i></i>Lakes, rivers &amp; springs</a><a href="explore/caves.html" style="--c:#6e5a86"><i></i>Caves</a><a href="explore/wildlife.html" style="--c:#2b8a4e"><i></i>Wildlife</a><a href="explore/water-sports.html" style="--c:#0a97c2"><i></i>Water sports</a><a href="explore/heritage.html" style="--c:#8d153a"><i></i>Heritage</a><a href="explore/hill-country.html" style="--c:#3f8f2f"><i></i>Hill country</a><h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="about.html">About us</a><a href="community.html">Community rules</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a></nav></div>
+<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" data-close></div><nav aria-label="Site menu" id="dnav" tabindex="-1"><div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>Sri Lanka Travel Map</span></a><button class="dx" type="button" data-close="" aria-label="Close menu">×</button></div><button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button><div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All 753 places</a></div><h3>Categories</h3><div class="dcats"><a href="explore/waterfalls.html" style="--c:#1f7fd6"><i data-ico="drop"></i>Waterfalls</a><a href="explore/beaches.html" style="--c:#e08a12"><i data-ico="sun"></i>Beaches</a><a href="explore/hikes-and-viewpoints.html" style="--c:#9a5b25"><i data-ico="peak"></i>Hikes &amp; viewpoints</a><a href="explore/camping.html" style="--c:#5f7d1f"><i data-ico="tent"></i>Camping</a><a href="explore/lakes-rivers-and-springs.html" style="--c:#0f9c9c"><i data-ico="wave"></i>Lakes, rivers &amp; springs</a><a href="explore/caves.html" style="--c:#6e5a86"><i data-ico="cave"></i>Caves</a><a href="explore/wildlife.html" style="--c:#2b8a4e"><i data-ico="paw"></i>Wildlife</a><a href="explore/water-sports.html" style="--c:#0a97c2"><i data-ico="surf"></i>Water sports</a><a href="explore/heritage.html" style="--c:#8d153a"><i data-ico="stupa"></i>Heritage</a><a href="explore/hill-country.html" style="--c:#3f8f2f"><i data-ico="leaf"></i>Hill country</a></div><h3>Travel guides <a href="blog/">All 15 →</a></h3><a class="dguide" href="blog/places-to-visit-in-sri-lanka.html"><i data-ico="book"></i>25 best places to visit in Sri Lanka</a><a class="dguide" href="blog/best-time-to-visit-sri-lanka.html"><i data-ico="book"></i>Best time to visit Sri Lanka: month by month</a><a class="dguide" href="blog/sri-lanka-itinerary-7-10-14-days.html"><i data-ico="book"></i>Sri Lanka itinerary: 7, 10 and 14 days</a><button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button><p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p></nav></div>
 
 <aside class="rpanel" id="rpanel" aria-label="Filters" hidden><h2>Categories</h2><div id="rcats"></div><h2>Filter places</h2><div id="rfil"></div></aside>
 <div class="fabs" id="fabs">
@@ -403,7 +428,15 @@ const ICON={
  paw:'<circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="12" cy="6.5" r="2.2" fill="currentColor"/><circle cx="17" cy="9" r="2.2" fill="currentColor"/><path d="M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z" fill="currentColor"/>',
  surf:'<path d="M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z" fill="currentColor"/>',
  stupa:'<path d="M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linecap="round"/>',
- leaf:'<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z" fill="currentColor"/>'
+ leaf:'<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z" fill="currentColor"/>',
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--coral)"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ feed:'<rect x="3" y="5" width="18" height="15" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12.5" r="3.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 5l1.5-2h5L16 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ trips:'<path d="M6 3h12v18l-6-4-6 4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ list:'<rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" opacity=".55"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ user:'<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>',
+ plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
 };
 const CATS=[["Waterfalls","#1f7fd6","drop"],["Beaches","#e08a12","sun"],["Hikes & viewpoints","#9a5b25","peak"],["Camping","#5f7d1f","tent"],["Lakes, rivers & springs","#0f9c9c","wave"],["Caves","#6e5a86","cave"],["Wildlife","#2b8a4e","paw"],["Water sports","#0a97c2","surf"],["Heritage","#8d153a","stupa"],["Hill country","#3f8f2f","leaf"]];
 const COL=Object.fromEntries(CATS.map(c=>[c[0],c[1]])),ICO=Object.fromEntries(CATS.map(c=>[c[0],c[2]]));
@@ -701,15 +734,23 @@ $("surprise").addEventListener("click",()=>{const pool=(cache.length?cache:P).fi
 const SITEB="";const GUIDES=/*GUIDES*/[["places-to-visit-in-sri-lanka", "25 best places to visit in Sri Lanka"], ["best-time-to-visit-sri-lanka", "Best time to visit Sri Lanka: month by month"], ["sri-lanka-itinerary-7-10-14-days", "Sri Lanka itinerary: 7, 10 and 14 days"], ["things-to-do-in-ella", "14 best things to do in Ella, Sri Lanka"], ["kandy-to-ella-train", "Kandy to Ella train: route, stops and 2026 status"], ["horton-plains-worlds-end-guide", "Horton Plains and World's End: a complete guide"], ["tallest-waterfalls-in-sri-lanka", "The 15 tallest waterfalls in Sri Lanka"], ["waterfalls-near-ella", "Waterfalls near Ella: 15 falls within 25 km"], ["best-beaches-in-sri-lanka-by-season", "Best beaches in Sri Lanka by season"], ["cultural-triangle-sri-lanka-guide", "Sri Lanka's Cultural Triangle: the essential sites"], ["sri-lanka-national-parks-and-wildlife", "Where to see wildlife in Sri Lanka: national parks and more"], ["camping-in-sri-lanka", "Camping in Sri Lanka: every campsite on the map"], ["best-hikes-and-viewpoints-in-sri-lanka", "Best hikes and viewpoints in Sri Lanka"], ["jaffna-delft-island-and-the-north", "Jaffna, Delft Island and the islands of the north: a travel guide"], ["hidden-places-waiting-for-a-first-photo", "20 hidden places in Sri Lanka waiting for their first photo"]]/*END*/;
 const slugify=s=>(s.toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""))||"place";
 const pslug=p=>slugify(p.name)+"-"+p.id.toLowerCase(),cslug=c=>slugify(c);
-function buildMenu(){const n=$("dnav");n.innerHTML=`<div class="dtop"><span>Sri Lanka Travel Map</span><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>
-<h3>Explore</h3><a href="#" data-act="map">Map</a><a href="#" data-act="mine">My trips and badges</a><a href="#" data-act="feed">Traveller photo feed</a><a href="${SITEB}explore/">All ${P.length} places</a>
-<h3>Travel guides</h3>${GUIDES.slice(0,4).map(g=>`<a href="${SITEB}blog/${g[0]}.html">${esc(g[1])}</a>`).join("")}<a href="${SITEB}blog/"><b>All ${GUIDES.length} travel guides →</b></a>
-<h3>Categories</h3>${CATS.map(([c,col])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i></i>${esc(c)}</a>`).join("")}
-<h3>Help the map grow</h3><a href="#" data-act="suggest">Add a missing place</a><h3>About</h3><a href="${SITEB}community.html">Community rules</a><a href="${SITEB}privacy.html">Privacy policy</a><a href="${SITEB}terms.html">Terms of use</a>`}
-function openMenu(o){const d=$("drawer");if(o&&!$("dnav").innerHTML)buildMenu();d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&(d.contains(document.activeElement)||document.activeElement===document.body))$("menu").focus();if(o)setTimeout(()=>$("dnav").querySelector("a,button:not(.dx)")?.focus(),50)}
+function menuHTML(){return `<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>Sri Lanka Travel Map</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>
+<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>
+<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="${SITEB}explore/" style="--c:#16323a"><i data-ico="list"></i>All ${P.length} places</a></div>
+<h3>Categories</h3><div class="dcats">${CATS.map(([c,col,k])=>`<a href="${SITEB}explore/${cslug(c)}.html" style="--c:${col}"><i data-ico="${k}"></i>${esc(c)}</a>`).join("")}</div>
+<h3>Travel guides <a href="${SITEB}blog/">All ${GUIDES.length} →</a></h3>${GUIDES.slice(0,3).map(g=>`<a class="dguide" href="${SITEB}blog/${g[0]}.html"><i data-ico="book"></i>${esc(g[1])}</a>`).join("")}
+<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>
+<p class="dfoot"><a href="${SITEB}about.html">About</a> · <a href="${SITEB}community.html">Community rules</a> · <a href="${SITEB}privacy.html">Privacy</a> · <a href="${SITEB}terms.html">Terms</a></p>`}
+function buildMenu(){$("dnav").innerHTML=menuHTML()}
+function paintMenu(){const n=$("dnav");n.querySelectorAll("[data-ico]").forEach(e=>{if(!e.firstChild)e.innerHTML=svg(e.dataset.ico,e.closest(".dcats")?15:18)});
+ const m=$("me"),lab=m.getAttribute("aria-label")||"",signed=lab.startsWith("Your profile: "),av=n.querySelector(".dav");
+ n.querySelector(".dmen").textContent=signed?lab.slice(14):"Join the community";n.querySelector(".dmes").textContent=signed?"Your profile, trips and badges":"Save places, earn badges, share photos";
+ av.innerHTML=signed?m.innerHTML:svg("user",20);n.querySelector(".dme").setAttribute("aria-label",signed?"Your profile: "+lab.slice(14):"Sign in or create an account");
+ n.querySelectorAll(".dgrid [data-act]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=n.querySelector(`.dgrid [data-act="${view==="explore"?"map":view}"]`);if(cur)cur.setAttribute("aria-current","page")}
+function openMenu(o){const d=$("drawer");if(o){if(!$("dnav").querySelector(".dme"))buildMenu();paintMenu()}d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&(d.contains(document.activeElement)||document.activeElement===document.body))$("menu").focus();if(o)setTimeout(()=>$("dnav").focus({preventScroll:true}),50)}
 $("menu").addEventListener("click",()=>openMenu(true));
 $("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
- if(v==="suggest")$("suggest").click();else if(v==="map"){setView("explore")}else setView(v)});
+ if(v==="suggest")$("suggest").click();else if(v==="me")$("me").click();else if(v==="map"){setView("explore")}else setView(v)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open"))openMenu(false)});
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
