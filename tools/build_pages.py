@@ -202,11 +202,11 @@ def guides_for(p):
     return L[:4]
 
 
-def fit_title(*cands, limit=65):
+def fit_title(*cands, limit=60):
     for c in cands:
         if len(c) <= limit: return c
     return cands[-1]
-def trim(s, n=158):
+def trim(s, n=155):
     s = re.sub(r"\s+", " ", s).strip()
     if len(s) <= n: return s
     cut = s[:n]
@@ -253,7 +253,7 @@ for p in P:
     meta = trim(f'{lead2(desc).rstrip(".")}. {sub} in {p["district"]}, Sri Lanka: map, directions & best time.' if not TPL.search(desc) else f'{p["name"]}: {article(sub)} in {p["district"]} District, Sri Lanka, {ref}. Map, GPS location, directions and nearby places.')
     nm = p["name"]
     s2 = "" if sub.lower() in nm.lower() else f"{sub}, "
-    title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', nm)
+    title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', f'{nm}, Sri Lanka', nm)
     cr_html, cr_ld = crumbs([("Places","explore/"),(p["category"],f"explore/{CSLUG[p['category']]}.html"),(p["name"],None)], 1)
     gl = guides_for(p)
     faq = [(f'Where is {nm}?', f'{nm} is {"" if intown else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
@@ -364,7 +364,7 @@ body = f"""<section class="wrap">
 <div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Places to visit in Sri Lanka","url":BASE+"explore/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"explore/{CSLUG[c]}.html","name":c} for i,(c,_,_,_) in enumerate(hub)]}}
-write("explore/index.html", layout(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
+write("explore/index.html", layout(fit_title(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", f"Sri Lanka places to visit: {len(P)} waterfalls, beaches & hikes"), trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
 pages.append(("explore/", None))
 
 # ---------- blog ----------
@@ -424,7 +424,7 @@ for post, items, intro, outro in BUILT:
     ld = [art, cr_ld]
     if items: ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{x['p']['slug']}.html","name":x['p']['name']} for i,x in enumerate(items)]})
     if pfaq: ld.append(faq_ld(pfaq))
-    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"], limit=70), post["desc"], f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt,
+    write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"]), trim(post["desc"]), f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt,
         {"title": post["title"], "kicker": "Travel guide", "sub": "", "color": "#c8452a", "icon": ""}))
     pages.append((f"blog/{post['slug']}.html", cover))
     posts.append((post, cover, len(items)))
@@ -436,7 +436,7 @@ body = f"""<section class="wrap">
 <div class="posts">{''.join(f'<a class="postcard" href="{q["slug"]}.html">{f"<span class=th style=\"background-image:url(../{e(c)})\"></span>" if c else "<span class=\"th np\"></span>"}<span><b>{e(q["title"])}</b><small>{e(q["desc"])}</small></span></a>' for q,c,n in posts)}</div>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lanka travel guides","url":BASE+"blog/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"blog/{q['slug']}.html","name":q["title"]} for i,(q,_,_) in enumerate(posts)]}}
-write("blog/index.html", layout(f"Sri Lanka travel guides: where to go, when and how | {SITE}", "Free Sri Lanka travel guides: places to visit, best time to go, itineraries, the Ella train, waterfalls, beaches by season, national parks and hikes.", "blog/", body, 1, None, [coll, cr_ld]))
+write("blog/index.html", layout(fit_title(f"Sri Lanka travel guides: where to go, when and how | {SITE}", "Sri Lanka travel guides: where to go, when and how"), "Free Sri Lanka travel guides: places to visit, best time to go, itineraries, the Ella train, waterfalls, beaches by season, national parks and hikes.", "blog/", body, 1, None, [coll, cr_ld]))
 pages.append(("blog/", None))
 
 # ---------- about ----------
@@ -458,12 +458,12 @@ about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
 <p class="small">Last updated %%UPDATED%%</p>
 </article>"""
 aboutld = {"@context":"https://schema.org","@type":"AboutPage","name":f"About {SITE}","url":BASE+"about.html","mainEntity":ORG}
-write("about.html", layout(f"About {SITE}: who we are and how we check places", f"{SITE} is a free interactive map and guide to {len(P)} places to visit in Sri Lanka. Learn where our information comes from and how to contact us.", "about.html", about, 0, None, [aboutld]))
+write("about.html", layout(fit_title(f"About {SITE}: who we are and how we check places", f"About {SITE}: how we check places"), f"{SITE} is a free interactive map and guide to {len(P)} places to visit in Sri Lanka. Learn where our information comes from and how to contact us.", "about.html", about, 0, None, [aboutld]))
 pages.append(("about.html", None))
 
 # ---------- legal pages + 404 ----------
 for fn, t, d, body in legal_pages():
-    write(fn, layout(f"{t} | {SITE}", d, fn, f'<article class="wrap post">{crumbs([(t,None)],0)[0]}{body}</article>', 0))
+    write(fn, layout(fit_title(f"{t} | {SITE}", t), d, fn, f'<article class="wrap post">{crumbs([(t,None)],0)[0]}{body}</article>', 0))
     pages.append((fn, None))
 nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
 <h1>This page took a wrong turn</h1>
@@ -486,8 +486,8 @@ MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
         f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
-        '<h3>Categories</h3><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
-        f'<h3>Travel guides <a href="blog/">All {len(posts)} →</a></h3>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
+        '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
+        f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
         '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>')
 ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
