@@ -4,7 +4,7 @@
    - Same-origin files (places.json, scripts, css, icons, photos): serve cached, refresh in the background.
    - Map style, fonts and map tiles: cached as you browse (capped), so areas you viewed work offline.
    - Supabase (accounts, posts) and analytics are never cached. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [

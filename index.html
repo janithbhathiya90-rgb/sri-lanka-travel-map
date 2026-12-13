@@ -192,6 +192,40 @@ h1,h2:not(.fh),.drawer .dlogo span{font-family:"Playfair Display",Georgia,serif;
  .hero.np span{display:none}
  .hero.np svg{width:34px;height:34px}
 }
+/* Phone: map-first layout (floating buttons on top, tab bar at the bottom, list only on demand) */
+.ptop,.tabbar,#sback{display:none}
+@media(max-width:799px) and (min-height:501px),(max-width:639px){
+ :root{--tb:calc(78px + var(--safeb))}
+ .ptop{display:flex;gap:8px;align-items:center;pointer-events:none}
+ .ptop>*{pointer-events:auto}.ptop .pgap{flex:1;pointer-events:none}
+ .pfab{width:48px;height:48px;border-radius:16px;border:0;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);display:grid;place-items:center;position:relative;cursor:pointer;padding:0}
+ .pfab:focus-visible,.tabbar button:focus-visible,#sback:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+ .pfab.me{background:var(--brand);color:#fff;font-weight:800;font-size:14px}
+ @media(prefers-color-scheme:dark){.pfab.me{background:var(--soft)}}
+ .pfab.me img{border-radius:16px!important}
+ .pfab b{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;line-height:20px;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+ .pfab b:empty{display:none}
+ .pfab .pdot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--bg)}
+ body:not(.srch) .top .searchbar{display:none}
+ body.srch .ptop,body.srch .top .chips{display:none}
+ body.srch #sback{display:grid}body.srch #menu,body.srch #me{display:none}
+ #sback{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);place-items:center;cursor:pointer;flex:none;padding:0}
+ .top .chips{padding-top:10px}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;position:fixed;left:10px;right:10px;bottom:calc(8px + var(--safeb));height:62px;z-index:40;padding:6px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-radius:24px;box-shadow:var(--shadow)}
+ .tabbar button{border:0;background:none;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11.5px;font-weight:700;color:var(--mute);position:relative;cursor:pointer;padding:0;transition:background .2s,color .2s}
+ .tabbar button svg{width:22px;height:22px}
+ .tabbar button[aria-current=page]{background:color-mix(in srgb,var(--coral) 13%,transparent);color:var(--coral)}
+ @media(prefers-color-scheme:dark){.tabbar button[aria-current=page]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}}
+ .tabbar b{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--acc);color:#1b1300;font-size:10.5px;line-height:18px}
+ .tabbar b:empty{display:none}
+ .sheet .tabs{display:none}
+ .sheet{transition:height .28s cubic-bezier(.2,.8,.2,1),visibility 0s}
+ .sheet.gone{visibility:hidden;box-shadow:none;transition:height .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}
+ .scroll{padding-bottom:calc(var(--tb) + 12px)}
+ .pbody{padding-bottom:calc(var(--tb) + 16px)}
+ .shead{padding-top:2px}
+ .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:var(--tb)}
+}
 /* Desktop: floating side panel */
 @media(min-width:800px),(min-width:640px) and (max-height:500px){
  .top{left:436px;padding-top:16px}
@@ -367,7 +401,9 @@ h1,h2:not(.fh),.drawer .dlogo span{font-family:"Playfair Display",Georgia,serif;
 <script>(function(){try{var k="lm_intro",t=+localStorage.getItem(k)||0;var r="";try{r=new URL(document.referrer).host}catch(_){}if(/[?&]welcome\b/.test(location.search)||!location.hash&&r!==location.host&&Date.now()-t>30*864e5)document.getElementById("intro").hidden=false}catch(e){document.getElementById("intro").hidden=false}})()</script>
 
 <header class="top">
+ <div class="ptop" id="ptop"><button class="pfab" id="pmenu" type="button" aria-label="Open menu: places, travel guides and more" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span class="pgap"></span><button class="pfab" id="psearch" type="button" aria-label="Search places or towns"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><i class="pdot" id="pdot" hidden></i></button><button class="pfab" id="pfilt" type="button" aria-label="Filters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><b id="pfcount"></b></button><button class="pfab me" id="pme" type="button" aria-label="Sign in or view your profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
  <div class="searchbar">
+  <button id="sback" type="button" aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="brand" id="menu" type="button" aria-label="Open menu: places, travel guides and more" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Sri Lanka Travel Map</span></button>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   <input id="q" type="search" placeholder="Search places or towns" autocomplete="off" aria-label="Search places">
@@ -415,6 +451,7 @@ h1,h2:not(.fh),.drawer .dlogo span{font-family:"Playfair Display",Georgia,serif;
  </div>
  <div class="place" id="place"></div>
 </main>
+<nav class="tabbar" id="tabbar" aria-label="Sections"><button type="button" data-t="map" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg>Map</button><button type="button" data-t="list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></svg>Places</button><button type="button" data-t="feed"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>Feed</button><button type="button" data-t="mine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>My trips<b id="tbcount"></b></button></nav>
 <div id="map" role="region" aria-label="Map of Sri Lanka"></div>
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="position:fixed;inset:auto 0 0;background:#fff;padding:16px;z-index:99">Sri Lanka Travel Map needs JavaScript for the map. Browse <a href="explore/">all places</a> or read our <a href="blog/">Sri Lanka travel guides</a>.</p></noscript>
@@ -461,7 +498,8 @@ const LK=[[79.5,5.85],[82.0,9.9]];
 const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[74,2.5],[87.5,13]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(sheetPx(snap)/innerHeight||.5,.6)}catch(_){return .5}}
-function pad(){const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:130,bottom:Math.round(innerHeight*sheetFrac()),left:24,right:24}}
+function phBottom(){try{return Math.round(Math.min(Math.max(sheetPx(snap),tbH()),innerHeight*.6))+12}catch(_){return 90}}
+function pad(){const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:Math.round(($("chips").getBoundingClientRect().bottom||120)+6),bottom:phBottom(),left:24,right:24}}
 function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();if(desktop())$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
@@ -580,7 +618,7 @@ function openPlace(id,fly=true,push=true){clearRoute();
  document.dispatchEvent(new CustomEvent("lm:place",{detail:id}));
  const h2=el.querySelector("h2");h2.tabIndex=-1;h2.focus({preventScroll:true});
 }
-function closePlace(push=true){clearRoute();const was=!!cur;cur=null;const sh=$("sheet"),had=sh.contains(document.activeElement);sh.classList.remove("detail");if(was&&had&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search)}
+function closePlace(push=true){clearRoute();const was=!!cur;cur=null;const sh=$("sheet"),had=sh.contains(document.activeElement);sh.classList.remove("detail");if(was&&had&&lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});markSel(null);if(push&&location.hash)history.pushState(null,"",location.pathname+location.search);if(was&&!desktop()&&tab==="map")setSnap("none")}
 $("place").addEventListener("click",async e=>{
  const t=e.target.closest("button,a");if(!t)return;
  if(t.id==="back")closePlace();
@@ -601,13 +639,14 @@ addEventListener("popstate",()=>{const h=location.hash.slice(1);h&&byId[h]?openP
 
 /* ---------- Bottom sheet (phone) ---------- */
 let autoScrollAt=0;/* set while we scroll the sheet ourselves, so it doesn't jump taller */
-const SNAP={low:.26,half:.52,tall:.72,full:.9};let snap="low";
-function setSnap(s){snap=s;const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs()}
+const SNAP={low:.26,half:.52,tall:.72,full:.9};let snap="low",tab="map";
+function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs()}
 /* Never let the sheet cover the search bar (matters on short screens and phones turned sideways). */
-function sheetPx(s){const sb=document.querySelector(".top .searchbar"),top=sb?sb.getBoundingClientRect().bottom+8:0;
+function tbH(){const t=$("tabbar");return t&&getComputedStyle(t).display!=="none"?innerHeight-t.getBoundingClientRect().top:0}
+function sheetPx(s){if(s==="none")return 0;const top=Math.max(...[".top .searchbar","#ptop"].map(q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect().bottom:0}))+8;
  if(s==="low"){/* "low" = just the tabs and the title, so the map leads on first visit */const sh=$("sheet"),c=$("ctl"),y=c&&c.offsetParent?c.getBoundingClientRect().top-sh.getBoundingClientRect().top:0;if(y>60)SNAP.low=Math.min(.4,(y+2)/innerHeight)}
- return Math.round(Math.min(innerHeight*SNAP[s],innerHeight-top))}
-function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap==="tall")?"hidden":"";$("fabs").style.bottom=desktop()?"40px":(sheetPx(snap)+14)+"px"}
+ return Math.round(Math.min(innerHeight*SNAP[s]+(s==="low"?tbH():0),innerHeight-top))}
+function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap==="tall")?"hidden":"";$("fabs").style.bottom=desktop()?"40px":(Math.max(sheetPx(snap),tbH())+14)+"px"}
 {let y0=0,h0=0,drag=false;const sh=$("sheet");
  /* The handle and the "Explore Sri Lanka" title both drag the sheet; tapping either opens it further. */
  for(const hd of [$("handle"),$("exhead")]){
@@ -615,6 +654,7 @@ function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap
  hd.addEventListener("pointermove",e=>{if(!drag)return;const h=Math.min(innerHeight*.94,Math.max(80,h0+(y0-e.clientY)));sh.style.setProperty("--h",h+"px")});
  hd.addEventListener("pointerup",e=>{if(!drag)return;drag=false;sh.classList.remove("drag");const h=sh.getBoundingClientRect().height/innerHeight;
   if(Math.abs(e.clientY-y0)<6){if(hd.id==="exhead"&&snap!=="low")return;setSnap(snap==="full"?"half":snap==="half"?"full":"half");return}
+  if(h*innerHeight<sheetPx("low")*.7){if(sh.classList.contains("detail"))closePlace();setSnap("none");return}
   if(SNAP.low)sheetPx("low");
   setSnap(Object.entries(SNAP).sort((a,b)=>Math.abs(a[1]-h)-Math.abs(b[1]-h))[0][0])});
  hd.addEventListener("pointercancel",()=>{if(drag){drag=false;sh.classList.remove("drag");setSnap(snap)}});
@@ -626,7 +666,7 @@ $("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="ta
 
 /* ---------- Controls ---------- */
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2800)}
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);chips();closePlace();render();if(!desktop())setSnap("half")});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);chips();closePlace();render();if(!desktop()&&tab!=="map")setSnap("half");else if(!desktop())setTimeout(fitShown,50)});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{closePlace();render()},120)});
 $("q").addEventListener("focus",()=>{if(!desktop())setSnap("full")});
 document.querySelector(".top .searchbar").addEventListener("click",e=>{if(!e.target.closest("button,a,input"))$("q").focus()});
@@ -723,7 +763,7 @@ function badges(){const c=k=>P.filter(p=>p.category===k&&BEEN.has(p.id)).length,
 function afterChange(){$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";if(view==="mine")renderMine();const sc=$("listscroll").scrollTop;render();$("listscroll").scrollTop=sc}
 let view="explore";
 function gate(why,then,v){return !window.LMAUTH||window.LMAUTH.require(why,then,v)}
-function setView(v){if(v==="mine"&&!gate("Sign in to see your trips, saved places and badges.",()=>setView("mine"),"mine"))return;view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");document.body.classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0}
+function setView(v){if(v==="mine"&&!gate("Sign in to see your trips, saved places and badges.",()=>setView("mine"),"mine"))return;view=v;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));$("explore").hidden=v!=="explore";$("mine").hidden=v!=="mine";$("feed").hidden=v!=="feed";if(v==="feed"){if(window.LMS)document.dispatchEvent(new CustomEvent("lm:feed"));else $("feed").innerHTML=`<p class="empty">The traveller feed couldn't load. Check your connection and try again.<br><br><button class="qbtn" type="button" onclick="location.reload()">Try again</button></p>`}$("exhead").hidden=$("ctl").hidden=v!=="explore";$("sheet").classList.toggle("notexp",v!=="explore");document.body.classList.toggle("notexp",v!=="explore");if(v==="mine")renderMine();$("listscroll").scrollTop=0;if(!desktop()&&(tab!=="map"||v!=="explore")){tab=v==="explore"?"list":v;if(v!=="explore"&&(snap==="none"||snap==="low"))setSnap("full");paintTabs()}}
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){closePlace();setView(b.dataset.v);if(!desktop()&&snap==="low")setSnap("half")}});
 function renderMine(){
  const n=BEEN.size,lv=[...LEVELS].reverse().find(l=>n>=l[0]),nx=LEVELS.find(l=>l[0]>n),pct=Math.round(n/P.length*100);
@@ -761,14 +801,32 @@ function paintMenu(){const n=$("dnav");n.querySelectorAll("[data-ico]").forEach(
  n.querySelector(".dmen").textContent=signed?lab.slice(14):"Join the community";n.querySelector(".dmes").textContent=signed?"Your profile, trips and badges":"Save places, earn badges, share photos";
  av.innerHTML=signed?m.innerHTML:svg("user",20);n.querySelector(".dme").setAttribute("aria-label",signed?"Your profile: "+lab.slice(14):"Sign in or create an account");
  n.querySelectorAll(".dgrid [data-act]").forEach(a=>a.toggleAttribute("aria-current",false));const cur=n.querySelector(`.dgrid [data-act="${view==="explore"?"map":view}"]`);if(cur)cur.setAttribute("aria-current","page")}
-function openMenu(o){const d=$("drawer");if(o){if(!$("dnav").querySelector(".dme"))buildMenu();paintMenu()}d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);if(!o&&(d.contains(document.activeElement)||document.activeElement===document.body))$("menu").focus();if(o)setTimeout(()=>$("dnav").focus({preventScroll:true}),50)}
+function openMenu(o){const d=$("drawer");if(o){if(!$("dnav").querySelector(".dme"))buildMenu();paintMenu()}d.classList.toggle("open",o);d.setAttribute("aria-hidden",!o);$("menu").setAttribute("aria-expanded",o);$("pmenu").setAttribute("aria-expanded",o);if(!o&&(d.contains(document.activeElement)||document.activeElement===document.body))(desktop()?$("menu"):$("pmenu")).focus();if(o)setTimeout(()=>$("dnav").focus({preventScroll:true}),50)}
 $("menu").addEventListener("click",()=>openMenu(true));
 $("drawer").addEventListener("click",e=>{if(e.target.closest("[data-close]"))return openMenu(false);const a=e.target.closest("[data-act]");if(!a)return;e.preventDefault();openMenu(false);const v=a.dataset.act;
- if(v==="suggest")$("suggest").click();else if(v==="me")$("me").click();else if(v==="map"){setView("explore")}else setView(v)});
+ if(v==="suggest")$("suggest").click();else if(v==="me")$("me").click();else if(!desktop())goTab(v);else if(v==="map"){setView("explore")}else setView(v)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("drawer").classList.contains("open"))openMenu(false)});
+/* ---------- Phone: tab bar and floating buttons ---------- */
+function paintTabs(){document.querySelectorAll("#tabbar button").forEach(b=>b.dataset.t===tab?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
+function goTab(t){if(t==="mine"){closePlace();setView("mine");return}
+ tab=t;closePlace();if(t==="map"){setSnap("none");return}
+ setView(t==="list"?"explore":t);setSnap(t==="feed"?"full":"half")}
+$("tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(document.body.classList.contains("srch"))endSearch();
+ if(b.dataset.t===tab&&tab!=="map"&&!$("sheet").classList.contains("detail")){$("listscroll").scrollTo({top:0,behavior:RM?"auto":"smooth"});return}goTab(b.dataset.t)});
+function endSearch(){document.body.classList.remove("srch");$("q").blur();$("pdot").hidden=!$("q").value.trim();if(cur)return;if(!$("q").value.trim()&&tab==="list")goTab("map");else if(tab==="list")setSnap("half")}
+$("psearch").addEventListener("click",()=>{document.body.classList.add("srch");if(cur)closePlace();setView("explore");tab="list";$("q").focus()});
+$("sback").addEventListener("click",endSearch);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("srch")&&!cur)endSearch()});
+$("pfilt").addEventListener("click",()=>{tab="list";closePlace();setView("explore");if(!$("sheet").classList.contains("fopen"))$("ftog").click();else setSnap("full")});
+$("pmenu").addEventListener("click",()=>openMenu(true));
+$("pme").addEventListener("click",()=>$("me").click());
+/* mirror the profile button, filter count and trips count */
+{const mir=(a,b,attr)=>{const f=()=>{$(b).innerHTML=$(a).innerHTML;if(attr)$(b).setAttribute("aria-label",$(a).getAttribute("aria-label")||"")};f();new MutationObserver(f).observe($(a),{childList:true,subtree:true,characterData:true,attributes:!!attr})};
+ mir("me","pme",true);mir("mycount","tbcount");
+ const fc=()=>{$("pfcount").textContent=$("fcount").textContent;$("pfilt").setAttribute("aria-label","Filters"+($("fcount").textContent?" ("+$("fcount").textContent+" on)":""))};fc();new MutationObserver(fc).observe($("fcount"),{childList:true,subtree:true,characterData:true})}
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
-if(!desktop())setSnap("low");else placeFabs();
+if(!desktop())setSnap("none");else placeFabs();
 /* The map's first fit ran before the sheet size was known: fit again so the island fills the free space */
 if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 
