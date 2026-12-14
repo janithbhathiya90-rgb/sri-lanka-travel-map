@@ -643,11 +643,16 @@ const SNAP={low:.26,half:.52,tall:.72,full:.9};let snap="low",tab="map";
 /* Keep the map on Sri Lanka: the furthest you can zoom out is a little past "whole island fits", and you can only pan a little past the coast.
    Worked out from the real free space (pad()), so landscape phones and the desktop panel still get the whole island. */
 function lockMap(){try{const el=map.getContainer(),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
- map.setMinZoom(0);const c=map.cameraForBounds(LK,{padding:pad()});if(!c)return;
+ /* Phones: work it out as if the sheet were closed. An open place or list leaves only a small gap above the sheet,
+    and fitting the island into that gap let you zoom out to half of India. The south edge gets extra sea instead,
+    so the island can still be pulled up above an open sheet. */
+ const ph=!desktop(),pd=pad();if(ph)pd.bottom=Math.max(tbH(),0)+12;
+ map.setMinZoom(0);const c=map.cameraForBounds(LK,{padding:pd});if(!c)return;
  const z=Math.max(0,c.zoom-.35),ws=512*Math.pow(2,z),k=1.12,ctr=maplibregl.LngLat.convert(c.center),
   y=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),lat=v=>(2*Math.atan(Math.exp(v))-Math.PI/2)*180/Math.PI,
-  dx=W/2*360/ws*k,dy=H/2*2*Math.PI/ws*k,yc=y(ctr.lat);
- map.setMaxBounds([[ctr.lng-dx,lat(yc-dy)],[ctr.lng+dx,lat(yc+dy)]]);map.setMinZoom(z)}catch(_){}}
+  dx=W/2*360/ws*k,dy=H/2*2*Math.PI/ws*k,yc=y(ctr.lat),
+ ds=ph?H*.6*2*Math.PI/ws:0;
+ map.setMaxBounds([[ctr.lng-dx,lat(yc-dy-ds)],[ctr.lng+dx,lat(yc+dy)]]);map.setMinZoom(z)}catch(_){}}
 function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
 /* Never let the sheet cover the search bar (matters on short screens and phones turned sideways). */
 function tbH(){const t=$("tabbar");return t&&getComputedStyle(t).display!=="none"?innerHeight-t.getBoundingClientRect().top:0}
