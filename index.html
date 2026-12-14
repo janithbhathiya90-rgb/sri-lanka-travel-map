@@ -495,7 +495,7 @@ const fmtKm=d=>d<1?Math.round(d*1000)+" m":d<10?d.toFixed(1)+" km":Math.round(d)
 const LK=[[79.5,5.85],[82.0,9.9]];
 
 /* ---------- Map ---------- */
-const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[74,2.5],[87.5,13]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
+const map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",bounds:LK,fitBoundsOptions:{padding:pad()},maxBounds:[[77.5,4.4],[84,11.4]],attributionControl:{compact:true,customAttribution:"Places: OpenStreetMap contributors, Wikidata · Photos: Wikimedia Commons"},dragRotate:false,pitchWithRotate:false});
 map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(sheetPx(snap)/innerHeight||.5,.6)}catch(_){return .5}}
 function phBottom(){try{return Math.round(Math.min(Math.max(sheetPx(snap),tbH()),innerHeight*.6))+12}catch(_){return 90}}
@@ -640,7 +640,15 @@ addEventListener("popstate",()=>{const h=location.hash.slice(1);h&&byId[h]?openP
 /* ---------- Bottom sheet (phone) ---------- */
 let autoScrollAt=0;/* set while we scroll the sheet ourselves, so it doesn't jump taller */
 const SNAP={low:.26,half:.52,tall:.72,full:.9};let snap="low",tab="map";
-function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs()}
+/* Keep the map on Sri Lanka: the furthest you can zoom out is a little past "whole island fits", and you can only pan a little past the coast.
+   Worked out from the real free space (pad()), so landscape phones and the desktop panel still get the whole island. */
+function lockMap(){try{const el=map.getContainer(),W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+ map.setMinZoom(0);const c=map.cameraForBounds(LK,{padding:pad()});if(!c)return;
+ const z=Math.max(0,c.zoom-.35),ws=512*Math.pow(2,z),k=1.12,ctr=maplibregl.LngLat.convert(c.center),
+  y=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360)),lat=v=>(2*Math.atan(Math.exp(v))-Math.PI/2)*180/Math.PI,
+  dx=W/2*360/ws*k,dy=H/2*2*Math.PI/ws*k,yc=y(ctr.lat);
+ map.setMaxBounds([[ctr.lng-dx,lat(yc-dy)],[ctr.lng+dx,lat(yc+dy)]]);map.setMinZoom(z)}catch(_){}}
+function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
 /* Never let the sheet cover the search bar (matters on short screens and phones turned sideways). */
 function tbH(){const t=$("tabbar");return t&&getComputedStyle(t).display!=="none"?innerHeight-t.getBoundingClientRect().top:0}
 function sheetPx(s){if(s==="none")return 0;const top=Math.max(...[".top .searchbar","#ptop"].map(q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect().bottom:0}))+8;
@@ -660,7 +668,7 @@ function placeFabs(){$("fabs").style.visibility=!desktop()&&(snap==="full"||snap
  hd.addEventListener("pointercancel",()=>{if(drag){drag=false;sh.classList.remove("drag");setSnap(snap)}});
  }
 }
-addEventListener("resize",()=>{if(!desktop())setSnap(snap);else placeFabs()});
+addEventListener("resize",()=>{if(!desktop())setSnap(snap);else{placeFabs();lockMap()}});
 /* Scrolling the list or a place while the sheet is low pulls it up */
 $("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="tall"||Date.now()-autoScrollAt<1500)return;const t=e.target;if(t.scrollTop>24&&(t.id==="listscroll"||t.id==="place"))setSnap($("sheet").classList.contains("detail")?"tall":"full")},true);
 
@@ -748,7 +756,7 @@ function locate(after){
   toast("Showing places near you");after&&after();
  },()=>toast("Location permission was declined"),{timeout:10000,maximumAge:60000});
 }
-$("near").addEventListener("click",()=>locate(()=>{setSort("near");closePlace();map.flyTo({center:[me[1],me[0]],zoom:10,padding:pad(),duration:RM?0:900})}));
+$("near").addEventListener("click",()=>locate(()=>{setSort("near");closePlace();if(me[1]<LK[0][0]-.3||me[1]>LK[1][0]+.3||me[0]<LK[0][1]-.3||me[0]>LK[1][1]+.3){toast("You're outside Sri Lanka, so here is the whole island");map.setPadding({top:0,bottom:0,left:0,right:0});map.fitBounds(LK,{padding:pad(),duration:RM?0:700});return}map.flyTo({center:[me[1],me[0]],zoom:10,padding:pad(),duration:RM?0:900})}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur)closePlace();if(e.key==="/"&&document.activeElement!==$("q")){e.preventDefault();$("q").focus()}});
 
 /* ---------- Engagement: saved, been there, badges, surprise ---------- */
@@ -826,7 +834,7 @@ $("pme").addEventListener("click",()=>$("me").click());
  const fc=()=>{$("pfcount").textContent=$("fcount").textContent;$("pfilt").setAttribute("aria-label","Filters"+($("fcount").textContent?" ("+$("fcount").textContent+" on)":""))};fc();new MutationObserver(fc).observe($("fcount"),{childList:true,subtree:true,characterData:true})}
 window.LM={get P(){return P},get byId(){return byId},get cur(){return cur},openPlace,toast,esc,svg,COL,ICO,SAVED,BEEN,afterChange,map,setView,fmtKm};
 /* ---------- Load ---------- */
-if(!desktop())setSnap("none");else placeFabs();
+if(!desktop())setSnap("none");else{placeFabs();lockMap()}
 /* The map's first fit ran before the sheet size was known: fit again so the island fills the free space */
 if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 
@@ -834,7 +842,7 @@ if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 (function(){const mq=matchMedia("(min-width:1000px)"),chipsHome=$("chips").parentNode,chipsNext=$("chips").nextSibling,filHome=$("filters").parentNode,filNext=$("filters").nextSibling;
  function place(){if(mq.matches){$("rcats").appendChild($("chips"));$("rfil").appendChild($("filters"));$("rpanel").hidden=false}
   else{chipsHome.insertBefore($("chips"),chipsNext);filHome.insertBefore($("filters"),filNext);$("rpanel").hidden=true}}
- place();mq.addEventListener("change",()=>{place();map.resize()});})();
+ place();mq.addEventListener("change",()=>{place();map.resize();lockMap()});})();
 /* Welcome intro */
 (function(){const el=$("intro");if(!el||el.hidden)return;
  const words=[...el.querySelectorAll(".rot span")];let wi=0;
