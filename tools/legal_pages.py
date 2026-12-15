@@ -1,7 +1,7 @@
 """Privacy policy, terms and community rules for Sri Lanka Travel Map. Plain-English, kept short.
 Set CONTACT to the site's contact email once it exists."""
 CONTACT = "info@srilankatravelmap.com"
-UPDATED = "12 December 2026"
+UPDATED = "15 December 2026"
 
 def _contact():
     return (f'email <a href="mailto:{CONTACT}">{CONTACT}</a>' if CONTACT else
@@ -25,6 +25,8 @@ def pages():
 </ul>
 <p>We use this only to run Sri Lanka Travel Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
 <p>Photos are resized in your browser before upload. Resizing usually removes hidden photo details such as GPS location, but check your photo if that matters to you.</p>
+<h2>Affiliate links</h2>
+<p>Some links, such as hotel and activity booking links, are affiliate links. If you book through one, the booking site (for example Agoda, through the CJ Affiliate network) may set its own cookie to record that you came from us, and we may earn a small commission at no extra cost to you. We don't receive your booking or payment details. Those sites have their own privacy policies.</p>
 <h2>Where it's stored</h2>
 <p>Account data and photos are stored with Supabase, our database and login provider, on servers that may be outside Sri Lanka. Access is limited by security rules, so other users can only change their own content.</p>
 <h2>Your choices</h2>
@@ -47,6 +49,8 @@ def pages():
 <p>We may hide or remove content that breaks the rules, and we're not obliged to review everything. If you see something wrong, use Report.</p>
 <h2>Third-party content</h2>
 <p>Some photos come from Wikimedia Commons under their own licences and are credited on each page. Map data is © OpenStreetMap contributors. Directions are provided by Google Maps.</p>
+<h2>Affiliate links and bookings</h2>
+<p>Sri Lanka Travel Map is free to use and is supported in part by affiliate links. When you book a hotel or activity through some links, we may earn a commission at no extra cost to you. This never decides which places we list or how we describe them. Bookings are made with the booking site, not with us, so prices, availability, payments, changes and refunds are handled under that site's terms.</p>
 <h2>No warranty</h2>
 <p>Sri Lanka Travel Map is provided free and "as is". To the extent the law allows, we aren't liable for losses arising from using the site or relying on its information.</p>
 <h2>Contact</h2><p>To get in touch, {c}.</p>"""
