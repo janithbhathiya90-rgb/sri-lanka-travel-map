@@ -309,6 +309,7 @@ h1,h2:not(.fh),.intro .ih,.rpanel .rh,.drawer .dlogo span{font-family:"Playfair 
 /* Phones turned sideways: narrower panel so the map keeps room */
 @media(min-width:640px) and (max-width:999px) and (max-height:500px){.sheet{width:min(404px,50vw)}.top,.maperr{left:calc(min(404px,50vw) + 32px)}}@media(min-width:1000px){.maperr{right:280px}}
 .place h2:focus{outline:none}
+.maphint{font-weight:500;max-width:calc(100% - 24px)}.maphint[hidden]{display:none}@media(max-height:500px){.maphint{font-size:12px;padding:8px 10px;top:calc(110px + var(--safet))}}.maphint .ci{width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:3px solid #16323a;display:grid;place-items:center;font-size:11px;font-weight:700;color:#16323a}
 .maperr .mx{background:var(--soft);color:var(--ink);padding:0;width:44px;display:grid;place-items:center}
 @media(min-width:800px),(min-width:640px) and (max-height:500px){.toast{top:84px}}
 .maperr button{border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
@@ -500,6 +501,9 @@ map.touchZoomRotate.disableRotation();
 function sheetFrac(){try{return Math.min(sheetPx(snap)/innerHeight||.5,.6)}catch(_){return .5}}
 function phBottom(){try{return Math.round(Math.min(Math.max(sheetPx(snap),tbH()),innerHeight*.6))+12}catch(_){return 90}}
 function pad(){const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:Math.round(($("chips").getBoundingClientRect().bottom||120)+6),bottom:phBottom(),left:24,right:24}}
+/* First-visit hint: explains the numbered circles until the visitor taps one, picks a category or closes it */
+function chipHint(){const h=$("maphint");if(h)h.remove();try{localStorage.setItem("lm_chint","1")}catch(_){}}
+function mapHint(){try{if(localStorage.getItem("lm_chint"))return}catch(_){return}if($("maphint")||$("maperr")||cur)return;const d=document.createElement("div");d.className="maperr maphint";d.id="maphint";d.setAttribute("role","status");d.innerHTML='<span class="ci" aria-hidden="true">12</span><span>Each number is how many places are in that area. Tap a circle to zoom in.</span><button type="button" class="mx" aria-label="Close tip">×</button>';d.querySelector(".mx").onclick=chipHint;document.body.appendChild(d)}
 function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();if(desktop())$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
@@ -516,11 +520,11 @@ map.on("load",()=>{
  map.addLayer({id:"pts",type:"circle",source:"places",filter:["!",["has","point_count"]],paint:{"circle-color":["get","c"],"circle-radius":["interpolate",["linear"],["zoom"],7,6,13,9],"circle-stroke-color":"#fff","circle-stroke-width":2.2}});
  map.addLayer({id:"sel-halo",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-opacity":.25,"circle-radius":22}});
  map.addLayer({id:"sel-pt",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-radius":11,"circle-stroke-color":"#fff","circle-stroke-width":3.5}});
- map.on("click","clusters",async e=>{const f=e.features[0];const z=await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+.3,padding:pad(),duration:RM?0:500})});
+ map.on("click","clusters",async e=>{chipHint();const f=e.features[0];const z=await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+.3,padding:pad(),duration:RM?0:500})});
  map.on("click","pts",e=>openPlace(e.features[0].properties.id,false));
  for(const l of ["pts","clusters"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>{map.getCanvas().style.cursor="";hover.remove()})}
  map.on("mousemove","pts",e=>hover.setLngLat(e.features[0].geometry.coordinates).setText(e.features[0].properties.name).addTo(map));
- ready=true;render();if(cur)markSel(byId[cur]);else if(on.size)fitShown();
+ ready=true;render();if(cur)markSel(byId[cur]);else if(on.size)fitShown();mapHint();
 });
 
 /* ---------- Filtering & list ---------- */
@@ -552,7 +556,7 @@ function fillFilters(){
 $("ftog").addEventListener("click",()=>{const o=!$("sheet").classList.contains("fopen");$("sheet").classList.toggle("fopen",o);$("ftog").setAttribute("aria-expanded",o);if(o&&!desktop()&&snap!=="full")setSnap("full")});
 function chips(){
  const n={};P.forEach(p=>n[p.category]=(n[p.category]||0)+1);
- $("chips").innerHTML=CATS.map(([c,col,ic])=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${on.has(c)}" style="--c:${col}"><span class="ic">${svg(ic,13)}</span>${esc(c)} <b>${n[c]||0}</b></button>`).join("");
+ $("chips").innerHTML=`<button class="chip" type="button" data-c="" aria-pressed="${!on.size}" aria-label="Show all categories" style="--c:#16323a"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>All <b>${P.length}</b></button>`+CATS.map(([c,col,ic])=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${on.has(c)}" style="--c:${col}"><span class="ic">${svg(ic,13)}</span>${esc(c)} <b>${n[c]||0}</b></button>`).join("");
 }
 function cardHTML(p){
  return `<button class="card${cur===p.id?" on":""}" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]}">
@@ -578,7 +582,7 @@ $("listscroll").addEventListener("scroll",e=>{const s=e.target;if(s.scrollTop+s.
 /* ---------- Place page ---------- */
 function markSel(p){if(ready)map.getSource("sel").setData(fc(p?[p]:[]))}
 let lastFocus=null;
-function openPlace(id,fly=true,push=true){clearRoute();
+function openPlace(id,fly=true,push=true){clearRoute();chipHint();
  const p=byId[id];if(!p)return;if(!cur&&document.activeElement&&document.activeElement!==document.body)lastFocus=document.activeElement;cur=id;const c=COL[p.category];
  const d=me?km(me[0],me[1],p.lat,p.lon):null;
  const facts=[["Best time",p.best_time.split(".")[0]],["Entry",p.entry_fee],["Height",p.height_m?p.height_m+" m":""],["From you",d!=null?fmtKm(d)+" away":""],["Nearest town",p.nearest_town]].filter(f=>f[1]);
@@ -653,7 +657,7 @@ function lockMap(){try{const el=map.getContainer(),W=el.clientWidth,H=el.clientH
   dx=W/2*360/ws*k,dy=H/2*2*Math.PI/ws*k,yc=y(ctr.lat),
  ds=ph?H*.6*2*Math.PI/ws:0;
  map.setMaxBounds([[ctr.lng-dx,lat(yc-dy-ds)],[ctr.lng+dx,lat(yc+dy)]]);map.setMinZoom(z)}catch(_){}}
-function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
+function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";const mh=$("maphint");if(mh)mh.hidden=s==="full"||s==="tall";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
 /* Never let the sheet cover the search bar (matters on short screens and phones turned sideways). */
 function tbH(){const t=$("tabbar");return t&&getComputedStyle(t).display!=="none"?innerHeight-t.getBoundingClientRect().top:0}
 function sheetPx(s){if(s==="none")return 0;const top=Math.max(...[".top .searchbar","#ptop"].map(q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect().bottom:0}))+8;
@@ -679,7 +683,7 @@ $("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="ta
 
 /* ---------- Controls ---------- */
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2800)}
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);chips();closePlace();render();if(!desktop()&&tab!=="map")setSnap("half");else if(!desktop())setTimeout(fitShown,50)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;if(!c)on.clear();else{on.has(c)?on.delete(c):on.add(c);if(on.size===CATS.length)on.clear()}chipHint();chips();closePlace();render();if(!desktop()&&tab!=="map")setSnap("half");else if(!desktop())setTimeout(fitShown,50)});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{closePlace();render()},120)});
 $("q").addEventListener("focus",()=>{if(!desktop())setSnap("full")});
 document.querySelector(".top .searchbar").addEventListener("click",e=>{if(!e.target.closest("button,a,input"))$("q").focus()});
