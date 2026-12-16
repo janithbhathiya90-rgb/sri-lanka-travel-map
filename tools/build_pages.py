@@ -131,9 +131,12 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     rob = f'<meta name="robots" content="{robots}">' if robots else '<meta name="robots" content="max-image-preview:large">'
     # Google AdSense (Janith, 2026-12-16): content pages only, never the map app, 404 or legal pages
     ads = "" if path in NO_ADS else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
+    cookie = "" if path in NO_ADS else ' · <a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
+<!-- Google Consent Mode v2: ads and analytics wait for a choice in the EEA, UK and Switzerland (Google's consent message updates it) -->
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']}});gtag('consent','default',{{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'}});gtag('set','ads_data_redaction',true);window.lmConsent=function(){{var g=window.googlefc;if(g&&g.callbackQueue){{g.callbackQueue.push(function(){{googlefc.showRevocationMessage()}});return false}}return true}};</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
 <!-- End Google Tag Manager -->
@@ -160,7 +163,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
 <div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
 <div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
-<p class="small"><a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a></p>
+<p class="small"><a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
 
@@ -493,7 +496,7 @@ menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico
         '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
-        '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></p>')
+        '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a></p>')
 ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
 def icard(m):
     pid = m.group(1); p = by.get(pid)

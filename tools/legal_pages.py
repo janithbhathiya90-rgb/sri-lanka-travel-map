@@ -27,8 +27,9 @@ def pages():
 <p>Photos are resized in your browser before upload. Resizing usually removes hidden photo details such as GPS location, but check your photo if that matters to you.</p>
 <h2>Affiliate links</h2>
 <p>Some links, such as hotel and activity booking links, are affiliate links. If you book through one, the booking site (for example Agoda, through the CJ Affiliate network) may set its own cookie to record that you came from us, and we may earn a small commission at no extra cost to you. We don't receive your booking or payment details. Those sites have their own privacy policies.</p>
-<h2>Advertising</h2>
+<h2 id="advertising">Advertising</h2>
 <p>Some pages show ads served by Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn more in <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses information from sites that use its services</a>. The interactive map itself does not show ads.</p>
+<p>If you visit from the European Economic Area, the UK or Switzerland, Google asks for your consent before ad or analytics cookies are used, and until you choose, Google tags run without them. To change your choice later, tap "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
 <h2>Where it's stored</h2>
 <p>Account data and photos are stored with Supabase, our database and login provider, on servers that may be outside Sri Lanka. Access is limited by security rules, so other users can only change their own content.</p>
 <h2>Your choices</h2>
