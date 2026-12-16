@@ -114,6 +114,8 @@ def share_card(path, og_img, card):
     CARDS[key] = {**card, "img": og_img or ""}
     f = f"img/share/{key}.jpg"
     return f if os.path.exists(f) else og_img
+NO_ADS = {"404.html", "privacy.html", "terms.html", "community.html"}
+
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None):
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
@@ -127,13 +129,15 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     osz = img_size(og_img or "icons/share.jpg")
     ogx = (f'<meta property="og:image:width" content="{osz[0]}"><meta property="og:image:height" content="{osz[1]}">' if osz else "") + f'<meta property="og:image:alt" content="{e(og_alt or title)}">'
     rob = f'<meta name="robots" content="{robots}">' if robots else '<meta name="robots" content="max-image-preview:large">'
+    # Google AdSense (Janith, 2026-12-16): content pages only, never the map app, 404 or legal pages
+    ads = "" if path in NO_ADS else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
 <!-- End Google Tag Manager -->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {rob}<link rel="canonical" href="{canon}">
