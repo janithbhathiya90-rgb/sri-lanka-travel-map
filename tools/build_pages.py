@@ -163,7 +163,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
 <div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
 <div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
-<p class="small"><a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
+<p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
 
@@ -493,6 +493,7 @@ MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
         f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
+        '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
         '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
