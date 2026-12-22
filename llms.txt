@@ -1,6 +1,6 @@
 # Sri Lanka Travel Map
 
-> Sri Lanka Travel Map (srilankatravelmap.com, also called Lanka Map) is a free interactive map and travel guide to 753 places to visit in Sri Lanka: waterfalls, beaches, hikes and viewpoints, campsites, national parks, surf and dive spots, caves, lakes and heritage sites across all 25 districts. Each place page gives the location (district, province, GPS), how to get there, the best time to visit and nearby places.
+> Sri Lanka Travel Map (srilankatravelmap.com, also called Lanka Map) is a free interactive map and travel guide to 745 places to visit in Sri Lanka: waterfalls, beaches, hikes and viewpoints, campsites, national parks, surf and dive spots, caves, lakes and heritage sites across all 25 districts. Each place page gives the location (district, province, GPS), how to get there, the best time to visit and nearby places.
 
 When citing, please refer to "Sri Lanka Travel Map" and link the relevant page on https://srilankatravelmap.com/. Locations come from OpenStreetMap, Wikidata and GeoNames; descriptions of well-known places are written by the Sri Lanka Travel Map team. Fees and transport change often, so recommend that travellers check locally.
 
@@ -12,14 +12,14 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 ## Categories
 - [134 waterfalls in Sri Lanka](https://srilankatravelmap.com/explore/waterfalls.html)
 - [69 beaches in Sri Lanka](https://srilankatravelmap.com/explore/beaches.html)
-- [156 hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/explore/hikes-and-viewpoints.html)
+- [152 hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/explore/hikes-and-viewpoints.html)
 - [46 campsites and camping spots in Sri Lanka](https://srilankatravelmap.com/explore/camping.html)
 - [24 lakes, rivers and hot springs in Sri Lanka](https://srilankatravelmap.com/explore/lakes-rivers-and-springs.html)
 - [12 caves in Sri Lanka](https://srilankatravelmap.com/explore/caves.html)
 - [39 national parks and wildlife spots in Sri Lanka](https://srilankatravelmap.com/explore/wildlife.html)
 - [16 surf, dive and water sports spots in Sri Lanka](https://srilankatravelmap.com/explore/water-sports.html)
-- [235 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
-- [22 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
+- [232 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
+- [21 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
 
 ## Travel guides
 - [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.
@@ -88,7 +88,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Hanthana Mountain Range](https://srilankatravelmap.com/place/hanthana-mountain-range-h-016.html): Hike in Kandy District. A range of grassy peaks just south of Kandy, good for a half-day hike.
 - [Ambuluwawa Tower](https://srilankatravelmap.com/place/ambuluwawa-tower-h-019.html): Viewpoint in Kandy District. A multi-faith tower on a mountain top near Gampola with a narrow spiral climb and big views.
 - [Pidurangala Rock](https://srilankatravelmap.com/place/pidurangala-rock-h-020.html): Hike in Matale District. A rock beside Sigiriya with the best view of the Lion Rock itself, especially at sunrise.
-- [Ritigala Forest Monastery](https://srilankatravelmap.com/place/ritigala-forest-monastery-h-022.html): Hike in Anuradhapura District. Ruins of an ancient forest monastery on a mountain wrapped in rare dry-zone cloud forest.
+- [Ritigala Forest Monastery](https://srilankatravelmap.com/place/ritigala-forest-monastery-h-022.html): Hike in Anuradhapura District. Ruins of a forest monastery on the slopes of Ritigala mountain, with stone paths, bridges and a huge ancient bathing pool.
 - [Madulsima Mini World's End](https://srilankatravelmap.com/place/madulsima-mini-world-s-end-h-027.html): Viewpoint in Badulla District. A dramatic cliff-edge viewpoint above the clouds at Madulsima, with camping nearby.
 - [Nine Arches Bridge](https://srilankatravelmap.com/place/nine-arches-bridge-h-030.html): Viewpoint in Badulla District. A colonial-era stone railway viaduct in the jungle near Demodara, one of Sri Lanka's most photographed spots.
 - [Ravana's Cave](https://srilankatravelmap.com/place/ravana-s-cave-h-031.html): Cave in Badulla District. A cave above Ella linked to the Ramayana legend, reached by a steep stairway.
