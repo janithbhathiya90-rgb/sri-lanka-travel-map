@@ -1,0 +1,73 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:PF;src:url(PlayfairDisplay.ttf);font-weight:400 900}
+@font-face{font-family:La;src:url(Lato-Regular.ttf);font-weight:400}@font-face{font-family:La;src:url(Lato-Bold.ttf);font-weight:700}
+*{box-sizing:border-box;margin:0}body{overflow:hidden;background:#16323a;font-family:La;color:#fffaf3}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden}.ph{position:absolute;inset:0;background-size:cover;will-change:transform}
+.sh{position:absolute;inset:0;background:linear-gradient(180deg,#0b1d2266 0,#0b1d2200 22%,#0b1d2200 38%,#0b1d22d9 88%)}
+h1{font:700 calc(var(--u)*92)/1.08 PF;letter-spacing:-.01em}.sub{font:700 calc(var(--u)*38)/1.35 La}
+.cr{position:absolute;font:400 calc(var(--u)*21)/1.3 La;opacity:.85;text-shadow:0 1px 4px #000a}
+.ln{overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ln>span{display:inline-block}
+.pill{display:inline-block;font:700 calc(var(--u)*36)/1 La;padding:.55em .9em;border-radius:9em;background:#ff9f43;color:#1b1300}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.phone{position:absolute;border-radius:calc(var(--pw)*.13);background:#0c1b20;padding:calc(var(--pw)*.026);width:var(--pw);height:calc(var(--pw)*.948*844/390 + var(--pw)*.052);box-shadow:0 calc(var(--pw)*.06) calc(var(--pw)*.16) #16323a55}
+.scr{position:relative;width:100%;height:100%;border-radius:calc(var(--pw)*.105);overflow:hidden}.scr img{position:absolute;left:0;top:0;width:100%}
+.tap{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;background:#c8452a66;border:3px solid #fff;margin:-7.5% 0 0 -7.5%}
+</style><body><script>
+const V=innerWidth<innerHeight*.9?'v':innerWidth>innerHeight*1.2?'w':'q',W=innerWidth,H=innerHeight;
+const u={v:1,q:.82,w:.92}[V];document.documentElement.style.setProperty('--u',u+'px');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-Math.pow(1-cl(x),4),io=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const mx={v:80,q:64,w:120}[V],bot={v:430,q:90,w:96}[V];
+const mk=(h,p=document.body)=>{const d=document.createElement('div');d.innerHTML=h;const e=d.firstElementChild;p.append(e);return e};
+const lines=a=>a.map(x=>`<div class=ln><span>${x}</span></div>`).join('');
+const rise=(el,t,t0,st=.12)=>el.querySelectorAll('.ln>span').forEach((s,i)=>{const k=out((t-t0-i*st)/.6);s.style.transform=`translateY(${(1-k)*112}%)`});
+const S=[];const scene=(a,b,el,f)=>S.push({a,b,el,f});
+const photo=(id,pos,cr,body)=>mk(`<div class=s><div class=ph style="background-image:url(${id}.jpg);background-position:${pos}"></div><div class=sh></div><div style="position:absolute;left:${mx}px;right:${mx}px;bottom:${bot}px">${body}</div><div class=cr style="${V=='v'?`left:${mx}px;bottom:${bot-64}px`:`right:${V=='w'?40:28}px;top:${V=='w'?34:26}px`}">Photo: ${cr}</div></div>`);
+// 1 hook
+{const e=photo('V-006',V=='w'?'50% 62%':'50% 50%','Sergei Gussev, CC BY 2.0',`<h1 style="font-size:${{v:104,q:90,w:112}[V]}px">${lines(V=='w'?['How much of Sri Lanka','have you really seen?']:['How much of','Sri Lanka have','you really seen?'])}</h1>`);
+scene(0,2.5,e,t=>{e.children[0].style.transform=`scale(${1.14-.045*t})`;rise(e,t,.15,.16)})}
+// 2 categories
+[['W-010','50% 45%','A.Savin, Free Art License','Waterfalls','134','Dunhinda Falls, Badulla','#1f7fd6'],
+['B-019',V=='w'?'74% 50%':V=='v'?'3% 50%':'8% 50%','Umeshani Wickramanayake, CC BY-SA 4.0','Beaches','69','Dalawella Beach, Unawatuna','#e08a12'],
+['H-007','50% 40%','A.Savin, Free Art License','Hikes &amp; viewpoints','156','Ella Rock, Ella','#9a5b25'],
+['C-007','55% 50%','SiddharthSL, CC BY-SA 4.0','Camping','46','Madulsima, Badulla','#5f7d1f'],
+['WL-002','46% 60%','Ji-Elle, CC BY-SA 3.0','Wildlife','39','Udawalawe National Park','#2b8a4e'],
+['HE-064','48% 60%','A.Savin, Free Art License','Heritage','235','Galle Lighthouse, Galle Fort','#8d153a']].forEach(([id,pos,cr,n,c,pl,col],i)=>{
+ const a=2.5+i*1.25,e=photo(id,pos,cr,`<span class=pill style="background:${col};color:#fff">${c} places</span><h1 style="margin:.16em 0 .1em;font-size:${{v:n.length>12?104:138,q:n.length>12?96:116,w:138}[V]}px">${lines([n])}</h1><div class=sub>${pl}</div>`);
+ const [pill,,sub]=e.children[2].children,d=i%2?1:-1;
+ scene(a,a+1.25,e,t=>{const k=out(t/.35);e.style.clipPath=i%2?`inset(0 0 0 ${(1-k)*100}%)`:`inset(0 ${(1-k)*100}% 0 0)`;e.children[0].style.transform=`scale(${1.1+.03*t}) translateX(${d*(1.2-2*t)}%)`;rise(e,t,.12);pill.style.transform=`scale(${back((t-.18)/.35)})`;pill.style.transformOrigin='0 50%';sub.style.opacity=cl((t-.3)/.25)})});
+// 3 map
+let PTS,ISL;const COL={"Waterfalls":"#3f9df0","Beaches":"#ffb347","Hikes & viewpoints":"#d08a4c","Camping":"#a3c54a","Lakes, rivers & springs":"#2cc7c7","Caves":"#a98fd0","Wildlife":"#4fc27a","Water sports":"#36bfe6","Heritage":"#ff6f61","Hill country":"#74cf5e"};
+{const e=mk(`<div class=s style="background:#16323a"><canvas></canvas><div id=mt style="position:absolute"><h1 id=cnt style="font-size:${{v:230,q:170,w:240}[V]}px;color:#ff9f43;line-height:1;font-variant-numeric:lining-nums;margin-bottom:.06em">0</h1><h1 style="font-size:${{v:76,q:58,w:84}[V]}px">${lines(['places to explore.','One free map.'])}</h1></div></div>`);
+const cv=e.querySelector('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');const mt=e.querySelector('#mt');
+mt.style.cssText+=V=='v'?`left:${mx}px;top:190px`:V=='q'?`left:${mx}px;top:${H/2-190}px`:`left:${mx+40}px;top:${H/2-230}px`;
+const box={v:[W/2+40,1190,920],q:[W*.73,H/2,H*.86],w:[W*.72,H/2,960]}[V];
+const my=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360))*180/Math.PI,y0=my(5.9),y1=my(9.85),sc=box[2]/(y1-y0),XY=(la,lo)=>[box[0]+(lo-80.75)*sc,box[1]-(my(la)-(y0+y1)/2)*sc];
+let path,order;window.initMap=()=>{path=new Path2D();const mp=ISL.type=='Polygon'?[ISL.coordinates]:ISL.coordinates;mp.forEach(p=>p.forEach(r=>{r.forEach((c,i)=>{const q=XY(c[1],c[0]);i?path.lineTo(...q):path.moveTo(...q)});path.closePath()}));
+ const cs=Object.keys(COL);let s=7;const R=()=>(s=s*16807%2147483647)/2147483647;order=PTS.map(p=>({q:XY(p[0],p[1]),c:COL[p[2]],t:.45+cs.indexOf(p[2])*.2+R()*.75})).sort((a,b)=>a.t-b.t)};
+scene(10,15,e,t=>{g.clearRect(0,0,W,H);const k=out(t/.7);e.style.opacity=1;g.save();const z=.93+.07*k+.008*t;g.translate(box[0],box[1]);g.scale(z,z);g.translate(-box[0],-box[1]);
+ g.globalAlpha=k;g.fillStyle='#fffaf3';g.fill(path,'evenodd');g.globalAlpha=1;const r0=V=='q'?4.6:6;let n=0;
+ for(const o of order){const a=t-o.t;if(a<0)break;n++;const b=back(a/.4);if(a<.5){g.globalAlpha=.5*(1-a/.5);g.strokeStyle=o.c;g.lineWidth=2;g.beginPath();g.arc(...o.q,r0+a*44,0,7);g.stroke();g.globalAlpha=1}
+  g.beginPath();g.arc(...o.q,r0*b,0,7);g.fillStyle=o.c;g.fill();g.lineWidth=1.4;g.strokeStyle='#16323a';g.stroke()}
+ g.restore();e.querySelector('#cnt').textContent=n>=750?'750+':n;rise(mt,t,.5,1.6)})}
+// 4 phone
+{const pw={v:640,q:400,w:430}[V],e=mk(`<div class=s style="background:#fffaf3;color:#16323a"><div class=phone style="--pw:${pw}px"><div class=scr><img src=app/a.png><img src=app/b.png><img src=app/c.png><img src=app/c.png><img src=app/c.png><i class=tap></i></div></div><div id=caps></div></div>`);
+const ph=e.children[0],[A,B,C,Sh,Tb,tap]=ph.children[0].children;
+const px={v:(W-pw)/2,q:W-pw-90,w:W*.6}[V],phh=pw*.948*844/390+pw*.052,py={v:430,q:(H-phh)/2,w:(H-phh)/2}[V];ph.style.left=px+'px';ph.style.top=py+'px';
+const caps=[[.1,2.5,['Pick what','you love']],[2.5,5,['See photos and','the best time to go']],[5,7.5,['Get directions','and go']]].map(([a,b,l])=>{const c=mk(`<h1 style="position:absolute;font-size:${{v:78,q:54,w:92}[V]}px;${V=='v'?'left:0;right:0;top:215px;text-align:center':`left:${V=='q'?64:mx+40}px;top:${H/2-{q:62,w:105}[V]}px`}">${lines(l)}</h1>`,e);return{a,b,c}});
+const iw=pw*.948,s=iw/390;window.setTap=d=>window.TP=d;
+scene(15,22.5,e,t=>{const T=window.TP||{chip:[190,90],pin:[195,430],dir:[104,595],sheet:236};const k=out(t/.7);ph.style.transform=`translateY(${(1-k)*420}px)`;
+ B.style.opacity=io((t-1.35)/.35);const o=out((t-2.75)/.6);C.style.opacity=io((t-3.15)/.3);C.style.clipPath=`inset(0 0 ${(844-T.sheet-(t>3.5?24:0))/8.44}% 0)`;
+ Sh.style.clipPath=`inset(${T.sheet/8.44}% 0 0 0 round ${26*s}px)`;Sh.style.transform=`translateY(${(1-o)*(844-T.sheet)*s}px)`;Sh.style.visibility=t<2.75?'hidden':'inherit';
+ Tb.style.clipPath=`inset(${770/8.44}% 0 0 0)`;Tb.style.opacity=t<2.75?0:1;
+ let on=0;for(const [tt,q] of [[1.3,T.chip],[2.65,T.pin],[5.55,T.dir]]){const a=t-tt+.35;if(a>0&&a<.8){on=1;tap.style.left=q[0]*s+'px';tap.style.top=q[1]*s+'px';const p=a<.35?1.5-.7*io(a/.35):.8+.9*(a-.35);tap.style.transform=`scale(${p})`;tap.style.opacity=a<.35?io(a/.2):cl(1-(a-.35)/.4)}}if(!on)tap.style.opacity=0;
+ caps.forEach(({a,b,c})=>{c.style.visibility=t>=a&&t<b?'inherit':'hidden';rise(c,t,a+.05)})})}
+// 5 community
+{const e=photo('H-006','40% 50%','dronepicr, CC BY 2.0',`<h1>${lines(V=='w'?['Been somewhere we’re missing?']:['Been somewhere','we’re missing?'])}</h1><div class=sub style="margin-top:.5em">Add the place and share the first photo.</div>`);
+scene(22.5,25,e,t=>{const k=out(t/.4);e.style.clipPath=`inset(${(1-k)*100}% 0 0 0)`;e.children[0].style.transform=`scale(${1.05+.03*t})`;rise(e,t,.2);e.children[2].children[1].style.opacity=cl((t-.6)/.3)})}
+// 6 end
+{const z={v:1,q:.86,w:.92}[V],e=mk(`<div class=s style="background:#fffaf3;color:#16323a"><div style="position:absolute;left:0;right:0;top:${V=='v'?47:50}%;transform:translateY(-50%) scale(${z});text-align:center"><svg id=lg width=250 height=250 viewBox="0 0 512 512"><defs><linearGradient id=g x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#ff9f43"/><stop offset=1 stop-color="#c8452a"/></linearGradient></defs><rect width=512 height=512 rx=112 fill="url(#g)"/><g id=pn><path d="M256 92c-70 0-126 55-126 124 0 92 126 204 126 204s126-112 126-204c0-69-56-124-126-124z" fill="#fffaf3"/><path d="M196 236l38-52 26 34 18-22 38 40z" fill="#16323a"/><circle cx=292 cy=178 r=12 fill="#ff9f43"/></g></svg><h1 style="font-size:132px;margin-top:34px">${lines(['Sri Lanka'])}</h1><div id=tm style="font:700 44px La;letter-spacing:.24em;text-indent:.24em;color:#c8452a;margin-top:14px">TRAVEL MAP</div><div id=ur style="display:inline-block;margin-top:70px;background:#c8452a;color:#fff;font:700 48px/1 La;padding:.62em 1em;border-radius:9em">srilankatravelmap.com</div><div id=fr style="font:700 34px La;margin-top:32px;color:#6b5a4a">Free to use. Start exploring today.</div></div></div>`);
+const q=x=>e.querySelector(x);scene(25,29.01,e,t=>{e.style.clipPath=`circle(${out(t/.6)*120}% at 50% 50%)`;q('#lg').style.transform=`scale(${back((t-.1)/.5)})`;q('#pn').style.transform=`translateY(${-150*(1-back((t-.3)/.5))}px)`;rise(e,t,.45);q('#tm').style.opacity=cl((t-.75)/.3);q('#ur').style.transform=`scale(${back((t-1)/.45)*(1+.025*Math.sin(Math.max(0,t-1.6)*5))})`;q('#fr').style.opacity=cl((t-1.35)/.3)})}
+window.seek=t=>{S.forEach((s,i)=>{const n=S[i+1],on=t>=s.a&&t<s.b+(n?.65:0);s.el.style.visibility=on?'visible':'hidden';s.el.style.zIndex=i;if(on)s.f(Math.min(t-s.a,s.b-s.a+.65))})};
+window.ready=(async()=>{PTS=await(await fetch('pts.json')).json();ISL=(await(await fetch('isl.json')).json())[0].geojson;initMap();await document.fonts.load('700 90px PF');await document.fonts.load('700 40px La');await document.fonts.load('400 40px La');
+await Promise.all([...document.querySelectorAll('.ph')].map(d=>{const i=new Image;i.src=d.style.backgroundImage.slice(5,-2);return i.decode()}).concat([...document.images].map(i=>i.decode())));seek(0)})();
+</script>

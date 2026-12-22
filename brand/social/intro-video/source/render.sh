@@ -1,0 +1,3 @@
+# render.sh from-to ranges...
+cd /tmp/v
+for s in 1080x1920 1080x1080 1920x1080; do for r in "$@"; do echo "$s f$s $r@30"; done; done | xargs -P4 -L1 node src/shot.js
