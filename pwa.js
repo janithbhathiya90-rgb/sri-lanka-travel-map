@@ -45,7 +45,7 @@
     if (inApp) return ["copy", "This app's built-in browser can't install it. Open the site in " + (ios ? "Safari" : "Chrome") + " first.",
       ["Tap <b>Copy link</b> below", "Open <b>" + (ios ? "Safari" : "Chrome") + "</b> and paste the link", "Follow the steps shown there"]];
     if (deferred) return ["prompt", "Add it to your " + (android ? "phone" : "device") + " in one tap. It opens full screen, and places you've viewed still work with no signal.", []];
-    if (ios) return ["ios", "Add it to your Home Screen in three taps. It opens full screen, like any other app.",
+    if (ios) return ["ios", "iPhones only let you install a website from the Share menu. It takes three taps:",
       ["Tap <b>Share</b> " + SHARE + "<small>Can't see it? Tap the ••• button first.</small>", "Tap <b>Add to Home Screen</b><small>You may need to scroll down or tap View More.</small>", "Tap <b>Add</b><small>If you see Open as Web App, keep it on.</small>"]];
     if (android) return ["android", "Add it to your phone from the browser menu. It opens full screen, like any other app.",
       ["Open the <b>browser menu</b><small>Usually ⋮ or ☰ in a corner of the screen.</small>", "Tap <b>Install app</b> or <b>Add to Home screen</b>", "Tap <b>Install</b> or <b>Add</b>"]];
