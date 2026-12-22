@@ -5,7 +5,7 @@ import json, math, re, html, os, shutil, datetime, hashlib
 from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
-from place_notes import NOTES
+from place_notes import NOTES, LINK_NAMES
 try:
     from PIL import Image
 except ImportError:
@@ -32,6 +32,9 @@ def img_size(path):
         with Image.open(path) as im: return im.size
     except Exception: return None
 P = json.load(open("places.json", encoding="utf-8"))
+# "dup_of" marks a second entry for the same real place: it is hidden on the map and its page redirects to the kept one.
+DUPS = [p for p in P if p.get("dup_of")]
+P = [p for p in P if not p.get("dup_of")]
 by = {p["id"]: p for p in P}
 CATS = [("Waterfalls","#1f7fd6"),("Beaches","#e08a12"),("Hikes & viewpoints","#9a5b25"),("Camping","#5f7d1f"),("Lakes, rivers & springs","#0f9c9c"),("Caves","#6e5a86"),("Wildlife","#2b8a4e"),("Water sports","#0a97c2"),("Heritage","#8d153a"),("Hill country","#3f8f2f")]
 COL = dict(CATS)
@@ -45,6 +48,7 @@ def slug(s):
     return s or "place"
 for p in P:
     p["slug"] = f"{slug(p['name'])}-{p['id'].lower()}"
+MERGED.update({p["id"]: (f"{slug(p['name'])}-{p['id'].lower()}", p["dup_of"]) for p in DUPS})
 CSLUG = {c: slug(c) for c, _ in CATS}
 
 def km(a, b, c, d):
@@ -233,12 +237,55 @@ def faq_ld(faq):
 CATCOUNT = {c: sum(1 for p in P if p["category"] == c) for c, _ in CATS}
 INDEXED = [p for p in P if not thin(p)]
 
+# ---------- internal links ----------
+# Place names that appear in running text become links to that place's page (first mention only, max 5 per text).
+# Other names people use for a place are in LINK_NAMES (tools/place_notes.py).
+LINK_SKIP = {"Mirissa", "Bentota", "Kitulgala"}  # town names: too vague to link
+LINKS = {}
+for _p in INDEXED:
+    _names = [_p["name"], re.sub(r"\s*\(.*?\)", "", _p["name"])] + LINK_NAMES.get(_p["id"], [])
+    for _n in _names:
+        if len(_n) >= 4 and _n not in LINK_SKIP: LINKS.setdefault(_n, _p)
+LINK_RE = re.compile(r"(?<![\w'])(?<!Mini )(?<!Little )(" + "|".join(re.escape(e(n)) for n in sorted(LINKS, key=len, reverse=True)) + r")(?![\w])")
+LINKS_E = {e(n): p for n, p in LINKS.items()}
+def linkify(text, self_id=None, depth=1, limit=5, seen=None):
+    """Escape text and link the first mention of each known place."""
+    seen = set() if seen is None else seen
+    if self_id: seen.add(self_id)
+    def sub(m):
+        p = LINKS_E[m.group(1)]
+        if p["id"] in seen or len(seen) > limit: return m.group(0)
+        seen.add(p["id"])
+        return f'<a href="{"../"*depth}place/{p["slug"]}.html">{m.group(0)}</a>'
+    return LINK_RE.sub(sub, e(text))
+
+def dist(a, b): return km(a["lat"], a["lon"], b["lat"], b["lon"])
+DSLUG = {d: f"{slug(d)}-district" for d in {p["district"] for p in P if p["district"]}}
+# Nearby and same-category links point to pages with real content; thin pages get one short text line instead.
+NEAR, SAME, CLOSE = {}, {}, {}
+for p in P:
+    others = sorted((x for x in INDEXED if x["id"] != p["id"]), key=lambda x: dist(p, x))
+    NEAR[p["id"]] = others[:8]
+    nids = {x["id"] for x in NEAR[p["id"]]}
+    SAME[p["id"]] = [x for x in others if x["category"] == p["category"] and x["id"] not in nids][:4]
+    CLOSE[p["id"]] = sorted((x for x in P if x["id"] != p["id"] and thin(x) and dist(p, x) < 15), key=lambda x: dist(p, x))[:4]
+# Every page worth indexing gets at least MIN_IN links from other place pages: its closest neighbours link back.
+MIN_IN = 6
+INB = {}
+for p in INDEXED:
+    for x in NEAR[p["id"]] + SAME[p["id"]]: INB.setdefault(x["id"], set()).add(p["id"])
+for p in INDEXED:
+    for x in sorted((x for x in INDEXED if x["id"] != p["id"]), key=lambda x: dist(p, x)):
+        if len(INB.get(p["id"], ())) >= MIN_IN: break
+        if x["id"] not in INB.get(p["id"], set()) and len(NEAR[x["id"]]) < 12:
+            NEAR[x["id"]].append(p); INB.setdefault(p["id"], set()).add(x["id"])
+
 # ---------- place pages ----------
 shutil.rmtree("place", ignore_errors=True)
 for p in P:
-    near = sorted(((x, km(p["lat"], p["lon"], x["lat"], x["lon"])) for x in P if x["id"] != p["id"]), key=lambda t: t[1])[:8]
-    nids = {x["id"] for x, _ in near}
-    same = sorted(((x, km(p["lat"], p["lon"], x["lat"], x["lon"])) for x in P if x["id"] != p["id"] and x["category"] == p["category"] and x["id"] not in nids), key=lambda t: t[1])[:4]
+    near = sorted(((x, dist(p, x)) for x in NEAR[p["id"]]), key=lambda t: t[1])
+    same = [(x, dist(p, x)) for x in SAME[p["id"]]]
+    close = CLOSE[p["id"]]
     ref, town, _ = town_ref(p)
     cmb = km(p["lat"], p["lon"], 6.9271, 79.8612)
     sub = p["subcategory"]
@@ -268,23 +315,25 @@ for p in P:
     if p["best_time"]: faq.append((f'When is the best time to visit {nm}?', p["best_time"].rstrip(".") + "."))
     if p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))
     if p.get("height_m") and p["category"] == "Waterfalls": faq.append((f'How tall is {nm}?', f'{nm} is about {p["height_m"]} m tall. Heights differ between sources, so treat this as a guide.'))
-    faq.append((f'What is there to see near {nm}?', "The closest places on " + SITE + " are " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:3]) + f' and {near[3][0]["name"]} ({fmt_km(near[3][1])}).'))
+    faq.append((f'What is there to see near {nm}?', "Good places to visit nearby on " + SITE + " are " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:3]) + f' and {near[3][0]["name"]} ({fmt_km(near[3][1])}).'))
     body = f"""<article class="wrap place">
 {cr_html}
 {hero}
 <p class="kind" style="--c:{COL[p['category']]}">{icon(p['category'],16)} {e(p['category'])} · {e(sub)}</p>
 <h1>{e(nm)}</h1>
-<p class="where">{e(p['district'])} District · {e(p['province'])} Province</p>
+<p class="where"><a href="../explore/{DSLUG[p['district']]}.html">{e(p['district'])} District</a> · {e(p['province'])} Province</p>
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Show on map</a>{SHARE}</div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
-<h2>About {e(nm)}</h2><p>{e(NOTES.get(p["id"], desc))}</p>
-{f'<h2>How to get to {e(nm)}</h2><p>{e(p["access"])}</p>' if p['access'] else ''}
+<h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>
+{f'<h2>How to get to {e(nm)}</h2><p>{linkify(p["access"], p["id"], limit=2)}</p>' if p['access'] else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
 {f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
+{'<p class="small">Also close by, still waiting for details: '+', '.join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in close)+'.</p>' if close else ''}
+<p><a href="../explore/{DSLUG[p['district']]}.html">All places to visit in {e(p['district'])} District</a></p>
 <h2>Questions travellers ask about {e(nm)}</h2>
 {faq_html(faq)}
 {f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in same)+'</div>' if same else ''}
@@ -363,12 +412,59 @@ for c, col in CATS:
         card={"title": f"{c} in Sri Lanka", "kicker": f"{len(L)} places on the map", "sub": "Photos, directions and the best time to visit", "color": COL[c], "icon": ICON[CICO[c]]}))
     pages.append((f"explore/{CSLUG[c]}.html", photo["img"] if photo else None))
     hub.append((c, col, len(L), photo))
+# ---------- district hubs ----------
+DHUB = []
+def join_and(L): return L[0] if len(L) == 1 else ", ".join(L[:-1]) + " and " + L[-1]
+for d in sorted(DSLUG):
+    L = [p for p in P if p["district"] == d]
+    good = sorted((p for p in L if not thin(p)), key=lambda p: (p["id"] not in NOTES, not p.get("img"), bool(p["needs_check"]), p["name"]))
+    rest = sorted((p for p in L if thin(p)), key=lambda p: p["name"])
+    top = [p for p in good if p["id"] in NOTES or p.get("img")][:6] or good[:3]
+    byc = [(c, [p for p in good if p["category"] == c]) for c, _ in CATS]
+    byc = sorted([t for t in byc if t[1]], key=lambda t: -len(t[1]))
+    if not good: continue
+    path = f"explore/{DSLUG[d]}.html"
+    c_lat = sum(p["lat"] for p in L)/len(L); c_lon = sum(p["lon"] for p in L)/len(L)
+    DHUB.append(dict(d=d, path=path, n=len(L), good=good, top=top, rest=rest, byc=byc, prov=L[0]["province"], at=(c_lat, c_lon), photo=next((p for p in top if p.get("img")), None)))
+for h in DHUB:
+    d, good, top, rest = h["d"], h["good"], h["top"], h["rest"]
+    cr_html, cr_ld = crumbs([("Places","explore/"),(f"{d} District",None)], 1)
+    others = sorted((x for x in DHUB if x["d"] != d), key=lambda x: km(*h["at"], *x["at"]))[:5]
+    cc = {}
+    for p in good + rest: cc[p["category"]] = cc.get(p["category"], 0) + 1
+    ccs = join_and([f"{n} {LABEL[c] if n > 1 else 'in ' + c.lower()}" for c, n in sorted(cc.items(), key=lambda t: -t[1])[:3]])
+    lead = f"{SITE} has {h['n']} places to visit in {d} District, {h['prov']} Province, including {ccs}. Start with {join_and([p['name'] for p in top[:4]])}."
+    gcount = {}
+    for p in good:
+        for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
+    gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
+    body = f"""<section class="wrap">
+{cr_html}
+<h1>Places to visit in {e(d)} District</h1>
+<p class="lead">{e(lead)}</p>
+<h2>Best places to start with</h2>
+<ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a>: {e(lead2(p["description"]))}</li>' for p in top)}</ul>
+{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
+{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
+<h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
+<h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
+<p class="small"><a href="./">All categories and districts</a> · Last updated %%UPDATED%%</p>
+</section>"""
+    thin_hub = len(good) < 5
+    coll = {"@context":"https://schema.org","@type":"CollectionPage","name":f"Places to visit in {d} District","url":BASE+h["path"],"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},
+            "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{p['slug']}.html","name":p["name"]} for i,p in enumerate(good[:30])]}}
+    ph = h["photo"]["img"] if h["photo"] else None
+    write(h["path"], layout(fit_title(f"Places to Visit in {d} District, Sri Lanka | {SITE}", f"Places to Visit in {d} District, Sri Lanka", f"Places to Visit in {d}, Sri Lanka"), trim(f"Places to visit in {d} District, Sri Lanka: {', '.join(p['name'] for p in top[:3])} and more, with maps and directions."), h["path"], body, 1, ph, [coll, cr_ld], robots="noindex,follow" if thin_hub else None,
+        card={"title": f"Places to visit in {d} District", "kicker": f"{h['n']} places on the map", "sub": f"{h['prov']} Province, Sri Lanka", "color": "#c8452a", "icon": ""}))
+    if not thin_hub: pages.append((h["path"], ph))
 cr_html, cr_ld = crumbs([("Places",None)], 1)
 body = f"""<section class="wrap">
 {cr_html}
 <h1>Places to visit in Sri Lanka: {len(P)} spots by category</h1>
 <p class="lead">{SITE} covers {len(P)} places to visit across all 25 districts of Sri Lanka: {", ".join(f"{n} {LABEL[c]}" for c,_,n,_ in hub[:-1])} and {hub[-1][2]} {LABEL[hub[-1][0]]}. Pick a category to browse, or <a href="../">open the map</a>.</p>
 <div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
+<h2>Places to visit by district</h2>
+<nav class="jump" style="flex-wrap:wrap" aria-label="Districts">{''.join(f'<a href="{DSLUG[h["d"]]}.html">{e(h["d"])} <small>{h["n"]}</small></a>' for h in DHUB)}</nav>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Places to visit in Sri Lanka","url":BASE+"explore/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"explore/{CSLUG[c]}.html","name":c} for i,(c,_,_,_) in enumerate(hub)]}}
 write("explore/index.html", layout(fit_title(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", f"Sri Lanka places to visit: {len(P)} waterfalls, beaches & hikes"), trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
@@ -397,7 +493,7 @@ for post, items, intro, outro in BUILT:
         img = f'<img src="../{e(p["img"])}" alt="{e(p["name"])}, {e(p["subcategory"].lower())} in {e(p["district"])} District" loading="lazy" width="{sz[0] if sz else 760}" height="{sz[1] if sz else 420}">' if p.get("img") else ""
         secs.append(f"""<section class="item"><{hx}>{str(n)+'. ' if num else ''}<a href="../place/{p['slug']}.html">{e(p['name'])}</a></{hx}>
 {img}<p class="meta">{e(p['subcategory'])} · {e(p['district'])} District{(' · '+e(it['extra'])) if it.get('extra') else ''}</p>
-<p>{e(it.get('text') or p['description'])}</p>
+<p>{linkify(it.get('text') or p['description'], p['id'], limit=2)}</p>
 {f'<p><b>When to go:</b> {e(p["best_time"])}</p>' if p['best_time'] else ''}
 {f'<p><b>Getting there:</b> {e(p["access"])}</p>' if p['access'] else ''}
 <p class="links"><a href="../place/{p['slug']}.html">Full guide to {e(p['name'])}</a> · <a href="../#{p['id']}">See on the map</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Directions</a></p></section>""")
@@ -408,18 +504,20 @@ for post, items, intro, outro in BUILT:
                  + (f'<th scope="col">{e(tcol)}</th>' if tcol else '') + '<th scope="col">Best time</th></tr></thead><tbody>'
                  + "".join(f'<tr><td><a href="../place/{it["p"]["slug"]}.html">{e(it["p"]["name"])}</a></td><td>{e(it["p"]["district"])}</td>' + (f'<td>{e(it.get("extra") or "")}</td>' if tcol else '') + f'<td>{e(first_sentence(it["p"]["best_time"]).rstrip(".") if it["p"]["best_time"] else "Any time")}</td></tr>' for it in items)
                  + '</tbody></table></div>')
+    seen = {it["p"]["id"] for it in items}  # already linked from their own section
+    lim = len(seen) + 8
     body = f"""<article class="wrap post">
 {cr_html}
 <h1>{e(post['title'])}</h1>
 <p class="byline">By the <a href="../about.html">{SITE} team</a> · Published {post.get('date', TODAY)} · Updated %%UPDATED%%</p>
 {f'<img class="cover" src="../{e(cover)}" alt="{e(cover_alt)}" width="{csz[0]}" height="{csz[1]}" fetchpriority="high">' if cover else ''}
 {f'<div class="quick"><strong>Quick answer</strong><p>{e(quick)}</p></div>' if quick else ''}
-{''.join(f'<p class="lead">{e(x)}</p>' if i==0 else f'<p>{e(x)}</p>' for i,x in enumerate(intro))}
+{''.join(f'<p class="lead">{linkify(x, limit=lim, seen=seen)}</p>' if i==0 else f'<p>{linkify(x, limit=lim, seen=seen)}</p>' for i,x in enumerate(intro))}
 {before}
 {table}
 {''.join(secs)}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li><a href="../place/{it["p"]["slug"]}.html">{e(it["p"]["name"])}</a> · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
-{''.join(f'<p>{e(x)}</p>' for x in outro)}
+{''.join(f'<p>{linkify(x, limit=lim, seen=seen)}</p>' for x in outro)}
 {('<h2>Frequently asked questions</h2>' + faq_html(pfaq)) if pfaq else ''}
 <div class="cta"><strong>Plan it on the map</strong><span>Save the places you like, mark the ones you've visited and unlock badges as you explore Sri Lanka.</span><a class="btn go" href="../">Open {SITE}</a></div>
 <h2>More guides</h2><ul class="more">{''.join(f'<li><a href="{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS if q is not post)}</ul>
@@ -548,4 +646,4 @@ open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin.html\n\n# AI search and assistants are welcome to read and cite this site.\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
 json.dump(LM, open(LMF, "w"), indent=0, sort_keys=True)
 json.dump(CARDS, open("tools/share_cards.json", "w"), indent=0, sort_keys=True, ensure_ascii=False)
-print(f"{len(P)} place pages ({len(P)-len(INDEXED)} kept out of the index), {len(hub)} category pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")
+print(f"{len(P)} place pages ({len(P)-len(INDEXED)} kept out of the index), {len(hub)} category pages, {len(DHUB)} district pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")

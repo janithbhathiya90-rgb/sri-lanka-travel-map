@@ -4,80 +4,96 @@
 "2026-12-12"
 ],
 "about.html": [
-"3d5af84ab22ba1d0",
-"2026-12-13"
+"441c743f801a9207",
+"2026-12-22"
 ],
 "blog/best-beaches-in-sri-lanka-by-season.html": [
-"289d6855cca9efbc",
-"2026-12-13"
+"849c91a512da846b",
+"2026-12-22"
 ],
 "blog/best-hikes-and-viewpoints-in-sri-lanka.html": [
-"f2c23d4aba836b56",
-"2026-12-13"
+"88fc812c4ab95130",
+"2026-12-22"
 ],
 "blog/best-time-to-visit-sri-lanka.html": [
-"c3cc531c95f19073",
-"2026-12-13"
+"943f137de6ed8b49",
+"2026-12-22"
 ],
 "blog/camping-in-sri-lanka.html": [
-"b3b1bf0f38fdaed6",
-"2026-12-13"
+"cdfe6631e7a2d6cf",
+"2026-12-22"
 ],
 "blog/cultural-triangle-sri-lanka-guide.html": [
-"297df0b6ca6a740d",
-"2026-12-13"
+"d518de066e7b3781",
+"2026-12-22"
 ],
 "blog/hidden-places-waiting-for-a-first-photo.html": [
-"478905770ed65cca",
-"2026-12-13"
+"dfbb56a193b4f939",
+"2026-12-22"
 ],
 "blog/horton-plains-worlds-end-guide.html": [
-"25e0b4816fd09af4",
-"2026-12-13"
+"090f2e5b77c678c6",
+"2026-12-22"
 ],
 "blog/index.html": [
-"cb44130bc191a1a8",
-"2026-12-13"
+"288be8d860f513c3",
+"2026-12-22"
 ],
 "blog/jaffna-delft-island-and-the-north.html": [
-"6e68444665da08d7",
-"2026-12-13"
+"e5c0854cfe3efa3a",
+"2026-12-22"
 ],
 "blog/kandy-to-ella-train.html": [
-"7d8368a64c170f8d",
-"2026-12-13"
+"b9c11f6a5eaa6b84",
+"2026-12-22"
 ],
 "blog/places-to-visit-in-sri-lanka.html": [
-"d3e4b76a6a49e6c2",
-"2026-12-13"
+"848b3c1e49b76b68",
+"2026-12-22"
 ],
 "blog/sri-lanka-itinerary-7-10-14-days.html": [
-"ee923b21cefee632",
-"2026-12-13"
+"6cf7f92fd32259ce",
+"2026-12-22"
 ],
 "blog/sri-lanka-national-parks-and-wildlife.html": [
-"30a3604787e3f097",
-"2026-12-13"
+"21bcbd158d949929",
+"2026-12-22"
 ],
 "blog/tallest-waterfalls-in-sri-lanka.html": [
-"d89f774a59b3aab5",
-"2026-12-13"
+"9ba951df47e91190",
+"2026-12-22"
 ],
 "blog/things-to-do-in-ella.html": [
-"fe00dda55ff5c2de",
-"2026-12-13"
+"5a283e50012909bb",
+"2026-12-22"
 ],
 "blog/waterfalls-near-ella.html": [
-"38cf032704dc7f13",
-"2026-12-13"
+"156b704e69f15f55",
+"2026-12-22"
 ],
 "community.html": [
 "322b0cc0775d6661",
 "2026-12-15"
 ],
+"explore/ampara-district.html": [
+"7c3edf49b479d0fd",
+"2026-12-22"
+],
+"explore/anuradhapura-district.html": [
+"c8110f710d4b9867",
+"2026-12-22"
+],
+"explore/badulla-district.html": [
+"60d64c4b8bc2f532",
+"2026-12-22"
+],
+"explore/batticaloa-district.html": [
+"0de1d3da2f15685a",
+"2026-12-22"
+],
 "explore/beaches.html": [
-"4955950351677090",
-"2026-12-13"
+"0fba138526755672",
+"2026-12-22"
 ],
 "explore/camping.html": [
 "95d6072ff7179bf8",
@@ -87,29 +103,113 @@
 "4ee54594212d726a",
 "2026-12-13"
 ],
+"explore/colombo-district.html": [
+"ac54eb6ab2ede8ba",
+"2026-12-22"
+],
+"explore/galle-district.html": [
+"0ebd11b7aadfdada",
+"2026-12-22"
+],
+"explore/gampaha-district.html": [
+"e1de384225c67974",
+"2026-12-22"
+],
+"explore/hambantota-district.html": [
+"fa9cd66b22d869ed",
+"2026-12-22"
+],
 "explore/heritage.html": [
-"6c690a438b48747d",
-"2026-12-13"
+"bac9554da48ac545",
+"2026-12-22"
 ],
 "explore/hikes-and-viewpoints.html": [
-"fea6dd12e6ed82f4",
-"2026-12-13"
+"a5058c7565f20a28",
+"2026-12-22"
 ],
 "explore/hill-country.html": [
-"0edf135cdfaf1c06",
-"2026-12-13"
+"d9b91999fdbb9f49",
+"2026-12-22"
 ],
 "explore/index.html": [
-"3684174ddd2b73c2",
-"2026-12-13"
+"7830b24cf0901e23",
+"2026-12-22"
+],
+"explore/jaffna-district.html": [
+"2f27044f4990fdcb",
+"2026-12-22"
+],
+"explore/kalutara-district.html": [
+"bfd032472b590196",
+"2026-12-22"
+],
+"explore/kandy-district.html": [
+"008230212183fb6b",
+"2026-12-22"
+],
+"explore/kegalle-district.html": [
+"c7c771750c075df4",
+"2026-12-22"
+],
+"explore/kilinochchi-district.html": [
+"a2600b50911eab28",
+"2026-12-22"
+],
+"explore/kurunegala-district.html": [
+"8976a0cea977b970",
+"2026-12-22"
 ],
 "explore/lakes-rivers-and-springs.html": [
 "798225ec247a8b5c",
 "2026-12-13"
 ],
+"explore/mannar-district.html": [
+"443ba2e6469c07cc",
+"2026-12-22"
+],
+"explore/matale-district.html": [
+"26b0682af36c5faa",
+"2026-12-22"
+],
+"explore/matara-district.html": [
+"9d24c5108d6ec63a",
+"2026-12-22"
+],
+"explore/monaragala-district.html": [
+"ed0931767a18f168",
+"2026-12-22"
+],
+"explore/mullaitivu-district.html": [
+"097cbf23ce4c1f7f",
+"2026-12-22"
+],
+"explore/nuwara-eliya-district.html": [
+"f30669c99e63e1a5",
+"2026-12-22"
+],
+"explore/polonnaruwa-district.html": [
+"5b4b4f4db29d110d",
+"2026-12-22"
+],
+"explore/puttalam-district.html": [
+"77a503f356f3ebe6",
+"2026-12-22"
+],
+"explore/ratnapura-district.html": [
+"a3850cd02aac29a8",
+"2026-12-22"
+],
+"explore/trincomalee-district.html": [
+"67f2eac2014579f1",
+"2026-12-22"
+],
+"explore/vavuniya-district.html": [
+"d3dc0c57cc3c8018",
+"2026-12-22"
+],
 "explore/water-sports.html": [
-"513d579968aa9733",
-"2026-12-13"
+"e6a89ad7c6ba1db0",
+"2026-12-22"
 ],
 "explore/waterfalls.html": [
 "f1d3c57e49520b33",
@@ -120,12 +220,12 @@
 "2026-12-13"
 ],
 "index.html": [
-"a8dd9e4d92c34264",
+"1fd1b6fc3ece714d",
 "2026-12-22"
 ],
 "llms.txt": [
-"bf9d341a9ddd422c",
-"2026-12-13"
+"61178eb85d980785",
+"2026-12-22"
 ],
 "place/3rd-mile-post-archaeological-site-ar-043.html": [
 "17c845579b959e42",
@@ -188,16 +288,16 @@
 "2026-12-12"
 ],
 "place/alagalla-mountain-h-017.html": [
-"afc01c316cff541c",
-"2026-12-12"
+"c0a23ebb6a54714f",
+"2026-12-22"
 ],
 "place/alagalla-pk-002.html": [
-"76c69e42ab16e5ab",
-"2026-12-12"
+"1b7897aa4e9cfd8a",
+"2026-12-22"
 ],
 "place/alahana-pirivena-ar-032.html": [
-"3ccbe17b36dbc95f",
-"2026-12-12"
+"924f9f7cafce3ce1",
+"2026-12-22"
 ],
 "place/alakeshwara-palace-or-tombstone-ar-002.html": [
 "ab3cbd27784a1b21",
@@ -252,8 +352,8 @@
 "2026-12-12"
 ],
 "place/anuradhapura-archaeological-museum-he-072.html": [
-"a80a23d4144b19fe",
-"2026-12-12"
+"4ff7f34e534cb8a3",
+"2026-12-22"
 ],
 "place/anuradhapura-sacred-city-he-002.html": [
 "6ce7005fa6d2b127",
@@ -264,12 +364,12 @@
 "2026-12-12"
 ],
 "place/arankele-forest-monastery-he-022.html": [
-"7f5dd47086a48f48",
-"2026-12-12"
+"88131c86a29f95e5",
+"2026-12-22"
 ],
 "place/arippu-dutch-fort-ar-051.html": [
-"0cd74a7d5d2f12e2",
-"2026-12-12"
+"fc13b227c67bb53f",
+"2026-12-22"
 ],
 "place/arisimale-beach-b-056.html": [
 "3fa0754edbe63472",
@@ -344,8 +444,8 @@
 "2026-12-12"
 ],
 "place/basilica-of-our-lady-of-lanka-tewatte-he-050.html": [
-"df60929335243b48",
-"2026-12-12"
+"a490c3004f447cf5",
+"2026-12-22"
 ],
 "place/batadombalena-h-054.html": [
 "08814d4d1e47bbaf",
@@ -368,16 +468,16 @@
 "2026-12-13"
 ],
 "place/beli-lena-caves-ar-009.html": [
-"d636840dea84e099",
-"2026-12-12"
+"b324fea5364ba026",
+"2026-12-22"
 ],
 "place/belihul-oya-natural-pools-h-046.html": [
 "e94775a7d0f35e45",
 "2026-12-13"
 ],
 "place/belilena-cave-h-057.html": [
-"79c3bc8ee7ddbbcb",
-"2026-12-12"
+"72f6562fb776b359",
+"2026-12-22"
 ],
 "place/belumgala-v-065.html": [
 "df75888c7ea6dba6",
@@ -404,12 +504,12 @@
 "2026-12-12"
 ],
 "place/bible-rock-batalegala-h-018.html": [
-"239e159e5f419d86",
-"2026-12-13"
+"ad670457df3722c1",
+"2026-12-22"
 ],
 "place/bible-rock-v-007.html": [
-"6bc45687af7018da",
-"2026-12-12"
+"263405b1a14ec3d4",
+"2026-12-22"
 ],
 "place/bird-view-point-v-056.html": [
 "e8f56fb219d56a31",
@@ -420,8 +520,8 @@
 "2026-12-13"
 ],
 "place/bogoda-wooden-bridge-v-041.html": [
-"98c41ad9ea26e241",
-"2026-12-13"
+"1354080674282ede",
+"2026-12-22"
 ],
 "place/bolgoda-lake-h-044.html": [
 "57bfc03dcd3fc26f",
@@ -444,8 +544,8 @@
 "2026-12-12"
 ],
 "place/brief-garden-he-076.html": [
-"2048ef1d72b46a91",
-"2026-12-12"
+"bf3a38b26fcec9fb",
+"2026-12-22"
 ],
 "place/budu-patuna-ar-108.html": [
 "d2b28b81d714f9f1",
@@ -520,8 +620,8 @@
 "2026-12-12"
 ],
 "place/coconut-tree-hill-v-006.html": [
-"52bb000240fb4522",
-"2026-12-13"
+"94d6e80db31d00e3",
+"2026-12-22"
 ],
 "place/colombo-lotus-tower-x-034.html": [
 "506ead64eb36705d",
@@ -548,16 +648,16 @@
 "2026-12-12"
 ],
 "place/dambatenne-tea-factory-hc-010.html": [
-"978473eedddf1a1c",
-"2026-12-12"
+"77472d37e9447c75",
+"2026-12-22"
 ],
 "place/dambulla-cave-temple-he-012.html": [
 "f9788fc8f8bd869f",
 "2026-12-13"
 ],
 "place/damro-labookellie-tea-lounge-hc-009.html": [
-"fcf333019e2b2ed4",
-"2026-12-12"
+"510e111be3c7b82e",
+"2026-12-22"
 ],
 "place/danigala-rock-v-067.html": [
 "f25a509a8ee9c1c0",
@@ -572,8 +672,8 @@
 "2026-12-12"
 ],
 "place/dedigama-kota-vehera-ar-006.html": [
-"89c0205c68340155",
-"2026-12-12"
+"7aa544affed4896a",
+"2026-12-22"
 ],
 "place/deegavapi-stupa-he-039.html": [
 "fd967b52a50ab635",
@@ -612,16 +712,16 @@
 "2026-12-12"
 ],
 "place/demodara-loop-hc-002.html": [
-"c2b69deb60c1516b",
-"2026-12-13"
+"834fe9e6b25de163",
+"2026-12-22"
 ],
 "place/demodara-view-point-v-060.html": [
 "8264f45150a6b5bc",
 "2026-12-12"
 ],
 "place/demodera-railway-loop-view-point-v-061.html": [
-"e9b409c0470b1c9b",
-"2026-12-12"
+"c75d6b6c63e82822",
+"2026-12-22"
 ],
 "place/devanagala-temple-v-008.html": [
 "b08d1f20c1c0d3f8",
@@ -996,8 +1096,8 @@
 "2026-12-13"
 ],
 "place/great-western-peak-pk-016.html": [
-"21d20827810268b1",
-"2026-12-12"
+"6263ceeb68b604f6",
+"2026-12-22"
 ],
 "place/green-mount-campsite-cs-011.html": [
 "1f29d0876be59ff7",
@@ -1048,8 +1148,8 @@
 "2026-12-12"
 ],
 "place/halpewatte-tea-factory-hc-011.html": [
-"68e781779a9ba9a8",
-"2026-12-12"
+"5e5821d2fd8b1f13",
+"2026-12-22"
 ],
 "place/hammenhiel-fort-x-009.html": [
 "a80cb429c98a4e36",
@@ -1064,8 +1164,8 @@
 "2026-12-12"
 ],
 "place/handunugoda-tea-estate-hc-013.html": [
-"41a0632abb8edee3",
-"2026-12-12"
+"36da6030460a976d",
+"2026-12-22"
 ],
 "place/hanthana-mountain-range-h-016.html": [
 "a76ad8e1b8414f6e",
@@ -1088,8 +1188,8 @@
 "2026-12-12"
 ],
 "place/haththikuchchi-ruins-ar-011.html": [
-"30bde254a654b84e",
-"2026-12-13"
+"67656936ae101991",
+"2026-12-22"
 ],
 "place/hedaoya-yaya-archaeological-site-ar-128.html": [
 "11247b7626805a24",
@@ -1252,8 +1352,8 @@
 "2026-12-15"
 ],
 "place/kabalana-beach-the-rock-ws-005.html": [
-"2d58db75a71392b9",
-"2026-12-12"
+"e8a5ff5b275cf288",
+"2026-12-22"
 ],
 "place/kabaragala-peak-viewpoint-v-028.html": [
 "fc72e8f75459fa9e",
@@ -1280,8 +1380,8 @@
 "2026-12-13"
 ],
 "place/kadurugoda-viharaya-archaeological-site-kantharodai-ar-012.html": [
-"bcd2dfb06804d74d",
-"2026-12-12"
+"6142779c9ffa7938",
+"2026-12-22"
 ],
 "place/kahandamodara-beach-b-037.html": [
 "93db7fa6cf772409",
@@ -1312,8 +1412,8 @@
 "2026-12-12"
 ],
 "place/kallady-beach-b-048.html": [
-"f0298c14d80495b7",
-"2026-12-12"
+"efb43db8b79fc9d1",
+"2026-12-22"
 ],
 "place/kallady-bridge-x-031.html": [
 "c7eede4403369fda",
@@ -1328,16 +1428,16 @@
 "2026-12-12"
 ],
 "place/kalpitiya-kite-lagoon-ws-006.html": [
-"71cc0dd2987fa5ff",
-"2026-12-12"
+"96aa2d7a9edfaa43",
+"2026-12-22"
 ],
 "place/kalu-dola-ella-w-095.html": [
 "51f4aa79ea6de304",
 "2026-12-12"
 ],
 "place/kaludiya-pokuna-ar-022.html": [
-"c3d6ab66a9a1066a",
-"2026-12-12"
+"86595bb2e343bcf2",
+"2026-12-22"
 ],
 "place/kalugala-pk-051.html": [
 "52fbc231d3278de7",
@@ -1356,8 +1456,8 @@
 "2026-12-12"
 ],
 "place/kandarodai-stupas-he-063.html": [
-"f4af6d2a62fc7bce",
-"2026-12-12"
+"5cc212765242c9d5",
+"2026-12-22"
 ],
 "place/kandy-eco-camp-c-017.html": [
 "69f23871028ce1cd",
@@ -1488,8 +1588,8 @@
 "2026-12-12"
 ],
 "place/kirivehera-he-028.html": [
-"a21a4fe7fbf768f5",
-"2026-12-12"
+"46547772b887f893",
+"2026-12-22"
 ],
 "place/kiruwana-ella-w-103.html": [
 "e7b2b16767ea53a0",
@@ -1580,8 +1680,8 @@
 "2026-12-12"
 ],
 "place/kosgoda-beach-b-010.html": [
-"0b867c4eec9622bc",
-"2026-12-12"
+"abc4c7aa61bc9108",
+"2026-12-22"
 ],
 "place/kosgoda-turtle-hatchery-wl-029.html": [
 "4910fb2eb4a4ff6b",
@@ -1732,8 +1832,8 @@
 "2026-12-13"
 ],
 "place/mackwoods-labookellie-tea-estate-hc-008.html": [
-"f54a97114a5e133b",
-"2026-12-12"
+"b6609a9c3d91c8fe",
+"2026-12-22"
 ],
 "place/madiha-beach-b-028.html": [
 "00833c321de996b8",
@@ -1764,8 +1864,8 @@
 "2026-12-13"
 ],
 "place/magul-maha-viharaya-ar-120.html": [
-"e8d8293bf3a72a54",
-"2026-12-13"
+"2fac7aeb8750aba9",
+"2026-12-22"
 ],
 "place/maha-oya-hot-springs-h-050.html": [
 "c80a33e85fccedf8",
@@ -1836,8 +1936,8 @@
 "2026-12-12"
 ],
 "place/manalkadu-sand-dunes-b-060.html": [
-"91eb87fb837bea32",
-"2026-12-12"
+"92e35aa488609e80",
+"2026-12-22"
 ],
 "place/manawela-falls-w-129.html": [
 "7da385d3f46b13fb",
@@ -1892,8 +1992,8 @@
 "2026-12-12"
 ],
 "place/martin-wickramasinghe-folk-museum-he-073.html": [
-"b86b46ca78407bf4",
-"2026-12-12"
+"b0e236033dcd5c8b",
+"2026-12-22"
 ],
 "place/maskeliya-ravana-gala-v-037.html": [
 "5ce109b41c010492",
@@ -1912,8 +2012,8 @@
 "2026-12-12"
 ],
 "place/medirigiriya-watadageya-ar-021.html": [
-"29ba4cc8c0971bb9",
-"2026-12-12"
+"c1e81f9e40c23391",
+"2026-12-22"
 ],
 "place/meegas-sewana-campsite-cs-026.html": [
 "7770beda0e0bcdc1",
@@ -1928,8 +2028,8 @@
 "2026-12-16"
 ],
 "place/menikdena-archeological-reserve-ar-018.html": [
-"fb559a70b6dd74b0",
-"2026-12-12"
+"67f42e5df976f803",
+"2026-12-22"
 ],
 "place/midigama-beach-b-023.html": [
 "3c258cc039ca4978",
@@ -1964,8 +2064,8 @@
 "2026-12-14"
 ],
 "place/mirijjawila-botanical-garden-hc-017.html": [
-"297c777762445959",
-"2026-12-12"
+"8c0666dec128cb05",
+"2026-12-22"
 ],
 "place/mirissa-beach-b-025.html": [
 "28d9d4362c6475bc",
@@ -2052,8 +2152,8 @@
 "2026-12-12"
 ],
 "place/naguleswaram-temple-he-045.html": [
-"c33a68225fb48cfc",
-"2026-12-12"
+"cc5aa62ea54c3289",
+"2026-12-22"
 ],
 "place/nai-pena-guhawa-archaeological-ruins-ar-057.html": [
 "5880cae7b6503760",
@@ -2100,12 +2200,12 @@
 "2026-12-12"
 ],
 "place/narangala-h-026.html": [
-"e1a1417c58730223",
-"2026-12-12"
+"71da328dab94d4f5",
+"2026-12-22"
 ],
 "place/narangala-mountain-viewpoint-v-059.html": [
-"ad164cde84b30a63",
-"2026-12-12"
+"dc178af6136bac36",
+"2026-12-22"
 ],
 "place/narigama-beach-b-015.html": [
 "1df225578b8a3321",
@@ -2132,8 +2232,8 @@
 "2026-12-13"
 ],
 "place/negombo-dutch-fort-ar-001.html": [
-"1f8d2fb827cc5596",
-"2026-12-12"
+"c5d6b7d81a145a3c",
+"2026-12-22"
 ],
 "place/negombo-lagoon-ws-013.html": [
 "2e0c51ee99b9b15f",
@@ -2440,8 +2540,8 @@
 "2026-12-12"
 ],
 "place/rajagala-achaelogical-site-ar-047.html": [
-"cf591f7d61a66e18",
-"2026-12-12"
+"995dfee55ccb8d6c",
+"2026-12-22"
 ],
 "place/rajagiri-lena-kanda-rajagiri-cave-mountain-v-054.html": [
 "90e8ad8902f90b82",
@@ -2512,12 +2612,12 @@
 "2026-12-12"
 ],
 "place/ritigala-ancient-buddhist-monastery-ar-019.html": [
-"dc17b3d06a37f079",
-"2026-12-12"
+"1333e427d9f1595f",
+"2026-12-22"
 ],
 "place/ritigala-forest-monastery-h-022.html": [
-"c940bce20df74e29",
-"2026-12-13"
+"74e2222866900feb",
+"2026-12-22"
 ],
 "place/riverston-gap-h-012.html": [
 "a01101eda1c3f133",
@@ -2560,8 +2660,8 @@
 "2026-12-12"
 ],
 "place/sandagiri-stupa-ar-025.html": [
-"cf4c946683e14cb0",
-"2026-12-12"
+"42d9b2c9bb91871b",
+"2026-12-22"
 ],
 "place/secret-beach-mirissa-b-026.html": [
 "6ecebed6060e402c",
@@ -2948,8 +3048,8 @@
 "2026-12-12"
 ],
 "place/vessagiriya-ar-067.html": [
-"9122e038ec64a18d",
-"2026-12-13"
+"6ad740e7b2852da5",
+"2026-12-22"
 ],
 "place/victoria-falls-w-125.html": [
 "98e349a10480fdbc",
@@ -3140,8 +3240,8 @@
 "2026-12-13"
 ],
 "place/yudaganawa-stupa-ar-026.html": [
-"3e39909788dc7593",
-"2026-12-12"
+"2f17685d6e7bb80d",
+"2026-12-22"
 ],
 "privacy.html": [
 "e26a50798d49ccf5",

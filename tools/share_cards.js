@@ -3,7 +3,7 @@
 //   python3 tools/build_pages.py && node tools/share_cards.js && python3 tools/build_pages.py
 const fs=require("fs"),path=require("path"),crypto=require("crypto");const {chromium}=require("playwright");
 const root=process.cwd(),cards=JSON.parse(fs.readFileSync("tools/share_cards.json","utf8"));
-const P=JSON.parse(fs.readFileSync("places.json","utf8")),n=Math.floor(P.length/50)*50;
+const P=JSON.parse(fs.readFileSync("places.json","utf8")).filter(p=>!p.dup_of),n=Math.floor(P.length/50)*50;
 cards.__home={title:`Discover ${n}+ places to visit in Sri Lanka`,kicker:"Free travel map",sub:"Waterfalls, beaches, hikes, wildlife and heritage",color:"#c8452a",icon:"",
   grid:["img/2935aef0f0a5.jpg","img/a599d3e8a382.jpg","img/4cffa47da516.jpg","img/564bbf4bdad6.jpg"],out:"icons/share.jpg"};
 const doneF="tools/share_cards_done.json",done=fs.existsSync(doneF)?JSON.parse(fs.readFileSync(doneF,"utf8")):{};
