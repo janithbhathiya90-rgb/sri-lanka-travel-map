@@ -55,3 +55,27 @@ begin
 end $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- Totals for the Stats tab on admin.html. Runs with full read access because saves are private
+-- to each traveller, so it checks for a moderator itself and returns counts, never who saved what.
+create or replace function public.admin_stats() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare week timestamptz := now() - interval '7 days';
+begin
+  if not public.is_admin() then raise exception 'not a moderator' using errcode = '42501'; end if;
+  return jsonb_build_object(
+    'profiles',    (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.profiles),
+    'photos',      (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.posts where photo_path is not null),
+    'posts',       (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.posts),
+    'visits',      (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.visits),
+    'saves',       (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.saves),
+    'likes',       (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.likes),
+    'comments',    (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.comments),
+    'suggestions', (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.place_suggestions),
+    'reports',     (select jsonb_build_object('total', count(*), 'week', count(*) filter (where created_at > week)) from public.reports),
+    'newest',      (select coalesce(jsonb_agg(jsonb_build_object('name', coalesce(n.display_name, n.username, 'Traveller'), 'joined', n.created_at) order by n.created_at desc), '[]'::jsonb)
+                    from (select display_name, username, created_at from public.profiles order by created_at desc limit 10) n)
+  );
+end $$;
+revoke all on function public.admin_stats() from public, anon;
+grant execute on function public.admin_stats() to authenticated;
