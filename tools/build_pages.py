@@ -144,6 +144,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
 <!-- End Google Tag Manager -->
+<script defer src="{up}assets/hotjar.js"></script>
 {ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -577,6 +578,7 @@ nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
 </section>"""
 html404 = layout(f"Page not found | {SITE}", f"This page could not be found on {SITE}.", "404.html", nf, 0, robots="noindex")
 html404 = html404.replace('href="./"', f'href="{BASE}"')
+html404 = html404.replace('src="assets/', f'src="{BASE}assets/')
 for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html"):
     html404 = html404.replace(f'href="{pre}', f'href="{BASE}{pre}')
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
