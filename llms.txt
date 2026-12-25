@@ -48,6 +48,9 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
 - [Weather by town](https://srilankatravelmap.com/weather/): 5-day forecasts and the best months
 - [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
+- [Ticket prices and hours](https://srilankatravelmap.com/ticket-prices/): What you pay at the gate
+- [Train times](https://srilankatravelmap.com/trains/): What is running now
+- [Bus fares](https://srilankatravelmap.com/buses/): Normal, AC and highway buses
 
 ## Ready-made routes
 - [Sri Lanka in 3 days: Sigiriya, Dambulla and Kandy](https://srilankatravelmap.com/routes/sri-lanka-3-day-itinerary.html): Three days is enough for one region done well. This loop from Colombo covers Dambulla, Sigiriya and Kandy, with two nights away and no single drive longer than a morning.

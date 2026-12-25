@@ -6,6 +6,8 @@ from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
 from place_notes import NOTES, LINK_NAMES
+from fees import FEES
+from practical_pages import build as practical_build, fee_section, fee_faq
 from town_guides import TOWN_GUIDES, CHECKED
 from town_weather import TOWN_WEATHER, MON, SOURCE_URL
 from plan_links import PLAN
@@ -298,7 +300,8 @@ for p in P:
     ref, town, _ = town_ref(p)
     cmb = km(p["lat"], p["lon"], 6.9271, 79.8612)
     sub = p["subcategory"]
-    facts = [("Best time", p["best_time"].split(".")[0] if p["best_time"] else ""), ("Entry", p["entry_fee"]), ("Height" if p["category"]=="Waterfalls" else "Elevation", f'{p["height_m"]} m' if p.get("height_m") else ""), ("Nearest town", p["nearest_town"]), ("District", p["district"]), ("Province", p["province"]), ("From Colombo", f"about {round(cmb)} km (straight line)" if cmb > 15 else "")]
+    fee = FEES.get(p["id"])
+    facts = [("Best time", p["best_time"].split(".")[0] if p["best_time"] else ""), *([("Entry, Sri Lankans", fee["local"]), ("Entry, foreign visitors", fee["foreign"]), ("Open", fee["hours"])] if fee else [("Entry", p["entry_fee"])]), ("Height" if p["category"]=="Waterfalls" else "Elevation", f'{p["height_m"]} m' if p.get("height_m") else ""), ("Nearest town", p["nearest_town"]), ("District", p["district"]), ("Province", p["province"]), ("From Colombo", f"about {round(cmb)} km (straight line)" if cmb > 15 else "")]
     facts = [f for f in facts if f[1]]
     alt = f'{p["name"]}, {sub.lower()} in {p["district"]} District, Sri Lanka'
     if p.get("img"):
@@ -322,7 +325,8 @@ for p in P:
     faq = [(f'Where is {nm}?', f'{nm} is {"" if intown else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
     if p["access"]: faq.append((f'How do I get to {nm}?', p["access"].rstrip(".") + ". The \"Get directions\" button on this page opens Google Maps directions from where you are."))
     if p["best_time"]: faq.append((f'When is the best time to visit {nm}?', p["best_time"].rstrip(".") + "."))
-    if p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))
+    if fee: faq += fee_faq(p)
+    elif p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))
     if p.get("height_m") and p["category"] == "Waterfalls": faq.append((f'How tall is {nm}?', f'{nm} is about {p["height_m"]} m tall. Heights differ between sources, so treat this as a guide.'))
     faq.append((f'What is there to see near {nm}?', "Good places to visit nearby on " + SITE + " are " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:3]) + f' and {near[3][0]["name"]} ({fmt_km(near[3][1])}).'))
     body = f"""<article class="wrap place">
@@ -336,6 +340,7 @@ for p in P:
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
 <h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>
 {f'<h2>How to get to {e(nm)}</h2><p>{linkify(p["access"], p["id"], limit=2)}</p>' if p['access'] else ''}
+{fee_section(p) if fee else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
 {f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
@@ -362,7 +367,7 @@ for p in P:
            **({"isAccessibleForFree":True} if re.search(r"\bfree\b", p.get("entry_fee") or "", re.I) else {})}
     ld = [ent, cr_ld, faq_ld(faq)]
     th = thin(p)
-    hkey = json.dumps([p, NOTES.get(p["id"])], sort_keys=True)
+    hkey = json.dumps([p, NOTES.get(p["id"])] + ([fee] if fee else []), sort_keys=True)
     write(f'place/{p["slug"]}.html', layout(title, meta, f'place/{p["slug"]}.html', body, 1, p.get("img") or None, ld, "website", "noindex,follow" if th else None, alt,
         {"title": nm, "kicker": p["subcategory"] or p["category"], "sub": f'{p["district"]} District, {p["province"]} Province', "color": COL[p["category"]], "icon": ICON[CICO[p["category"]]]}), hkey)
     if not th: pages.append((f'place/{p["slug"]}.html', p.get("img")))
@@ -687,6 +692,13 @@ coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lan
 write("blog/index.html", layout(fit_title(f"Sri Lanka travel guides: where to go, when and how | {SITE}", "Sri Lanka travel guides: where to go, when and how"), "Free Sri Lanka travel guides: places to visit, best time to go, itineraries, the Ella train, waterfalls, beaches by season, national parks and hikes.", "blog/", body, 1, None, [coll, cr_ld]))
 pages.append(("blog/", None))
 
+# ---------- ticket prices, trains, buses ----------
+for d in ("ticket-prices", "trains", "buses"): shutil.rmtree(d, ignore_errors=True)
+for q in practical_build(dict(by=by, crumbs=crumbs, faq_html=faq_html, faq_ld=faq_ld, card=card, BASE=BASE, SITE=SITE, TODAY=TODAY)):
+    fn = q["path"] + ("index.html" if q["path"].endswith("/") else "")
+    write(fn, layout(fit_title(f'{q["title"]} | {SITE}', q["title"]), trim(q["desc"]), q["path"], q["body"], 1, q["img"], q["ld"], "article", card=q["card"]))
+    pages.append((q["path"], q["img"]))
+
 # ---------- travel budget calculator (prices in tools/budget_data.py) ----------
 cr, cr_ld = crumbs([("Travel budget calculator", None)], 1)
 bfaq = budget_page.faq()
@@ -740,7 +752,7 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html", "weather/": "weather/index.html", "budget/": "budget/index.html"}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
@@ -752,6 +764,8 @@ gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
 ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(PLAN, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
+ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
