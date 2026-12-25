@@ -45,6 +45,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
 - [Weather by town](https://srilankatravelmap.com/weather/): 5-day forecasts and the best months
+- [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
 
 ## Travel guides
 - [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.
