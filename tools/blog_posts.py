@@ -1,4 +1,5 @@
 """Blog posts for Sri Lanka Travel Map. Each post lists real places from places.json; intros are hand written."""
+from magazine_posts import MAG_POSTS, places_body, ella_body
 ELLA = (6.8667, 81.0466)
 KANDY = (7.2936, 80.6413)
 
@@ -158,45 +159,12 @@ def best_time_table(c):
             ("December","Good","Wet","Improving","Adam's Peak season opens; Christmas peak")]
     return "<h2>Sri Lanka weather month by month</h2>" + _table("Best time to visit Sri Lanka by region and month", ["Month","South and west coast","East coast and north","Hill country","Highlights"], rows) + "<h2>Places to plan around the seasons</h2>"
 
-def itinerary(c):
-    ids = ["HE-001","H-020","HE-012","HE-010","HE-013","HC-014","HC-019","H-005","HC-001","H-030","H-006","WL-001","B-025","HE-056"]
-    items = [{"p": p} for p in _pick(c, ids)]
-    intro = ["Most first-time visitors follow the same loop: the Cultural Triangle in the north-central dry zone, the hill country by road and train, then the south coast beaches, returning to Colombo or the airport along the expressway.",
-             "Below are three itineraries for 7, 10 and 14 days, built from the places on our map. Travel times are by private car or taxi; buses and trains are cheaper but slower. Every place links to a full guide with directions."]
-    outro = ["From about May to September, swap the south coast for the east coast (Trincomalee and Nilaveli, or Arugam Bay), which has its best weather then. Leave a spare half-day in any plan: hill country roads are slow, and weather or rail repairs can change plans."]
-    return items, intro, outro
-
-def itinerary_table(c):
-    d7 = [("1","Airport or Colombo to Sigiriya (about 4 hours)","Evening climb of Pidurangala Rock for sunset"),
-          ("2","Sigiriya Rock Fortress early, Dambulla Cave Temple","Optional evening jeep safari at Minneriya or Kaudulla"),
-          ("3","Polonnaruwa Ancient City by bicycle","Drive to Kandy (about 3 hours)"),
-          ("4","Temple of the Tooth, Peradeniya Botanic Gardens","Drive or train towards Nuwara Eliya"),
-          ("5","Horton Plains and World's End at dawn","Continue to Ella (about 2.5 hours)"),
-          ("6","Little Adam's Peak, Nine Arches Bridge, Ravana Falls","Night in Ella"),
-          ("7","Drive to Colombo or the south coast (5 to 6 hours)","Fly home or continue")]
-    d10 = [("1-3","Cultural Triangle: Sigiriya, Dambulla, Polonnaruwa","Add Anuradhapura if you love history"),
-           ("4-5","Kandy and Peradeniya","Evening cultural show; tea factory on the way out"),
-           ("6","Nuwara Eliya","Gregory Lake, a tea estate tour"),
-           ("7-8","Horton Plains, then Ella","Ella Rock or Lipton's Seat on day 8"),
-           ("9","Yala National Park safari","Stay in Tissamaharama"),
-           ("10","Mirissa or Galle","Galle Fort at sunset; head home")]
-    d14 = [("1-4","Cultural Triangle with Anuradhapura and Mihintale","Slow mornings, early starts at the big sites"),
-           ("5-6","Kandy","Knuckles day hike or Pinnawala"),
-           ("7-8","Nuwara Eliya and Horton Plains","Ride the hill country train when services run"),
-           ("9-10","Ella","Diyaluma Falls upper pools"),
-           ("11","Yala or Udawalawe safari",""),
-           ("12-14","South coast: Mirissa, Unawatuna, Galle Fort","Whale watching from November to April")]
-    return ("<h2>7-day Sri Lanka itinerary</h2>" + _table("7 days in Sri Lanka", ["Day","Plan","Tip"], d7)
-            + "<h2>10-day Sri Lanka itinerary</h2>" + _table("10 days in Sri Lanka", ["Days","Plan","Tip"], d10)
-            + "<h2>2-week Sri Lanka itinerary</h2>" + _table("14 days in Sri Lanka", ["Days","Plan","Tip"], d14)
-            + "<h2>The places on these routes</h2>")
-
 def train(c):
     ids = ["HE-013","HC-019","HC-004","HC-005","H-005","HC-003","HC-020","HC-021","H-030","HC-002","W-010","HC-001"]
     items = [{"p": p} for p in _pick(c, ids)]
     intro = ["The railway from Kandy through the hill country to Ella and Badulla is often called one of the most beautiful train journeys in the world. It climbs through tea estates, cloud forest and tunnels to Pattipola, the highest station in Sri Lanka at 1,898 m, then drops past Haputale and Bandarawela to Ella. Beyond Ella the line crosses the Nine Arches Bridge and spirals round the Demodara Loop on its way down to Badulla.",
-             "Service update: Cyclone Ditwah in late 2025 damaged long stretches of the up-country line. Trains between Nanu Oya (for Nuwara Eliya) and Badulla, which includes the most scenic section through Ella, resumed in June 2026, and the line from Colombo reopened as far as Peradeniya and Gampola in October 2026. Through trains between Kandy and Ella depend on repairs, so check the latest timetable with Sri Lanka Railways before you plan.",
-             "Kandy to Ella is about 150 km by rail and normally takes around 7 hours. Nanu Oya to Ella takes about 3 to 3.5 hours and covers the best of the scenery, so it is a good option while the full line is being restored."]
+             "Service update: Cyclone Ditwah in late 2025 damaged long stretches of the up-country line. Trains between Nanu Oya (for Nuwara Eliya) and Badulla, which includes the most scenic section through Ella, resumed in June 2026. The line from Colombo reopened as far as Peradeniya and Gampola on 2 October 2026, but a landslide closed it again on 25 October. As of 23 December 2026, no trains reach Kandy, and none run from Kandy to Ella. Go to Nuwara Eliya by road and take the train from Nanu Oya.",
+             "Kandy to Ella is about 150 km by rail and normally takes around 7 hours. Nanu Oya to Ella takes about 2 hours 25 minutes on the trains running now and covers the best of the scenery, so it is a good option while the full line is being restored."]
     outro = ["Reserved seats (first class observation car, second and third class reserved) can be booked up to 30 days ahead on the Sri Lanka Railways seat reservation website and sell out fast in the high season. Unreserved second and third class tickets are sold at the station on the day.",
              "Many travellers prefer the right-hand side going towards Ella for views over the valleys after Haputale, but both sides have great scenery, and the doors and open windows are where everyone ends up. Bring a jacket: it is cold and often misty at Pattipola and Ohiya."]
     return items, intro, outro
@@ -215,9 +183,7 @@ def train_table(c):
             ("Ella","about 1,000 m","Little Adam's Peak, Ella Rock; the Nine Arches Bridge is just beyond the station"),
             ("Demodara","about 900 m","Demodara Loop, where the line passes under itself"),
             ("Badulla","about 680 m","End of the line; Dunhinda Falls")]
-    src = ('<p class="small">Service status as of December 2026, from <a href="https://english.newsfirst.lk/2026/06/20/badullananu-oya-train-services-resume-today" rel="noopener">News 1st (June 2026)</a> and '
-           '<a href="https://www.sundaytimes.lk/261011/plus/back-on-track-to-pera-a-testament-to-local-expertise-and-resilience-660096.html" rel="noopener">The Sunday Times (October 2026)</a>. '
-           'Check the latest timetable with <a href="https://www.railway.gov.lk" rel="noopener">Sri Lanka Railways</a>.</p>')
+    src = ('<p class="note"><b>Trains running now:</b> Nanu Oya to Ella at 9:00 am daily and 2:30 pm daily except Wednesday. <a href="../trains/nanu-oya-to-ella.html">See the full timetable, fares and how to get there from Kandy</a>, or <a href="../trains/">check which lines are open</a>.</p>')
     return src + "<h2>Main stops from Kandy to Ella and Badulla</h2>" + _table("Kandy to Ella and Badulla train: main stops in order, approximate elevation and what to see", ["Station","Elevation","What to see"], rows) + "<h2>Places along the line</h2>"
 
 def horton(c):
@@ -235,7 +201,7 @@ def _tallest_quick(items, c):
     return f"The tallest waterfall in Sri Lanka is {a['name']} at about {a['height_m']} m, near Kalupahana in Badulla District. The next tallest are {b['name']} ({b['height_m']} m) and {d['name']} ({d['height_m']} m). Most of Sri Lanka's tallest falls are in the Uva and Central highlands and are fullest from October to January."
 
 POSTS = [
-    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.", build=places_to_visit, cover=["HE-001"],
+    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.", build=places_to_visit, before=places_body, cover=["HE-001"],
          quick="The best places to visit in Sri Lanka are Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, the hill country around Ella and Nuwara Eliya (Nine Arches Bridge, Horton Plains), Yala National Park, Galle Fort and the beaches of Mirissa, Arugam Bay and Nilaveli. Allow at least 7 to 10 days to see the highlights.",
          faq=[("How many days do you need in Sri Lanka?", "Seven days is enough for the Cultural Triangle and the hill country. Ten days lets you add a safari and the south coast, and two weeks lets you travel at a relaxed pace or add the east coast or Jaffna."),
               ("What is Sri Lanka most famous for?", "Sri Lanka is famous for Ceylon tea, the rock fortress of Sigiriya, ancient Buddhist cities, wildlife such as leopards, elephants and blue whales, the hill country train ride to Ella, and its beaches."),
@@ -246,20 +212,15 @@ POSTS = [
               ("What is the cheapest time to visit Sri Lanka?", "May, June and September to November are usually the cheapest months for hotels on the south and west coasts, as they are outside the main season. The east coast is cheapest from November to March."),
               ("When can you see whales in Sri Lanka?", "Blue whales are seen off Mirissa on the south coast from about November to April, and off Trincomalee on the east coast from about May to September."),
               ("When is the elephant Gathering at Minneriya?", "The Gathering, when hundreds of elephants come to Minneriya and Kaudulla reservoirs, runs from about July to October in the dry season, peaking in August and September.")]),
-    dict(slug="sri-lanka-itinerary-7-10-14-days", date=D, title="Sri Lanka itinerary: 7, 10 and 14 days", desc="Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast.", build=itinerary, before=itinerary_table, table=False, cover=["H-030"],
-         quick="A classic 7-day Sri Lanka itinerary is: days 1 and 2 Sigiriya, Pidurangala and Dambulla; day 3 Polonnaruwa, then on to Kandy; day 4 Kandy; day 5 Horton Plains and on to Ella; day 6 Ella; day 7 back to Colombo or the south coast. With 10 days add a Yala safari and Galle or Mirissa; with 14 days add Anuradhapura, more hill country time and the beach.",
-         faq=[("Is 7 days enough for Sri Lanka?", "Yes, 7 days is enough for the highlights of the Cultural Triangle, Kandy and the hill country, but it is a busy trip. With a week, choose either the hill country or the beach rather than trying to do everything."),
-              ("How do you get around Sri Lanka?", "Most visitors use a private car with driver, which is affordable and saves time. Trains are scenic but slow, and buses are cheap and frequent. Tuk-tuks are good for short trips, and ride-hailing apps work in larger towns."),
-              ("Should I start in the hill country or the Cultural Triangle?", "Either works. Starting with the Cultural Triangle and ending at the beach is the most popular route, as it finishes with a few relaxing days near the airport.")]),
-    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, cover=["H-030"], table_col="Distance from Ella",
+    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, before=ella_body, cover=["H-030"], table_col="Distance from Ella",
          quick="The best things to do in Ella are watching a train cross the Nine Arches Bridge, hiking Little Adam's Peak (45 minutes) and Ella Rock (2 to 3 hours), seeing Ravana Falls, and day trips to Lipton's Seat and Diyaluma Falls. Two to three days in Ella is enough for most travellers.",
          faq=[("How many days do you need in Ella?", "Two full days is enough for Little Adam's Peak, the Nine Arches Bridge, Ella Rock and Ravana Falls. Add a third day for Lipton's Seat or Diyaluma Falls."),
-              ("When does the train cross the Nine Arches Bridge?", "Several trains a day cross the bridge in each direction when the line is running. Times change, so ask at your guesthouse or at Ella station on the day."),
+              ("When does the train cross the Nine Arches Bridge?", "In December 2026, trains towards Badulla cross soon after leaving Ella at about 11:25 am and 4:55 pm. Trains from Badulla cross shortly before reaching Ella at about 9:52 am and 3:52 pm. The 9:52 am and 4:55 pm trains do not run on Wednesdays. Times change, so ask at Ella station on the day."),
               ("Is Little Adam's Peak or Ella Rock better?", "Little Adam's Peak is an easy 45-minute walk with great views, good for anyone. Ella Rock is a harder 2 to 3 hour climb with a bigger view over the Ella Gap.")]),
     dict(slug="kandy-to-ella-train", date=D, title="Kandy to Ella train: route, stops and 2026 status", desc="The Kandy to Ella train: 2026 service status after Cyclone Ditwah, journey time, the best stops, how to book seats and which side to sit.", build=train, before=train_table, table=False, cover=["HC-002"], numbered=False,
-         quick="The Kandy to Ella train normally takes about 7 hours over roughly 150 km, through tea country to Pattipola (1,898 m), the highest station in Sri Lanka. After Cyclone Ditwah in late 2025, trains between Nanu Oya and Ella resumed in June 2026, but through trains from Kandy depend on repairs, so check Sri Lanka Railways before you travel.",
-         faq=[("How long is the train from Kandy to Ella?", "About 7 hours when the full line is open. Nanu Oya to Ella, the most scenic section, takes about 3 to 3.5 hours."),
-              ("Is the Kandy to Ella train running in 2026?", "The Nanu Oya to Badulla section through Ella reopened in June 2026 after cyclone damage, and the line from Colombo reopened to Peradeniya and Gampola in October 2026. Check the latest timetable with Sri Lanka Railways for through trains from Kandy."),
+         quick="The Kandy to Ella train normally takes about 7 hours over roughly 150 km, through tea country to Pattipola (1,898 m), the highest station in Sri Lanka. After Cyclone Ditwah in late 2025, trains between Nanu Oya and Ella resumed in June 2026, but as of 23 December 2026 no trains run from Kandy. Go to Nanu Oya by road and take the train from there.",
+         faq=[("How long is the train from Kandy to Ella?", "About 7 hours when the full line is open. Nanu Oya to Ella, the most scenic section, takes about 2 hours 25 minutes on the trains running now."),
+              ("Is the Kandy to Ella train running in 2026?", "No. As of 23 December 2026, no trains run from Kandy. The Nanu Oya to Badulla section through Ella has been open since June 2026, with two trains each way a day. The line from Colombo is closed beyond Rambukkana after a landslide in October 2026."),
               ("Which side of the train is best from Kandy to Ella?", "Many travellers prefer the right-hand side, facing the direction of travel, for views over the valleys between Haputale and Ella, but both sides are scenic."),
               ("How do I book the Kandy to Ella train?", "Reserved seats can be booked up to 30 days ahead on the Sri Lanka Railways seat reservation website. Unreserved tickets are sold at the station on the day.")]),
     dict(slug="horton-plains-worlds-end-guide", date=D, title="Horton Plains and World's End: a complete guide", desc="How to visit Horton Plains and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips.", build=horton, cover=["H-005"],
@@ -300,7 +261,9 @@ POSTS = [
          quick="To visit Delft Island (Neduntheevu), drive about an hour from Jaffna across the causeways to Kurikadduwan jetty on Punkudutivu and take the ferry, which takes about an hour. Plan a full day and go early. On the way, Nainativu has the Nagadeepa Purana Viharaya and Nagapooshani Amman Kovil.",
          faq=[("How do you get to Delft Island?", "Take a ferry from Kurikadduwan jetty on Punkudutivu, about an hour's drive from Jaffna. Seats are limited, so arrive early and check that day's ferry times locally."),
               ("What is there to see in Jaffna?", "Highlights include Nallur Kandaswamy Kovil, Jaffna Fort, the Jaffna Public Library, the islands of Nainativu and Delft, and Casuarina Beach.")]),
-    dict(slug="hidden-places-waiting-for-a-first-photo", date=D, title="20 hidden places in Sri Lanka waiting for their first photo", desc="Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.", build=first_photo, numbered=True, table=False,
+    dict(slug="hidden-places-waiting-for-a-first-photo", date=D, title="20 places in Sri Lanka waiting for their first photo", desc="Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.", build=first_photo, numbered=True, table=False,
          quick="These are places on Sri Lanka Travel Map with a confirmed location but no traveller photo yet, mostly waterfalls, caves and viewpoints in the hill country. Visit one, take a photo and share it on the map, and yours becomes the picture every other traveller sees.",
          faq=[("How do I add a photo to a place?", "Open the place on the map, sign in and tap the button to share a photo. Your photo appears on the place for everyone, with your name.")]),
 ]
+
+POSTS += MAG_POSTS

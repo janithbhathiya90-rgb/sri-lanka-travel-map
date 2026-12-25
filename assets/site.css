@@ -100,7 +100,40 @@ h2[id]{scroll-margin-top:130px}
 .tbl a{text-decoration:none;font-weight:700}
 .foot h2.fh{font-size:15px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.05em}
 @media(max-width:480px){.logo{font-size:15px;white-space:nowrap}.nav .wrap{padding:0 12px}.nav nav a{padding:8px 8px}}
-/* Small phones (320-374px): logo on two lines so it never runs into the menu links. */
-@media(max-width:374px){.logo{white-space:normal;font-size:14px;line-height:1.1;gap:7px;max-width:112px}.nav nav{gap:0}.nav nav a{padding:8px 7px;font-size:13.5px}}
+/* Phones up to 430px: logo on two lines so it never runs into the menu links. */
+@media(max-width:430px){.logo{white-space:normal;font-size:14px;line-height:1.1;gap:7px;max-width:112px}}
+@media(max-width:374px){.nav nav{gap:0}.nav nav a{padding:8px 7px;font-size:13.5px}}
 .where a{text-decoration-color:var(--line);text-underline-offset:3px}
 .picks{padding-left:20px;margin:0 0 8px}.picks li{margin:0 0 8px}
+/* Travel magazine */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.mcard{display:flex;flex-direction:column;background:var(--soft);border-radius:22px;overflow:hidden;text-decoration:none}
+.mcard:hover{outline:2px solid var(--line)}
+.mcard img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.mcard span{display:block;padding:14px 18px 18px}
+.mcard h2,.mcard h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:21px;line-height:1.22;margin:0 0 6px;font-variant-numeric:lining-nums}
+.mcard small{display:block;color:var(--mute);font-size:15px;line-height:1.5}
+.mlead{margin:18px 0 8px}
+.mlead h2{font-size:clamp(25px,4vw,34px)}
+@media(min-width:620px){.m2{grid-template-columns:1fr 1fr}}
+.post .cover{margin-bottom:4px}.cred{margin:0 0 14px}.cred a{text-decoration:none}
+@media(min-width:700px){.mlead{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.mlead img{height:100%;min-height:300px}.mlead span{padding:24px 28px}.mlead small{font-size:16.5px}}
+/* Town guides (district pages) and weather pages */
+.plan{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.plan li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;background:var(--soft);border-radius:16px;padding:14px 16px}
+.plan p{margin:0}.plan b{color:var(--coral)}
+.wbox{min-height:330px}
+.wdays{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.wdays li{background:var(--soft);border-radius:18px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14.5px;line-height:1.35}
+.wdays small{color:var(--mute);font-size:13px}.wt{color:var(--mute);font-size:17px}.wt strong{color:var(--ink);font-size:22px}
+.wgood{background:color-mix(in srgb,var(--acc) 16%,transparent);border-radius:20px;padding:4px 20px 10px}
+.wgood h2{margin:14px 0 8px}.wgood h2 small{display:block;margin-top:4px;font-family:"Lato",system-ui,sans-serif;font-weight:400}.wgood p{margin:8px 0}
+.wmini{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;color:var(--mute);min-height:56px}.wmini strong{color:var(--ink);font-size:18px}
+.wtown{display:block;background:var(--soft);border-radius:18px;padding:14px 16px;text-decoration:none}.wtown:hover{outline:2px solid var(--line)}.wtown>b{font-size:18px}
+.rbar{display:block;height:6px;border-radius:3px;background:#1f7fd6;margin-top:5px;min-width:3px}
+.now td{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+@media(prefers-color-scheme:dark){.plan b{color:var(--acc)}}
+@media(max-width:700px){.wtbl{font-size:14px}.wtbl th,.wtbl td{padding:8px 5px}.wtbl td:nth-child(4){white-space:nowrap}.mfull{display:none}
+.plan li{grid-template-columns:1fr}.wbox{min-height:520px}
+.wdays{grid-template-columns:1fr}.wdays li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;text-align:left;padding:10px 14px;gap:0 12px}
+.wdays li b{grid-column:2;grid-row:1}.wdays svg{grid-column:1;grid-row:1/3;align-self:center}.wdays .wt{grid-column:3;grid-row:1;white-space:nowrap;justify-self:end}.wdays .wv{grid-column:2;grid-row:2}.wdays small{grid-column:3;grid-row:2;justify-self:end;align-self:center}}
