@@ -7013,6 +7013,46 @@
 "sub": "Rain and temperature for every month",
 "title": "Anuradhapura weather"
 },
+"weather-arugam-bay": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/0c7775c3848b.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Arugam Bay weather"
+},
+"weather-badulla": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/2935aef0f0a5.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Badulla weather"
+},
+"weather-batticaloa": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/8b1b486968fb.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Batticaloa weather"
+},
+"weather-colombo": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/f0483c3a7541.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Colombo weather"
+},
+"weather-ella": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/e5f184480de9.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Ella weather"
+},
 "weather-galle": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7020,6 +7060,14 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Galle weather"
+},
+"weather-hambantota": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/8a862a339dfa.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Hambantota weather"
 },
 "weather-jaffna": {
 "color": "#1f7fd6",
@@ -7037,6 +7085,22 @@
 "sub": "Rain and temperature for every month",
 "title": "Kandy weather"
 },
+"weather-kurunegala": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/659929491cef.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Kurunegala weather"
+},
+"weather-negombo": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/97e6789e4380.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Negombo weather"
+},
 "weather-nuwara-eliya": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7044,5 +7108,21 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Nuwara Eliya weather"
+},
+"weather-ratnapura": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/b3f088a88204.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Ratnapura weather"
+},
+"weather-trincomalee": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/3fd22d5616ac.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Trincomalee weather"
 }
 }

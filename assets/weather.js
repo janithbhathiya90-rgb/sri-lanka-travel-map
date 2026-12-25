@@ -142,11 +142,13 @@
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var days = summarise(s.j, Date.now()); if (!days.length) throw new Error("empty");
       if (JSON.parse(box.getAttribute("data-w")).town !== o.town) return; /* another town was picked meanwhile */
-      box.innerHTML = strip(s, o.town) + week(days) + tips(o, days);
+      box.style.minHeight = ""; box.innerHTML = strip(s, o.town) + week(days) + tips(o, days);
       box.lmDone = true; if (first) track("weather_shown", o.town);
     }).catch(function () {
       if (box.lmDone) return; /* a failed refresh keeps what is there */
-      box.innerHTML = '<p class="note">The live weather could not load just now. Check your connection and reload, or see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>';
+      /* search engines also land here: MET's robots.txt keeps them away from the forecast, so point to what the page does have */
+      box.style.minHeight = 0;
+      box.innerHTML = '<p class="note">The live forecast for ' + o.town + " is not available right now. " + (document.getElementById("wusual") ? "The usual weather for every month is below. " : "") + 'For official forecasts, see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>';
       track("weather_failed", o.town);
     });
   }
@@ -164,7 +166,7 @@
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var c = current(s.j, Date.now()), D = summarise(s.j, Date.now())[0]; if (!c || !D) throw new Error("old");
       el.innerHTML = icon(c.icon) + "<span><strong>" + Math.round(c.temp) + "°</strong> " + c.text + "<br>" + (D.over ? verdict(D).text : "Today: " + verdict(D).text.toLowerCase()) + "</span>"; el.lmDone = true;
-    }).catch(function () { if (!el.lmDone) el.textContent = "Not available just now"; });
+    }).catch(function () { if (!el.lmDone) el.textContent = "5-day forecast"; });
   }
 
   window.LMWeather = { summarise: summarise, verdict: verdict, current: current, load: load, icon: icon };

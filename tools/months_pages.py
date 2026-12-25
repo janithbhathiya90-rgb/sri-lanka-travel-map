@@ -3,6 +3,7 @@ Called from build_pages.py with its helpers in `g`. Content lives in months_data
 import json, os, re, shutil
 from months_data import *
 from planner_data import EVENTS, WEEKENDS, TRIPS
+from town_weather import TOWN_WEATHER, SOURCE_URL
 
 MN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 _M = r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
@@ -47,6 +48,8 @@ def build(g):
             if thin(by[x]): print(f"months {nm}: {by[x]['name']} has no real details yet")
         sz = img_size(cov["img"]) or (500, 375)
         rows = "".join(f'<tr><th scope="row">{CLIMATE[k][0]}<small>{CLIMATE[k][1]}</small></th>{cell(VERDICT[n][j])}<td>{CLIMATE[k][2][i]:.0f}°C<small>night {CLIMATE[k][3][i]:.0f}°C</small></td><td>{CLIMATE[k][4][i]:.0f} mm<small>{CLIMATE[k][5][i]:.0f} rainy days</small></td></tr>' for j, k in enumerate(keys))
+        r0 = lambda v: int(v + .5)
+        towns = "".join(f'<tr><th scope="row"><a href="../weather/{w["slug"]}.html">{e(w["town"])}</a></th><td>{r0(w["hi"][i])}°C</td><td>{r0(w["lo"][i])}°C</td><td>{r0(w["mm"][i])} mm</td><td>{r0(w["wet"][i])}</td></tr>' for w in sorted(TOWN_WEATHER, key=lambda w: w["mm"][i]))
         inn = [p for p in P if n in SEAS[p["id"]] and not thin(p)]
         used = {x for x, _ in m["picks"]}
         groups = []
@@ -78,6 +81,9 @@ def build(g):
 <p class="lead">{e(m["intro"])}</p>
 <h2>Weather in {nm}, region by region</h2>
 <div class="tblwrap"><table class="tbl clim"><caption>{nm} averages, 1991 to 2020</caption><thead><tr><th scope="col">Region</th><th scope="col">For a trip</th><th scope="col">Day</th><th scope="col">Rain</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h3>{nm} weather in {len(TOWN_WEATHER)} towns, driest first</h3>
+<div class="tblwrap"><table class="tbl wtbl"><thead><tr><th scope="col">Town</th><th scope="col">Day</th><th scope="col">Night</th><th scope="col">Rain</th><th scope="col">Rainy days</th></tr></thead><tbody>{towns}</tbody></table></div>
+<p class="small">Tap a town for its live weather and 5-day forecast. Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>. Ella uses the Bandarawela station.</p>
 <h2>Six places at their best in {nm}</h2>
 <div class="mpicks">{''.join(f'<div>{card(by[x], 1)}<p>{e(why)}</p></div>' for x, why in m["picks"])}</div>
 <h2>What to leave for another month</h2><p>{e(m["avoid"])}</p>
