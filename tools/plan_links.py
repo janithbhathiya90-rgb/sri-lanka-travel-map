@@ -1,5 +1,7 @@
-"""Trip-planning pages linked from the side menu ("Plan your trip") and the page footer.
-Each row: (path from the site root, title, menu icon name from ICO in index.html, short blurb). Add one row per section."""
+"""Rows of the "Plan your trip" section in the side menu and the page footer.
+Each row: (path from the site root, title, icon name from ICON in index.html, short line under the title)."""
 PLAN = [
- ("weather/", "Weather by town", "sun", "5-day forecasts and the best months"),
+    ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
+    ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
+    ("weather/", "Weather by town", "cloud", "5-day forecasts and the best months"),
 ]
