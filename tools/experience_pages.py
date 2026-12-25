@@ -22,6 +22,10 @@ def mtext(m):
     return " and ".join(runs)
 def months_of(a): return {m for s in a["spots"] for m in s["m"]}
 def spot_ll(s, by): return s.get("ll") or (by[s["p"]]["lat"], by[s["p"]]["lon"])
+def share_grid(a, by):
+    """An activity with no photo of its own shows four of its places on the share card."""
+    P = [by[i]["img"] for i in (s.get("img") or s.get("p") for s in a["spots"]) if i in by and by[i].get("img")]
+    return {"grid": P[:4]} if not a.get("cover") and len(P) >= 4 else {}
 def spot_name(s, by): return s.get("name") or by[s["p"]]["name"]
 
 def nearby(lat, lon, by, km, limit=4):
@@ -150,7 +154,7 @@ def build(g):
         il = {"@context": "https://schema.org", "@type": "ItemList", "name": a["h1"], "itemListElement": [{"@type": "ListItem", "position": i, "name": spot_name(s, by), **({"url": f'{BASE}place/{by[s["p"]]["slug"]}.html'} if s.get("p") else {"url": f"{BASE}{path}#{g['slug'](spot_name(s, by))}"})} for i, s in enumerate(a["spots"], 1)]}
         art = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "url": BASE + path, "image": BASE + (im or "icons/share.jpg"), "dateModified": "%%UPDATED%%", "author": g["ORG"], "publisher": g["ORG"]}
         write(path, layout(a["title"], a["desc"], path, body, 1, im, [art, il, cr_ld, faq_ld(a["faq"])], "article", None, alt or a["h1"],
-              card={"title": f'{a["name"]} in Sri Lanka', "kicker": "Things to do", "sub": a["short"], "color": a["color"], "icon": g["ICON"][g["CICO"][a["cat"]]]}, head=HEAD))
+              card={"title": f'{a["name"]} in Sri Lanka', "kicker": "Things to do", "sub": a["short"], "color": a["color"], "icon": g["ICON"][g["CICO"][a["cat"]]], **share_grid(a, by)}, head=HEAD))
         pages.append((path, im))
 
     # ---------- hub ----------

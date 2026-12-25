@@ -201,6 +201,12 @@
 },
 "experiences-cooking-classes": {
 "color": "#c8452a",
+"grid": [
+"img/e5f184480de9.jpg",
+"img/7109dcd03828.jpg",
+"img/acd328582515.jpg",
+"img/55dc5a822d56.jpg"
+],
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
 "img": "",
 "kicker": "Things to do",
