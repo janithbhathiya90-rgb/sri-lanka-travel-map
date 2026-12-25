@@ -10,6 +10,8 @@ PLAN = [
     ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
     ("weather/", "Weather by town", "cloud", "5-day forecasts and the best months"),
     ("budget/", "Travel budget calculator", "wallet", "What will your trip cost?"),
+    ("maps/", "Printable maps", "map", "Districts, roads, rivers, beaches"),
+    ("maps/my-sri-lanka-map.html", "My Sri Lanka map", "trips", "Tap the districts you have visited"),
     ("ticket-prices/", "Ticket prices and hours", "ticket", "What you pay at the gate"),
     ("trains/", "Train times", "train", "What is running now"),
     ("buses/", "Bus fares", "bus", "Normal, AC and highway buses"),
