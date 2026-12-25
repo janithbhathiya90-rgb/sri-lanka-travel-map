@@ -12,7 +12,7 @@ from town_guides import TOWN_GUIDES, CHECKED
 from town_weather import TOWN_WEATHER, MON, SOURCE_URL
 from plan_links import PLAN
 import budget_page
-import planner_pages, months_pages
+import planner_pages, months_pages, route_pages
 try:
     from PIL import Image
 except ImportError:
@@ -290,6 +290,7 @@ for p in INDEXED:
         if x["id"] not in INB.get(p["id"], set()) and len(NEAR[x["id"]]) < 12:
             NEAR[x["id"]].append(p); INB.setdefault(p["id"], set()).add(x["id"])
 
+ROUTES = route_pages.load(); ON_ROUTE = route_pages.on_routes(ROUTES)
 # ---------- place pages ----------
 shutil.rmtree("place", ignore_errors=True)
 for p in P:
@@ -350,6 +351,7 @@ for p in P:
 <h2>Questions travellers ask about {e(nm)}</h2>
 {faq_html(faq)}
 {f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in same)+'</div>' if same else ''}
+{f'<h2>Routes that stop at {e(nm)}</h2><ul class="more">'+''.join(f'<li><a href="../{r["url"]}">{e(r["title"])}</a></li>' for r in ON_ROUTE[p["id"]][:4])+'</ul>' if p["id"] in ON_ROUTE else ''}
 <h2>Travel guides for your trip</h2>
 <ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <p class="small">Coordinates: {p['lat']:.5f}, {p['lon']:.5f} · Last updated %%UPDATED%% · <a href="../explore/{CSLUG[p['category']]}.html">All {e(p['category'].lower())}</a> · <a href="../about.html">How we check places</a></p>
@@ -683,6 +685,7 @@ body = f"""<section class="wrap">
 {cr_html}
 <h1>Sri Lanka travel guides</h1>
 <p class="lead">Practical, free guides to Sri Lanka's waterfalls, beaches, hikes, trains, wildlife and ancient cities, written by the {SITE} team and built from the {len(P)} places on our map.</p>
+<div class="cta"><strong>Need a full plan?</strong><span>See {len(ROUTES)} ready-made routes, from 3 to 21 days, with a map and a plan for every day.</span><a class="btn go" href="../routes/">Choose a route</a></div>
 <div class="posts">{''.join(f'<a class="postcard" href="{q["slug"]}.html">{f"<span class=th style=\"background-image:url(../{e(c)})\"></span>" if c else "<span class=\"th np\"></span>"}<span><b>{e(q["title"])}</b><small>{e(q["desc"])}</small></span></a>' for q,c,n in posts)}</div>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lanka travel guides","url":BASE+"blog/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"blog/{q['slug']}.html","name":q["title"]} for i,(q,_,_) in enumerate(posts)]}}
@@ -701,7 +704,7 @@ cr, cr_ld = crumbs([("Travel budget calculator", None)], 1)
 bfaq = budget_page.faq()
 bbody = f"""<article class="wrap bud">{cr}{budget_page.body(by)}
 <h2>Common questions</h2>{faq_html(bfaq)}
-<h2>Plan the rest of your trip</h2><ul class="more"><li><a href="../blog/sri-lanka-itinerary-7-10-14-days.html">Sri Lanka itinerary: 7, 10 and 14 days</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka, month by month</a></li><li><a href="../">Find places on the map</a></li></ul>
+<h2>Plan the rest of your trip</h2><ul class="more"><li><a href="../routes/">Sri Lanka itineraries from 3 to 21 days</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka, month by month</a></li><li><a href="../">Find places on the map</a></li></ul>
 <p class="small">Last updated %%UPDATED%%</p></article>"""
 bapp = {"@context":"https://schema.org","@type":"WebApplication","name":"Sri Lanka travel budget calculator","url":BASE+"budget/","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"},"publisher":{"@id":BASE+"#org"}}
 write("budget/index.html", layout("Sri Lanka travel budget calculator: trip cost per person", "Free Sri Lanka trip cost calculator. Estimate accommodation, food, transport and activities per person, in rupees or dollars, for locals and foreigners.", "budget/", bbody, 1, None, [bapp, cr_ld, faq_ld(bfaq)],
@@ -753,6 +756,8 @@ LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + 
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
+# ---------- ready-made routes ----------
+route_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
@@ -802,6 +807,8 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 """ + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in TOWN_WEATHER) + """
 ## Plan a trip
 """ + "".join(f"- [{x[1]}]({BASE}{x[0]}): {x[3]}\n" for x in PLAN) + """
+## Ready-made routes
+""" + "".join(f"- [{r['title']}]({BASE}{r['url']}): {r['summary']}\n" for r in ROUTES) + """
 ## Travel guides
 """ + "".join(f"- [{q['title']}]({BASE}blog/{q['slug']}.html): {q['desc']}\n" for q in G) + """
 ## Popular places
@@ -827,4 +834,5 @@ open("sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /admin.html\n\n# AI search and assistants are welcome to read and cite this site.\nUser-agent: GPTBot\nUser-agent: OAI-SearchBot\nUser-agent: ChatGPT-User\nUser-agent: ClaudeBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Google-Extended\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /admin.html\n\nSitemap: {BASE}sitemap.xml\n")
 json.dump(LM, open(LMF, "w"), indent=0, sort_keys=True)
 json.dump(CARDS, open("tools/share_cards.json", "w"), indent=0, sort_keys=True, ensure_ascii=False)
+print(f"{len(ROUTES)} routes")
 print(f"{len(P)} place pages ({len(P)-len(INDEXED)} kept out of the index), {len(hub)} category pages, {len(DHUB)} district pages, {len(posts)} blog posts, {len(urls)} URLs in sitemap")

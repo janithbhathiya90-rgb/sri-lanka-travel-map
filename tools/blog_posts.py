@@ -158,39 +158,6 @@ def best_time_table(c):
             ("December","Good","Wet","Improving","Adam's Peak season opens; Christmas peak")]
     return "<h2>Sri Lanka weather month by month</h2>" + _table("Best time to visit Sri Lanka by region and month", ["Month","South and west coast","East coast and north","Hill country","Highlights"], rows) + "<h2>Places to plan around the seasons</h2>"
 
-def itinerary(c):
-    ids = ["HE-001","H-020","HE-012","HE-010","HE-013","HC-014","HC-019","H-005","HC-001","H-030","H-006","WL-001","B-025","HE-056"]
-    items = [{"p": p} for p in _pick(c, ids)]
-    intro = ["Most first-time visitors follow the same loop: the Cultural Triangle in the north-central dry zone, the hill country by road and train, then the south coast beaches, returning to Colombo or the airport along the expressway.",
-             "Below are three itineraries for 7, 10 and 14 days, built from the places on our map. Travel times are by private car or taxi; buses and trains are cheaper but slower. Every place links to a full guide with directions."]
-    outro = ["From about May to September, swap the south coast for the east coast (Trincomalee and Nilaveli, or Arugam Bay), which has its best weather then. Leave a spare half-day in any plan: hill country roads are slow, and weather or rail repairs can change plans."]
-    return items, intro, outro
-
-def itinerary_table(c):
-    d7 = [("1","Airport or Colombo to Sigiriya (about 4 hours)","Evening climb of Pidurangala Rock for sunset"),
-          ("2","Sigiriya Rock Fortress early, Dambulla Cave Temple","Optional evening jeep safari at Minneriya or Kaudulla"),
-          ("3","Polonnaruwa Ancient City by bicycle","Drive to Kandy (about 3 hours)"),
-          ("4","Temple of the Tooth, Peradeniya Botanic Gardens","Drive to Nuwara Eliya (no trains from Kandy now)"),
-          ("5","Horton Plains and World's End at dawn","Continue to Ella (about 2.5 hours)"),
-          ("6","Little Adam's Peak, Nine Arches Bridge, Ravana Falls","Night in Ella"),
-          ("7","Drive to Colombo or the south coast (5 to 6 hours)","Fly home or continue")]
-    d10 = [("1-3","Cultural Triangle: Sigiriya, Dambulla, Polonnaruwa","Add Anuradhapura if you love history"),
-           ("4-5","Kandy and Peradeniya","Evening cultural show; tea factory on the way out"),
-           ("6","Nuwara Eliya","Gregory Lake, a tea estate tour"),
-           ("7-8","Horton Plains, then Ella","Ella Rock or Lipton's Seat on day 8"),
-           ("9","Yala National Park safari","Stay in Tissamaharama"),
-           ("10","Mirissa or Galle","Galle Fort at sunset; head home")]
-    d14 = [("1-4","Cultural Triangle with Anuradhapura and Mihintale","Slow mornings, early starts at the big sites"),
-           ("5-6","Kandy","Knuckles day hike or Pinnawala"),
-           ("7-8","Nuwara Eliya and Horton Plains","Ride the hill country train when services run"),
-           ("9-10","Ella","Diyaluma Falls upper pools"),
-           ("11","Yala or Udawalawe safari",""),
-           ("12-14","South coast: Mirissa, Unawatuna, Galle Fort","Whale watching from November to April")]
-    return ("<h2>7-day Sri Lanka itinerary</h2>" + _table("7 days in Sri Lanka", ["Day","Plan","Tip"], d7)
-            + "<h2>10-day Sri Lanka itinerary</h2>" + _table("10 days in Sri Lanka", ["Days","Plan","Tip"], d10)
-            + "<h2>2-week Sri Lanka itinerary</h2>" + _table("14 days in Sri Lanka", ["Days","Plan","Tip"], d14)
-            + "<h2>The places on these routes</h2>")
-
 def train(c):
     ids = ["HE-013","HC-019","HC-004","HC-005","H-005","HC-003","HC-020","HC-021","H-030","HC-002","W-010","HC-001"]
     items = [{"p": p} for p in _pick(c, ids)]
@@ -244,11 +211,6 @@ POSTS = [
               ("What is the cheapest time to visit Sri Lanka?", "May, June and September to November are usually the cheapest months for hotels on the south and west coasts, as they are outside the main season. The east coast is cheapest from November to March."),
               ("When can you see whales in Sri Lanka?", "Blue whales are seen off Mirissa on the south coast from about November to April, and off Trincomalee on the east coast from about May to September."),
               ("When is the elephant Gathering at Minneriya?", "The Gathering, when hundreds of elephants come to Minneriya and Kaudulla reservoirs, runs from about July to October in the dry season, peaking in August and September.")]),
-    dict(slug="sri-lanka-itinerary-7-10-14-days", date=D, title="Sri Lanka itinerary: 7, 10 and 14 days", desc="Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast.", build=itinerary, before=itinerary_table, table=False, cover=["H-030"],
-         quick="A classic 7-day Sri Lanka itinerary is: days 1 and 2 Sigiriya, Pidurangala and Dambulla; day 3 Polonnaruwa, then on to Kandy; day 4 Kandy; day 5 Horton Plains and on to Ella; day 6 Ella; day 7 back to Colombo or the south coast. With 10 days add a Yala safari and Galle or Mirissa; with 14 days add Anuradhapura, more hill country time and the beach.",
-         faq=[("Is 7 days enough for Sri Lanka?", "Yes, 7 days is enough for the highlights of the Cultural Triangle, Kandy and the hill country, but it is a busy trip. With a week, choose either the hill country or the beach rather than trying to do everything."),
-              ("How do you get around Sri Lanka?", "Most visitors use a private car with driver, which is affordable and saves time. Trains are scenic but slow, and buses are cheap and frequent. Tuk-tuks are good for short trips, and ride-hailing apps work in larger towns."),
-              ("Should I start in the hill country or the Cultural Triangle?", "Either works. Starting with the Cultural Triangle and ending at the beach is the most popular route, as it finishes with a few relaxing days near the airport.")]),
     dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, cover=["H-030"], table_col="Distance from Ella",
          quick="The best things to do in Ella are watching a train cross the Nine Arches Bridge, hiking Little Adam's Peak (45 minutes) and Ella Rock (2 to 3 hours), seeing Ravana Falls, and day trips to Lipton's Seat and Diyaluma Falls. Two to three days in Ella is enough for most travellers.",
          faq=[("How many days do you need in Ella?", "Two full days is enough for Little Adam's Peak, the Nine Arches Bridge, Ella Rock and Ravana Falls. Add a third day for Lipton's Seat or Diyaluma Falls."),

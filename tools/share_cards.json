@@ -79,14 +79,6 @@
 "sub": "",
 "title": "25 best places to visit in Sri Lanka"
 },
-"blog-sri-lanka-itinerary-7-10-14-days": {
-"color": "#c8452a",
-"icon": "",
-"img": "img/e5bfd38b3b21.jpg",
-"kicker": "Travel guide",
-"sub": "",
-"title": "Sri Lanka itinerary: 7, 10 and 14 days"
-},
 "blog-sri-lanka-national-parks-and-wildlife": {
 "color": "#c8452a",
 "icon": "",
@@ -6566,6 +6558,110 @@
 "kicker": "Archaeological site",
 "sub": "Monaragala District, Uva Province",
 "title": "Yudaganawa Stupa"
+},
+"routes": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5bfd38b3b21.jpg",
+"kicker": "Ready-made routes",
+"sub": "12 routes from 3 to 21 days, with maps",
+"title": "Sri Lanka itineraries"
+},
+"routes-adventure-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/b3f088a88204.jpg",
+"kicker": "8-day route",
+"sub": "Kitulgala, Nallathanniya, Nuwara Eliya and Ella and more",
+"title": "Adventure route"
+},
+"routes-cultural-triangle-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/926574656bc9.jpg",
+"kicker": "5-day route",
+"sub": "Anuradhapura and Sigiriya",
+"title": "Cultural Triangle route"
+},
+"routes-hill-country-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/4624d6c6162a.jpg",
+"kicker": "6-day route",
+"sub": "Kandy, Nuwara Eliya, Haputale and Ella",
+"title": "Hill Country route"
+},
+"routes-northern-sri-lanka-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ae40ec9c19a5.jpg",
+"kicker": "6-day route",
+"sub": "Anuradhapura and Jaffna",
+"title": "Northern Sri Lanka route"
+},
+"routes-southern-coast-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ed6ecb27bc57.jpg",
+"kicker": "5-day route",
+"sub": "Hikkaduwa, Unawatuna, Mirissa and Tangalle",
+"title": "Southern Coast route"
+},
+"routes-sri-lanka-10-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5f184480de9.jpg",
+"kicker": "10-day route",
+"sub": "Sigiriya, Kandy, Nuwara Eliya and Ella and more",
+"title": "Sri Lanka in 10 days"
+},
+"routes-sri-lanka-14-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/c2fc26ce3e55.jpg",
+"kicker": "14-day route",
+"sub": "Anuradhapura, Sigiriya, Kandy and Nuwara Eliya and more",
+"title": "Sri Lanka in 14 days"
+},
+"routes-sri-lanka-21-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/79a702feecbc.jpg",
+"kicker": "21-day route",
+"sub": "Negombo, Anuradhapura, Jaffna and Trincomalee and more",
+"title": "Sri Lanka in 21 days"
+},
+"routes-sri-lanka-3-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/4cffa47da516.jpg",
+"kicker": "3-day route",
+"sub": "Sigiriya and Kandy",
+"title": "Sri Lanka in 3 days"
+},
+"routes-sri-lanka-5-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5bfd38b3b21.jpg",
+"kicker": "5-day route",
+"sub": "Sigiriya, Kandy, Nuwara Eliya and Ella",
+"title": "Sri Lanka in 5 days"
+},
+"routes-sri-lanka-7-day-itinerary": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/b86684021ebf.jpg",
+"kicker": "7-day route",
+"sub": "Sigiriya, Kandy, Nuwara Eliya and Ella",
+"title": "Sri Lanka in 7 days"
+},
+"routes-wildlife-and-nature-route": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/5475b76f9b23.jpg",
+"kicker": "7-day route",
+"sub": "Wilpattu, Habarana, Nuwara Eliya and Udawalawe and more",
+"title": "Wildlife and nature route"
 },
 "ticket-prices": {
 "color": "#c8452a",
