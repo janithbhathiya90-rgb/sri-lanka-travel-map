@@ -1,4 +1,4 @@
-"""Builds the "where to go this month" pages (months/) and months/season.json, which the map's "In season" button reads.
+"""Builds the "where to go this month" pages (months/).
 Called from build_pages.py with its helpers in `g`. Content lives in months_data.py."""
 import json, os, re, shutil
 from months_data import *
@@ -36,7 +36,6 @@ def build(g):
     HEAD = '<link rel="stylesheet" href="../assets/planner.css"><link rel="stylesheet" href="../assets/months.css">\n'
     shutil.rmtree("months", ignore_errors=True); os.makedirs("months")
     SEAS = {p["id"]: season(p["best_time"]) for p in P}
-    json.dump({i: sum(1 << (m - 1) for m in s) for i, s in SEAS.items() if s}, open("months/season.json", "w"), separators=(",", ":"))
     keys = ["sw", "hills", "dry", "east"]
     def cell(v): return f'<td class="v v{v}">{WORD[v]}</td>'
 
@@ -59,7 +58,6 @@ def build(g):
             if len(top) < 3: top = L[:6]
             total = sum(1 for p in P if p["category"] == c and n in SEAS[p["id"]])
             groups.append((c, total, top))
-        nseason = sum(1 for s in SEAS.values() if n in s)
         evs = [x for x in EVENTS if n in event_months(x)]
         wks = [w for w in WEEKENDS if int(w["start"][5:7]) == n]
         when = lambda w: f"{int(w['start'][8:])} to {int(w['end'][8:])} {nm}"
@@ -76,7 +74,7 @@ def build(g):
 <h1>Where to go in Sri Lanka in {nm}</h1>
 <figure class="hero"><img src="../{e(cov["img"])}" alt="{e(cov["name"])}, {e(cov["district"])} District, Sri Lanka" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(cov["photo_page"])}" rel="noopener">{e(cov["name"])}. {e(photo_caption(cov))}</a></figcaption></figure>
 <div class="quick"><strong>Quick answer</strong><p>{e(m["quick"])}</p></div>
-<div class="btns"><a class="btn go" href="../#m={n}">See {nseason} places in season on the map</a>{SHARE}</div>
+<div class="btns"><a class="btn go" href="../">Open the map</a>{SHARE}</div>
 <p class="lead">{e(m["intro"])}</p>
 <h2>Weather in {nm}, region by region</h2>
 <div class="tblwrap"><table class="tbl clim"><caption>{nm} averages, 1991 to 2020</caption><thead><tr><th scope="col">Region</th><th scope="col">For a trip</th><th scope="col">Day</th><th scope="col">Rain</th></tr></thead><tbody>{rows}</tbody></table></div>
