@@ -10,7 +10,7 @@
 @media(max-width:480px){.days li{grid-template-columns:1fr;gap:2px}}
 .nextwk{background:linear-gradient(135deg,#16323a,#24515c);color:#fff;border-radius:22px;padding:18px 20px;margin:18px 0}
 .nextwk small{display:block;font-weight:700;color:var(--acc)}
-.nextwk strong{display:block;font:600 25px/1.25 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;margin:2px 0 4px}
+.nextwk strong{display:block;font-size:25px;line-height:1.25;margin:2px 0 4px}
 .nextwk .btn{margin-top:12px}
 .pick{background:var(--soft);border-radius:20px;padding:14px 16px;margin:0 0 8px;display:grid;gap:12px}
 .pick[hidden]{display:none}
