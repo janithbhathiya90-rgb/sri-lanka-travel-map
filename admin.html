@@ -18,6 +18,8 @@
 .stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 24px}
 .stat{border:1px solid #e6eaed;border-radius:16px;padding:14px}.stat b{display:block;font-size:30px;line-height:1.2}.stat small{display:block;font-size:13px;color:#5b6b75}
 .joined{list-style:none;margin:0;padding:0}.joined li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e6eaed}.joined span:last-child{color:#5b6b75;white-space:nowrap}
+.row .ph{display:flex;gap:8px;flex-wrap:wrap}.row .ph img{width:150px;height:110px}.row table{border-collapse:collapse;font-size:15px;width:100%}.row td,.row th{text-align:left;vertical-align:top;padding:6px 8px;border-top:1px solid #e6eaed;overflow-wrap:anywhere}.row th{font-size:13px;color:#5b6b75}
+.row .warn{background:#fff1dc;color:#7a4300;border-radius:12px;padding:10px 12px}.row input{font:inherit;font-size:16px;min-height:44px;border:1px solid #b9c4ca;border-radius:12px;padding:8px 12px;width:100%}
 #msg{padding:30px 0;color:#5b6b75}
 </style>
 </head><body>
@@ -26,7 +28,7 @@
 <h1>Admin</h1>
 <div id="msg">Checking your account…</div>
 <div id="app" hidden>
- <div class="tabs2"><button data-t="stats" aria-pressed="true">Stats</button><button data-t="reports" aria-pressed="false">Reports</button><button data-t="suggestions" aria-pressed="false">Suggested places</button><button data-t="posts" aria-pressed="false">Latest posts</button></div>
+ <div class="tabs2"><button data-t="stats" aria-pressed="true">Stats</button><button data-t="reports" aria-pressed="false">Reports</button><button data-t="suggestions" aria-pressed="false">Suggested places</button><button data-t="stays" aria-pressed="false">Stays</button><button data-t="posts" aria-pressed="false">Latest posts</button></div>
  <div id="list"></div>
 </div>
 </main>
@@ -37,6 +39,7 @@ const sb=supabase.createClient(URL_,KEY),$=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const photo=p=>`${URL_}/storage/v1/object/public/photos/${p}`,thumb=p=>p.replace(/\.jpg$/,"-t.jpg");
 const when=t=>new Date(t).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const stayPh=n=>`${URL_}/storage/v1/object/public/stays/${encodeURIComponent(n)}`,STYPE={hotel:"Hotel",villa:"Villa or bungalow",guest:"Guesthouse",homestay:"Homestay",hostel:"Hostel",camp:"Camping site",eco:"Eco-lodge",boutique:"Boutique hotel"};
 let tab="stats";
 async function init(){
  const{data:{session}}=await sb.auth.getSession();
@@ -74,6 +77,23 @@ async function render(){
    <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}" target="_blank" rel="noopener">View location</a><button class="good" data-a="approve">Approve</button><button class="bad" data-a="reject">Reject</button></div></div>`).join(""):"<p>No pending suggestions.</p>");
   const dl=$("dl");if(dl)dl.onclick=()=>{const rows=[["name","category","lat","lon","note","created_at"],...ok.map(s=>[s.name,s.category,s.lat,s.lon,s.note||"",s.created_at])];
    const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="approved-places.csv";a.click()};
+ } else if(tab==="stays"){
+  const[a,p,c,list]=await Promise.all([sb.from("stay_submissions").select("*,profiles!stay_submissions_user_id_fkey(display_name,username)").eq("status","pending").order("created_at").limit(100),
+   sb.from("stay_public").select("stay_id,name,type,photos,updated_at").order("updated_at",{ascending:false}).limit(1000),sb.rpc("stay_conflicts"),fetch("stays.json").then(r=>r.json()).catch(()=>null)]);
+  if(t!==tab)return;
+  if(a.error||p.error||c.error)return L.textContent=(a.error||p.error||c.error).message;
+  const clash=new Set((c.data||[]).map(x=>typeof x==="object"?x.stay_conflicts:x)),old=new Map((list?list.stays:[]).map(r=>[r[10],r])),live=new Set(p.data.map(x=>x.stay_id));
+  L.innerHTML=`<h2>Waiting for you (${a.data.length})</h2><p>Check that the sender runs the place before you approve. The safest check is to call the phone number that was on the map before, or one on the stay's own website, not only the number they sent.</p>`+
+   (a.data.map(s=>{const o=old.get(s.stay_id),money=n=>n?"Rs "+n.toLocaleString("en"):"";
+    const km=o?Math.hypot((s.lat-o[0])*110.6,(s.lon-o[1])*110):0,tr=[["Name",s.name,o&&o[2]],["Type",STYPE[s.type],o&&STYPE[list.types[o[3]]]],["Price",s.price_from?money(s.price_from)+(s.price_to?" to "+money(s.price_to):"")+" / "+s.price_unit:"",""],["Facilities",s.facilities.join(", "),o&&list.facilities.filter((_,n)=>o[5]>>n&1).join(", ")],["Phone",s.phone,o&&o[7]],["Website",s.website,o&&o[8]],["Location",km>.05?km.toFixed(1)+" km from the map pin":o?"Same as the map":"New pin",""],["About",s.about,""]];
+    return `<div class="row" data-st="${s.id}"><div><b>${esc(s.name)}</b><span class="meta"> · sent by ${esc(s.profiles?.display_name||s.profiles?.username||"unnamed account")} · ${when(s.created_at)}</span></div>
+    ${clash.has(s.id)?'<div class="warn">Another account already manages this stay. Approving hands it to this sender.</div>':live.has(s.stay_id)?'<div class="meta">This changes a listing that is already on the site.</div>':o?"":'<div class="meta">This place is not on the map list yet.</div>'}
+    ${s.photos.length?`<div class="ph">${s.photos.map(n=>`<a href="${stayPh(n)}" target="_blank" rel="noopener"><img src="${stayPh(thumb(n))}" alt=""></a>`).join("")}</div>`:""}
+    <table><tr><th></th><th>Sent now</th><th>On the map before</th></tr>${tr.map(([k,v,w])=>`<tr><th>${k}</th><td>${esc(v||"-")}</td><td>${esc(w||"-")}</td></tr>`).join("")}</table>
+    <div><b>How to check it's theirs:</b> ${esc(s.proof)}</div>
+    <label>Reason, if you reject it (the sender sees this)<input maxlength="300" data-note></label>
+    <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}" target="_blank" rel="noopener">View location</a><a href="https://www.google.com/search?q=${encodeURIComponent(s.name+" Sri Lanka")}" target="_blank" rel="noopener">Search Google</a>${s.website?`<a href="${esc(s.website)}" target="_blank" rel="noopener nofollow">Website</a>`:""}<button class="good" data-a="stay-ok"${clash.has(s.id)?" data-replace=1":""}>${clash.has(s.id)?"Approve and change owner":"Approve"}</button><button class="bad" data-a="stay-no">Reject</button></div></div>`}).join("")||"<p>Nothing is waiting.</p>")+
+   `<h2>On the site (${p.data.length})</h2>`+(p.data.map(s=>`<div class="row" data-pub="${esc(s.stay_id)}"><div><b>${esc(s.name)}</b><span class="meta"> · ${STYPE[s.type]} · ${s.photos.length} photo${s.photos.length===1?"":"s"} · approved ${when(s.updated_at)}</span></div><div class="acts"><a href="stays/?near=${encodeURIComponent(s.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))}" target="_blank">Open</a><button class="bad" data-a="stay-down">Take down</button></div></div>`).join("")||"<p>No owner listings yet.</p>");
  } else {
   const{data,error}=await sb.from("posts").select("id,place_id,caption,photo_path,hidden,created_at,user_id,profiles!posts_user_id_fkey(display_name,username)").order("created_at",{ascending:false}).limit(60);
   if(t!==tab)return;
@@ -83,12 +103,14 @@ async function render(){
 }
 $("list").addEventListener("click",async e=>{
  const b=e.target.closest("button[data-a]");if(!b)return;const row=b.closest(".row"),a=b.dataset.a;
- if((a==="delete"||a==="reject")&&!b.dataset.armed){b.dataset.armed=1;b.textContent="Tap again to confirm";return}
+ if((a==="delete"||a==="reject"||a==="stay-down"||a==="stay-no"||b.dataset.replace)&&!b.dataset.armed){b.dataset.armed=1;b.textContent="Tap again to confirm";return}
  b.disabled=true;let r;
  if(a==="hide"){const hide=b.textContent.startsWith("Hide");r=await sb.from("posts").update({hidden:hide}).eq("id",row.dataset.p)}
  else if(a==="delete"){const path=row.dataset.path;if(path)await sb.storage.from("photos").remove([path,thumb(path)]);r=await sb.from("posts").delete().eq("id",row.dataset.p)}
  else if(a==="dismiss")r=await sb.from("reports").delete().eq("id",row.dataset.r);
  else if(a==="approve"||a==="reject")r=await sb.from("place_suggestions").update({status:a==="approve"?"approved":"rejected"}).eq("id",row.dataset.s);
+ else if(a==="stay-ok"||a==="stay-no")r=await sb.rpc("review_stay",{p_id:+row.dataset.st,p_ok:a==="stay-ok",p_note:a==="stay-no"?row.querySelector("[data-note]").value:null,p_replace:!!b.dataset.replace});
+ else if(a==="stay-down")r=await sb.rpc("unpublish_stay",{p_stay:row.dataset.pub});
  if(r&&r.error){b.textContent="Error: "+r.error.message;b.disabled=false;return}
  render();
 });

@@ -36,3 +36,6 @@
  .sgrid{grid-template-columns:minmax(0,1fr)}#s-mapbox{display:none;position:static;height:62vh;min-height:320px}
  .stays.map #s-mapbox{display:block}.stays.map #s-list{display:none}
 }
+.sp{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;border-radius:12px;scrollbar-width:thin}.sp a{flex:none;display:block}.sp img{display:block;width:150px;height:108px;object-fit:cover;border-radius:12px;background:var(--bg)}
+.sc .spr{color:var(--ink);font-size:15px}.spr b{font-size:17px}.sc .sab{color:var(--ink);font-size:14.5px;overflow-wrap:anywhere}
+.sa .sown{font-weight:400;color:var(--mute);text-decoration-color:currentColor}

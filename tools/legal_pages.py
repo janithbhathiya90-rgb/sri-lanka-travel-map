@@ -24,6 +24,7 @@ def pages():
 <li><b>What you post:</b> photos, captions, visit dates, comments and likes. These are public and linked to your name.</li>
 <li><b>Your map activity:</b> places and day-by-day itineraries you save (private to you, unless you share an itinerary link) and places you mark as visited (counted on the public leaderboard).</li>
 <li><b>Place suggestions and reports</b> you send, which only our moderators can see.</li>
+<li><b>Place to stay listings:</b> if you list a place you own or manage, its name, location, prices, facilities, phone number, website, description and photos become public after we approve them. Your account name and email are not shown with the listing, and the note on how to check your ownership is only for our moderators.</li>
 </ul>
 <p>We use this only to run Sri Lanka Travel Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
 <p>Photos are resized in your browser before upload. Resizing usually removes hidden photo details such as GPS location, but check your photo if that matters to you.</p>
@@ -41,7 +42,8 @@ def pages():
 <h2>Your choices</h2>
 <ul>
 <li>Edit your profile or delete any post or comment at any time.</li>
-<li>Delete your account from your profile ("Delete my account"). This permanently removes your account, photos, posts, comments, likes, visits, saves and itineraries.</li>
+<li>Delete your account from your profile ("Delete my account"). This permanently removes your account, photos, posts, comments, likes, visits, saves, itineraries and any place to stay listings.</li>
+<li>Take down a place to stay listing at any time on the <a href="stays/owner.html">owner page</a>.</li>
 <li>For any other privacy question or request, {c}.</li>
 </ul>
 <h2>Children</h2><p>Sri Lanka Travel Map is not meant for children under 13. If you are under 18, ask a parent or guardian before creating an account.</p>
@@ -59,7 +61,9 @@ def pages():
 <h2>Third-party content</h2>
 <p>Some photos come from Wikimedia Commons under their own licences and are credited on each page. Map data is © OpenStreetMap contributors. Directions are provided by Google Maps.</p>
 <h2>Places to stay and bookings</h2>
-<p>Sri Lanka Travel Map is free to use and is supported by advertising. We list places to stay for information only, from open map data. We don't take bookings or earn a commission from them. Prices, availability, payments, changes and refunds are between you and the stay or the booking site you choose.</p>
+<p>Sri Lanka Travel Map is free to use and is supported by advertising. We list places to stay for information only, from open map data and from owners. We don't take bookings or earn a commission from them. Prices, availability, payments, changes and refunds are between you and the stay or the booking site you choose.</p>
+<h2>If you list a place to stay</h2>
+<p>Listing is free. Only list a place you own or manage, keep its prices and details true and up to date, and only send photos you may use. We check listings before they show, but that check is not a guarantee or a recommendation. We may refuse, change the owner of, or take down a listing that is wrong, misleading or disputed.</p>
 <h2>No warranty</h2>
 <p>Sri Lanka Travel Map is provided free and "as is". To the extent the law allows, we aren't liable for losses arising from using the site or relying on its information.</p>
 <h2>Contact</h2><p>To get in touch, {c}.</p>"""
