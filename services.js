@@ -1,4 +1,4 @@
-/* Nearby services: ATMs, hospitals, pharmacies, supermarkets, fuel, police, tourist info, toilets, parking and SIM shops.
+/* Nearby services: ATMs, hospitals, pharmacies, supermarkets, fuel, police, tourist info, toilets and parking.
    Adds the "Services" button on the map, its panel, the map pins, and "Services nearby" on each place.
    services.json (built by tools/services/build.py from OpenStreetMap) is only downloaded when somebody uses this. */
 (function () {
@@ -18,8 +18,7 @@ const T = {
   police: ["Police stations", "Police station", "#1f3f8f", `<path d='M12 3.5 19 6v5.500c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V6zM9 12l2.2 2.200L15.2 10' ${S}/>`],
   info: ["Tourist information", "Tourist information", "#2272b8", `<path d='M12 11v8' stroke='#fff' stroke-width='3.4' fill='none' stroke-linecap='round'/><circle cx='12' cy='5.6' r='2.2' fill='#fff'/>`],
   toilet: ["Public toilets", "Public toilet", "#4a5c66", `<circle cx='7.5' cy='4.8' r='2' fill='#fff'/><circle cx='16.5' cy='4.8' r='2' fill='#fff'/><path d='M7.5 9v11M5 9.500h5M16.5 8.5 13.5 15h6zM16.5 15v5M12 3v18' ${S}/>`],
-  parking: ["Parking", "Car park", "#33589c", `<path d='M8.5 20V4.500h4.800a4.4 4.4 0 0 1 0 8.800H8.5' stroke='#fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`],
-  sim: ["SIM & mobile", "Mobile shop", "#9a2f7c", `<path d='M6.5 3.500h7l4 4V20.500h-11zM9.5 12h5v5h-5z' ${S}/>`]
+  parking: ["Parking", "Car park", "#33589c", `<path d='M8.5 20V4.500h4.800a4.4 4.4 0 0 1 0 8.800H8.5' stroke='#fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`]
 };
 const KEYS = Object.keys(T), CARD = new Set(["bank", "hospital", "pharmacy", "shop", "fuel", "toilet"]);
 const icon = (k, s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${T[k][3]}</svg>`;
@@ -48,6 +47,8 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .svp .svm{font-size:14px;color:var(--mute);margin:12px 4px}.svp .svm+.pbtn{width:100%}
 .svp .svsos{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.svp .svsos a{flex:1;text-align:center;background:var(--soft);border-radius:14px;padding:7px 6px;text-decoration:none;color:var(--ink);font-size:12.5px;line-height:1.3;min-height:44px}.svp .svsos b{display:block;font-size:16px}
 .svp .svn{font-size:12px;color:var(--mute);line-height:1.45;margin:12px 4px 0}.svp .svn a{color:inherit}
+/* Odd number of services: the last button fills the row */
+.svp .svt button:last-child:nth-child(odd){grid-column:1/-1}
 @media(prefers-color-scheme:dark){.svp .svclr,.svp .svfrom button{color:var(--acc)}}
 body.svopen #maphint{display:none}
 .svpop{font-weight:400;font-size:13px;line-height:1.4;max-width:230px}.svpop b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.svpop div{display:flex;gap:6px;margin-top:8px}

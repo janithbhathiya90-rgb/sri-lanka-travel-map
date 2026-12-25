@@ -4,7 +4,7 @@ An interactive map of 396 travel spots across Sri Lanka: waterfalls, beaches, hi
 
 - Street map: [OpenFreeMap](https://openfreemap.org) (free, no API key), rendered with MapLibre GL JS.
 - Place data: `places.json` (built from OpenStreetMap and Wikidata, plus hand-written descriptions). Places marked `needs_check` have approximate details.
-- Nearby services (ATMs, hospitals, fuel, toilets and more): `services.json`, built from OpenStreetMap by `python3 tools/services/build.py --fetch`, shown by `services.js`. Link straight to one with `/#s=fuel` (keys: bank, hospital, pharmacy, shop, fuel, police, info, toilet, parking, sim).
+- Nearby services (ATMs, hospitals, fuel, toilets and more): `services.json`, built from OpenStreetMap by `python3 tools/services/build.py --fetch`, shown by `services.js`. Link straight to one with `/#s=fuel` (keys: bank, hospital, pharmacy, shop, fuel, police, info, toilet, parking).
 - Photos: Wikimedia Commons (free licences), with author and licence credited on each card and place page. See tools/photos/ for how they are found.
 
 Static site, no build step. Served with GitHub Pages.
