@@ -16,8 +16,8 @@ QUERIES = {
     "a": 'nwr["amenity"~"^(atm|bank)$"];',
     "b": 'nwr["amenity"~"^(hospital|clinic|doctors|pharmacy|police)$"];',
     "c": 'nwr["amenity"~"^(fuel|toilets|parking)$"];',
-    "d": 'nwr["shop"~"^(supermarket|mobile_phone|telecommunication|chemist)$"];nwr["tourism"="information"];'
-         'nwr["office"="telecommunication"];nwr["healthcare"];',
+    "d": 'nwr["shop"~"^(supermarket|chemist)$"];nwr["tourism"="information"];'
+         'nwr["healthcare"];',
 }
 
 
@@ -40,8 +40,6 @@ def fetch():
         print(name, len(d["elements"]))
 
 
-OPERATOR = re.compile(r"dialog|mobitel|\bslt\b|telecom|hutch|airtel|lanka bell", re.I)
-NOT_SIM = re.compile(r"bungalow|station|\btow|engineering|regional telecom|congratulations|^abans|repair|exchange|3g cell|training|quarters|wavenet", re.I)
 NOT_MEDICAL = re.compile(r"veterinar|animal|\bpets?\b|dental|dentist|optic|\bspa\b|massage|beauty|quarters|nursing school", re.I)
 INFO_OK = re.compile(r"touris[tm]|visitor|information cent|info cent|conservation cent|ticket office|park office|national park", re.I)
 INFO_NO = re.compile(r"cell coverage|map of|trail info|transport|internet|safari|rafting|garden", re.I)
@@ -49,7 +47,6 @@ NOT_POLICE = re.compile(r"training|college|investigation|barrack|quarters|\bssp\
 # Added by hand: useful to travellers but not tagged in a way the download finds. Same fields as services.json.
 CURATED = {
     "info": [[6.91773, 79.84713, "Sri Lanka Tourism Development Authority", "", "80 Galle Road, Colombo 3", "1912"]],
-    "sim": [[7.1752, 79.88579, "Colombo Airport (BIA), arrivals hall", "", "Tourist SIM counters"]],
 }
 CLOSED = {"private", "no", "permit", "staff", "staffs", "students", "staff;students", "student_&_staff", "employees"}
 
@@ -66,8 +63,6 @@ def kind(t):
         return "hospital"
     if s == "supermarket":
         return "shop"
-    if s in ("mobile_phone", "telecommunication") or t.get("office") == "telecommunication":
-        return "sim"
     if t.get("tourism") == "information":
         return "info"
 
@@ -163,13 +158,11 @@ def main():
                 continue
             if k == "hospital" and NOT_MEDICAL.search(nm):
                 continue
-            if k == "sim" and (NOT_SIM.search(nm) or (t.get("office") == "telecommunication" and not OPERATOR.search(nm))):
-                continue
             if k == "info" and (INFO_NO.search(nm) or not INFO_OK.search(nm)):
                 continue
             if k == "police" and NOT_POLICE.search(nm):
                 continue
-            if k in ("sim", "shop", "hospital") and not nm:  # nothing useful to show
+            if k in ("shop", "hospital") and not nm:  # nothing useful to show
                 continue
             items.append({"k": k, "lat": c["lat"], "lon": c["lon"], "n": nm, "l": label(k, t), "x": note(k, t), "p": phone(t),
                           "w": 0 if e["type"] == "node" else 1})
