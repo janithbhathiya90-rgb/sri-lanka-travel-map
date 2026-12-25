@@ -171,7 +171,7 @@ def itinerary_table(c):
     d7 = [("1","Airport or Colombo to Sigiriya (about 4 hours)","Evening climb of Pidurangala Rock for sunset"),
           ("2","Sigiriya Rock Fortress early, Dambulla Cave Temple","Optional evening jeep safari at Minneriya or Kaudulla"),
           ("3","Polonnaruwa Ancient City by bicycle","Drive to Kandy (about 3 hours)"),
-          ("4","Temple of the Tooth, Peradeniya Botanic Gardens","Drive or train towards Nuwara Eliya"),
+          ("4","Temple of the Tooth, Peradeniya Botanic Gardens","Drive to Nuwara Eliya (no trains from Kandy now)"),
           ("5","Horton Plains and World's End at dawn","Continue to Ella (about 2.5 hours)"),
           ("6","Little Adam's Peak, Nine Arches Bridge, Ravana Falls","Night in Ella"),
           ("7","Drive to Colombo or the south coast (5 to 6 hours)","Fly home or continue")]
@@ -196,8 +196,8 @@ def train(c):
     ids = ["HE-013","HC-019","HC-004","HC-005","H-005","HC-003","HC-020","HC-021","H-030","HC-002","W-010","HC-001"]
     items = [{"p": p} for p in _pick(c, ids)]
     intro = ["The railway from Kandy through the hill country to Ella and Badulla is often called one of the most beautiful train journeys in the world. It climbs through tea estates, cloud forest and tunnels to Pattipola, the highest station in Sri Lanka at 1,898 m, then drops past Haputale and Bandarawela to Ella. Beyond Ella the line crosses the Nine Arches Bridge and spirals round the Demodara Loop on its way down to Badulla.",
-             "Service update: Cyclone Ditwah in late 2025 damaged long stretches of the up-country line. Trains between Nanu Oya (for Nuwara Eliya) and Badulla, which includes the most scenic section through Ella, resumed in June 2026, and the line from Colombo reopened as far as Peradeniya and Gampola in October 2026. Through trains between Kandy and Ella depend on repairs, so check the latest timetable with Sri Lanka Railways before you plan.",
-             "Kandy to Ella is about 150 km by rail and normally takes around 7 hours. Nanu Oya to Ella takes about 3 to 3.5 hours and covers the best of the scenery, so it is a good option while the full line is being restored."]
+             "Service update: Cyclone Ditwah in late 2025 damaged long stretches of the up-country line. Trains between Nanu Oya (for Nuwara Eliya) and Badulla, which includes the most scenic section through Ella, resumed in June 2026. The line from Colombo reopened as far as Peradeniya and Gampola on 2 October 2026, but a landslide closed it again on 25 October. As of 23 December 2026, no trains reach Kandy, and none run from Kandy to Ella. Go to Nuwara Eliya by road and take the train from Nanu Oya.",
+             "Kandy to Ella is about 150 km by rail and normally takes around 7 hours. Nanu Oya to Ella takes about 2 hours 25 minutes on the trains running now and covers the best of the scenery, so it is a good option while the full line is being restored."]
     outro = ["Reserved seats (first class observation car, second and third class reserved) can be booked up to 30 days ahead on the Sri Lanka Railways seat reservation website and sell out fast in the high season. Unreserved second and third class tickets are sold at the station on the day.",
              "Many travellers prefer the right-hand side going towards Ella for views over the valleys after Haputale, but both sides have great scenery, and the doors and open windows are where everyone ends up. Bring a jacket: it is cold and often misty at Pattipola and Ohiya."]
     return items, intro, outro
@@ -216,9 +216,7 @@ def train_table(c):
             ("Ella","about 1,000 m","Little Adam's Peak, Ella Rock; the Nine Arches Bridge is just beyond the station"),
             ("Demodara","about 900 m","Demodara Loop, where the line passes under itself"),
             ("Badulla","about 680 m","End of the line; Dunhinda Falls")]
-    src = ('<p class="small">Service status as of December 2026, from <a href="https://english.newsfirst.lk/2026/06/20/badullananu-oya-train-services-resume-today" rel="noopener">News 1st (June 2026)</a> and '
-           '<a href="https://www.sundaytimes.lk/261011/plus/back-on-track-to-pera-a-testament-to-local-expertise-and-resilience-660096.html" rel="noopener">The Sunday Times (October 2026)</a>. '
-           'Check the latest timetable with <a href="https://www.railway.gov.lk" rel="noopener">Sri Lanka Railways</a>.</p>')
+    src = ('<p class="note"><b>Trains running now:</b> Nanu Oya to Ella at 9:00 am daily and 2:30 pm daily except Wednesday. <a href="../trains/nanu-oya-to-ella.html">See the full timetable, fares and how to get there from Kandy</a>, or <a href="../trains/">check which lines are open</a>.</p>')
     return src + "<h2>Main stops from Kandy to Ella and Badulla</h2>" + _table("Kandy to Ella and Badulla train: main stops in order, approximate elevation and what to see", ["Station","Elevation","What to see"], rows) + "<h2>Places along the line</h2>"
 
 def horton(c):
@@ -255,12 +253,12 @@ POSTS = [
     dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, before=ella_body, cover=["H-030"], table_col="Distance from Ella",
          quick="The best things to do in Ella are watching a train cross the Nine Arches Bridge, hiking Little Adam's Peak (45 minutes) and Ella Rock (2 to 3 hours), seeing Ravana Falls, and day trips to Lipton's Seat and Diyaluma Falls. Two to three days in Ella is enough for most travellers.",
          faq=[("How many days do you need in Ella?", "Two full days is enough for Little Adam's Peak, the Nine Arches Bridge, Ella Rock and Ravana Falls. Add a third day for Lipton's Seat or Diyaluma Falls."),
-              ("When does the train cross the Nine Arches Bridge?", "Several trains a day cross the bridge in each direction when the line is running. Times change, so ask at your guesthouse or at Ella station on the day."),
+              ("When does the train cross the Nine Arches Bridge?", "In December 2026, trains towards Badulla cross soon after leaving Ella at about 11:25 am and 4:55 pm. Trains from Badulla cross shortly before reaching Ella at about 9:52 am and 3:52 pm. The 9:52 am and 4:55 pm trains do not run on Wednesdays. Times change, so ask at Ella station on the day."),
               ("Is Little Adam's Peak or Ella Rock better?", "Little Adam's Peak is an easy 45-minute walk with great views, good for anyone. Ella Rock is a harder 2 to 3 hour climb with a bigger view over the Ella Gap.")]),
     dict(slug="kandy-to-ella-train", date=D, title="Kandy to Ella train: route, stops and 2026 status", desc="The Kandy to Ella train: 2026 service status after Cyclone Ditwah, journey time, the best stops, how to book seats and which side to sit.", build=train, before=train_table, table=False, cover=["HC-002"], numbered=False,
-         quick="The Kandy to Ella train normally takes about 7 hours over roughly 150 km, through tea country to Pattipola (1,898 m), the highest station in Sri Lanka. After Cyclone Ditwah in late 2025, trains between Nanu Oya and Ella resumed in June 2026, but through trains from Kandy depend on repairs, so check Sri Lanka Railways before you travel.",
-         faq=[("How long is the train from Kandy to Ella?", "About 7 hours when the full line is open. Nanu Oya to Ella, the most scenic section, takes about 3 to 3.5 hours."),
-              ("Is the Kandy to Ella train running in 2026?", "The Nanu Oya to Badulla section through Ella reopened in June 2026 after cyclone damage, and the line from Colombo reopened to Peradeniya and Gampola in October 2026. Check the latest timetable with Sri Lanka Railways for through trains from Kandy."),
+         quick="The Kandy to Ella train normally takes about 7 hours over roughly 150 km, through tea country to Pattipola (1,898 m), the highest station in Sri Lanka. After Cyclone Ditwah in late 2025, trains between Nanu Oya and Ella resumed in June 2026, but as of 23 December 2026 no trains run from Kandy. Go to Nanu Oya by road and take the train from there.",
+         faq=[("How long is the train from Kandy to Ella?", "About 7 hours when the full line is open. Nanu Oya to Ella, the most scenic section, takes about 2 hours 25 minutes on the trains running now."),
+              ("Is the Kandy to Ella train running in 2026?", "No. As of 23 December 2026, no trains run from Kandy. The Nanu Oya to Badulla section through Ella has been open since June 2026, with two trains each way a day. The line from Colombo is closed beyond Rambukkana after a landslide in October 2026."),
               ("Which side of the train is best from Kandy to Ella?", "Many travellers prefer the right-hand side, facing the direction of travel, for views over the valleys between Haputale and Ella, but both sides are scenic."),
               ("How do I book the Kandy to Ella train?", "Reserved seats can be booked up to 30 days ahead on the Sri Lanka Railways seat reservation website. Unreserved tickets are sold at the station on the day.")]),
     dict(slug="horton-plains-worlds-end-guide", date=D, title="Horton Plains and World's End: a complete guide", desc="How to visit Horton Plains and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips.", build=horton, cover=["H-005"],
