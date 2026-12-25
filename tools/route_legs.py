@@ -13,17 +13,12 @@ import mapbox_vector_tile as mvt, networkx as nx, numpy as np, shapely
 from scipy.spatial import cKDTree
 from shapely.geometry import LineString, box
 from shapely.strtree import STRtree
+from route_pages import DRIVE_TO
 
 Z = 11; N = 2**Z; EXT = 4096
 SPEED = {"motorway": 85, "ramp": 40, "trunk": 42, "primary": 40, "secondary": 35, "tertiary": 28}  # km/h
 M = 40075016.7/N/EXT*math.cos(math.radians(7.6))  # metres per tile unit
 CACHE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(tempfile.gettempdir(), "lm-road-tiles")
-# Places reached on foot or by boat: drive to the trailhead or jetty instead.
-JETTY = (9.6236, 79.8193)
-DRIVE_TO = {"X-001": JETTY, "HE-044": JETTY, "X-007": JETTY, "H-001": (6.8270, 80.5210), "H-007": (6.8667, 81.0466), "WL-034": (6.1395, 80.1030),
-            "WL-007": (8.3340, 80.1650), "WL-001": (6.2810, 81.4040), "WL-002": (6.4745, 80.8786),  # park gates
-            "H-005": (6.8020, 80.8070), "W-013": (6.8020, 80.8070), "WL-014": (6.8020, 80.8070)}
-
 def pace(lon, lat):
     """Roads are slower in the hills and near Colombo, faster on the straight roads of the dry zone."""
     if 6.62 < lat < 7.45 and 80.42 < lon < 81.15: return .82

@@ -8,68 +8,68 @@
 "2026-12-22"
 ],
 "blog/best-beaches-in-sri-lanka-by-season.html": [
-"849c91a512da846b",
-"2026-12-22"
+"ef02e2ab54b3b0bf",
+"2026-12-25"
 ],
 "blog/best-hikes-and-viewpoints-in-sri-lanka.html": [
-"88fc812c4ab95130",
-"2026-12-22"
+"2b27544864d3dbd9",
+"2026-12-25"
 ],
 "blog/best-time-to-visit-sri-lanka.html": [
-"943f137de6ed8b49",
-"2026-12-22"
+"adc1fbd76c67bf96",
+"2026-12-25"
 ],
 "blog/camping-in-sri-lanka.html": [
-"cdfe6631e7a2d6cf",
-"2026-12-22"
+"cab229a90251fd40",
+"2026-12-25"
 ],
 "blog/cultural-triangle-sri-lanka-guide.html": [
-"d518de066e7b3781",
-"2026-12-22"
+"0efe25355017a09a",
+"2026-12-25"
 ],
 "blog/hidden-places-waiting-for-a-first-photo.html": [
-"dfbb56a193b4f939",
-"2026-12-22"
+"c958e1d18667028a",
+"2026-12-25"
 ],
 "blog/horton-plains-worlds-end-guide.html": [
-"090f2e5b77c678c6",
-"2026-12-22"
+"7d18b7f7050e828b",
+"2026-12-25"
 ],
 "blog/index.html": [
-"288be8d860f513c3",
-"2026-12-22"
+"b984e2447dae2d39",
+"2026-12-25"
 ],
 "blog/jaffna-delft-island-and-the-north.html": [
-"e5c0854cfe3efa3a",
-"2026-12-22"
+"65b93cf653603776",
+"2026-12-25"
 ],
 "blog/kandy-to-ella-train.html": [
-"b9c11f6a5eaa6b84",
-"2026-12-22"
+"5b14968d82fabe21",
+"2026-12-25"
 ],
 "blog/places-to-visit-in-sri-lanka.html": [
-"848b3c1e49b76b68",
-"2026-12-22"
+"8d959599994b4ec3",
+"2026-12-25"
 ],
 "blog/sri-lanka-itinerary-7-10-14-days.html": [
-"6cf7f92fd32259ce",
-"2026-12-22"
+"f3fb771058d3646b",
+"2026-12-25"
 ],
 "blog/sri-lanka-national-parks-and-wildlife.html": [
-"21bcbd158d949929",
-"2026-12-22"
+"1b7e17c033670577",
+"2026-12-25"
 ],
 "blog/tallest-waterfalls-in-sri-lanka.html": [
-"9ba951df47e91190",
-"2026-12-22"
+"9710d710b0213d26",
+"2026-12-25"
 ],
 "blog/things-to-do-in-ella.html": [
-"5a283e50012909bb",
-"2026-12-22"
+"a93b8eeab5960c59",
+"2026-12-25"
 ],
 "blog/waterfalls-near-ella.html": [
-"156b704e69f15f55",
-"2026-12-22"
+"1f1b6712d6d47db7",
+"2026-12-25"
 ],
 "community.html": [
 "322b0cc0775d6661",
@@ -112,16 +112,16 @@
 "2026-12-22"
 ],
 "explore/galle-district.html": [
-"0ebd11b7aadfdada",
-"2026-12-22"
+"8a077f82e17ca14f",
+"2026-12-25"
 ],
 "explore/gampaha-district.html": [
 "e1de384225c67974",
 "2026-12-22"
 ],
 "explore/hambantota-district.html": [
-"fa9cd66b22d869ed",
-"2026-12-22"
+"97f428e123c9ddc0",
+"2026-12-25"
 ],
 "explore/heritage.html": [
 "bac9554da48ac545",
@@ -148,8 +148,8 @@
 "2026-12-22"
 ],
 "explore/kandy-district.html": [
-"008230212183fb6b",
-"2026-12-22"
+"a9c1c58752ceaa91",
+"2026-12-25"
 ],
 "explore/kegalle-district.html": [
 "c7c771750c075df4",
@@ -172,12 +172,12 @@
 "2026-12-22"
 ],
 "explore/matale-district.html": [
-"26b0682af36c5faa",
-"2026-12-22"
+"5e97fcca29cabeb5",
+"2026-12-25"
 ],
 "explore/matara-district.html": [
-"9d24c5108d6ec63a",
-"2026-12-22"
+"797bb57b7ea306e2",
+"2026-12-25"
 ],
 "explore/monaragala-district.html": [
 "ed0931767a18f168",
@@ -224,11 +224,11 @@
 "2026-12-13"
 ],
 "index.html": [
-"6191a9c5abf0a2fd",
+"aed73d0edef4423a",
 "2026-12-25"
 ],
 "llms.txt": [
-"f5d4c9cd56ef2725",
+"a657517619adb670",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -3290,6 +3290,58 @@
 "privacy.html": [
 "3625751235411060",
 "2026-12-24"
+],
+"routes/adventure-route.html": [
+"9ea8ba0a0f7f0281",
+"2026-12-25"
+],
+"routes/cultural-triangle-route.html": [
+"225171acc40cc2f2",
+"2026-12-25"
+],
+"routes/hill-country-route.html": [
+"e81ab18e77e06d63",
+"2026-12-25"
+],
+"routes/index.html": [
+"546f742220f4e25b",
+"2026-12-25"
+],
+"routes/northern-sri-lanka-route.html": [
+"0f5c51e9e31d5a76",
+"2026-12-25"
+],
+"routes/southern-coast-route.html": [
+"fc4171a62eb6f253",
+"2026-12-25"
+],
+"routes/sri-lanka-10-day-itinerary.html": [
+"17f42b20d59f318a",
+"2026-12-25"
+],
+"routes/sri-lanka-14-day-itinerary.html": [
+"76c1a31c56f02445",
+"2026-12-25"
+],
+"routes/sri-lanka-21-day-itinerary.html": [
+"978e80cac7501c51",
+"2026-12-25"
+],
+"routes/sri-lanka-3-day-itinerary.html": [
+"783ecf86331b0dd7",
+"2026-12-25"
+],
+"routes/sri-lanka-5-day-itinerary.html": [
+"c0f0f5bbd85d6bff",
+"2026-12-25"
+],
+"routes/sri-lanka-7-day-itinerary.html": [
+"8f3ed93988452dfe",
+"2026-12-25"
+],
+"routes/wildlife-and-nature-route.html": [
+"e6b2b3538323ef0e",
+"2026-12-25"
 ],
 "terms.html": [
 "d786d16ad172122a",

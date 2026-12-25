@@ -2,7 +2,7 @@
  {
   "slug": "sri-lanka-3-day-itinerary",
   "title": "Sri Lanka in 3 days: Sigiriya, Dambulla and Kandy",
-  "h1": "Sri Lanka in 3 days",
+  "h1": "Sri Lanka 3-day itinerary: Sigiriya, Dambulla and Kandy",
   "url": "routes/sri-lanka-3-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -102,7 +102,7 @@
  {
   "slug": "sri-lanka-5-day-itinerary",
   "title": "Sri Lanka in 5 days: Sigiriya, Kandy and Ella",
-  "h1": "Sri Lanka in 5 days",
+  "h1": "Sri Lanka 5-day itinerary: Sigiriya, Kandy and Ella",
   "url": "routes/sri-lanka-5-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -235,7 +235,7 @@
  {
   "slug": "sri-lanka-7-day-itinerary",
   "title": "Sri Lanka in 7 days: ancient cities, tea hills and Galle",
-  "h1": "Sri Lanka in 7 days",
+  "h1": "Sri Lanka 7-day itinerary: ancient cities, tea hills and Galle",
   "url": "routes/sri-lanka-7-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -402,7 +402,7 @@
  {
   "slug": "sri-lanka-10-day-itinerary",
   "title": "Sri Lanka in 10 days: culture, hills, safari and beach",
-  "h1": "Sri Lanka in 10 days",
+  "h1": "Sri Lanka 10-day itinerary: culture, hills, safari and beach",
   "url": "routes/sri-lanka-10-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -620,7 +620,7 @@
  {
   "slug": "sri-lanka-14-day-itinerary",
   "title": "Sri Lanka in 14 days: the full two-week route",
-  "h1": "Sri Lanka in 14 days",
+  "h1": "Sri Lanka 14-day itinerary: the full two-week route",
   "url": "routes/sri-lanka-14-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -908,7 +908,7 @@
  {
   "slug": "sri-lanka-21-day-itinerary",
   "title": "Sri Lanka in 21 days: a three-week loop of the island",
-  "h1": "Sri Lanka in 21 days",
+  "h1": "Sri Lanka 21-day itinerary: a three-week loop of the island",
   "url": "routes/sri-lanka-21-day-itinerary.html",
   "kind": "days",
   "theme": null,
@@ -1305,7 +1305,7 @@
  {
   "slug": "cultural-triangle-route",
   "title": "Cultural Triangle route: 5 days of ancient cities",
-  "h1": "Cultural Triangle route",
+  "h1": "Cultural Triangle route: 5 days of ancient cities",
   "url": "routes/cultural-triangle-route.html",
   "kind": "theme",
   "theme": "culture",
@@ -1450,7 +1450,7 @@
  {
   "slug": "hill-country-route",
   "title": "Hill Country route: 6 days from Kandy to Ella",
-  "h1": "Hill Country route",
+  "h1": "Hill Country route: 6 days from Kandy to Ella",
   "url": "routes/hill-country-route.html",
   "kind": "theme",
   "theme": "hills",
@@ -1606,7 +1606,7 @@
  {
   "slug": "southern-coast-route",
   "title": "Southern Coast route: 5 days from Hikkaduwa to Tangalle",
-  "h1": "Southern Coast route",
+  "h1": "Southern Coast route: 5 days from Hikkaduwa to Tangalle",
   "url": "routes/southern-coast-route.html",
   "kind": "theme",
   "theme": "south",
@@ -1748,7 +1748,7 @@
  {
   "slug": "northern-sri-lanka-route",
   "title": "Northern Sri Lanka route: 6 days to Jaffna and the islands",
-  "h1": "Northern Sri Lanka route",
+  "h1": "Northern Sri Lanka route: 6 days to Jaffna and the islands",
   "url": "routes/northern-sri-lanka-route.html",
   "kind": "theme",
   "theme": "north",
@@ -1906,7 +1906,7 @@
  {
   "slug": "wildlife-and-nature-route",
   "title": "Wildlife and nature route: 7 days of safaris and whales",
-  "h1": "Wildlife and nature route",
+  "h1": "Wildlife and nature route: 7 days of safaris and whales",
   "url": "routes/wildlife-and-nature-route.html",
   "kind": "theme",
   "theme": "wildlife",
@@ -2071,7 +2071,7 @@
  {
   "slug": "adventure-route",
   "title": "Adventure route: 8 days of rafting, climbing and surfing",
-  "h1": "Adventure route",
+  "h1": "Adventure route: 8 days of rafting, climbing and surfing",
   "url": "routes/adventure-route.html",
   "kind": "theme",
   "theme": "adventure",
