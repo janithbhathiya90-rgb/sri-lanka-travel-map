@@ -11,6 +11,7 @@ from town_weather import TOWN_WEATHER, MON, SOURCE_URL
 from plan_links import PLAN
 import budget_page
 import planner_pages, months_pages, route_pages
+import quiz
 try:
     from PIL import Image
 except ImportError:
@@ -746,6 +747,8 @@ WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
 # ---------- ready-made routes ----------
 route_pages.build(globals())
+# ---------- trip quiz (reads routes.json) ----------
+quiz.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
