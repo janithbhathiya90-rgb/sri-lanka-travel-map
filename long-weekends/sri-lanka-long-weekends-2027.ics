@@ -1,0 +1,152 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sri Lanka Travel Map//Long weekends//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Sri Lanka long weekends 2027
+BEGIN:VEVENT
+UID:january-15-17-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270118
+SUMMARY:Long weekend: Thai Pongal weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/january-15-17-2027.html
+URL:https://srilankatravelmap.com/long-weekends/january-15-17-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Thai Pongal weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:january-22-24-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:Long weekend: Duruthu Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/january-22-24-2027.html
+URL:https://srilankatravelmap.com/long-weekends/january-22-24-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Duruthu Poya weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:march-20-22-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270323
+SUMMARY:Long weekend: Medin Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/march-20-22-2027.html
+URL:https://srilankatravelmap.com/long-weekends/march-20-22-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Medin Poya weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:march-26-28-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:Long weekend: Good Friday and Easter weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/march-26-28-2027.html
+URL:https://srilankatravelmap.com/long-weekends/march-26-28-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Good Friday and Easter weeke
+ nd
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:may-15-17-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270518
+SUMMARY:Long weekend: Hadji weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/may-15-17-2027.html
+URL:https://srilankatravelmap.com/long-weekends/may-15-17-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Hadji weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:june-18-20-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:Long weekend: Poson Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/june-18-20-2027.html
+URL:https://srilankatravelmap.com/long-weekends/june-18-20-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Poson Poya weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:august-14-16-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270817
+SUMMARY:Long weekend: Nikini Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/august-14-16-2027.html
+URL:https://srilankatravelmap.com/long-weekends/august-14-16-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Nikini Poya weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:october-15-17-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271018
+SUMMARY:Long weekend: Vap Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/october-15-17-2027.html
+URL:https://srilankatravelmap.com/long-weekends/october-15-17-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Vap Poya weekend
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:december-11-13-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271214
+SUMMARY:Long weekend: Unduvap Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/december-11-13-2027.html
+URL:https://srilankatravelmap.com/long-weekends/december-11-13-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Unduvap Poya weekend
+END:VALARM
+END:VEVENT
+END:VCALENDAR

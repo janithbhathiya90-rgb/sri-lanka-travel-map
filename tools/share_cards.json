@@ -119,6 +119,14 @@
 "sub": "",
 "title": "Waterfalls near Ella: 15 falls within 25 km"
 },
+"events": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/eb8974ee0cd2.jpg",
+"kicker": "Calendar",
+"sub": "Peraheras, poya days and seasons",
+"title": "Sri Lanka festivals and events 2027"
+},
 "explore-ampara-district": {
 "color": "#c8452a",
 "icon": "",
@@ -398,6 +406,86 @@
 "kicker": "39 places on the map",
 "sub": "Photos, directions and the best time to visit",
 "title": "Wildlife in Sri Lanka"
+},
+"long-weekends": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5bfd38b3b21.jpg",
+"kicker": "Trip planner",
+"sub": "9 breaks, with ideas for each one",
+"title": "Sri Lanka long weekends 2027"
+},
+"long-weekends-august-14-16-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ee267377557f.jpg",
+"kicker": "Long weekend",
+"sub": "14 to 16 August 2027",
+"title": "Nikini Poya weekend: where to go"
+},
+"long-weekends-december-11-13-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/b3f088a88204.jpg",
+"kicker": "Long weekend",
+"sub": "11 to 13 December 2027",
+"title": "Unduvap Poya weekend: where to go"
+},
+"long-weekends-january-15-17-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ae40ec9c19a5.jpg",
+"kicker": "Long weekend",
+"sub": "15 to 17 January 2027",
+"title": "Thai Pongal weekend: where to go"
+},
+"long-weekends-january-22-24-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a3654ff2ce13.jpg",
+"kicker": "Long weekend",
+"sub": "22 to 24 January 2027",
+"title": "Duruthu Poya weekend: where to go"
+},
+"long-weekends-june-18-20-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/94e4ec5c4a8a.jpg",
+"kicker": "Long weekend",
+"sub": "18 to 20 June 2027",
+"title": "Poson Poya weekend: where to go"
+},
+"long-weekends-march-20-22-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/acd328582515.jpg",
+"kicker": "Long weekend",
+"sub": "20 to 22 March 2027",
+"title": "Medin Poya weekend: where to go"
+},
+"long-weekends-march-26-28-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5bfd38b3b21.jpg",
+"kicker": "Long weekend",
+"sub": "26 to 28 March 2027",
+"title": "Good Friday and Easter weekend: where to go"
+},
+"long-weekends-may-15-17-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/394bd16b61ec.jpg",
+"kicker": "Long weekend",
+"sub": "15 to 17 May 2027",
+"title": "Hadji weekend: where to go"
+},
+"long-weekends-october-15-17-2027": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/eb8974ee0cd2.jpg",
+"kicker": "Long weekend",
+"sub": "15 to 17 October 2027",
+"title": "Vap Poya weekend: where to go"
 },
 "place-3rd-mile-post-archaeological-site-ar-043": {
 "color": "#8d153a",
