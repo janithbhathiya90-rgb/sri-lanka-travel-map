@@ -164,6 +164,7 @@ def build(g):
 <p>{linkify(r['notes']['change'], limit=400, seen=seen)}</p>
 <h2>Getting around</h2>
 <p>The driving times are for a car or van. A car with a driver is the simplest choice for a route like this one, because you sleep in {len(ng)} different place{'s' if len(ng) > 1 else ''} and visit sights on the way. The longest day is day {longest['day']}, with about {hm(longest['drive_min'])} on the road. Buses link all the main towns and cost far less, but allow up to twice as long and leave out one stop a day.</p>
+<p>Work out the cost: <a href="../ticket-prices/">ticket prices and opening hours</a> · <a href="../trains/">train times</a> · <a href="../buses/">bus fares</a> · <a href="../budget/">travel budget calculator</a></p>
 <div class="quick"><strong>Check before you go</strong><ul>{''.join(f'<li>{x}</li>' for x in now)}</ul><p class="small">Checked on {CHECKED}. These things change, so confirm them before you travel. Sri Lanka Tourism answers questions on its 24-hour hotline, 1912.</p></div>
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
