@@ -809,7 +809,7 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Weather
 """ + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in TOWN_WEATHER) + """
 ## Plan a trip
-""" + "".join(f"- [{x[1]}]({BASE}{x[0].removeprefix('./')}): {x[3]}\n" for x in PLAN) + """
+""" + "".join(f"- [{x[1]}]({BASE}{x[0].removeprefix("./")}): {x[3]}\n" for x in PLAN) + """
 ## Ready-made routes
 """ + "".join(f"- [{r['title']}]({BASE}{r['url']}): {r['summary']}\n" for r in ROUTES) + """
 ## Travel guides

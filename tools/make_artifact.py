@@ -27,7 +27,7 @@ r('},()=>toast("Location permission was declined")', '},()=>toast("Location is b
 r('.maplibregl-ctrl-attrib{', '.cn{pointer-events:none;color:#fff;font:800 13px "Lato",sans-serif}\n.maplibregl-ctrl-attrib{')
 r('href="blog/"', f'href="{LIVE}blog/"'); r('href="explore/"', f'href="{LIVE}explore/"')
 s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
-s = re.sub(r'<script src="(supabase|social|trips|assistant)\.js" defer></script>', '', s)
+s = re.sub(r'<script src="(supabase|social|services|trips|assistant)\.js(\?v=\d+)?" defer></script>', '', s)
 s = s.replace('<script defer src="assets/hotjar.js"></script>\n', '')
 s = s.replace('const SITEB="";', f'const SITEB="{LIVE}";')
 s = s.replace('</title>', '</title>\n<meta name="claude:search" content="An interactive map of Sri Lanka travel places: waterfalls, beaches, hikes, camping, heritage sites and more. Search or filter by category, save places, mark where you have been and earn badges. Full-screen road map with a draggable bottom sheet on phones.">', 1)
