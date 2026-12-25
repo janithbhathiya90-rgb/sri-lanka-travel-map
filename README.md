@@ -37,6 +37,7 @@ Static site, no build step. Served with GitHub Pages.
 
 - `stays/` is built by `tools/stays_page.py`; the page logic is in `assets/stays.js`. The list, `stays.json`, comes from OpenStreetMap ([ODbL](https://opendatacommons.org/licenses/odbl/)): run `python3 tools/stays/build.py fetch`, then `python3 tools/stays/build.py`, then rebuild the pages.
 - Budget levels are a guide from the property type and star rating, never a stay's own price. Keep the wording that says so.
+- Owners add their own prices, facilities and photos on `stays/owner.html` (`assets/owner.js`). Everything waits in `stay_submissions` until a moderator approves it in the Stays tab of `admin.html`; approved details go to `stay_public`, which the finder reads and shows in place of the map's details. Tables, limits and rules are in `supabase/stays.sql`. Listings point at a stay by its OpenStreetMap id, the last column of `stays.json`.
 - Link straight to a search with `stays/?near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/?place=W-001`.
 
 ## Travel assistant and saved itineraries

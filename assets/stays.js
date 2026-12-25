@@ -1,10 +1,13 @@
-/* Accommodation finder (stays/). List: ../stays.json, built by tools/stays/build.py. Links: ?near=ella, ?place=W-001 or ?near=Name&at=lat,lon, plus km, t, b and f. */
+/* Accommodation finder (stays/). List: ../stays.json, built by tools/stays/build.py. Links: ?near=ella, ?place=W-001 or ?near=Name&at=lat,lon, plus km, t, b and f.
+   Owners' approved details (price, photos, more facilities) come from the table stay_public and replace the map's details; see supabase/stays.sql. */
 (function () {
 "use strict";
 const $ = id => document.getElementById(id), root = document.querySelector(".stays"), form = $("sform");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const TYPE = { hotel: "Hotel", villa: "Villa or bungalow", guest: "Guesthouse", homestay: "Homestay", hostel: "Hostel", camp: "Camping site", eco: "Eco-lodge", boutique: "Boutique hotel" };
-const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a beach", ac: "Air conditioning", food: "Restaurant", access: "Wheelchair access" };
+const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a beach", ac: "Air conditioning", food: "Restaurant", access: "Wheelchair access", parking: "Parking", breakfast: "Breakfast", hotwater: "Hot water", kitchen: "Kitchen", family: "Family rooms" };
+const UNIT = { room: "per room a night", bed: "per bed a night", place: "for the whole place a night", tent: "per tent a night", person: "per person a night" };
+const DB = "https://vcagxbtpwmefsvhkxzkl.supabase.co", KEY = "sb_publishable_pCMl0cyn6Mb0H2qpUKyn4A_V4xHitsm"; // public by design
 const BUD = ["", "Budget", "Mid-range", "High-end"];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width:800px)");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -45,11 +48,14 @@ function filter() {
     if (from && h.d > r) continue;
     rows.push(h);
   }
-  if (from) rows.sort((x, y) => x.d - y.d);
+  if (from) rows.sort((x, y) => x.d - y.d); else rows.sort((x, y) => !!y.own - !!x.own); // stays with details from their owner first
 }
 function card(h) {
   const t = h.town, where = from ? `${fmt(h.d)} from ${from.me ? "you" : esc(from.name)}` : t[1] < 1.5 ? "In " + esc(t[0]) : `${fmt(t[1])} from ${esc(t[0])}`;
-  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}"><h3>${esc(h.name)}</h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p><p>Usual level: ${BUD[h.b]} · Map details from ${h.y}</p>${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa">${links(h)}<button type="button" data-map="${h.i}">Show on map</button></div></article>`;
+  const o = h.own, rs = n => "Rs " + n.toLocaleString("en"), pics = o && o.photos.length ? `<div class="sp">${o.photos.map((n, i) => `<a href="${DB}/storage/v1/object/public/stays/${esc(n)}" target="_blank" rel="noopener"><img src="${DB}/storage/v1/object/public/stays/${esc(n.replace(/\.jpg$/, "-t.jpg"))}" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : "";
+  const price = o && o.price_from ? `<p class="spr"><b>${o.price_to && o.price_to > o.price_from ? `${rs(o.price_from)} to ${o.price_to.toLocaleString("en")}` : "From " + rs(o.price_from)}</b> ${UNIT[o.price_unit]}</p>` : "";
+  const src = o ? `Details from the owner, ${new Date(o.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}` : `Map details from ${h.y}`;
+  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3>${esc(h.name)}</h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa">${links(h)}<button type="button" data-map="${h.i}">Show on map</button>${o ? "" : `<a class="sown" href="owner.html?stay=${h.id}" rel="nofollow" data-go="own">Own this stay?</a>`}</div></article>`;
 }
 function links(h) {
   const q = encodeURIComponent(`${h.name} ${h.town[0]} Sri Lanka`);
@@ -144,13 +150,28 @@ root.addEventListener("click", e => {
 });
 const onWide = () => { if (wide.matches) loadMap(); }; wide.addEventListener("change", onWide);
 
+/* ---------- Details from owners ---------- */
+const townOf = (a, o) => { let t = null, m = 1e9; for (const w of towns) { const k = km(w.lat, w.lon, a, o); if (k < m) { m = k; t = w.name; } } return [t, m]; };
+const fromOwners = fetch(DB + "/rest/v1/stay_public?select=stay_id,name,type,lat,lon,price_from,price_to,price_unit,facilities,phone,website,about,photos,updated_at&order=updated_at.desc&limit=1000", { headers: { apikey: KEY } }).then(r => r.ok ? r.json() : []).catch(() => []);
+function addOwners(list) {
+  const at = new Map(S.map(h => [h.id, h]));
+  for (const o of list) {
+    let h = at.get(o.stay_id); if (!h) { h = { i: S.length, id: o.stay_id, b: 2, s: 0, y: "" }; S.push(h); }
+    if (o.price_from && o.price_unit !== "place") h.b = o.price_from < 10000 ? 1 : o.price_from <= 25000 ? 2 : 3;
+    Object.assign(h, { own: o, name: o.name, key: slug(o.name), type: o.type, lat: o.lat, lon: o.lon, f: new Set(o.facilities), tel: o.phone, web: /^https?:\/\//.test(o.website || "") ? o.website : "", town: townOf(o.lat, o.lon) });
+  }
+}
+root.addEventListener("error", e => { if (e.target.tagName === "IMG" && e.target.closest(".sp")) e.target.closest("a").remove(); }, true); // a photo its owner has deleted
+
 /* ---------- Start ---------- */
 function start() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
-  return Promise.all([get("../stays.json"), get("spots.json")]).then(([d, p]) => {
+  return Promise.all([get("../stays.json"), get("spots.json")]).then(async ([d, p]) => {
     spots = p.map(x => ({ name: x[0], lat: x[1], lon: x[2], id: x[3] })); towns = spots.filter(x => !x.id);
-    S = d.stays.map((r, i) => { let t = null, m = 1e9; for (const w of towns) { const k = km(w.lat, w.lon, r[0], r[1]); if (k < m) { m = k; t = w.name; } }
-      return { i, lat: r[0], lon: r[1], name: r[2], key: slug(r[2]), type: d.types[r[3]], b: r[4], f: new Set(d.facilities.filter((_, n) => r[5] >> n & 1)), s: r[6], tel: r[7], web: /^https?:\/\//.test(r[8]) ? r[8] : "", y: r[9], town: [t, m] }; });
+    S = d.stays.map((r, i) => ({ i, id: r[10], lat: r[0], lon: r[1], name: r[2], key: slug(r[2]), type: d.types[r[3]], b: r[4], f: new Set(d.facilities.filter((_, n) => r[5] >> n & 1)), s: r[6], tel: r[7], web: /^https?:\/\//.test(r[8]) ? r[8] : "", y: r[9], town: townOf(r[0], r[1]) }));
+    // Wait a moment for the owners' details; if they are slow, show the list and add them when they arrive
+    const own = await Promise.race([fromOwners, new Promise(ok => setTimeout(ok, 1500))]);
+    if (own) addOwners(own); else fromOwners.then(l => { if (l.length) { addOwners(l); if (shown <= 20 && sel < 0) update(false); } });
     $("s-spots").innerHTML = [...new Set(spots.map(x => x.name))].map(n => `<option value="${esc(n)}">`).join("");
     const u = new URLSearchParams(location.search), id = u.get("place"), n = u.get("near");
     if ([...$("s-km").options].some(o => o.value === u.get("km"))) $("s-km").value = u.get("km");

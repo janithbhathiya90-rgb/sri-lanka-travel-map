@@ -3,7 +3,8 @@
     python3 tools/stays/build.py fetch   downloads into /tmp/stays from an Overpass server (busy at times: run it again)
     python3 tools/stays/build.py         cleans the download and writes stays.json
 
-Row: [lat, lon, name, type, budget, facilities, stars, phone, website, year of the last map edit]
+Row: [lat, lon, name, type, budget, facilities, stars, phone, website, year of the last map edit, OpenStreetMap id such as n123 or w123]
+The id ties an owner's listing (table stay_public, supabase/stays.sql) to its stay, so keep it last and unchanged.
 type = index in TYPES, facilities = one bit per FAC entry, budget = 1 to 3 (a guide from the type and stars, never the stay's own price)."""
 import collections, json, math, os, re, sys, time, urllib.parse, urllib.request
 SRC = "/tmp/stays/"
@@ -90,7 +91,7 @@ def main():
         if n.isupper() and len(n) > 5 or n.islower(): n = n.title().replace("'S", "'s")
         s = re.match(r"[1-5]", t.get("stars", "")); s = int(s.group()) if s else 0
         k = kind(t, n)
-        L.append(dict(lat=c["lat"], lon=c["lon"], n=n[:70], k=k, s=s, b=budget(k, s, n), tel=phone(t), web=site(t), y=int(x["timestamp"][:4]), box=size.get(x["id"]) if x["type"] == "way" else None,
+        L.append(dict(id=x["type"][0] + str(x["id"]), lat=c["lat"], lon=c["lon"], n=n[:70], k=k, s=s, b=budget(k, s, n), tel=phone(t), web=site(t), y=int(x["timestamp"][:4]), box=size.get(x["id"]) if x["type"] == "way" else None,
             f={"wifi": t.get("internet_access", "no") != "no", "pool": t.get("swimming_pool", "no") != "no", "ac": t.get("air_conditioning", "no") != "no",
                "food": t.get("restaurant", "no") != "no" or t.get("amenity") == "restaurant" or "cuisine" in t or bool(re.search("restaurant", n, I)),
                "access": t.get("wheelchair") == "yes", "beach": False}))
@@ -123,7 +124,7 @@ def main():
                 for h in around(la, lo):
                     if not h["f"]["beach"] and km(h["lat"], h["lon"], la, lo) <= .3: h["f"]["beach"] = True
     out.sort(key=lambda h: (-score(h), h["n"]))
-    rows = [[round(h["lat"], 5), round(h["lon"], 5), h["n"], TYPES.index(h["k"]), h["b"], sum(1 << i for i, f in enumerate(FAC) if h["f"][f]), h["s"], h["tel"], h["web"], h["y"]] for h in out]
+    rows = [[round(h["lat"], 5), round(h["lon"], 5), h["n"], TYPES.index(h["k"]), h["b"], sum(1 << i for i, f in enumerate(FAC) if h["f"][f]), h["s"], h["tel"], h["web"], h["y"], h["id"]] for h in out]
     json.dump({"updated": raw["osm3s"]["timestamp_osm_base"][:10], "source": "OpenStreetMap contributors, ODbL 1.0, https://www.openstreetmap.org/copyright", "types": TYPES, "facilities": FAC, "stays": rows},
               open("stays.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(rows), "stays; left out:", dict(drop))
