@@ -13,7 +13,7 @@ from town_weather import TOWN_WEATHER, MON, SOURCE_URL
 from plan_links import PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
-import planner_pages, months_pages, route_pages
+import planner_pages, months_pages, route_pages, map_pages
 import quiz
 try:
     from PIL import Image
@@ -388,6 +388,7 @@ BEST = {"Waterfalls": "Most waterfalls are fullest from October to January (nort
         "Hill country": "January to April is the driest, clearest time in the hill country. April is the busy holiday season in Nuwara Eliya. Nights are cool all year, so bring a warm layer.",
         "Lakes, rivers & springs": "Dry zone tanks are fullest after the north-east monsoon, from about December to March. Hill country lakes are pleasant all year.",
         "Caves": "Caves can be visited all year. Avoid heavy rain, when paths become slippery."}
+MAPBTN = {c: f'<a class="btn" href="../maps/{k}.html">Print this map</a>' for c, k in (("Waterfalls", "sri-lanka-waterfalls-map"), ("Beaches", "sri-lanka-beach-map"))}
 shutil.rmtree("explore", ignore_errors=True)
 hub = []
 for c, col in CATS:
@@ -412,7 +413,7 @@ for c, col in CATS:
 <h1>{len(L)} {e(lab)} in Sri Lanka</h1>
 <p class="lead">{e(intro)}</p>
 <p>Tap a place for photos, directions, the best time to visit and what's nearby, or <a href="../">see them all on the map</a>.</p>
-<div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a></div>
+<div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a>{MAPBTN.get(c, "")}</div>
 <nav class="jump" aria-label="Jump to province">{''.join(f'<a href="#{slug(pv)}">{e(pv)} <small>{len(xs)}</small></a>' for pv,xs in provs)}</nav>
 {''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+'</div>' for pv,xs in provs)}
 <h2>Frequently asked questions</h2>
@@ -516,6 +517,7 @@ for h in DHUB:
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
 <h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
+<p>Been here? <a href="../maps/my-sri-lanka-map.html">Mark {e(d)} on your own Sri Lanka map</a>, or print the <a href="../maps/sri-lanka-district-map.html">district map of Sri Lanka</a>.</p>
 <p class="small"><a href="./">All categories and districts</a> · Last updated %%UPDATED%%</p>"""
     if tg:
         body, title, meta, extra_ld = town_guide(d, h, tg, cr_html, lead, lists)
@@ -548,6 +550,7 @@ body = f"""<section class="wrap">
 <nav class="jump" style="flex-wrap:wrap;position:static" aria-label="Town guides">{''.join(f'<a href="{DSLUG[d]}.html">{e(g["town"])}</a>' for d, g in TOWN_GUIDES.items())}</nav>
 <h2>Places to visit by district</h2>
 <nav class="jump" style="flex-wrap:wrap" aria-label="Districts">{''.join(f'<a href="{DSLUG[h["d"]]}.html">{e(h["d"])} <small>{h["n"]}</small></a>' for h in DHUB)}</nav>
+<p>Prefer paper? Get the <a href="../maps/">free printable maps of Sri Lanka</a>, with districts, roads, beaches and waterfalls.</p>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Places to visit in Sri Lanka","url":BASE+"explore/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"explore/{CSLUG[c]}.html","name":c} for i,(c,_,_,_) in enumerate(hub)]}}
 write("explore/index.html", layout(fit_title(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", f"Sri Lanka places to visit: {len(P)} waterfalls, beaches & hikes"), trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
@@ -796,7 +799,7 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html"}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
@@ -804,6 +807,8 @@ months_pages.build(globals())
 route_pages.build(globals())
 # ---------- trip quiz (reads routes.json) ----------
 quiz.build(globals())
+# ---------- printable maps and My Sri Lanka map ----------
+map_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)

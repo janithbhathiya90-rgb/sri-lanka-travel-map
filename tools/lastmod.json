@@ -116,24 +116,24 @@
 "2026-12-25"
 ],
 "explore/ampara-district.html": [
-"ea0df2103cc162fe",
+"b3b6c722dd6ea6b2",
 "2026-12-25"
 ],
 "explore/anuradhapura-district.html": [
-"5f6d422821374889",
+"3e885b4c22b916ae",
 "2026-12-25"
 ],
 "explore/badulla-district.html": [
-"aa0953e6b7c12d83",
+"6a59174983b1905b",
 "2026-12-25"
 ],
 "explore/batticaloa-district.html": [
-"b7c22c1810638f0e",
+"fbcc7386b8988c11",
 "2026-12-25"
 ],
 "explore/beaches.html": [
-"0fba138526755672",
-"2026-12-22"
+"1d86f8344f1aa8dd",
+"2026-12-25"
 ],
 "explore/camping.html": [
 "95d6072ff7179bf8",
@@ -144,19 +144,19 @@
 "2026-12-13"
 ],
 "explore/colombo-district.html": [
-"dfeb4ded572a3a93",
+"721a5ec503da815a",
 "2026-12-25"
 ],
 "explore/galle-district.html": [
-"1d0895f5b1d95af5",
+"6913dc84e97621bf",
 "2026-12-25"
 ],
 "explore/gampaha-district.html": [
-"e1de384225c67974",
-"2026-12-22"
+"f9998ba6e2754bc7",
+"2026-12-25"
 ],
 "explore/hambantota-district.html": [
-"6e3066044a9f8ddc",
+"3f26c30dcecf02a3",
 "2026-12-25"
 ],
 "explore/heritage.html": [
@@ -172,31 +172,31 @@
 "2026-12-22"
 ],
 "explore/index.html": [
-"ed12af1891c79574",
+"5fdd1c6f179bd449",
 "2026-12-25"
 ],
 "explore/jaffna-district.html": [
-"085b8fe161d2f81f",
+"0b92fc24b89dd02c",
 "2026-12-25"
 ],
 "explore/kalutara-district.html": [
-"1dcfdc7dd774e314",
+"72220354c6d0426d",
 "2026-12-25"
 ],
 "explore/kandy-district.html": [
-"c611b5bb51da4738",
+"87a8ef2d1410e30a",
 "2026-12-25"
 ],
 "explore/kegalle-district.html": [
-"f8ad63be2e82aa6c",
+"6f97ec4e792935b8",
 "2026-12-25"
 ],
 "explore/kilinochchi-district.html": [
-"a2600b50911eab28",
-"2026-12-22"
+"fc8fa58d8ba79c0a",
+"2026-12-25"
 ],
 "explore/kurunegala-district.html": [
-"72cb15cabce9b6ef",
+"9c76eb17b871256c",
 "2026-12-25"
 ],
 "explore/lakes-rivers-and-springs.html": [
@@ -204,67 +204,67 @@
 "2026-12-13"
 ],
 "explore/mannar-district.html": [
-"443ba2e6469c07cc",
-"2026-12-22"
+"a62e88049fa3490c",
+"2026-12-25"
 ],
 "explore/matale-district.html": [
-"5e97fcca29cabeb5",
+"ea07def41d0e762b",
 "2026-12-25"
 ],
 "explore/matara-district.html": [
-"4f97b01c2d495938",
+"f8214f1d84ec75e8",
 "2026-12-25"
 ],
 "explore/monaragala-district.html": [
-"1730eab704d371cd",
+"02da23391badb322",
 "2026-12-25"
 ],
 "explore/mullaitivu-district.html": [
-"097cbf23ce4c1f7f",
-"2026-12-22"
+"7b3ce78d878339b1",
+"2026-12-25"
 ],
 "explore/nuwara-eliya-district.html": [
-"e50238ccd3a1829e",
+"fba8efb54aa8e4b7",
 "2026-12-25"
 ],
 "explore/polonnaruwa-district.html": [
-"24044db026759138",
+"0299af3a7c74fbd8",
 "2026-12-25"
 ],
 "explore/puttalam-district.html": [
-"59456005525a4833",
+"f59e8bb4ea051a5d",
 "2026-12-25"
 ],
 "explore/ratnapura-district.html": [
-"ef8baad9f3d84582",
+"eeab753192cad63e",
 "2026-12-25"
 ],
 "explore/trincomalee-district.html": [
-"ddb95252f512aba0",
+"d7b31b1a72756187",
 "2026-12-25"
 ],
 "explore/vavuniya-district.html": [
-"d3dc0c57cc3c8018",
-"2026-12-22"
+"34657d0394801561",
+"2026-12-25"
 ],
 "explore/water-sports.html": [
 "e6a89ad7c6ba1db0",
 "2026-12-22"
 ],
 "explore/waterfalls.html": [
-"f1d3c57e49520b33",
-"2026-12-13"
+"e97676e185ff10b3",
+"2026-12-25"
 ],
 "explore/wildlife.html": [
 "d6f21611e6ea794a",
 "2026-12-13"
 ],
 "index.html": [
-"3102cd38a41ba1b7",
+"0e923e3d72d3cf39",
 "2026-12-25"
 ],
 "llms.txt": [
-"d60706d78ca24251",
+"ffc110c68f9091ed",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -309,6 +309,46 @@
 ],
 "magazine/index.html": [
 "5b79cca33305acce",
+"2026-12-25"
+],
+"maps/index.html": [
+"99a0d26c5a877a9f",
+"2026-12-25"
+],
+"maps/my-sri-lanka-map.html": [
+"9c23317b9636b679",
+"2026-12-25"
+],
+"maps/sri-lanka-beach-map.html": [
+"2c081aefb42446cb",
+"2026-12-25"
+],
+"maps/sri-lanka-blank-map.html": [
+"6d6f4654c59c3dde",
+"2026-12-25"
+],
+"maps/sri-lanka-district-map.html": [
+"5815b54d09901d5b",
+"2026-12-25"
+],
+"maps/sri-lanka-province-map.html": [
+"d4d72c2b62d4b561",
+"2026-12-25"
+],
+"maps/sri-lanka-river-map.html": [
+"cdb815cccd80936e",
+"2026-12-25"
+],
+"maps/sri-lanka-road-map.html": [
+"6f4fbc33024472c6",
+"2026-12-25"
+],
+"maps/sri-lanka-tourist-map.html": [
+"8399a2b71edd15ef",
+"2026-12-25"
+],
+"maps/sri-lanka-waterfalls-map.html": [
+"44f0219cbc3152fc",
 "2026-12-25"
 ],
 "months/april.html": [
@@ -3404,7 +3444,7 @@
 "2026-12-25"
 ],
 "routes/southern-coast-route.html": [
-"73045dcdb31cfbc1",
+"753bb5f2bf8605e2",
 "2026-12-25"
 ],
 "routes/sri-lanka-10-day-itinerary.html": [
@@ -3416,15 +3456,15 @@
 "2026-12-25"
 ],
 "routes/sri-lanka-21-day-itinerary.html": [
-"eab71ac7e8e54fde",
+"9a3d2745544cf063",
 "2026-12-25"
 ],
 "routes/sri-lanka-3-day-itinerary.html": [
-"c11cf8699bd420e0",
+"192029124247db5d",
 "2026-12-25"
 ],
 "routes/sri-lanka-5-day-itinerary.html": [
-"9465292cf5408f93",
+"8c26afcf1d6b752d",
 "2026-12-25"
 ],
 "routes/sri-lanka-7-day-itinerary.html": [

@@ -23,6 +23,12 @@ Static site, no build step. Served with GitHub Pages.
 - The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
 - `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
 
+## Printable maps and My Sri Lanka map
+
+- `maps/` pages are written by `tools/map_pages.py` (part of `build_pages.py`). The PDF and picture files in `maps/files/` are drawn by `python3 tools/maps/print_maps.py`; run it after changing places, then rebuild the pages.
+- `tools/maps/geo.json` holds the district borders, coast, roads and rivers. It is derived from OpenStreetMap and is available under the [ODbL](https://opendatacommons.org/licenses/odbl/). `tools/maps/prepare_geo.py` refreshes it.
+- `assets/my-map.js` runs the visited districts map. Choices stay in the visitor's browser.
+
 ## Trip quiz
 
 `trip-quiz/` is built by `tools/quiz.py`. `tools/quiz_plans.py` maps every answer (interest, style, days) to a list of days taken from `routes.json`, plus linking days of its own; the build stops if two days no longer join up or a place has gone. The page logic is in `assets/quiz.js`. Link straight to a result with `trip-quiz/#beach.relax.budget.family.7`.
