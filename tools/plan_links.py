@@ -5,7 +5,7 @@ PLAN = [
     ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
     ("months/", "Where to go this month", "sun", "Weather and places in season"),
     ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
-    ("weather/", "Weather by town", "cloud", "5-day forecasts and the best months"),
+    ("weather/", "Weather by town", "cloud", "Live now, plus 5-day forecasts"),
     ("budget/", "Travel budget calculator", "wallet", "What will your trip cost?"),
     ("ticket-prices/", "Ticket prices and hours", "ticket", "What you pay at the gate"),
     ("trains/", "Train times", "train", "What is running now"),
