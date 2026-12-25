@@ -10,12 +10,12 @@ from fees import FEES
 from practical_pages import build as practical_build, fee_section, fee_faq
 from town_guides import TOWN_GUIDES, CHECKED
 from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MON, SOURCE_URL
-from plan_links import PLAN
+from plan_links import GROUPS, PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
 import planner_pages, months_pages, route_pages, map_pages, stays_page
 import quiz
-import experience_pages
+import experience_pages, plan_page
 try:
     from PIL import Image
 except ImportError:
@@ -110,10 +110,13 @@ def article(sub):
     n = NOUN.get(sub, sub.lower())
     return ("an " if n[:1] in "aeiou" else "a ") + n
 
+PLAN_CRUMBS = {"Weather", "Things to do", "Printable maps", "Where to go by month", "Long weekends 2027", "Festivals and events 2027", "Routes", "Trip quiz",
+               "Places to stay", "Travel budget calculator", "Ticket prices", "Trains", "Buses"}
+PLAN_SECS = {x[0].split("/")[0] for x in PLAN} - {".", "magazine"} | {"plan"}
 def crumbs(trail, depth):
     """trail: list of (name, path-from-root or None). Returns (html, jsonld)."""
     up = "../"*depth
-    full = [("Home", "index.html")] + trail
+    full = [("Home", "index.html")] + ([("Plan your trip", "plan/")] if trail[0][0] in PLAN_CRUMBS else []) + trail
     h = '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(
         (f'<li><a href="{up}{pth}">{e(n)}</a></li>' if pth and i < len(full)-1 else f'<li aria-current="page">{e(n)}</li>') for i,(n,pth) in enumerate(full)) + '</ol></nav>'
     ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -138,8 +141,10 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     sec = path.split("/")[0]
     cur = lambda k: ' aria-current="page"' if sec == k else ''
     foot_cats = " · ".join(f'<a href="{up}explore/{CSLUG[c]}.html">{e(c)}</a>' for c,_ in CATS)
-    foot_plan = " · ".join(f'<a href="{up}{x[0]}">{e(x[1])}</a>' for x in PLAN)
-    foot_posts = "".join(f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS)
+    foot_plan = "".join(f'<p><b>{e(t)}</b>' + " · ".join(f'<a href="{up}{x[0]}">{e(x[1])}</a>' for x in rows) + '</p>' for t, _, rows in GROUPS)
+    foot_post = [f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS]
+    foot_posts = f'<ul>{"".join(foot_post[:5])}</ul><details><summary>{len(foot_post)-5} more guides</summary><ul>{"".join(foot_post[5:])}</ul></details>'
+    keep = "" if path in NO_HOTJAR else plan_page.keep_planning(path, up)
     canon = BASE + path
     og = BASE + og_img if og_img else BASE + "icons/share.jpg"
     osz = img_size(og_img or "icons/share.jpg")
@@ -175,11 +180,11 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <header class="nav"><div class="wrap"><a class="logo" href="{home}"><i></i>{SITE}</a>
-<nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}magazine/"{cur("magazine") or cur("blog")}>Magazine</a></nav></div></header>
+<nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}plan/"{' aria-current="page"' if sec in PLAN_SECS else ""}>Plan</a><a href="{up}magazine/"{cur("magazine") or cur("blog")}>Magazine</a></nav></div></header>
 <main>{body}</main>
-<footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
-<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><h2 class="fh">Plan your trip</h2><p>{foot_plan}</p></div>
-<div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
+{keep}<footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
+<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><h2 class="fh"><a href="{up}plan/">Plan your trip</a></h2>{foot_plan}</div>
+<div><h2 class="fh">Travel guides</h2>{foot_posts}</div></div>
 <p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
 </body></html>"""
@@ -320,7 +325,7 @@ for p in P:
     cmb = km(p["lat"], p["lon"], 6.9271, 79.8612)
     sub = p["subcategory"]
     fee = FEES.get(p["id"])
-    facts = [("Best time", p["best_time"].split(".")[0] if p["best_time"] else ""), *([("Entry, Sri Lankans", fee["local"]), ("Entry, foreign visitors", fee["foreign"]), ("Open", fee["hours"])] if fee else [("Entry", p["entry_fee"])]), ("Height" if p["category"]=="Waterfalls" else "Elevation", f'{p["height_m"]} m' if p.get("height_m") else ""), ("Nearest town", p["nearest_town"]), ("District", p["district"]), ("Province", p["province"]), ("From Colombo", f"about {round(cmb)} km (straight line)" if cmb > 15 else "")]
+    facts = [("Best time", p["best_time"].split(".")[0] if p["best_time"] else ""), *([("Entry, Sri Lankans", fee["local"]), ("Entry, foreign visitors", fee["foreign"]), ("Open", fee["hours"])] if fee else [("Entry", p["entry_fee"])]), ("Height" if p["category"]=="Waterfalls" else "Elevation", f'{p["height_m"]} m' if p.get("height_m") else ""), ("Nearest town", p["nearest_town"]), ("From Colombo", f"about {round(cmb)} km (straight line)" if cmb > 15 else "")]
     facts = [f for f in facts if f[1]]
     alt = f'{p["name"]}, {sub.lower()} in {p["district"]} District, Sri Lanka'
     if p.get("img"):
@@ -827,12 +832,12 @@ nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
 html404 = layout(f"Page not found | {SITE}", f"This page could not be found on {SITE}.", "404.html", nf, 0, robots="noindex")
 html404 = html404.replace('href="./"', f'href="{BASE}"')
 html404 = html404.replace('src="assets/', f'src="{BASE}assets/')
-for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html", *sorted({x[0] for x in PLAN})):
+for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html", "plan/", *sorted({x[0] for x in PLAN})):
     html404 = html404.replace(f'href="{pre}', f'href="{BASE}{pre}')
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "stays/": "stays/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
+LMK = {"explore/": "explore/index.html", "plan/": "plan/index.html", "budget/": "budget/index.html", "stays/": "stays/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
@@ -847,11 +852,13 @@ stays_page.build(globals())
 map_pages.build(globals())
 # ---------- things to do (experiences/) ----------
 experience_pages.build(globals())
+# ---------- every trip-planning tool (plan/) ----------
+plan_page.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
-ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(PLAN, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(GROUPS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
@@ -860,11 +867,11 @@ ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, f
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
-        f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
-        '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
-        '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
-        '<p class="dh">Plan your trip</p>' + "".join(f'<a class="dguide" href="{x[0]}"><i data-ico="{x[2]}"></i><span>{e(x[1])}<small>{e(x[3])}</small></span></a>' for x in PLAN) +
+        f'<div class="dgrid"><a href="plan/" data-act="plan" style="--c:var(--coral)"><i data-ico="cal"></i>Plan your trip</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a></div>'
+        '<p class="dh">Trip tools</p>' + "".join(f'<details class="dsec" name="dsec" style="--c:{col}"{" open" if i == 0 else ""}><summary>{e(t)}</summary>' + "".join(f'<a class="dguide" href="{x[0]}"><i data-ico="{x[2]}"></i><span>{e(x[1])}<small>{e(x[3])}</small></span></a>' for x in rows) + '</details>' for i, (t, col, rows) in enumerate(GROUPS)) +
+        '<p class="dh">Places by category</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
+        '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
         '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a></p>')
 ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
