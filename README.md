@@ -21,7 +21,7 @@ Static site, no build step. Served with GitHub Pages.
 - Content: `tools/planner_data.py` (gazetted holidays, trips, weekends, events). Pages: `tools/planner_pages.py`, called by `tools/build_pages.py`. They write `long-weekends/` (with `.ics` calendar files) and `events/`.
 - Month pages: `tools/months_data.py` (climate averages, ratings, picks) and `tools/months_pages.py`. They write `months/`; the places listed as in season come from each place's `best_time`.
 - The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
-- `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
+- `tools/plan_links.py` lists every trip tool, in groups. It feeds the Plan tab of the map app (`/#plan`), the side menu, the `plan/` page, the footer and the "Keep planning" links under each tool (`tools/plan_page.py`). Add a new tool to the group it belongs to.
 
 ## Printable maps and My Sri Lanka map
 

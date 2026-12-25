@@ -37,7 +37,7 @@ h2 small{font-size:15px;color:var(--mute);font-weight:600}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
 .btn{border:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:14px;background:var(--soft);font-weight:700;text-decoration:none;font-size:15px}
 .btn.go{background:var(--coral);color:#fff}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:0 0 20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 20px}
 .facts div{background:var(--soft);border-radius:14px;padding:10px 14px}
 .facts dt{font-size:12.5px;color:var(--mute);font-weight:700}
 .facts dd{margin:0;font-weight:700}
@@ -102,7 +102,8 @@ h2[id]{scroll-margin-top:130px}
 @media(max-width:480px){.logo{font-size:15px;white-space:nowrap}.nav .wrap{padding:0 12px}.nav nav a{padding:8px 8px}}
 /* Phones up to 430px: logo on two lines so it never runs into the menu links. */
 @media(max-width:430px){.logo{white-space:normal;font-size:14px;line-height:1.1;gap:7px;max-width:112px}}
-@media(max-width:374px){.nav nav{gap:0}.nav nav a{padding:8px 7px;font-size:13.5px}}
+@media(max-width:430px){.nav nav{gap:0}.nav nav a{padding:8px 7px}}
+@media(max-width:374px){.nav .wrap{padding:0 8px}.logo{font-size:13px;max-width:104px}.logo i{width:20px;height:20px}.nav nav a{padding:8px 5px;font-size:13px}}
 .where a{text-decoration-color:var(--line);text-underline-offset:3px}
 .picks{padding-left:20px;margin:0 0 8px}.picks li{margin:0 0 8px}
 /* Travel magazine */
@@ -147,3 +148,16 @@ ol.plan li{grid-template-columns:1fr}.wbox{min-height:700px}.wlive{min-height:61
 .xp:hover{outline:2px solid var(--line)}
 .xp i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--c);color:#fff}
 .xp b{display:block;font-size:15px;line-height:1.3}.xp small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+/* Trip tools: the /plan/ page and "Keep planning" under each tool */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.tool{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:16px;background:var(--soft);text-decoration:none}
+.tool:hover{outline:2px solid var(--line)}
+.tool i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--c);color:#fff}
+.tool b{display:block;font-size:15.5px;line-height:1.3}.tool small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.keep{padding-top:22px;padding-bottom:36px;border-top:1px solid var(--line)}
+.keep .kh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}.keep h2{margin:0}
+.keep .kh a{font-size:15px;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+.foot .fcols p b{display:block;font-size:13px;color:var(--mute)}.foot h2.fh a{text-decoration:none}
+.foot summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.foot summary::before{content:"+";margin-right:8px;font-size:18px}.foot details[open] summary::before{content:"–"}
+@media(min-width:600px){.tools:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.place .facts div:first-child:nth-last-child(odd){grid-column:1/-1}}

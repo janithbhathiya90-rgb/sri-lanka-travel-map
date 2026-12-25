@@ -43,22 +43,22 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 
 ## Plan a trip
 - [Find your perfect trip](https://srilankatravelmap.com/trip-quiz/): 5 questions, a ready-made plan
-- [Travel magazine](https://srilankatravelmap.com/magazine/): Best places, food, beaches and tips
-- [Things to do](https://srilankatravelmap.com/experiences/): 10 experiences and the best months
 - [Ready-made routes](https://srilankatravelmap.com/routes/): 12 itineraries, 3 to 21 days
-- [Places to stay](https://srilankatravelmap.com/stays/): Hotels, villas, homestays, camping
 - [Travel assistant](https://srilankatravelmap.com/?ask): Ask for places or a day-by-day plan
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
 - [Where to go this month](https://srilankatravelmap.com/months/): Weather and places in season
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
 - [Weather by town](https://srilankatravelmap.com/weather/): Live now, plus 5-day forecasts
+- [Places to stay](https://srilankatravelmap.com/stays/): Hotels, villas, homestays, camping
+- [Things to do](https://srilankatravelmap.com/experiences/): 10 experiences and the best months
+- [Nearby services](https://srilankatravelmap.com/#s): ATMs, hospitals, fuel, toilets
 - [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
-- [Printable maps](https://srilankatravelmap.com/maps/): Districts, roads, rivers, beaches
-- [My Sri Lanka map](https://srilankatravelmap.com/maps/my-sri-lanka-map.html): Tap the districts you have visited
 - [Ticket prices and hours](https://srilankatravelmap.com/ticket-prices/): What you pay at the gate
 - [Train times](https://srilankatravelmap.com/trains/): What is running now
 - [Bus fares](https://srilankatravelmap.com/buses/): Normal, AC and highway buses
-- [Nearby services](https://srilankatravelmap.com/#s): ATMs, hospitals, fuel, toilets
+- [Travel magazine](https://srilankatravelmap.com/magazine/): Best places, food, beaches and tips
+- [Printable maps](https://srilankatravelmap.com/maps/): Districts, roads, rivers, beaches
+- [My Sri Lanka map](https://srilankatravelmap.com/maps/my-sri-lanka-map.html): Tap the districts you have visited
 
 ## Ready-made routes
 - [Sri Lanka in 3 days: Sigiriya, Dambulla and Kandy](https://srilankatravelmap.com/routes/sri-lanka-3-day-itinerary.html): Three days is enough for one region done well. This loop from Colombo covers Dambulla, Sigiriya and Kandy, with two nights away and no single drive longer than a morning.
