@@ -260,11 +260,11 @@
 "2026-12-13"
 ],
 "index.html": [
-"e0997b71c0585cda",
+"95bda38cf365b8cb",
 "2026-12-25"
 ],
 "llms.txt": [
-"7e4c0f04603bb8f8",
+"c34705a16afaf71e",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -3392,7 +3392,7 @@
 "2026-12-25"
 ],
 "routes/hill-country-route.html": [
-"96edc462a837057a",
+"0632b32de439da8c",
 "2026-12-25"
 ],
 "routes/index.html": [
@@ -3400,11 +3400,11 @@
 "2026-12-25"
 ],
 "routes/northern-sri-lanka-route.html": [
-"352fcb3ab5746404",
+"d03a0c0a68cb58dd",
 "2026-12-25"
 ],
 "routes/southern-coast-route.html": [
-"4108eacc295cd7c7",
+"73045dcdb31cfbc1",
 "2026-12-25"
 ],
 "routes/sri-lanka-10-day-itinerary.html": [
@@ -3412,7 +3412,7 @@
 "2026-12-25"
 ],
 "routes/sri-lanka-14-day-itinerary.html": [
-"dc63e01093de2c96",
+"22ea9aa90ac84d08",
 "2026-12-25"
 ],
 "routes/sri-lanka-21-day-itinerary.html": [
@@ -3420,11 +3420,11 @@
 "2026-12-25"
 ],
 "routes/sri-lanka-3-day-itinerary.html": [
-"192029124247db5d",
+"6719d25ea770cd9b",
 "2026-12-25"
 ],
 "routes/sri-lanka-5-day-itinerary.html": [
-"9465292cf5408f93",
+"8c26afcf1d6b752d",
 "2026-12-25"
 ],
 "routes/sri-lanka-7-day-itinerary.html": [
@@ -3473,6 +3473,10 @@
 ],
 "trains/nanu-oya-to-ella.html": [
 "d2a347d16d634e83",
+"2026-12-25"
+],
+"trip-quiz/index.html": [
+"a57dddebc815740f",
 "2026-12-25"
 ],
 "weather/anuradhapura.html": [

@@ -6799,6 +6799,14 @@
 "sub": "Timetable, fares and booking",
 "title": "Nanu Oya to Ella train times and fares"
 },
+"trip-quiz": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/e5f184480de9.jpg",
+"kicker": "5-question quiz",
+"sub": "Places to visit and a ready-made itinerary",
+"title": "Find your perfect Sri Lanka trip"
+},
 "weather": {
 "color": "#1f7fd6",
 "icon": "",
