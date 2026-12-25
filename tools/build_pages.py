@@ -6,6 +6,9 @@ from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
 from place_notes import NOTES, LINK_NAMES
+from town_guides import TOWN_GUIDES, CHECKED
+from town_weather import TOWN_WEATHER, MON, SOURCE_URL
+from plan_links import PLAN
 try:
     from PIL import Image
 except ImportError:
@@ -127,6 +130,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     sec = path.split("/")[0]
     cur = lambda k: ' aria-current="page"' if sec == k else ''
     foot_cats = " · ".join(f'<a href="{up}explore/{CSLUG[c]}.html">{e(c)}</a>' for c,_ in CATS)
+    foot_plan = '<p>Plan your trip: ' + " · ".join(f'<a href="{up}{pth}">{e(t)}</a>' for pth, t, _, _ in PLAN) + '</p>' if PLAN else ""
     foot_posts = "".join(f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS)
     canon = BASE + path
     og = BASE + og_img if og_img else BASE + "icons/share.jpg"
@@ -166,7 +170,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}blog/"{cur("blog")}>Guides</a></nav></div></header>
 <main>{body}</main>
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
-<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p></div>
+<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p>{foot_plan}</div>
 <div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
 <p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
@@ -260,6 +264,7 @@ def linkify(text, self_id=None, depth=1, limit=5, seen=None):
         return f'<a href="{"../"*depth}place/{p["slug"]}.html">{m.group(0)}</a>'
     return LINK_RE.sub(sub, e(text))
 
+WX = {w["slug"]: w for w in TOWN_WEATHER}
 def dist(a, b): return km(a["lat"], a["lon"], b["lat"], b["lon"])
 DSLUG = {d: f"{slug(d)}-district" for d in {p["district"] for p in P if p["district"]}}
 # Nearby and same-category links point to pages with real content; thin pages get one short text line instead.
@@ -427,6 +432,62 @@ for d in sorted(DSLUG):
     path = f"explore/{DSLUG[d]}.html"
     c_lat = sum(p["lat"] for p in L)/len(L); c_lon = sum(p["lon"] for p in L)/len(L)
     DHUB.append(dict(d=d, path=path, n=len(L), good=good, top=top, rest=rest, byc=byc, prov=L[0]["province"], at=(c_lat, c_lon), photo=next((p for p in top if p.get("img")), None)))
+def picture(p, depth=1):
+    """Cover photo with its credit, as on place pages."""
+    sz = img_size(p["img"]) or (500, 375)
+    alt = f'{p["name"]}, {p["subcategory"].lower()} in {p["district"]} District, Sri Lanka'
+    return f'<figure class="hero"><img src="{"../"*depth}{e(p["img"])}" alt="{e(alt)}" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(p["photo_page"])}" rel="noopener">{e(photo_caption(p))}</a></figcaption></figure>'
+def town_guide(d, h, g, cr_html, lead, lists):
+    """A full town guide (tools/town_guides.py) on top of the district's place lists. Returns body, title, meta, json-ld."""
+    t = g["town"]
+    picks = [by[i] for i in g["picks"] if i in by and not thin(by[i])]
+    ph = next((p for p in picks if p.get("img")), None)
+    h["photo"] = ph or h["photo"]
+    seen = set()
+    link = lambda x: linkify(x, limit=60, seen=seen)
+    away = lambda p: (lambda k: f"in {t}" if k < 1.5 else f"about {fmt_km(k) if k < 10 else str(round(k)) + ' km'}")(km(*g["at"], p["lat"], p["lon"]))
+    w = WX.get(g.get("weather"))
+    road = g["road"]
+    facts = [("From Colombo", f"{road[0]}, {road[1]}")] if road else []
+    faq = list(g["faq"])
+    if road: faq.append((f"How far is {t} from Colombo?", f"{t} is {road[0]} from Colombo by road, {road[1]}. Times depend on traffic and weather."))
+    faq.append((f"How many days do you need in {t}?", g["days"]))
+    faq.append((f"When is the best time to visit {t}?", g["best"]))
+    food_note = f' For more, see our guide to the <a href="../blog/{g["food_link"][0]}.html">{e(g["food_link"][1])}</a>.' if g.get("food_link") and g["food_link"][0] in PBY else ""
+    jump = [("day", "One-day plan"), ("places", "Best places"), ("food", "Food"), ("travel", "Getting there"), ("when", "Best time"), ("all", f"All {h['n']} places")]
+    body = f"""<article class="wrap post">
+{cr_html}
+<h1>{e(g.get("h1") or f"Places to visit in {t}")}</h1>
+<p class="byline">By the <a href="../about.html">{SITE} team</a> · Updated %%UPDATED%% · Roads and trains checked {CHECKED}</p>
+{picture(ph) if ph else ''}
+<div class="quick"><strong>Quick answer</strong><p>{e(g["quick"])}</p></div>
+<nav class="jump" aria-label="On this page">{''.join(f'<a href="#{i}">{e(n)}</a>' for i, n in jump)}</nav>
+{''.join(f'<p>{e(x)}</p>' for x in g["intro"])}
+<h2 id="day">One day in {e(t)}: a simple plan</h2>
+<ol class="plan">{''.join(f'<li><b>{e(a)}</b><p>{link(b)}</p></li>' for a, b in g["plan"])}</ol>
+<p><b>How long to stay:</b> {e(g["days"])}</p>
+{''.join(f'<h2>{e(a)}</h2>' + ''.join(f'<p>{link(x)}</p>' for x in b) for a, b in g.get("extra", []))}
+<h2 id="places">Best places in and around {e(t)}</h2>
+<ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a> <small>({e(away(p))})</small>: {e(lead2(p["description"]))}</li>' for p in picks)}</ul>
+<p class="small">Distances are straight lines from {e(g["centre"])}, so the road is longer.</p>
+<div class="btns"><a class="btn go" href="../">Open the map</a>{SHARE}</div>
+<h2 id="food">What to eat in {e(t)}</h2>
+<ul class="picks">{''.join(f'<li><b>{e(a)}</b>: {e(b)}.</li>' for a, b in g["food"])}</ul>
+<p>Know a good local place to eat in {e(t)}? <a href="mailto:{CONTACT}?subject={e(t.replace(" ", "%20"))}%20food%20tip">Send us your tip</a> and we will add the best ones.{food_note}</p>
+<h2 id="travel">Getting to {e(t)} and around</h2>
+{('<dl class="facts">' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in facts) + '</dl>') if facts else ''}<p>{e(g["getting"])}</p>
+<h2 id="when">Best time to visit {e(t)}</h2>
+<p>{e(g["best"])}</p>
+{f'<p><a class="btn" href="../weather/{w["slug"]}.html">{e(t)} weather: 5-day forecast and every month</a></p>' if w else ''}
+<h2>Questions travellers ask about {e(t)}</h2>
+{faq_html(faq)}
+<h2 id="all">All places to visit in {e(d)} District</h2>
+<p>{e(lead)}</p>
+{lists}
+</article>"""
+    title = fit_title(g["title"] if g.get("title") else f"Places to Visit in {t}: 1-Day Plan, Food & Best Time", f"Places to Visit in {t}: 1-Day Plan & Food", f"Places to Visit in {t}, Sri Lanka")
+    meta = trim(f'{"Things to do" if g.get("h1") else "Places to visit"} in {t}, Sri Lanka: {", ".join(p["name"].split(" (")[0].split(",")[0] for p in picks[:3])} and more, with a one-day plan and food.')
+    return body, title, meta, [faq_ld(faq)]
 for h in DHUB:
     d, good, top, rest = h["d"], h["good"], h["top"], h["rest"]
     cr_html, cr_ld = crumbs([("Places","explore/"),(f"{d} District",None)], 1)
@@ -439,24 +500,32 @@ for h in DHUB:
     for p in good:
         for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
     gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
-    body = f"""<section class="wrap">
+    tg = TOWN_GUIDES.get(d)
+    lists = f"""{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
+{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
+<h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
+<h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
+<p class="small"><a href="./">All categories and districts</a> · Last updated %%UPDATED%%</p>"""
+    if tg:
+        body, title, meta, extra_ld = town_guide(d, h, tg, cr_html, lead, lists)
+    else:
+        extra_ld = []
+        title = fit_title(f"Places to Visit in {d} District, Sri Lanka | {SITE}", f"Places to Visit in {d} District, Sri Lanka", f"Places to Visit in {d}, Sri Lanka")
+        meta = trim(f"Places to visit in {d} District, Sri Lanka: {', '.join(p['name'] for p in top[:3])} and more, with maps and directions.")
+        body = f"""<section class="wrap">
 {cr_html}
 <h1>Places to visit in {e(d)} District</h1>
 <p class="lead">{e(lead)}</p>
 <h2>Best places to start with</h2>
 <ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a>: {e(lead2(p["description"]))}</li>' for p in top)}</ul>
-{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
-{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
-<h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
-<h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
-<p class="small"><a href="./">All categories and districts</a> · Last updated %%UPDATED%%</p>
+{lists}
 </section>"""
     thin_hub = len(good) < 5
-    coll = {"@context":"https://schema.org","@type":"CollectionPage","name":f"Places to visit in {d} District","url":BASE+h["path"],"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},
+    coll = {"@context":"https://schema.org","@type":"CollectionPage","name":f"Places to visit in {d} District","url":BASE+h["path"],"dateModified":"%%UPDATED%%","isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},
             "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{p['slug']}.html","name":p["name"]} for i,p in enumerate(good[:30])]}}
     ph = h["photo"]["img"] if h["photo"] else None
-    write(h["path"], layout(fit_title(f"Places to Visit in {d} District, Sri Lanka | {SITE}", f"Places to Visit in {d} District, Sri Lanka", f"Places to Visit in {d}, Sri Lanka"), trim(f"Places to visit in {d} District, Sri Lanka: {', '.join(p['name'] for p in top[:3])} and more, with maps and directions."), h["path"], body, 1, ph, [coll, cr_ld], robots="noindex,follow" if thin_hub else None,
-        card={"title": f"Places to visit in {d} District", "kicker": f"{h['n']} places on the map", "sub": f"{h['prov']} Province, Sri Lanka", "color": "#c8452a", "icon": ""}))
+    write(h["path"], layout(title, meta, h["path"], body, 1, ph, [coll, cr_ld] + extra_ld, robots="noindex,follow" if thin_hub else None,
+        card={"title": f"Places to visit in {tg['town']}" if tg else f"Places to visit in {d} District", "kicker": "Town guide" if tg else f"{h['n']} places on the map", "sub": f"{h['prov']} Province, Sri Lanka", "color": "#c8452a", "icon": ""}))
     if not thin_hub: pages.append((h["path"], ph))
 cr_html, cr_ld = crumbs([("Places",None)], 1)
 body = f"""<section class="wrap">
@@ -464,12 +533,80 @@ body = f"""<section class="wrap">
 <h1>Places to visit in Sri Lanka: {len(P)} spots by category</h1>
 <p class="lead">{SITE} covers {len(P)} places to visit across all 25 districts of Sri Lanka: {", ".join(f"{n} {LABEL[c]}" for c,_,n,_ in hub[:-1])} and {hub[-1][2]} {LABEL[hub[-1][0]]}. Pick a category to browse, or <a href="../">open the map</a>.</p>
 <div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
+<h2>Town guides</h2>
+<nav class="jump" style="flex-wrap:wrap;position:static" aria-label="Town guides">{''.join(f'<a href="{DSLUG[d]}.html">{e(g["town"])}</a>' for d, g in TOWN_GUIDES.items())}</nav>
 <h2>Places to visit by district</h2>
 <nav class="jump" style="flex-wrap:wrap" aria-label="Districts">{''.join(f'<a href="{DSLUG[h["d"]]}.html">{e(h["d"])} <small>{h["n"]}</small></a>' for h in DHUB)}</nav>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Places to visit in Sri Lanka","url":BASE+"explore/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"explore/{CSLUG[c]}.html","name":c} for i,(c,_,_,_) in enumerate(hub)]}}
 write("explore/index.html", layout(fit_title(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", f"Sri Lanka places to visit: {len(P)} waterfalls, beaches & hikes"), trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
 pages.append(("explore/", None))
+
+# ---------- weather pages (test of 5 towns) ----------
+shutil.rmtree("weather", ignore_errors=True)
+r0 = lambda v: str(int(v + 0.5))
+def wlabel(n): return "Mostly dry" if n < 8 else "Some rain" if n < 13.5 else "Often wet"
+def wlinks(ids): return [[p["name"].split(" (")[0].split(",")[0], f'../place/{p["slug"]}.html'] for p in (by[i] for i in ids if i in by) if not thin(p)]
+WCREDIT = 'Forecast: <a href="https://www.met.no/en" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>), summarised by us for each day.'
+WJS = "?v=" + hashlib.sha1(open("assets/weather.js", "rb").read()).hexdigest()[:8]
+for w in TOWN_WEATHER:
+    t = w["town"]; path = f"weather/{w['slug']}.html"
+    cr_html, cr_ld = crumbs([("Weather", "weather/"), (t, None)], 1)
+    data = dict(town=t, lat=w["lat"], lon=w["lon"], alt=w["alt"], dry=wlinks(w["dry"]), rain=wlinks(w["rain"]), dryTip=w["dry_tip"], rainTip=w["rain_tip"])
+    top_mm = max(w["mm"])
+    row = lambda i: f'<tr data-m="{i}"><th scope="row">{MON[i][:3]}<span class="mfull">{MON[i][3:]}</span></th><td>{r0(w["hi"][i])}°</td><td>{r0(w["lo"][i])}°</td><td>{r0(w["mm"][i])} mm<span class="rbar" style="width:{max(2, w["mm"][i]/top_mm*100):.0f}%"></span></td><td>{r0(w["wet"][i])}</td><td>{wlabel(w["wet"][i])}</td></tr>'
+    dg = f'../explore/{DSLUG[w["district"]]}.html'
+    cards_ = lambda ids: '<div class="grid">' + "".join(card(by[i], 1) for i in ids if i in by and not thin(by[i])) + '</div>'
+    ph = next((by[i] for i in w["dry"] if by[i].get("img")), None)
+    body = f"""<article class="wrap post">
+{cr_html}
+<h1>{e(t)} weather: 5-day forecast and best months</h1>
+<p class="lead">{e(w["lead"])}</p>
+<div class="wbox" data-w="{e(json.dumps(data, ensure_ascii=False))}"><p class="small" role="status">Loading the live forecast for {e(t)}...</p><noscript><p class="note">The live forecast needs JavaScript. The usual weather for each month is below.</p></noscript></div>
+<p class="small">{WCREDIT} Forecasts for the hills and for afternoon storms can be wrong. For official warnings, see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>
+<h2 id="months">{e(t)} weather by month</h2>
+{''.join(f'<p>{e(x)}</p>' for x in w["about"])}
+<div class="tblwrap"><table class="tbl wtbl"><caption>Average weather in {e(t)}, 1991 to 2020</caption><thead><tr><th scope="col">Month</th><th scope="col">Day</th><th scope="col">Night</th><th scope="col">Rain</th><th scope="col">Rainy days</th><th scope="col">In short</th></tr></thead><tbody>{''.join(row(i) for i in range(12))}</tbody></table></div>
+<p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>, {e(w["station"])} station. A rainy day has at least 1 mm of rain.</p>
+<h2>Best time to visit {e(t)}</h2><p>{e(w["best"])}</p>
+<h2>What to pack</h2><p>{e(w["pack"])}</p>
+<h2>Where to go on a dry day</h2><p>{e(w["dry_tip"])}</p>{cards_(w["dry"])}
+<h2>Where to go when it rains</h2><p>{e(w["rain_tip"])}</p>{cards_(w["rain"])}
+<div class="cta"><strong>Planning a day in {e(t)}?</strong><span>See our guide with a one-day plan, local food and how to get there.</span><a class="btn go" href="{dg}">{e(t)} town guide</a></div>
+<h2>Questions about {e(t)} weather</h2>
+{faq_html(w["faq"])}
+<h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in TOWN_WEATHER if x is not w)}<li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
+<p class="small">Last updated %%UPDATED%%</p>
+<script>(function(){{var r=document.querySelector('[data-m="'+new Date(Date.now()+198e5).getUTCMonth()+'"]');if(r)r.className="now"}})()</script>
+<script defer src="../assets/weather.js{WJS}"></script>
+</article>"""
+    page_ld = {"@context":"https://schema.org","@type":"WebPage","name":f"{t} weather","url":BASE+path,"dateModified":"%%UPDATED%%","about":{"@type":"City","name":t,"geo":{"@type":"GeoCoordinates","latitude":w["lat"],"longitude":w["lon"]}},"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE}}
+    write(path, layout(f"{t} Weather: 5-Day Forecast & Best Months", trim(w["lead"]), path, body, 1, ph["img"] if ph else None, [page_ld, cr_ld, faq_ld(w["faq"])],
+        card={"title": f"{t} weather", "kicker": "5-day forecast", "sub": "Rain and temperature for every month", "color": "#1f7fd6", "icon": ""}))
+    pages.append((path, ph["img"] if ph else None))
+cr_html, cr_ld = crumbs([("Weather", None)], 1)
+driest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambda i: w["mm"][i]*w["wet"][i])[:3])])
+wettest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambda i: -w["mm"][i])[:2])])
+wfaq = [("Which part of Sri Lanka is dry now?", "As a rule, the south and west coasts and the hills are driest from about December to March, and the north and east from about May to September. When one side has its monsoon, the other is usually sunny."),
+        ("When are the monsoons in Sri Lanka?", "The south-west monsoon runs from about May to September and brings rain to the south, west and hill country. The north-east monsoon runs from about December to February and affects the north and east. In between, especially in October and November, thunderstorms are common almost everywhere.")]
+body = f"""<section class="wrap">
+{cr_html}
+<h1>Sri Lanka weather by town</h1>
+<p class="lead">Check the next five days in {join_and([w["town"] for w in TOWN_WEATHER])}, see what each month is usually like, and get ideas that suit the weather.</p>
+<div class="cats">{''.join(f'<a class="wtown" href="{w["slug"]}.html"><b>{e(w["town"])}</b><span class="wmini" data-wm="{e(json.dumps(dict(lat=w["lat"], lon=w["lon"], alt=w["alt"])))}">Loading today...</span></a>' for w in TOWN_WEATHER)}</div>
+<p class="small">{WCREDIT}</p>
+<h2>Driest and wettest months</h2>
+<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Town</th><th scope="col">Driest months</th><th scope="col">Wettest months</th><th scope="col">Average highs</th></tr></thead><tbody>{''.join(f'<tr><td><a href="{w["slug"]}.html">{e(w["town"])}</a></td><td>{driest(w)}</td><td>{wettest(w)}</td><td>{r0(min(w["hi"]))} to {r0(max(w["hi"]))}°C</td></tr>' for w in TOWN_WEATHER)}</tbody></table></div>
+<p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>.</p>
+<h2>Sri Lanka's two monsoons</h2>
+{faq_html(wfaq)}
+<p>For a month by month plan of the whole island, read <a href="../blog/best-time-to-visit-sri-lanka.html">the best time to visit Sri Lanka</a>. More towns will follow if you find these pages useful.</p>
+<p class="small">Last updated %%UPDATED%%</p>
+<script defer src="../assets/weather.js{WJS}"></script>
+</section>"""
+write("weather/index.html", layout(f"Sri Lanka Weather by Town: Forecast & Best Months", "Five-day forecasts and month by month weather for Kandy, Nuwara Eliya, Galle, Jaffna and Anuradhapura, with ideas for dry and rainy days.", "weather/", body, 1, None, [cr_ld, faq_ld(wfaq)],
+    card={"title": "Sri Lanka weather by town", "kicker": "5-day forecasts", "sub": "Kandy, Nuwara Eliya, Galle, Jaffna and Anuradhapura", "color": "#1f7fd6", "icon": ""}))
+pages.append(("weather/", None))
 
 # ---------- blog ----------
 shutil.rmtree("blog", ignore_errors=True)
@@ -579,22 +716,24 @@ nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
 html404 = layout(f"Page not found | {SITE}", f"This page could not be found on {SITE}.", "404.html", nf, 0, robots="noindex")
 html404 = html404.replace('href="./"', f'href="{BASE}"')
 html404 = html404.replace('src="assets/', f'src="{BASE}assets/')
-for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html"):
+for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", *(pth for pth, *_ in PLAN), "privacy.html", "terms.html", "community.html", "about.html"):
     html404 = html404.replace(f'href="{pre}', f'href="{BASE}{pre}')
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html"}
+LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html", "weather/": "weather/index.html"}
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
+ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps([r[:3] for r in PLAN], ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
         f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
         '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
         '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
+        + (('<p class="dh">Plan your trip</p>' + "".join(f'<a class="dguide" href="{pth}"><i data-ico="{ic}"></i>{e(t)}</a>' for pth, t, ic, _ in PLAN)) if PLAN else "") +
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
         '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a></p>')
@@ -623,6 +762,10 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 
 ## Categories
 """ + "".join(f"- [{CATCOUNT[c]} {LABEL[c]} in Sri Lanka]({BASE}explore/{CSLUG[c]}.html)\n" for c,_ in CATS) + """
+## Town guides
+""" + "".join(f"- [Places to visit in {g['town']}]({BASE}explore/{DSLUG[d]}.html): one-day plan, food, travel from Colombo and best time\n" for d, g in TOWN_GUIDES.items()) + """
+## Weather
+""" + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in TOWN_WEATHER) + """
 ## Travel guides
 """ + "".join(f"- [{q['title']}]({BASE}blog/{q['slug']}.html): {q['desc']}\n" for q in G) + """
 ## Popular places
