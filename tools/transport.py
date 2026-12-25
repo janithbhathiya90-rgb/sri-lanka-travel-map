@@ -1,0 +1,185 @@
+"""Train times, line status and bus fares for /trains/ and /buses/ (built by practical_pages.py).
+Times change: re-check every row against the sources, then update CHECKED and TIMES_DATE. Rows with an "until" date drop off by themselves."""
+CHECKED = "2026-12-25"        # the day we compared these pages with the sources
+TIMES_DATE = "2026-12-22"     # date shown on the published timetable
+STATUS_DATE = "2026-12-23"
+FORUM = "https://www.slrailwayforum.com/timetables/"
+BOOK = "https://seatreservation.railway.gov.lk/mtktwebslr/"
+
+# (line, state, detail)
+STATUS = [
+ ("Colombo to Galle, Matara and Beliatta (Coast Line)", "Running", "Full timetable."),
+ ("Colombo to Anuradhapura, Jaffna and Kankesanthurai (Northern Line)", "Running", "Full timetable, including the night mail."),
+ ("Colombo to Trincomalee", "Running", "One direct night train each way."),
+ ("Colombo to Polonnaruwa and Batticaloa", "Running", "Three trains each way."),
+ ("Colombo to Puttalam, and Colombo to Avissawella (Kelani Valley Line)", "Running", "Mostly commuter trains."),
+ ("Colombo to Rambukkana (Main Line)", "Running", "The train stops here. It does not go on to Kandy."),
+ ("Rambukkana to Kandy, and Kandy to Nawalapitiya", "Closed", "Landslide and cyclone repairs. No trains reach Kandy."),
+ ("Nawalapitiya to Galboda", "Running", "A short local section, cut off from the rest of the line."),
+ ("Galboda to Nanu Oya, through Hatton", "Closed", "Cyclone repairs."),
+ ("Nanu Oya to Ella and Badulla", "Running", "Two trains each way a day. This is the famous tea country section."),
+ ("Kandy to Matale", "Closed", "Expected back in April 2027."),
+]
+
+# One entry per route page. rows: (train, number, departs, arrives, days, until or None)
+ROUTES = [
+ dict(slug="colombo-to-galle-and-matara", a="Colombo Fort", b="Galle", title="Colombo to Galle and Matara train times", state="running",
+  h1="Colombo to Galle and Matara train timetable",
+  quick="Trains from Colombo Fort to Galle run from early morning to 7:30 pm and take about 2 hours 10 minutes to 3 hours. Good choices are the 6:50 am, 10:30 am, 2:40 pm and 3:50 pm trains, which run daily and go on to Matara. An unreserved ticket to Galle is Rs 500 in second class or Rs 240 in third class.",
+  tables=[("Colombo Fort to Galle and Matara", ["Galle", "Matara"], [
+    ("Express", "8060", "6:20 am", "8:33 am", "9:33 am", "Daily until 27 December 2026", "2026-12-27"),
+    ("Express", "8050", "6:50 am", "9:29 am", "11:13 am", "Daily", None),
+    ("Express", "8040", "8:35 am", "10:48 am", "12:09 pm", "Monday to Saturday", None),
+    ("Rajarata Rejini", "8086", "10:30 am", "12:49 pm", "2:08 pm", "Daily", None),
+    ("Semi express", "8788", "12:16 pm", "3:22 pm", "", "Daily", None),
+    ("Galu Kumari", "8056", "2:40 pm", "4:57 pm", "6:15 pm", "Daily", None),
+    ("Ruhunu Kumari", "8058", "3:50 pm", "5:57 pm", "6:56 pm", "Daily", None),
+    ("Sagarika", "8096", "4:47 pm", "7:04 pm", "8:02 pm", "Sunday to Friday", None),
+    ("Samudra Devi", "8760A", "5:31 pm", "8:05 pm", "", "Weekends, Poya days and holidays", None),
+    ("Samudra Devi", "8760", "5:32 pm", "8:25 pm", "", "Weekdays", None),
+    ("Express", "8766", "6:16 pm", "8:40 pm", "9:55 pm", "Weekdays", None),
+    ("Galle Night Mail", "8775", "7:30 pm", "11:10 pm", "", "Daily", None)]),
+   ("Matara and Galle to Colombo Fort", ["Galle", "Colombo Fort"], [
+    ("Samudra Devi", "8327", "", "5:00 am", "8:04 am", "Daily, but check on holidays", None),
+    ("Sagarika", "8097", "4:51 am", "5:57 am", "8:19 am", "Weekdays, Saturdays and Poya days", None),
+    ("Ruhunu Kumari", "8059", "6:05 am", "7:03 am", "9:14 am", "Daily", None),
+    ("Galu Kumari", "8057", "6:13 am", "7:25 am", "9:41 am", "Daily", None),
+    ("Rajarata Rejini", "8085", "9:35 am", "10:50 am", "1:08 pm", "Daily", None),
+    ("Express", "8053", "", "1:50 pm", "4:03 pm", "Sundays", None),
+    ("Express", "8039", "1:40 pm", "2:50 pm", "5:10 pm", "Daily", None),
+    ("Express", "8051", "2:05 pm", "3:35 pm", "6:10 pm", "Daily", None),
+    ("Express", "8061", "3:47 pm", "4:42 pm", "6:52 pm", "Daily until 27 December 2026", "2026-12-27")])],
+  heads=("Leaves Colombo Fort", "Leaves Matara"),
+  fares=[("Colombo Fort to Galle", "Rs 500", "Rs 240"), ("Colombo Fort to Matara", "Rs 600", "Rs 300")],
+  notes=["The line runs beside the sea for much of the way, so sit on the right-hand side going south.",
+         "Slow trains are left out of the table. They stop at every station and take longer.",
+         "Most seats are unreserved. Arrive early on Friday evenings, before Poya days and on long weekends."],
+  bus="The highway bus is often quicker: Makumbura to Galle takes about 1 hour 20 minutes and costs Rs 930. Buses leave about every 30 minutes from 5:30 am to 8 pm.",
+  src=["colombo-to-galle", "colombo-to-matara", "galle-to-colombo", "matara-to-colombo"], places=["HE-056", "B-025", "HE-064", "HE-059", "HE-065"]),
+ dict(slug="colombo-to-kandy", a="Colombo Fort", b="Kandy", title="Colombo to Kandy train: is it running now?", state="closed",
+  h1="Colombo to Kandy train: is it running now?",
+  quick="No. As of 23 December 2026 there are no trains between Colombo and Kandy. The line is closed beyond Rambukkana after a landslide in October 2026 and earlier cyclone damage. Take a bus instead: the highway bus from Colombo costs Rs 1,230 and takes about 3 hours 30 minutes.",
+  tables=[], fares=[("Colombo Fort to Kandy, when trains return", "Rs 500", "Rs 240"), ("Colombo Fort to Rambukkana, running now", "Rs 400", "Rs 200")],
+  notes=["Trains from Colombo reach Rambukkana, about 20 trains on a weekday, from 4:25 am to 11 pm. It is about 40 km from Kandy by road, so you would still need a bus or taxi.",
+         "The line reopened as far as Peradeniya and Gampola on 2 October 2026. It closed again on 25 October after a landslide near Kadigamuwa.",
+         "When will it reopen? The November 2026 budget speech set a target of January to March 2027 for Kandy. In December, railway officials told Parliament that services to Badulla should resume by 15 January 2027. Treat both as targets, not promises."],
+  bus="Highway buses leave Bastian Mawatha in Colombo from about 4:25 am to 11 pm. AC buses on route 1 cost Rs 1,018, take about 4 hours and run from about 3:45 am to 10:05 pm. A normal bus costs Rs 521.",
+  src=["colombo-to-kandy", "colombo-to-rambukkana"], places=["HE-013", "HC-014", "WL-031", "HE-016", "H-019"]),
+ dict(slug="nanu-oya-to-ella", a="Nanu Oya", b="Ella", title="Nanu Oya to Ella train times and fares", state="running",
+  h1="Nanu Oya to Ella train timetable (and how to get there from Kandy)",
+  quick="Trains from Nanu Oya to Ella leave at 9:00 am every day and at 2:30 pm every day except Wednesday. The ride takes 2 hours 25 minutes and costs Rs 300 in second class or Rs 160 in third class, unreserved. There is no train from Kandy or Colombo to Nanu Oya now, so go to Nuwara Eliya by road first.",
+  tables=[("Nanu Oya to Ella and Badulla", ["Ella", "Badulla"], [
+    ("Badulla slow train", "1005SPL", "9:00 am", "11:25 am", "12:16 pm", "Daily", None),
+    ("Ella Odyssey (tourist train)", "1043SPL", "1:00 pm", "Ask at the station", "4:12 pm", "Wednesdays", None),
+    ("Badulla slow train", "1015SPL", "2:30 pm", "4:55 pm", "5:46 pm", "Daily except Wednesday", None)]),
+   ("Badulla and Ella to Nanu Oya", ["Ella", "Nanu Oya"], [
+    ("Ella Odyssey (tourist train)", "1044SPL", "7:45 am", "8:43 am", "11:29 am", "Wednesdays", None),
+    ("Nanu Oya slow train", "1016SPL", "9:00 am", "9:52 am", "12:16 pm", "Daily except Wednesday", None),
+    ("Nanu Oya slow train", "1006SPL", "3:00 pm", "3:52 pm", "6:16 pm", "Daily", None)])],
+  heads=("Leaves Nanu Oya", "Leaves Badulla"),
+  fares=[("Nanu Oya to Ella", "Rs 300", "Rs 160")],
+  notes=["Nanu Oya is the station for Nuwara Eliya, about 8 km from town, or about 20 minutes by three-wheeler.",
+         "The Ella Odyssey has reserved seats only: first class AC and second class.",
+         "To photograph a train on the Nine Arches Bridge, be there shortly after a train leaves Ella for Badulla (11:25 am and 4:55 pm), or shortly before one from Badulla reaches Ella (9:52 am and 3:52 pm).",
+         "Coming from Kandy: buses to Nuwara Eliya leave the Goods Shed bus stand about every 30 minutes and take 3 to 4 hours.",
+         "Coming from Colombo: the bus to Nuwara Eliya takes about 6 to 7 hours and costs Rs 844 (normal) or Rs 1,619 (AC)."],
+  bus="A few direct buses run from Kandy to Ella and take about 6 hours. From Colombo, take a Badulla bus and get off at Bandarawela, which is close to Ella.",
+  src=["nanuoya-to-ella", "ella-to-nanuoya"], places=["H-030", "H-006", "HC-001", "HC-002", "HC-004", "H-005"], guide=("kandy-to-ella-train", "Kandy to Ella train guide: stops and what to see")),
+ dict(slug="colombo-to-anuradhapura", a="Colombo Fort", b="Anuradhapura", title="Colombo to Anuradhapura train times", state="running",
+  h1="Colombo to Anuradhapura train timetable",
+  quick="Five trains a day run from Colombo Fort to Anuradhapura. The fastest leaves at 5:45 am and arrives at 9:18 am. Others leave at 6:40 am, 1:45 pm, 3:50 pm and 8:00 pm. An unreserved ticket is Rs 750 in second class or Rs 360 in third class.",
+  tables=[("Colombo Fort to Anuradhapura", ["Anuradhapura"], [
+    ("Kankesanthurai Intercity", "4021", "5:45 am", "9:18 am", "Daily", None),
+    ("Yal Devi", "4077", "6:40 am", "10:41 am", "Daily", None),
+    ("Rajarata Rejini", "4085", "1:45 pm", "6:28 pm", "Daily", None),
+    ("Talaimannar Express", "5003", "3:50 pm", "7:52 pm", "Daily", None),
+    ("Jaffna Night Mail", "4089", "8:00 pm", "12:05 am", "Daily", None)]),
+   ("Anuradhapura to Colombo Fort", ["Colombo Fort"], [
+    ("Jaffna Night Mail", "4090", "12:25 am", "4:44 am", "Daily", None),
+    ("Rajarata Rejini", "4086", "5:15 am", "9:50 am", "Daily", None),
+    ("Talaimannar Express", "5004", "6:40 am", "10:25 am", "Daily", None),
+    ("Yal Devi", "4078", "2:40 pm", "7:03 pm", "Daily", None),
+    ("Kankesanthurai Intercity", "4022", "5:00 pm", "8:33 pm", "Daily", None)])],
+  heads=("Leaves Colombo Fort", "Leaves Anuradhapura"),
+  fares=[("Colombo Fort to Anuradhapura", "Rs 750", "Rs 360")],
+  notes=["Departure times from Anuradhapura to Colombo come from the timetable of 20 October 2026, so confirm them on 1971 before you travel.",
+         "Extra trains are often added for Poson Poya and long weekends."],
+  bus="A normal bus from Colombo costs Rs 861 to 989 depending on the route, and an AC bus Rs 1,651 to 1,891.",
+  src=["colombo-to-anuradhapura", "anuradhapura-to-colombo"], places=["HE-002", "HE-003", "HE-004", "HE-008", "WL-007"]),
+ dict(slug="colombo-to-jaffna", a="Colombo Fort", b="Jaffna", title="Colombo to Jaffna train times and fares", state="running",
+  h1="Colombo to Jaffna train timetable",
+  quick="Three trains a day run from Colombo Fort to Jaffna: 5:45 am (arrives 11:50 am), 6:40 am (arrives 1:59 pm) and the night mail at 8:00 pm (arrives 3:47 am). An unreserved ticket is Rs 1,150 in second class or Rs 580 in third class. Reserved seats cost more.",
+  tables=[("Colombo Fort to Jaffna", ["Jaffna"], [
+    ("Kankesanthurai Intercity (first class AC)", "4021", "5:45 am", "11:50 am", "Daily", None),
+    ("Yal Devi", "4077", "6:40 am", "1:59 pm", "Daily", None),
+    ("Jaffna Night Mail", "4089", "8:00 pm", "3:47 am next day", "Daily", None)]),
+   ("Jaffna to Colombo Fort", ["Colombo Fort"], [
+    ("Yal Devi", "4078", "11:00 am", "7:03 pm", "Daily", None),
+    ("Kankesanthurai Intercity (first class AC)", "4022", "2:15 pm", "8:33 pm", "Daily", None),
+    ("Jaffna Night Mail", "4090", "8:35 pm", "4:44 am next day", "Daily", None)])],
+  heads=("Leaves Colombo Fort", "Leaves Jaffna"),
+  fares=[("Colombo Fort to Jaffna", "Rs 1,150", "Rs 580")],
+  notes=["In November 2026, a reserved AC seat on a day train was Rs 3,200 and a reserved second class seat on the night mail was Rs 1,900. A 5% booking fee is added online.",
+         "Book early for Nallur Festival, Thai Pongal and school holidays."],
+  bus="A normal bus from Colombo costs Rs 1,701, semi-luxury Rs 2,552 and AC Rs 3,256 to 3,320. The trip takes about 7 to 8 hours on the AC buses.",
+  src=["colombo-to-jaffna", "jaffna-to-colombo"], places=["HE-058", "HE-043", "X-008", "X-001", "HE-044"], guide=("jaffna-delft-island-and-the-north", "Jaffna, Delft Island and the north")),
+ dict(slug="colombo-to-trincomalee", a="Colombo Fort", b="Trincomalee", title="Colombo to Trincomalee train times", state="running",
+  h1="Colombo to Trincomalee train timetable",
+  quick="One direct train a day runs from Colombo Fort to Trincomalee: the night mail at 9:30 pm, which arrives at 5:45 am. It returns from Trincomalee at 7:30 pm and reaches Colombo Fort at 4:32 am. An unreserved ticket is Rs 950 in second class or Rs 460 in third class.",
+  tables=[("Colombo Fort to Trincomalee", ["Trincomalee"], [("Trincomalee Night Mail", "7083", "9:30 pm", "5:45 am next day", "Daily", None)]),
+          ("Trincomalee to Colombo Fort", ["Colombo Fort"], [("Trincomalee Night Mail", "7084", "7:30 pm", "4:32 am next day", "Daily", None)])],
+  heads=("Leaves Colombo Fort", "Leaves Trincomalee"),
+  fares=[("Colombo Fort to Trincomalee", "Rs 950", "Rs 460")],
+  notes=["For a daytime trip, take the 6:00 am Udaya Devi towards Batticaloa and change at Gal Oya Junction for the connecting train to Trincomalee.",
+         "In November 2026, reserved seats on the night train were Rs 2,900 in AC and Rs 1,800 in second class, plus a 5% booking fee online."],
+  bus="A normal bus from Colombo costs Rs 1,125 and an AC bus Rs 2,147. The trip takes about 5 to 6 hours.",
+  src=["colombo-to-trincomalee", "trincomalee-to-colombo"], places=["B-052", "HE-042", "B-053", "HE-057", "H-048"]),
+ dict(slug="colombo-to-polonnaruwa-and-batticaloa", a="Colombo Fort", b="Batticaloa", title="Colombo to Batticaloa train times", state="running",
+  h1="Colombo to Polonnaruwa and Batticaloa train timetable",
+  quick="Three trains a day run from Colombo Fort to Polonnaruwa and Batticaloa: 6:00 am, 3:15 pm and 7:00 pm. The fastest is the 3:15 pm Pulathisi, which takes about 6 hours to Polonnaruwa and 8 hours 20 minutes to Batticaloa. An unreserved ticket to Batticaloa is Rs 1,050 in second class or Rs 520 in third class.",
+  tables=[("Colombo Fort to Polonnaruwa and Batticaloa", ["Polonnaruwa", "Batticaloa"], [
+    ("Udaya Devi", "6011", "6:00 am", "1:06 pm", "3:26 pm", "Daily", None),
+    ("Pulathisi Intercity", "6075", "3:15 pm", "9:13 pm", "11:34 pm", "Daily", None),
+    ("Meenagaya Intercity", "6079", "7:00 pm", "1:44 am", "4:14 am next day", "Daily", None)]),
+   ("Batticaloa to Colombo Fort", ["Colombo Fort"], [
+    ("Pulathisi Intercity", "6076", "1:30 am", "9:16 am", "Daily", None),
+    ("Udaya Devi", "6012", "6:10 am", "3:46 pm", "Daily", None),
+    ("Meenagaya Intercity", "6080", "8:00 pm", "5:17 am next day", "Daily", None)])],
+  heads=("Leaves Colombo Fort", "Leaves Batticaloa"),
+  fares=[("Colombo Fort to Polonnaruwa", "Rs 850", "Rs 420"), ("Colombo Fort to Batticaloa", "Rs 1,050", "Rs 520")],
+  notes=["Get off at Valaichchenai or Kalkudah for Pasikudah beach. Check that your train stops there.",
+         "Intercity trains cost more than the unreserved fares shown here."],
+  bus="A normal bus from Colombo to Batticaloa costs Rs 1,341 and an AC bus Rs 2,575.",
+  src=["colombo-to-batticaloa", "colombo-to-polonnaruwa", "batticaloa-to-colombo"], places=["HE-010", "HE-011", "WL-004", "HE-060", "HE-067"]),
+]
+
+BUS_DATE = "2026-07-06"
+# Inter-provincial full fares: (from, to, route no., normal, semi-luxury, AC)
+BUSES = [
+ ("Colombo", "Kandy", "1", "521", "", "1,018"), ("Colombo", "Galle", "2-1", "496", "", "970"), ("Colombo", "Matara", "2", "681", "1,022", "1,320"),
+ ("Colombo", "Kurunegala", "6", "413", "", "812"), ("Colombo", "Nuwara Eliya", "79", "844", "1,266", "1,619"), ("Colombo", "Badulla", "99", "1,117", "1,676", "2,131"),
+ ("Colombo", "Kataragama", "32", "1,245", "1,868", "2,387"), ("Colombo", "Anuradhapura", "4-3", "861", "1,292", "1,651"), ("Colombo", "Anuradhapura", "57", "896", "", "1,715"),
+ ("Colombo", "Vavuniya", "87-2", "1,083", "1,625", "2,067"), ("Colombo", "Jaffna", "87", "1,701", "2,552", "3,256"), ("Colombo", "Trincomalee", "49", "1,125", "1,688", "2,147"),
+ ("Colombo", "Batticaloa", "48-1", "1,341", "2,012", "2,575"), ("Colombo", "Ampara", "98-1", "1,557", "2,336", ""),
+ ("Kandy", "Badulla", "21", "590", "885", ""), ("Kandy", "Anuradhapura", "43", "606", "", "1,178"), ("Kandy", "Trincomalee", "45", "775", "", ""), ("Kandy", "Jaffna", "43/87", "1,399", "2,099", ""),
+]
+# Highway (expressway) buses: (from, to, route no., fare)
+HIGHWAY = [
+ ("Makumbura", "Galle", "EX01", "930"), ("Makumbura", "Matara", "EX01-001", "1,170"), ("Makumbura", "Tangalle", "EX 1-39", "1,410"), ("Makumbura", "Kandy", "EX02/EX04/602", "1,210"),
+ ("Makumbura", "Anuradhapura", "EX02/EX03/04-03", "1,810"), ("Makumbura", "Badulla", "EX 1-74/31-2", "2,700"), ("Makumbura", "Embilipitiya", "EX 1-75/211", "1,670"),
+ ("Colombo", "Kandy", "EX03/EX04/602", "1,230"), ("Colombo", "Matara", "EX 1-18", "1,320"), ("Colombo", "Kurunegala", "EX03/EX04", "930"), ("Colombo", "Kataragama", "EX 1-12/32", "2,340"),
+ ("Colombo", "Monaragala", "EX 1-52/35-2", "2,670"), ("Colombo", "Ampara", "EX 1-51/35", "3,430"), ("Kadawatha", "Galle", "EX 1-21", "1,070"), ("Kadawatha", "Matara", "EX 1-22", "1,320"),
+ ("Galle", "Kandy", "EX 1-27/01", "1,850"), ("Matara", "Kandy", "EX 1-24/01", "2,140"), ("Galle", "Negombo", "EX 1-33/270", "1,370"), ("Matara", "Trincomalee", "EX01/EX04/49", "3,490"),
+]
+# First and last buses we could find: (route, type, first, last, how often, trip time)
+BUS_TIMES = [
+ ("Colombo to Kandy", "Highway bus from Bastian Mawatha", "4:25 am", "11:00 pm", "About 29 a day", "About 3 h 30 min"),
+ ("Kandy to Colombo", "Highway bus", "3:55 am", "9:45 pm", "About 29 a day", "About 3 h 30 min"),
+ ("Colombo to Kandy", "AC bus, route 1", "3:45 am", "10:05 pm", "About 29 a day", "About 4 h"),
+ ("Kandy to Colombo", "AC bus, route 1", "3:15 am", "8:50 pm", "About 29 a day", "About 4 h"),
+ ("Makumbura to Galle", "Highway bus", "5:30 am", "8:00 pm", "Every 30 min", "About 1 h 20 min"),
+ ("Makumbura to Matara", "Highway bus", "5:30 am", "8:00 pm", "Every 30 min", "About 1 h 45 min"),
+ ("Makumbura to Tangalle", "Highway bus", "5:30 am", "7:10 pm", "About every hour", "About 2 h"),
+ ("Makumbura to Kataragama", "Highway bus", "6:30 am", "7:30 pm", "8 a day", "About 3 h 30 min"),
+ ("Makumbura to Katunayake Airport", "Highway bus, Rs 410", "6:45 am", "7:50 pm", "About every 45 min", "About 50 min"),
+]
