@@ -1,4 +1,12 @@
 {
+"blog-best-beaches-for-swimming-in-sri-lanka": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/d0c1bb2c8880.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "12 best beaches for swimming in Sri Lanka"
+},
 "blog-best-beaches-in-sri-lanka-by-season": {
 "color": "#c8452a",
 "icon": "",
@@ -14,6 +22,38 @@
 "kicker": "Travel guide",
 "sub": "",
 "title": "Best hikes and viewpoints in Sri Lanka"
+},
+"blog-best-places-for-couples-in-sri-lanka": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/54520a0aeaa2.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "12 best places for couples in Sri Lanka"
+},
+"blog-best-places-for-families-in-sri-lanka": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a4918f2f6f16.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "12 best places for families in Sri Lanka"
+},
+"blog-best-places-for-solo-travellers-in-sri-lanka": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/822a790a9f48.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "10 best places for solo travellers in Sri Lanka"
+},
+"blog-best-restaurants-in-colombo": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/0a4bd7bd7c05.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "15 best restaurants in Colombo"
 },
 "blog-best-time-to-visit-sri-lanka": {
 "color": "#c8452a",
@@ -39,13 +79,21 @@
 "sub": "",
 "title": "Sri Lanka's Cultural Triangle: the essential sites"
 },
+"blog-hidden-places-in-sri-lanka": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/562fcfbfe4d0.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "14 hidden places in Sri Lanka worth the detour"
+},
 "blog-hidden-places-waiting-for-a-first-photo": {
 "color": "#c8452a",
 "icon": "",
 "img": "",
 "kicker": "Travel guide",
 "sub": "",
-"title": "20 hidden places in Sri Lanka waiting for their first photo"
+"title": "20 places in Sri Lanka waiting for their first photo"
 },
 "blog-horton-plains-worlds-end-guide": {
 "color": "#c8452a",
@@ -75,7 +123,7 @@
 "color": "#c8452a",
 "icon": "",
 "img": "img/4cffa47da516.jpg",
-"kicker": "Travel guide",
+"kicker": "Travel magazine",
 "sub": "",
 "title": "25 best places to visit in Sri Lanka"
 },
@@ -95,6 +143,14 @@
 "sub": "",
 "title": "Where to see wildlife in Sri Lanka: national parks and more"
 },
+"blog-sri-lanka-travel-mistakes-to-avoid": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/3589d53fc0f7.jpg",
+"kicker": "Travel magazine",
+"sub": "",
+"title": "15 Sri Lanka travel mistakes to avoid"
+},
 "blog-tallest-waterfalls-in-sri-lanka": {
 "color": "#c8452a",
 "icon": "",
@@ -107,7 +163,7 @@
 "color": "#c8452a",
 "icon": "",
 "img": "img/e5bfd38b3b21.jpg",
-"kicker": "Travel guide",
+"kicker": "Travel magazine",
 "sub": "",
 "title": "14 best things to do in Ella, Sri Lanka"
 },
@@ -494,6 +550,14 @@
 "kicker": "Long weekend",
 "sub": "15 to 17 October 2027",
 "title": "Vap Poya weekend: where to go"
+},
+"magazine": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/4cffa47da516.jpg",
+"kicker": "10 articles",
+"sub": "Where to go, eat and swim",
+"title": "Sri Lanka Travel Magazine"
 },
 "place-3rd-mile-post-archaeological-site-ar-043": {
 "color": "#8d153a",

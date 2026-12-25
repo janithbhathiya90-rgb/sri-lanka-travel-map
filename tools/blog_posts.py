@@ -1,4 +1,5 @@
 """Blog posts for Sri Lanka Travel Map. Each post lists real places from places.json; intros are hand written."""
+from magazine_posts import MAG_POSTS, places_body, ella_body
 ELLA = (6.8667, 81.0466)
 KANDY = (7.2936, 80.6413)
 
@@ -235,7 +236,7 @@ def _tallest_quick(items, c):
     return f"The tallest waterfall in Sri Lanka is {a['name']} at about {a['height_m']} m, near Kalupahana in Badulla District. The next tallest are {b['name']} ({b['height_m']} m) and {d['name']} ({d['height_m']} m). Most of Sri Lanka's tallest falls are in the Uva and Central highlands and are fullest from October to January."
 
 POSTS = [
-    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.", build=places_to_visit, cover=["HE-001"],
+    dict(slug="places-to-visit-in-sri-lanka", date=D, title="25 best places to visit in Sri Lanka", desc="The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.", build=places_to_visit, before=places_body, cover=["HE-001"],
          quick="The best places to visit in Sri Lanka are Sigiriya Rock Fortress, the Temple of the Tooth in Kandy, the hill country around Ella and Nuwara Eliya (Nine Arches Bridge, Horton Plains), Yala National Park, Galle Fort and the beaches of Mirissa, Arugam Bay and Nilaveli. Allow at least 7 to 10 days to see the highlights.",
          faq=[("How many days do you need in Sri Lanka?", "Seven days is enough for the Cultural Triangle and the hill country. Ten days lets you add a safari and the south coast, and two weeks lets you travel at a relaxed pace or add the east coast or Jaffna."),
               ("What is Sri Lanka most famous for?", "Sri Lanka is famous for Ceylon tea, the rock fortress of Sigiriya, ancient Buddhist cities, wildlife such as leopards, elephants and blue whales, the hill country train ride to Ella, and its beaches."),
@@ -251,7 +252,7 @@ POSTS = [
          faq=[("Is 7 days enough for Sri Lanka?", "Yes, 7 days is enough for the highlights of the Cultural Triangle, Kandy and the hill country, but it is a busy trip. With a week, choose either the hill country or the beach rather than trying to do everything."),
               ("How do you get around Sri Lanka?", "Most visitors use a private car with driver, which is affordable and saves time. Trains are scenic but slow, and buses are cheap and frequent. Tuk-tuks are good for short trips, and ride-hailing apps work in larger towns."),
               ("Should I start in the hill country or the Cultural Triangle?", "Either works. Starting with the Cultural Triangle and ending at the beach is the most popular route, as it finishes with a few relaxing days near the airport.")]),
-    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, cover=["H-030"], table_col="Distance from Ella",
+    dict(slug="things-to-do-in-ella", date=D, title="14 best things to do in Ella, Sri Lanka", desc="The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.", build=ella, before=ella_body, cover=["H-030"], table_col="Distance from Ella",
          quick="The best things to do in Ella are watching a train cross the Nine Arches Bridge, hiking Little Adam's Peak (45 minutes) and Ella Rock (2 to 3 hours), seeing Ravana Falls, and day trips to Lipton's Seat and Diyaluma Falls. Two to three days in Ella is enough for most travellers.",
          faq=[("How many days do you need in Ella?", "Two full days is enough for Little Adam's Peak, the Nine Arches Bridge, Ella Rock and Ravana Falls. Add a third day for Lipton's Seat or Diyaluma Falls."),
               ("When does the train cross the Nine Arches Bridge?", "Several trains a day cross the bridge in each direction when the line is running. Times change, so ask at your guesthouse or at Ella station on the day."),
@@ -300,7 +301,9 @@ POSTS = [
          quick="To visit Delft Island (Neduntheevu), drive about an hour from Jaffna across the causeways to Kurikadduwan jetty on Punkudutivu and take the ferry, which takes about an hour. Plan a full day and go early. On the way, Nainativu has the Nagadeepa Purana Viharaya and Nagapooshani Amman Kovil.",
          faq=[("How do you get to Delft Island?", "Take a ferry from Kurikadduwan jetty on Punkudutivu, about an hour's drive from Jaffna. Seats are limited, so arrive early and check that day's ferry times locally."),
               ("What is there to see in Jaffna?", "Highlights include Nallur Kandaswamy Kovil, Jaffna Fort, the Jaffna Public Library, the islands of Nainativu and Delft, and Casuarina Beach.")]),
-    dict(slug="hidden-places-waiting-for-a-first-photo", date=D, title="20 hidden places in Sri Lanka waiting for their first photo", desc="Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.", build=first_photo, numbered=True, table=False,
+    dict(slug="hidden-places-waiting-for-a-first-photo", date=D, title="20 places in Sri Lanka waiting for their first photo", desc="Hidden waterfalls, caves and viewpoints in Sri Lanka that still have no traveller photo. Visit one and be the first to share it.", build=first_photo, numbered=True, table=False,
          quick="These are places on Sri Lanka Travel Map with a confirmed location but no traveller photo yet, mostly waterfalls, caves and viewpoints in the hill country. Visit one, take a photo and share it on the map, and yours becomes the picture every other traveller sees.",
          faq=[("How do I add a photo to a place?", "Open the place on the map, sign in and tap the button to share a photo. Your photo appears on the place for everyone, with your name.")]),
 ]
+
+POSTS += MAG_POSTS
