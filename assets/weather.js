@@ -163,7 +163,7 @@
     var o = JSON.parse(el.getAttribute("data-wm"));
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var c = current(s.j, Date.now()), D = summarise(s.j, Date.now())[0]; if (!c || !D) throw new Error("old");
-      el.innerHTML = icon(c.icon) + "<span><strong>" + Math.round(c.temp) + "°</strong> " + c.text + "<br>" + (D.over ? "Tonight" : "Today") + ": " + verdict(D).text.toLowerCase() + "</span>"; el.lmDone = true;
+      el.innerHTML = icon(c.icon) + "<span><strong>" + Math.round(c.temp) + "°</strong> " + c.text + "<br>" + (D.over ? verdict(D).text : "Today: " + verdict(D).text.toLowerCase()) + "</span>"; el.lmDone = true;
     }).catch(function () { if (!el.lmDone) el.textContent = "Not available just now"; });
   }
 
