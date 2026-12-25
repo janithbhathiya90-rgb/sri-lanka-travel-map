@@ -13,7 +13,7 @@ from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MON, SOUR
 from plan_links import PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
-import planner_pages, months_pages, route_pages, map_pages
+import planner_pages, months_pages, route_pages, map_pages, stays_page
 import quiz
 try:
     from PIL import Image
@@ -365,6 +365,7 @@ for p in P:
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
 {'<p class="small">Also close by, still waiting for details: '+', '.join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in close)+'.</p>' if close else ''}
 <p><a href="../explore/{DSLUG[p['district']]}.html">All places to visit in {e(p['district'])} District</a></p>
+{stays_page.near(p, km)}
 <h2>Questions travellers ask about {e(nm)}</h2>
 {faq_html(faq)}
 {f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in same)+'</div>' if same else ''}
@@ -826,7 +827,7 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "stays/": "stays/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
@@ -834,6 +835,9 @@ months_pages.build(globals())
 route_pages.build(globals())
 # ---------- trip quiz (reads routes.json) ----------
 quiz.build(globals())
+# ---------- accommodation finder ----------
+nice_date = lambda iso: (lambda d: f"{d.day} {d:%B %Y}")(datetime.date.fromisoformat(iso))
+stays_page.build(globals())
 # ---------- printable maps and My Sri Lanka map ----------
 map_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
