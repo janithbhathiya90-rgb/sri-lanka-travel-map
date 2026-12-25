@@ -18,5 +18,6 @@ Static site, no build step. Served with GitHub Pages.
 ## Long weekend planner and festival calendar
 
 - Content: `tools/planner_data.py` (gazetted holidays, trips, weekends, events). Pages: `tools/planner_pages.py`, called by `tools/build_pages.py`. They write `long-weekends/` (with `.ics` calendar files) and `events/`.
+- Month pages: `tools/months_data.py` (climate averages, ratings, picks) and `tools/months_pages.py`. They write `months/` and `months/season.json`, which the "In season now" button on the map reads (from each place's `best_time`).
 - The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
 - `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
