@@ -119,9 +119,9 @@ h2[id]{scroll-margin-top:130px}
 .post .cover{margin-bottom:4px}.cred{margin:0 0 14px}.cred a{text-decoration:none}
 @media(min-width:700px){.mlead{display:grid;grid-template-columns:1.25fr 1fr;align-items:center}.mlead img{height:100%;min-height:300px}.mlead span{padding:24px 28px}.mlead small{font-size:16.5px}}
 /* Town guides (district pages) and weather pages */
-.plan{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
-.plan li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;background:var(--soft);border-radius:16px;padding:14px 16px}
-.plan p{margin:0}.plan b{color:var(--coral)}
+ol.plan{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+ol.plan li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;background:var(--soft);border-radius:16px;padding:14px 16px}
+ol.plan p{margin:0}ol.plan b{color:var(--coral)}
 .wbox{min-height:450px}.wlive{min-height:360px}
 .wnow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--soft);border-radius:20px;padding:16px 20px;margin:18px 0 10px}.wnow p{margin:0;font-size:17px}.wnow p b{display:block;font-size:15px}
 .wbig{font-size:30px;font-weight:700;margin-right:6px}.wnow dl{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 0 auto}.wnow dt{font-size:13px;color:var(--mute)}.wnow dd{margin:0;font-weight:700}.wnow small{flex-basis:100%;color:var(--mute);font-size:13px}
@@ -136,9 +136,9 @@ h2[id]{scroll-margin-top:130px}
 .wtown{display:block;background:var(--soft);border-radius:18px;padding:14px 16px;text-decoration:none}.wtown:hover{outline:2px solid var(--line)}.wtown>b{font-size:18px}
 .rbar{display:block;height:6px;border-radius:3px;background:#1f7fd6;margin-top:5px;min-width:3px}
 .now td{background:color-mix(in srgb,var(--acc) 16%,transparent)}
-@media(prefers-color-scheme:dark){.plan b{color:var(--acc)}}
+@media(prefers-color-scheme:dark){ol.plan b{color:var(--acc)}}
 @media(max-width:700px){.wtbl{font-size:14px}.wtbl th,.wtbl td{padding:8px 5px}.wtbl td:nth-child(4){white-space:nowrap}.mfull{display:none}
-.plan li{grid-template-columns:1fr}.wbox{min-height:700px}.wlive{min-height:610px}.wnow dl{margin:0;flex-basis:100%}
+ol.plan li{grid-template-columns:1fr}.wbox{min-height:700px}.wlive{min-height:610px}.wnow dl{margin:0;flex-basis:100%}
 .wdays{grid-template-columns:1fr}.wdays li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;text-align:left;padding:10px 14px;gap:0 12px}
 .wdays li b{grid-column:2;grid-row:1}.wdays svg{grid-column:1;grid-row:1/3;align-self:center}.wdays .wt{grid-column:3;grid-row:1;white-space:nowrap;justify-self:end}.wdays .wv{grid-column:2;grid-row:2}.wdays small{grid-column:3;grid-row:2;justify-self:end;align-self:center}}
 /* Things to do nearby (place, district and category pages) */

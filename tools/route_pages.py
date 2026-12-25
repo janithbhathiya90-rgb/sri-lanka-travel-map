@@ -138,7 +138,7 @@ def build(g):
         gl = []
         for s in places:
             for q in g["MENTION"].get(s, []): gl.append(q["slug"])
-        gl = sorted(set(gl), key=lambda s: -gl.count(s))[:3] + ["best-time-to-visit-sri-lanka"]
+        gl = sorted(dict.fromkeys(gl), key=lambda s: -gl.count(s))[:3] + ["best-time-to-visit-sri-lanka"]
         gl = [g["PBY"][s] for s in dict.fromkeys(gl)]
         data = {"geo": f"geo/{slug}.json", "days": r["days"], "nights": [[i, b, ll] for i, (b, _, _, ll) in enumerate(ng, 1)],
                 "stops": [[d["day"], by[s]["name"], round(by[s]["lat"], 5), round(by[s]["lon"], 5), by[s]["slug"], COL[by[s]["category"]]] for d in r["plan"] for s in d["stops"]]}
