@@ -1,0 +1,234 @@
+{
+ "checked": "25 December 2026",
+ "currency": "LKR",
+ "usd": 333,
+ "stay": [
+  {
+   "k": "free",
+   "name": "Family or friends",
+   "note": "No room cost",
+   "rate": 0,
+   "per": "room"
+  },
+  {
+   "k": "hostel",
+   "name": "Hostel bed",
+   "note": "Shared dorm",
+   "rate": 3000,
+   "per": "bed"
+  },
+  {
+   "k": "guest",
+   "name": "Guesthouse",
+   "note": "Simple double room",
+   "rate": 8000,
+   "per": "room"
+  },
+  {
+   "k": "mid",
+   "name": "Mid-range hotel",
+   "note": "About 3 stars",
+   "rate": 19000,
+   "per": "room"
+  },
+  {
+   "k": "comfort",
+   "name": "Comfort hotel",
+   "note": "About 4 stars",
+   "rate": 35000,
+   "per": "room"
+  },
+  {
+   "k": "lux",
+   "name": "Luxury",
+   "note": "5 stars and boutique",
+   "rate": 70000,
+   "per": "room"
+  }
+ ],
+ "food": [
+  {
+   "k": "low",
+   "name": "Local kades",
+   "note": "Rice packets, kottu, short eats",
+   "rate": 1800
+  },
+  {
+   "k": "mid",
+   "name": "A mix",
+   "note": "Local places and some restaurants",
+   "rate": 4000
+  },
+  {
+   "k": "high",
+   "name": "Restaurants",
+   "note": "Hotel meals and cafes",
+   "rate": 9000
+  }
+ ],
+ "move": [
+  {
+   "k": "bus",
+   "name": "Bus and train",
+   "note": "Normal bus, 2nd or 3rd class train",
+   "pp_km": 5,
+   "tuk": 600
+  },
+  {
+   "k": "ac",
+   "name": "AC bus and reserved train",
+   "note": "More comfortable seats",
+   "pp_km": 10,
+   "tuk": 600
+  },
+  {
+   "k": "bike",
+   "name": "Own motorbike",
+   "note": "Fuel only, 2 per bike",
+   "veh_km": 10,
+   "seats": 2
+  },
+  {
+   "k": "own",
+   "name": "Own car",
+   "note": "Fuel, parking and tolls",
+   "veh_km": 33,
+   "veh_day": 500,
+   "seats": 4
+  },
+  {
+   "k": "rent",
+   "name": "Rented car",
+   "note": "You drive, fuel included",
+   "veh_km": 33,
+   "veh_day": 8500,
+   "seats": 4,
+   "free_km": 80,
+   "over_km": 75
+  },
+  {
+   "k": "driver",
+   "name": "Car or van with driver",
+   "note": "Fuel and driver included",
+   "veh_day": 22000,
+   "seats": 3,
+   "big_day": 33000,
+   "big_seats": 8
+  }
+ ],
+ "pace": [
+  {
+   "k": "near",
+   "name": "One area",
+   "note": "About 40 km a day",
+   "km": 40
+  },
+  {
+   "k": "some",
+   "name": "A few places",
+   "note": "About 80 km a day",
+   "km": 80
+  },
+  {
+   "k": "round",
+   "name": "Round the island",
+   "note": "About 130 km a day",
+   "km": 130
+  }
+ ],
+ "acts": [
+  {
+   "k": "sigiriya",
+   "name": "Sigiriya Rock Fortress",
+   "id": "HE-001",
+   "l": 120,
+   "f": 11655
+  },
+  {
+   "k": "pidurangala",
+   "name": "Pidurangala Rock",
+   "id": "H-020",
+   "l": 0,
+   "ln": "Local price not published",
+   "f": 1000
+  },
+  {
+   "k": "dambulla",
+   "name": "Dambulla Cave Temple",
+   "id": "HE-012",
+   "l": 0,
+   "ln": "Local price not published",
+   "f": 3000
+  },
+  {
+   "k": "polonnaruwa",
+   "name": "Polonnaruwa Ancient City",
+   "id": "HE-010",
+   "l": 0,
+   "ln": "Local price not published",
+   "f": 9990
+  },
+  {
+   "k": "anuradhapura",
+   "name": "Anuradhapura Sacred City",
+   "id": "HE-002",
+   "l": 0,
+   "f": 9990
+  },
+  {
+   "k": "tooth",
+   "name": "Temple of the Tooth, Kandy",
+   "id": "HE-013",
+   "l": 0,
+   "f": 3000
+  },
+  {
+   "k": "horton",
+   "name": "Horton Plains and World's End",
+   "id": "WL-014",
+   "l": 177,
+   "f": 9800.0,
+   "lg": 649,
+   "fg": 4100.0
+  },
+  {
+   "k": "yala",
+   "name": "Yala half-day safari",
+   "id": "WL-001",
+   "l": 177,
+   "f": 9800.0,
+   "lg": 22326,
+   "fg": 25800.0
+  },
+  {
+   "k": "udawalawe",
+   "name": "Udawalawe half-day safari",
+   "id": "WL-002",
+   "l": 177,
+   "f": 9800.0,
+   "lg": 15826,
+   "fg": 19300.0
+  },
+  {
+   "k": "whales",
+   "name": "Whale watching, Mirissa",
+   "id": "WL-026",
+   "l": 16000,
+   "f": 16000
+  },
+  {
+   "k": "surf",
+   "name": "Surf lesson, Weligama",
+   "id": "WS-002",
+   "l": 6000,
+   "f": 6000
+  },
+  {
+   "k": "raft",
+   "name": "White-water rafting, Kitulgala",
+   "id": "WS-008",
+   "l": 3000,
+   "f": 7326
+  }
+ ]
+}

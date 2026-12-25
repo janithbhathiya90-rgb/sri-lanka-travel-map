@@ -7,7 +7,8 @@ from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
 from place_notes import NOTES, LINK_NAMES
 from plan_links import PLAN
-import planner_pages, route_pages
+import budget_page
+import planner_pages, months_pages, route_pages
 try:
     from PIL import Image
 except ImportError:
@@ -551,6 +552,20 @@ coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lan
 write("blog/index.html", layout(fit_title(f"Sri Lanka travel guides: where to go, when and how | {SITE}", "Sri Lanka travel guides: where to go, when and how"), "Free Sri Lanka travel guides: places to visit, best time to go, itineraries, the Ella train, waterfalls, beaches by season, national parks and hikes.", "blog/", body, 1, None, [coll, cr_ld]))
 pages.append(("blog/", None))
 
+# ---------- travel budget calculator (prices in tools/budget_data.py) ----------
+cr, cr_ld = crumbs([("Travel budget calculator", None)], 1)
+bfaq = budget_page.faq()
+bbody = f"""<article class="wrap bud">{cr}{budget_page.body(by)}
+<h2>Common questions</h2>{faq_html(bfaq)}
+<h2>Plan the rest of your trip</h2><ul class="more"><li><a href="../routes/">Sri Lanka itineraries from 3 to 21 days</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka, month by month</a></li><li><a href="../">Find places on the map</a></li></ul>
+<p class="small">Last updated %%UPDATED%%</p></article>"""
+bapp = {"@context":"https://schema.org","@type":"WebApplication","name":"Sri Lanka travel budget calculator","url":BASE+"budget/","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"},"publisher":{"@id":BASE+"#org"}}
+write("budget/index.html", layout("Sri Lanka travel budget calculator: trip cost per person", "Free Sri Lanka trip cost calculator. Estimate accommodation, food, transport and activities per person, in rupees or dollars, for locals and foreigners.", "budget/", bbody, 1, None, [bapp, cr_ld, faq_ld(bfaq)],
+    head=budget_page.HEAD, card={"title": "What will your Sri Lanka trip cost?", "kicker": "Travel budget calculator", "sub": "Stay, food, transport and activities, per person", "color": "#c8452a", "icon": ""}))
+pages.append(("budget/", None))
+# The same prices as plain data, for other tools on the site
+json.dump({"checked": budget_page.CHECKED, "currency": "LKR", **budget_page.DATA}, open("budget/prices.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 # ---------- about ----------
 nphoto = sum(1 for p in P if p.get("img"))
 about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
@@ -590,9 +605,10 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html"}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "blog/": "blog/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
+months_pages.build(globals())
 # ---------- ready-made routes ----------
 route_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------

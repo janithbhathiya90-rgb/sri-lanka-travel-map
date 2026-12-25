@@ -38,3 +38,5 @@
 @media(prefers-color-scheme:dark){.rbox{background:#22343a}.land{fill:#3a474b;stroke:#59686d}.rday h2 span{color:var(--acc)}}
 @media(max-width:600px){.rbox{height:min(64vh,460px)}.rcard{grid-template-columns:96px minmax(0,1fr) 48px;gap:10px}.rmini{width:48px;height:78px}}
 @media(max-width:600px){.route .facts{grid-template-columns:1fr 1fr}}
+.maplibregl-popup-close-button{color:#16323a;width:32px;height:32px;font-size:20px}
+@media(prefers-color-scheme:dark){.rchips button[aria-pressed=true]{background:var(--coral)}}
