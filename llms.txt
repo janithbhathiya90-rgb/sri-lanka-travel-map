@@ -50,6 +50,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Ticket prices and hours](https://srilankatravelmap.com/ticket-prices/): What you pay at the gate
 - [Train times](https://srilankatravelmap.com/trains/): What is running now
 - [Bus fares](https://srilankatravelmap.com/buses/): Normal, AC and highway buses
+- [Nearby services](https://srilankatravelmap.com/#s): ATMs, hospitals, fuel, toilets
 
 ## Travel guides
 - [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.

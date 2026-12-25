@@ -801,7 +801,7 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Weather
 """ + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in TOWN_WEATHER) + """
 ## Plan a trip
-""" + "".join(f"- [{x[1]}]({BASE}{x[0]}): {x[3]}\n" for x in PLAN) + """
+""" + "".join(f"- [{x[1]}]({BASE}{x[0].removeprefix("./")}): {x[3]}\n" for x in PLAN) + """
 ## Travel guides
 """ + "".join(f"- [{q['title']}]({BASE}blog/{q['slug']}.html): {q['desc']}\n" for q in G) + """
 ## Popular places
