@@ -5,4 +5,6 @@ PLAN = [
     ("months/", "Where to go this month", "sun", "Weather and places in season"),
     ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
     ("budget/", "Travel budget calculator", "wallet", "What will your trip cost?"),
+    ("maps/", "Printable maps", "map", "Districts, roads, rivers, beaches"),
+    ("maps/my-sri-lanka-map.html", "My Sri Lanka map", "trips", "Tap the districts you have visited"),
 ]

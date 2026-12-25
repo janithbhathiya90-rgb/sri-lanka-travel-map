@@ -495,6 +495,86 @@
 "sub": "15 to 17 October 2027",
 "title": "Vap Poya weekend: where to go"
 },
+"maps": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-tourist-map-preview.jpg",
+"kicker": "PDF and picture",
+"sub": "Districts, provinces, roads, rivers, waterfalls and more",
+"title": "Free Sri Lanka maps to print"
+},
+"maps-my-sri-lanka-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/my-sri-lanka-map-example.jpg",
+"kicker": "My Sri Lanka map",
+"sub": "Tap your districts and share your score",
+"title": "How much of Sri Lanka have you seen?"
+},
+"maps-sri-lanka-beach-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-beach-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "Coloured by season",
+"title": "Sri Lanka beach map"
+},
+"maps-sri-lanka-blank-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-blank-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "For school and colouring",
+"title": "Sri Lanka blank map"
+},
+"maps-sri-lanka-district-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-district-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "All 25 districts",
+"title": "Sri Lanka district map"
+},
+"maps-sri-lanka-province-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-province-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "9 provinces and capitals",
+"title": "Sri Lanka province map"
+},
+"maps-sri-lanka-river-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-river-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "Main rivers and reservoirs",
+"title": "Sri Lanka river map"
+},
+"maps-sri-lanka-road-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-road-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "Expressways, A roads, railways",
+"title": "Sri Lanka road map"
+},
+"maps-sri-lanka-tourist-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-tourist-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "45 famous places",
+"title": "Sri Lanka tourist map"
+},
+"maps-sri-lanka-waterfalls-map": {
+"color": "#c8452a",
+"icon": "",
+"img": "maps/files/sri-lanka-waterfalls-map-preview.jpg",
+"kicker": "Free to print",
+"sub": "Names and heights",
+"title": "Sri Lanka waterfalls map"
+},
 "months": {
 "color": "#c8452a",
 "icon": "",
