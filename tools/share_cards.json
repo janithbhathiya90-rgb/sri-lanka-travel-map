@@ -6901,6 +6901,14 @@
 "sub": "Wilpattu, Habarana, Nuwara Eliya and Udawalawe and more",
 "title": "Wildlife and nature route"
 },
+"stays": {
+"color": "#c8452a",
+"icon": "",
+"img": "",
+"kicker": "Accommodation finder",
+"sub": "Hotels, villas, guesthouses, homestays and campsites",
+"title": "Find a place to stay in Sri Lanka"
+},
 "ticket-prices": {
 "color": "#c8452a",
 "icon": "",

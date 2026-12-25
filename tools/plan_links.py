@@ -5,6 +5,7 @@ PLAN = [
     ("magazine/", "Travel magazine", "book", "Best places, food, beaches and tips"),
     ("experiences/", "Things to do", "surf", "10 experiences and the best months"),
     ("routes/", "Ready-made routes", "trips", "12 itineraries, 3 to 21 days"),
+    ("stays/", "Places to stay", "bed", "Hotels, villas, homestays, camping"),
     ("./?ask", "Travel assistant", "chat", "Ask for places or a day-by-day plan"),
     ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
     ("months/", "Where to go this month", "sun", "Weather and places in season"),

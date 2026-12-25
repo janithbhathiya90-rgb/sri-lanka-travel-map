@@ -1,0 +1,38 @@
+.wrap.stays{max-width:1100px}
+#sform{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:12px 14px;align-items:end;background:var(--soft);border-radius:22px;padding:16px 18px;margin:18px 0 14px}
+#sform label[for],#sform legend,.skm span{display:block;font-weight:700;font-size:15px;margin:0 0 6px;padding:0}
+#sform legend small{font-weight:400;color:var(--mute);font-size:13px}
+.sbox{display:flex;gap:8px}.sbox .btn{flex:none;background:var(--ink);color:var(--bg)}
+#s-where,#s-km{width:100%;min-height:46px;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);border-radius:14px;background:var(--bg);color:var(--ink);font:400 16px "Lato",sans-serif;padding:0 14px}
+#s-km{padding:0 10px}
+#s-more{display:none}#s-filters{grid-column:1/-1;display:grid;gap:14px}
+#sform fieldset{border:0;padding:0;margin:0}#sform .small{margin:6px 0 0}
+.schips{display:flex;flex-wrap:wrap;gap:8px}
+.schip{position:relative;cursor:pointer}.schip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.schip span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 15px;border:1px solid var(--line);border-radius:16px;background:var(--bg);font-weight:700;font-size:14.5px;line-height:1.3}
+.schip small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.schip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.schip input:checked+span small{color:inherit}
+.schip input:focus-visible+span,#s-where:focus-visible,#s-km:focus-visible,.stays button:focus-visible,.sc a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0 0 6px}.shead p{margin:0;font-weight:700}
+#s-clear{border:0;background:none;color:var(--coral);font:700 15px "Lato",sans-serif;min-height:44px;cursor:pointer;flex:none}
+.sview{display:none}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 18px}
+#s-list{display:grid;gap:10px}
+#s-mapbox{position:sticky;top:76px;height:calc(100vh - 96px);max-height:680px;border-radius:22px;overflow:hidden;background:var(--soft)}#s-map{width:100%;height:100%}
+.sc{background:var(--soft);border-radius:18px;padding:14px 16px;border:2px solid transparent}.sc.on{border-color:var(--coral)}
+.sc h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}.sc p{margin:2px 0 0;font-size:14px;line-height:1.45;color:var(--mute)}
+.sc .sf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.sc .sf li{font-size:13px;background:var(--bg);border-radius:999px;padding:3px 11px}
+.sa{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 -6px}.sa a,.sa button{display:inline-flex;align-items:center;min-height:44px;font:700 14.5px "Lato",sans-serif;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--coral)}
+.sempty{background:var(--soft);border-radius:18px;padding:18px}.sempty p{margin:0 0 10px}
+.spop{font:400 13.5px/1.4 "Lato",sans-serif;color:#16323a;max-width:230px}.spop b{display:block;font-size:15px}.spop div{display:flex;flex-wrap:wrap;gap:0 14px}.spop a{color:#16323a;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:800px){#s-filters{grid-template-columns:auto minmax(0,1fr);gap:14px 34px}#s-filters fieldset:first-child{grid-column:1/-1}}
+@media(prefers-color-scheme:dark){#s-clear{color:var(--acc)}}
+@media(max-width:799px){
+ #sform{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px}.swhere{grid-column:1/-1}
+ #s-more{display:inline-flex;gap:8px;background:var(--bg);border:1px solid var(--line)}#s-more b:not(:empty){min-width:22px;border-radius:999px;background:var(--acc);color:#1b1300;font-size:13px;line-height:22px}
+ #s-filters{display:none}#s-filters.open{display:grid}
+ .sview{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;margin:0 0 4px}
+ .sview button{border:0;border-radius:13px;background:none;color:var(--ink);font:700 15px "Lato",sans-serif;min-height:44px;cursor:pointer}.sview button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .sgrid{grid-template-columns:minmax(0,1fr)}#s-mapbox{display:none;position:static;height:62vh;min-height:320px}
+ .stays.map #s-mapbox{display:block}.stays.map #s-list{display:none}
+}

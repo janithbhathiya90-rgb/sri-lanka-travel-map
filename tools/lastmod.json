@@ -308,11 +308,11 @@
 "2026-12-25"
 ],
 "index.html": [
-"fad5c2a17f4670ae",
+"c7979f658a76f5d3",
 "2026-12-25"
 ],
 "llms.txt": [
-"1c80023767964a0a",
+"53435e3e656949e4",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -3468,11 +3468,11 @@
 "2026-12-22"
 ],
 "privacy.html": [
-"138d766b691afba2",
+"c951643a55d02b17",
 "2026-12-25"
 ],
 "routes/adventure-route.html": [
-"81a089622d8faf4a",
+"4eef88f6e9fec252",
 "2026-12-25"
 ],
 "routes/cultural-triangle-route.html": [
@@ -3480,7 +3480,7 @@
 "2026-12-25"
 ],
 "routes/hill-country-route.html": [
-"54475f1071e99220",
+"8818cde498314345",
 "2026-12-25"
 ],
 "routes/index.html": [
@@ -3488,44 +3488,48 @@
 "2026-12-25"
 ],
 "routes/northern-sri-lanka-route.html": [
-"d30009cff029f135",
+"f50706db44e9ae74",
 "2026-12-25"
 ],
 "routes/southern-coast-route.html": [
-"0105a803ec727a1d",
+"ac1647063ba0618d",
 "2026-12-25"
 ],
 "routes/sri-lanka-10-day-itinerary.html": [
-"0f5c2b402bdbe043",
+"b8ed4b095be2009a",
 "2026-12-25"
 ],
 "routes/sri-lanka-14-day-itinerary.html": [
-"1f19bd6b517963bd",
+"16a845ea131a2997",
 "2026-12-25"
 ],
 "routes/sri-lanka-21-day-itinerary.html": [
-"75b592e3fe8a4dc4",
+"92dc917ee3411d09",
 "2026-12-25"
 ],
 "routes/sri-lanka-3-day-itinerary.html": [
-"de780a5b42bac5ed",
+"b44c89b227b734e3",
 "2026-12-25"
 ],
 "routes/sri-lanka-5-day-itinerary.html": [
-"0295b7aad4412eb8",
+"ea2ad51653185441",
 "2026-12-25"
 ],
 "routes/sri-lanka-7-day-itinerary.html": [
-"22eee986a22945d7",
+"20d8cd6ae1468ce3",
 "2026-12-25"
 ],
 "routes/wildlife-and-nature-route.html": [
 "ee29a9ee097afb84",
 "2026-12-25"
 ],
+"stays/index.html": [
+"e60d924ba564a4b7",
+"2026-12-25"
+],
 "terms.html": [
-"d786d16ad172122a",
-"2026-12-15"
+"ecc27388e054ddc5",
+"2026-12-25"
 ],
 "ticket-prices/index.html": [
 "49bd722fb89aee4b",
