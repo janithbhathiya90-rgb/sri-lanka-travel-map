@@ -22,3 +22,7 @@ Static site, no build step. Served with GitHub Pages.
 - Month pages: `tools/months_data.py` (climate averages, ratings, picks) and `tools/months_pages.py`. They write `months/` and `months/season.json`, which the "In season now" button on the map reads (from each place's `best_time`).
 - The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
 - `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
+
+## Trip quiz
+
+`trip-quiz/` is built by `tools/quiz.py`. `tools/quiz_plans.py` maps every answer (interest, style, days) to a list of days taken from `routes.json`, plus linking days of its own; the build stops if two days no longer join up or a place has gone. The page logic is in `assets/quiz.js`. Link straight to a result with `trip-quiz/#beach.relax.budget.family.7`.

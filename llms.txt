@@ -42,6 +42,8 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Galle weather](https://srilankatravelmap.com/weather/galle.html): Galle is warm and humid all year, with average highs of 29 to 32°C. January to March is the driest time and has the calmest sea. May and October are the wettest months.
 
 ## Plan a trip
+- [Find your perfect trip](https://srilankatravelmap.com/trip-quiz/): 5 questions, a ready-made plan
+- [Ready-made routes](https://srilankatravelmap.com/routes/): 12 itineraries, 3 to 21 days
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
 - [Where to go this month](https://srilankatravelmap.com/months/): Weather and places in season
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
@@ -52,10 +54,23 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Bus fares](https://srilankatravelmap.com/buses/): Normal, AC and highway buses
 - [Nearby services](https://srilankatravelmap.com/#s): ATMs, hospitals, fuel, toilets
 
+## Ready-made routes
+- [Sri Lanka in 3 days: Sigiriya, Dambulla and Kandy](https://srilankatravelmap.com/routes/sri-lanka-3-day-itinerary.html): Three days is enough for one region done well. This loop from Colombo covers Dambulla, Sigiriya and Kandy, with two nights away and no single drive longer than a morning.
+- [Sri Lanka in 5 days: Sigiriya, Kandy and Ella](https://srilankatravelmap.com/routes/sri-lanka-5-day-itinerary.html): Five days takes in the ancient rock fortress, Kandy, tea country and Ella. It is a busy trip with a new bed most nights, and it leaves the beaches for next time.
+- [Sri Lanka in 7 days: ancient cities, tea hills and Galle](https://srilankatravelmap.com/routes/sri-lanka-7-day-itinerary.html): One week is the classic first trip: two nights at Sigiriya, one in Kandy, one in the tea hills and two in Ella, with Galle Fort on the way back to Colombo.
+- [Sri Lanka in 10 days: culture, hills, safari and beach](https://srilankatravelmap.com/routes/sri-lanka-10-day-itinerary.html): Ten days is the shortest trip that fits in everything people come for: ancient cities, tea country, Ella, a leopard safari in Yala and a night by the sea.
+- [Sri Lanka in 14 days: the full two-week route](https://srilankatravelmap.com/routes/sri-lanka-14-day-itinerary.html): Two weeks lets you see the main sights at a comfortable pace. You get Anuradhapura as well as Sigiriya, two nights in most places and three nights by the sea at the end.
+- [Sri Lanka in 21 days: a three-week loop of the island](https://srilankatravelmap.com/routes/sri-lanka-21-day-itinerary.html): Three weeks lets you circle the island. This loop goes up to Jaffna and Delft Island, across to Trincomalee, through the Cultural Triangle and the hill country, and home along the south coast.
+- [Cultural Triangle route: 5 days of ancient cities](https://srilankatravelmap.com/routes/cultural-triangle-route.html): A five-day route through Sri Lanka's ancient capitals: Anuradhapura, Mihintale, Dambulla, Sigiriya and Polonnaruwa, ending at the Temple of the Tooth in Kandy. It takes in five UNESCO World Heritage Sites.
+- [Hill Country route: 6 days from Kandy to Ella](https://srilankatravelmap.com/routes/hill-country-route.html): Six days through the cool centre of the island: Kandy's temples, Nuwara Eliya's tea estates, World's End, Lipton's Seat and the short walks around Ella.
+- [Southern Coast route: 5 days from Hikkaduwa to Tangalle](https://srilankatravelmap.com/routes/southern-coast-route.html): Five days of beaches, a walled Dutch town and turtles, moving east along the coast from Hikkaduwa to Tangalle. The drives are short, so most of each day is free.
+- [Northern Sri Lanka route: 6 days to Jaffna and the islands](https://srilankatravelmap.com/routes/northern-sri-lanka-route.html): Six days in the far north, with a stop in Anuradhapura on the way up: Hindu temples, Dutch forts, island ferries and the best crab curry in the country.
+- [Wildlife and nature route: 7 days of safaris and whales](https://srilankatravelmap.com/routes/wildlife-and-nature-route.html): A week of national parks: leopards in Wilpattu and Yala, elephants in Kaudulla and Udawalawe, cloud forest at Horton Plains and, in season, blue whales off Mirissa.
+- [Adventure route: 8 days of rafting, climbing and surfing](https://srilankatravelmap.com/routes/adventure-route.html): Eight active days: white-water rafting at Kitulgala, the night climb of Adam's Peak, Horton Plains, Ella Rock, the pools above Diyaluma Falls and surfing at Weligama.
+
 ## Travel guides
 - [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.
 - [Best time to visit Sri Lanka: month by month](https://srilankatravelmap.com/blog/best-time-to-visit-sri-lanka.html): When to visit Sri Lanka: December to March for the south, west and hill country, April to September for the east coast, with a month-by-month weather table.
-- [Sri Lanka itinerary: 7, 10 and 14 days](https://srilankatravelmap.com/blog/sri-lanka-itinerary-7-10-14-days.html): Day-by-day Sri Lanka itineraries for 7 days, 10 days and 2 weeks: Sigiriya, Kandy, Nuwara Eliya, Horton Plains, Ella, Yala and the south coast.
 - [14 best things to do in Ella, Sri Lanka](https://srilankatravelmap.com/blog/things-to-do-in-ella.html): The best things to do in Ella: Nine Arches Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, Lipton's Seat and Diyaluma Falls, with timings and tips.
 - [Kandy to Ella train: route, stops and 2026 status](https://srilankatravelmap.com/blog/kandy-to-ella-train.html): The Kandy to Ella train: 2026 service status after Cyclone Ditwah, journey time, the best stops, how to book seats and which side to sit.
 - [Horton Plains and World's End: a complete guide](https://srilankatravelmap.com/blog/horton-plains-worlds-end-guide.html): How to visit Horton Plains and World's End: the 9 km loop trail, Baker's Falls, opening time, getting there from Nuwara Eliya and Ella, and tips.
