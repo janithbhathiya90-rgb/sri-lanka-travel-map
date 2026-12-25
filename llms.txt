@@ -7,6 +7,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 ## Main pages
 - [Interactive map](https://srilankatravelmap.com/): every place on one map, with search, filters and directions
 - [All places by category](https://srilankatravelmap.com/explore/)
+- [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
 - [About Sri Lanka Travel Map](https://srilankatravelmap.com/about.html): sources and how places are checked
 
 ## Categories
