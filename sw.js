@@ -78,6 +78,7 @@ self.addEventListener("fetch", e => {
   if (req.mode === "navigate" && url.origin === location.origin) return e.respondWith(page(e));
   if (url.origin === location.origin) {
     if (url.pathname.endsWith("sw.js")) return;
+    if (url.pathname.endsWith(".mp4")) return; /* large, and Safari needs range requests answered by the server */
     const name = /\.(jpe?g|png|webp|gif|avif)$/i.test(url.pathname) && !url.pathname.includes("/icons/") ? MEDIA : SHELL;
     return e.respondWith(staleWhileRevalidate(e, name));
   }

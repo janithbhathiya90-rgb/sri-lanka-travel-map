@@ -6989,6 +6989,54 @@
 "sub": "Places to visit and a ready-made itinerary",
 "title": "Find your perfect Sri Lanka trip"
 },
+"videos": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/ella.jpg",
+"kicker": "Watch before you go",
+"sub": "Drone, train, walks and local food",
+"title": "Sri Lanka travel videos"
+},
+"videos-ella": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/ella.jpg",
+"kicker": "Travel video",
+"sub": "Hill country",
+"title": "Ella in 30 seconds"
+},
+"videos-galle": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/galle.jpg",
+"kicker": "Travel video",
+"sub": "South coast",
+"title": "Galle in 30 seconds"
+},
+"videos-hill-country-train": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/train.jpg",
+"kicker": "Travel video",
+"sub": "Scenic train journey",
+"title": "Nanu Oya to Ella train in 30 seconds"
+},
+"videos-mirissa": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/mirissa.jpg",
+"kicker": "Travel video",
+"sub": "South coast",
+"title": "Mirissa in 30 seconds"
+},
+"videos-sigiriya": {
+"color": "#c8452a",
+"icon": "",
+"img": "videos/media/sigiriya.jpg",
+"kicker": "Travel video",
+"sub": "Cultural Triangle",
+"title": "Sigiriya in 30 seconds"
+},
 "weather": {
 "color": "#1f7fd6",
 "icon": "",

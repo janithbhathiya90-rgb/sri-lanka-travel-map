@@ -4,6 +4,7 @@ PLAN = [
     ("trip-quiz/", "Find your perfect trip", "quiz", "5 questions, a ready-made plan"),
     ("magazine/", "Travel magazine", "book", "Best places, food, beaches and tips"),
     ("experiences/", "Things to do", "surf", "10 experiences and the best months"),
+    ("videos/", "Travel videos", "play", "30-second films, drone, trains and food"),
     ("routes/", "Ready-made routes", "trips", "12 itineraries, 3 to 21 days"),
     ("stays/", "Places to stay", "bed", "Hotels, villas, homestays, camping"),
     ("./?ask", "Travel assistant", "chat", "Ask for places or a day-by-day plan"),

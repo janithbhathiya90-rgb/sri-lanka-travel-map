@@ -13,7 +13,7 @@ from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MON, SOUR
 from plan_links import PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
-import planner_pages, months_pages, route_pages, map_pages, stays_page
+import planner_pages, months_pages, route_pages, map_pages, stays_page, video_pages
 import quiz
 import experience_pages
 try:
@@ -357,7 +357,7 @@ for p in P:
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Show on map</a>{SHARE}</div>
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
-<h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>
+<h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>{video_pages.watch_links(p["id"])}
 {f'<h2>How to get to {e(nm)}</h2><p>{linkify(p["access"], p["id"], limit=2)}</p>' if p['access'] else ''}
 {fee_section(p) if fee else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
@@ -832,7 +832,7 @@ for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html"
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "stays/": "stays/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html"}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "stays/": "stays/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "weather/": "weather/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html", "maps/": "maps/index.html", "videos/": "videos/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
 months_pages.build(globals())
@@ -847,6 +847,8 @@ stays_page.build(globals())
 map_pages.build(globals())
 # ---------- things to do (experiences/) ----------
 experience_pages.build(globals())
+# ---------- destination videos ----------
+video_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)

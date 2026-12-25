@@ -308,11 +308,11 @@
 "2026-12-25"
 ],
 "index.html": [
-"af84771b7015d3b3",
+"f943d81164009c29",
 "2026-12-25"
 ],
 "llms.txt": [
-"53435e3e656949e4",
+"bfc5e71337ca372a",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -3468,11 +3468,11 @@
 "2026-12-22"
 ],
 "privacy.html": [
-"97a8d5eeabc39baf",
+"50108416110cdcd7",
 "2026-12-25"
 ],
 "routes/adventure-route.html": [
-"81a089622d8faf4a",
+"4eef88f6e9fec252",
 "2026-12-25"
 ],
 "routes/cultural-triangle-route.html": [
@@ -3480,7 +3480,7 @@
 "2026-12-25"
 ],
 "routes/hill-country-route.html": [
-"c0e9e25a57b5259b",
+"8818cde498314345",
 "2026-12-25"
 ],
 "routes/index.html": [
@@ -3492,7 +3492,7 @@
 "2026-12-25"
 ],
 "routes/southern-coast-route.html": [
-"0105a803ec727a1d",
+"ac1647063ba0618d",
 "2026-12-25"
 ],
 "routes/sri-lanka-10-day-itinerary.html": [
@@ -3504,7 +3504,7 @@
 "2026-12-25"
 ],
 "routes/sri-lanka-21-day-itinerary.html": [
-"0937e1bdcecdef39",
+"75b592e3fe8a4dc4",
 "2026-12-25"
 ],
 "routes/sri-lanka-3-day-itinerary.html": [
@@ -3573,6 +3573,30 @@
 ],
 "trip-quiz/index.html": [
 "29501b0a6a335697",
+"2026-12-25"
+],
+"videos/ella.html": [
+"d00e8deb3432d657",
+"2026-12-25"
+],
+"videos/galle.html": [
+"4cc4be2d236d88c9",
+"2026-12-25"
+],
+"videos/hill-country-train.html": [
+"c634fafc6133b093",
+"2026-12-25"
+],
+"videos/index.html": [
+"a72c3bf3f682e96f",
+"2026-12-25"
+],
+"videos/mirissa.html": [
+"ada4f1e27b33af7d",
+"2026-12-25"
+],
+"videos/sigiriya.html": [
+"469e415ff1ea73b1",
 "2026-12-25"
 ],
 "weather/anuradhapura.html": [
