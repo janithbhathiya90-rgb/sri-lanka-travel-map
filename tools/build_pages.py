@@ -9,7 +9,7 @@ from place_notes import NOTES, LINK_NAMES
 from plan_links import PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
-import planner_pages
+import planner_pages, months_pages
 try:
     from PIL import Image
 except ImportError:
@@ -647,6 +647,7 @@ write("404.html", html404)
 LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "blog/": "blog/index.html", "magazine/": "magazine/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
+months_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)

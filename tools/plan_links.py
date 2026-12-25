@@ -3,6 +3,7 @@ Each row: (path from the site root, title, icon name from ICON in index.html, sh
 PLAN = [
     ("magazine/", "Travel magazine", "book", "Best places, food, beaches and tips"),
     ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
+    ("months/", "Where to go this month", "sun", "Weather and places in season"),
     ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
     ("budget/", "Travel budget calculator", "wallet", "What will your trip cost?"),
 ]
