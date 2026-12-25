@@ -503,6 +503,110 @@
 "sub": "15 to 17 October 2027",
 "title": "Vap Poya weekend: where to go"
 },
+"months": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a599d3e8a382.jpg",
+"kicker": "Month guides",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka, month by month"
+},
+"months-april": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a3654ff2ce13.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in April"
+},
+"months-august": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ee267377557f.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in August"
+},
+"months-december": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a599d3e8a382.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in December"
+},
+"months-february": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/059fb95a14ac.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in February"
+},
+"months-january": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/a599d3e8a382.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in January"
+},
+"months-july": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/ee267377557f.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in July"
+},
+"months-june": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/94e4ec5c4a8a.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in June"
+},
+"months-march": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/3512e0f090a7.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in March"
+},
+"months-may": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/3fd22d5616ac.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in May"
+},
+"months-november": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/6860d0484b9a.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in November"
+},
+"months-october": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/acd328582515.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in October"
+},
+"months-september": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/60ac100ed673.jpg",
+"kicker": "Month guide",
+"sub": "Weather, places in season and events",
+"title": "Where to go in Sri Lanka in September"
+},
 "place-3rd-mile-post-archaeological-site-ar-043": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
