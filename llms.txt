@@ -43,6 +43,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 
 ## Plan a trip
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
+- [Where to go this month](https://srilankatravelmap.com/months/): Weather and places in season
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
 - [Weather by town](https://srilankatravelmap.com/weather/): 5-day forecasts and the best months
 - [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?

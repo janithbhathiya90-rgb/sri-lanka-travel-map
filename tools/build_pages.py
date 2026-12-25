@@ -10,7 +10,7 @@ from town_guides import TOWN_GUIDES, CHECKED
 from town_weather import TOWN_WEATHER, MON, SOURCE_URL
 from plan_links import PLAN
 import budget_page
-import planner_pages
+import planner_pages, months_pages
 try:
     from PIL import Image
 except ImportError:
@@ -740,6 +740,7 @@ write("404.html", html404)
 LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html", "weather/": "weather/index.html", "budget/": "budget/index.html"}
 # ---------- long weekend planner and festival calendar ----------
 WEEKENDS_JS = planner_pages.build(globals())
+months_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
