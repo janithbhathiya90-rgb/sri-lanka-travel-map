@@ -7,7 +7,6 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 ## Main pages
 - [Interactive map](https://srilankatravelmap.com/): every place on one map, with search, filters and directions
 - [All places by category](https://srilankatravelmap.com/explore/)
-- [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
 - [About Sri Lanka Travel Map](https://srilankatravelmap.com/about.html): sources and how places are checked
 
 ## Categories
@@ -21,6 +20,9 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [16 surf, dive and water sports spots in Sri Lanka](https://srilankatravelmap.com/explore/water-sports.html)
 - [232 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
 - [21 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
+
+## Plan a trip
+- [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
 
 ## Travel guides
 - [25 best places to visit in Sri Lanka](https://srilankatravelmap.com/blog/places-to-visit-in-sri-lanka.html): The 25 best places to visit in Sri Lanka, from Sigiriya and the Nine Arches Bridge to Mirissa, Yala and Jaffna, with the best time to go for each.

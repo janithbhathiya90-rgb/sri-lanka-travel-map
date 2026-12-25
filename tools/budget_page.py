@@ -6,6 +6,9 @@ rs = lambda n: f"Rs {round(n):,}"
 r100 = lambda n: f"Rs {round(n/100)*100:,}"
 usd = lambda n: f"${round(n/USD):,}"
 
+ver = lambda f: hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+HEAD = f'<link rel="stylesheet" href="../assets/budget.css?v={ver("assets/budget.css")}">\n'
+
 EXAMPLES = [
     ("Weekend for two by bus, guesthouse", "Sri Lankan", ("lk", 2, 2, "guest", "low", "bus", "some", ["tooth"])),
     ("3 days for four in your own car, guesthouse", "Sri Lankan", ("lk", 3, 4, "guest", "mid", "own", "some", ["horton"])),
@@ -52,14 +55,12 @@ def faq():
     ]
 
 def body(P_by, up="../"):
-    ver = lambda f: hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
     link = lambda x: f'<a href="{up}place/{P_by[x["id"]]["slug"]}.html">{e(x["name"])}</a>' if x["id"] in P_by else e(x["name"])
     ex = "".join(f'<tr><td>{e(n)}</td><td>{w}</td><td>{r100(t["pp"])} ({usd(t["pp"])})</td><td>{r100(t["total"])}</td></tr>' for n, w, a in EXAMPLES for t in [total(*a)])
     rate = lambda x: "Free" if not x["rate"] else f'{rs(x["rate"])} per {"bed" if x["per"]=="bed" else "room"} per night'
     row = lambda k, l: f'<div class="brow" id="row-{k}"><p><span>{l}</span><span id="v-{k}"></span></p><small id="n-{k}"></small><span class="bmeter"><i id="m-{k}"></i></span></div>'
     guest, mix = next(x for x in STAY if x["k"] == "guest"), next(x for x in FOOD if x["k"] == "mid")
-    return f"""<link rel="stylesheet" href="{up}assets/budget.css?v={ver('assets/budget.css')}">
-<h1>Sri Lanka travel budget calculator</h1>
+    return f"""<h1>Sri Lanka travel budget calculator</h1>
 <p class="lead">Choose your days, travellers and travel style to see what your trip could cost per person.</p>
 <noscript><p class="note">The calculator needs JavaScript. The example budgets and prices below work without it.</p></noscript>
 <div class="bgrid"><form id="bform" autocomplete="off">
