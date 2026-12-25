@@ -11,7 +11,7 @@
 .mgrid a{background:var(--soft);border-radius:18px;padding:14px 16px;text-decoration:none}
 .mgrid a:hover{outline:2px solid var(--line)}
 .mgrid b{display:block;font-size:18px}.mgrid small{color:var(--mute);line-height:1.4;display:block}
-.mgrid .now{outline:2px solid var(--coral)}.mgrid .now b::after{content:"Now";font-size:12px;background:var(--acc);color:#1b1300;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
+.mgrid .now{outline:2px solid var(--coral)}.mgrid .now b::after{content:"Now";font:700 12px/1.6 "Lato",sans-serif;background:var(--acc);color:#1b1300;border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 @media(max-width:480px){.clim{font-size:14.5px}.clim th,.clim td{padding:8px 4px}.clim small{font-size:12px}.v::before{margin-right:4px}}
 @media(max-width:600px){.hub{font-size:12.5px;table-layout:fixed}.hub th,.hub td{padding:7px 3px}.hub .v::before{display:block;margin:0 0 3px}}
 @media(max-width:600px){.hub td{white-space:normal;line-height:1.3}.hub th:first-child{width:23%}}

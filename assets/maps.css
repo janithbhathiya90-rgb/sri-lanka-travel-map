@@ -24,7 +24,7 @@
 #mm .lab text.on{fill:#fff}
 @media(prefers-color-scheme:dark){.mmap{background:#22343a}#mm path{fill:#e9dfcf}}
 .score{display:flex;align-items:center;gap:16px}
-.score>b{font:600 76px/1 "Playfair Display",Georgia,serif;font-variant-numeric:lining-nums;color:var(--coral)}
+.score>b{font-size:76px;line-height:1;color:var(--coral)}
 @media(prefers-color-scheme:dark){.score>b{color:#ff9f43}}
 .score span{font-size:17px;color:var(--mute);line-height:1.35}.score strong{display:block;color:var(--ink);font-size:20px}
 .meter{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:14px 0 8px}

@@ -114,6 +114,8 @@ function show(o) {
   open = o; box.hidden = !o; document.body.classList.toggle("svopen", o);
   const tip = document.querySelector("#maphint .mx"); if (o && tip) tip.click(); fab.setAttribute("aria-expanded", o);
   $("fabs").toggleAttribute("inert", o && !LM.desktop());
+  /* Sideways phones: the free part of the map changes sides, so keep the island (or the current area) in it */
+  if (LM.desktop() && innerWidth < 1000) { if (map.getZoom() < 9.5) LM.fitIsland(); else LM.lockMap(); }
   if (o) { getData().then(paint, paint); if (!data) paint(); box.querySelector("h2").focus({ preventScroll: true }); }
   else { if (pop) pop.remove(); fab.focus({ preventScroll: true }); }
 }

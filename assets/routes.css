@@ -26,7 +26,7 @@
 .rcard:hover{outline:2px solid var(--line)}
 .rph{position:relative;align-self:stretch;min-height:118px;border-radius:14px;background:var(--brand) center/cover}
 .rph em{position:absolute;left:7px;top:7px;padding:2px 9px;border-radius:999px;background:#16323a;color:#fff;font:700 13px Lato,sans-serif}
-.rtx b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:18px;line-height:1.25;margin-bottom:4px}
+.rtx b{display:block;font-size:18px;line-height:1.25;margin-bottom:4px}
 .rtx small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
 .rmini{width:62px;height:98px}.rmini .ln path{stroke-width:6}.rmini .land{stroke-width:2}
 .mk{width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#16323a;color:#fff;display:grid;place-items:center;font:700 13px Lato,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.35)}

@@ -27,7 +27,9 @@ function compose(a, D) {
   const days = D.plans[`${a.interest}.${a.style}.${a.days}`].map((c, i) => ({ day: i + 1, ...D.days[c] })), n = {};
   days.forEach(d => { if (d.r) n[d.r] = (n[d.r] || 0) + 1; });
   const used = Object.keys(n).sort((x, y) => n[y] - n[x]);
-  return { days, used, exact: used.length === 1 && n[used[0]] === days.length && D.routes[used[0]].n === days.length };
+  /* Short trips can be made only of their own days: then point to the closest ready-made route */
+  const near = used[0] || { beach: "southern-coast-route", mountains: "hill-country-route", wildlife: "wildlife-and-nature-route", culture: "cultural-triangle-route" }[a.interest];
+  return { days, used, near, exact: used.length === 1 && n[used[0]] === days.length && D.routes[used[0]].n === days.length };
 }
 
 /* Six recommended destinations, best match first. Places already in the plan come with their day. */
@@ -133,14 +135,14 @@ function route() { const a = parse(location.hash); if (a) { A = a; edit = false;
 function hours(m) { if (m < 60) return `about ${m} minutes`; const h = Math.round(m / 30) / 2; return `about ${h === 1 ? "1 hour" : h + " hours"}`; }
 function result() {
   box.innerHTML = '<p class="lead" role="status">Putting your trip together…</p>';
-  load().then(paint).catch(() => { box.innerHTML = '<p class="note" role="alert">We couldn\'t load your trip. Check your connection and try again.</p><p><button type="button" class="btn go" data-act="retry">Try again</button></p>'; });
+  load().then(paint).catch(e => { if (e instanceof Error) console.error(e); box.innerHTML = '<p class="note" role="alert">We couldn\'t load your trip. Check your connection and try again.</p><p><button type="button" class="btn go" data-act="retry">Try again</button></p>'; });
 }
 function paint() {
   dropMap(); lead(false);
   const plan = compose(A, D), rec = recommend(A, plan, D), pl = D.places;
   const title = `${NAMES[A.interest][A.style]}: ${A.days} days in Sri Lanka`;
   const bases = []; plan.days.forEach(d => { if (!bases.includes(d.b) && (d.day < plan.days.length || d.b !== "Colombo")) bases.push(d.b); });
-  const main = D.routes[plan.used[0]], end = plan.days[plan.days.length - 1].b;
+  const main = D.routes[plan.near], end = plan.days[plan.days.length - 1].b;
   const chip = Q.map((q, i) => `<button type="button" data-edit="${i}" aria-label="Change answer: ${q.k === "days" ? A.days + " days" : SHORT[A[q.k]]}">${q.k === "days" ? A.days + " days" : SHORT[A[q.k]]}</button>`).join("");
   const trip = { title, source: "quiz", days: plan.days.map(d => ({ title: d.t, base: d.b, stops: d.s.slice(0, 12), note: d.x.slice(0, 400) })) };
   box.innerHTML = `<div class="qres"><div class="qans" role="group" aria-label="Your answers, tap one to change it">${chip}</div>
@@ -157,7 +159,7 @@ ${plan.days.map(d => `<section class="qday"><b>DAY<span>${d.day}</span></b><div>
 <ul class="qstops">${d.s.map(id => { const p = pl[id]; return `<li><a href="../place/${p.s}.html">${p.i ? `<img src="../${esc(p.i)}" alt="" loading="lazy" decoding="async" width="44" height="36">` : ""}${esc(p.n)}</a></li>`; }).join("")}</ul></div></section>`).join("")}
 <h2>Make it work for you</h2>
 <ul class="qtips">${A.days === 21 ? `<li><b>Make it yours:</b> ${esc(D.tilt[A.interest])}</li>` : ""}<li><b>When to go:</b> ${esc(main.season)} <a href="../months/">Check your month</a>.</li>${tips(A, plan).map(t => `<li>${t}</li>`).join("")}</ul>
-<p>${plan.exact ? "This is our ready-made route" : "Built with days from our ready-made routes"}: ${plan.used.map(u => `<a href="../routes/${esc(u)}.html">${esc(D.routes[u].t)}</a>`).join(", ")}. Next, <a href="../budget/?days=${A.days}&amp;stay=${A.budget === "budget" ? "guest" : "lux"}&amp;move=${A.budget === "budget" ? "bus" : "driver"}&amp;people=${{ alone: 1, friends: 4, family: 4 }[A.who]}">work out what your trip will cost</a>.</p>
+<p>${plan.exact ? "This is our ready-made route" : plan.used.length ? "Built with days from our ready-made routes" : "Have more time? See our ready-made route"}: ${(plan.used.length ? plan.used : [plan.near]).map(u => `<a href="../routes/${esc(u)}.html">${esc(D.routes[u].t)}</a>`).join(", ")}. Next, <a href="../budget/?days=${A.days}&amp;stay=${A.budget === "budget" ? "guest" : "lux"}&amp;move=${A.budget === "budget" ? "bus" : "driver"}&amp;people=${{ alone: 1, friends: 4, family: 4 }[A.who]}">work out what your trip will cost</a>.</p>
 <p class="small">Driving times, opening hours, tickets and road conditions change. Check locally before you travel.</p></div>`;
   box.querySelector(".qtitle").focus({ preventScroll: true }); toTop();
   const s = document.getElementById("qsave"); if (s) s.addEventListener("click", () => track("quiz_save", { quiz: code() }));
