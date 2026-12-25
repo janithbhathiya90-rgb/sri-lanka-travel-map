@@ -1,6 +1,7 @@
 """Rows of the "Plan your trip" section in the side menu and the page footer.
 Each row: (path from the site root, title, icon name from ICON in index.html, short line under the title)."""
 PLAN = [
+    ("trip-quiz/", "Find your perfect trip", "quiz", "5 questions, a ready-made plan"),
     ("routes/", "Ready-made routes", "trips", "12 itineraries, 3 to 21 days"),
     ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
     ("months/", "Where to go this month", "sun", "Weather and places in season"),

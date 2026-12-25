@@ -42,6 +42,7 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [Galle weather](https://srilankatravelmap.com/weather/galle.html): Galle is warm and humid all year, with average highs of 29 to 32°C. January to March is the driest time and has the calmest sea. May and October are the wettest months.
 
 ## Plan a trip
+- [Find your perfect trip](https://srilankatravelmap.com/trip-quiz/): 5 questions, a ready-made plan
 - [Ready-made routes](https://srilankatravelmap.com/routes/): 12 itineraries, 3 to 21 days
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
 - [Where to go this month](https://srilankatravelmap.com/months/): Weather and places in season
