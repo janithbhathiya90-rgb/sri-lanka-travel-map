@@ -112,7 +112,7 @@ def build(g):
         hero = f'<figure class="hero"><img src="../{e(im)}" alt="{e(alt)}" width="{sz[0]}" height="{sz[1]}" fetchpriority="high"><figcaption><a href="{e(pg)}" rel="noopener">{e(cap)}</a></figcaption></figure>' if im else ""
         cr_html, cr_ld = crumbs([("Things to do", "experiences/"), (a["name"], None)], 1)
         ul = lambda L: "".join(f"<li>{e(x)}</li>" for x in L)
-        src = f'<p class="small">Source: <a href="{e(a["safe_src"][1])}" rel="noopener">{e(a["safe_src"][0])}</a>.</p>' if a.get("safe_src") else ""
+        src = f'<p class="small">{"Sources" if len(a["safe_src"]) > 1 else "Source"}: {", ".join(f"""<a href="{e(u)}" rel="noopener">{e(t)}</a>""" for t, u in a["safe_src"])}.</p>' if a.get("safe_src") else ""
         now = (f'<div class="quick"><strong>Right now</strong><ul>{"".join(f"<li>{x}</li>" for x in a["now"])}</ul><p class="small">Checked on {nice(CHECKED)}. This can change quickly, so ask before you travel.</p></div>'
                + stale(CHECKED, 21, "It has been a while since we checked the updates above, so they may be out of date.")) if a.get("now") else ""
         extra = "".join(f'<li><a href="../{u}">{e(t)}</a></li>' for u, t in a.get("extra_links", []))
