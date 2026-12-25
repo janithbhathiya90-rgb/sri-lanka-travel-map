@@ -1,6 +1,7 @@
-"""Weather pages (weather/<slug>.html). Test of 5 towns, chosen 2026-12-25 by monthly searches in Sri Lanka
+"""Weather pages. LIVE_TOWNS (end of file) get current conditions and a 5-day forecast on weather/, and the main town of each
+district also on its explore/ page. TOWN_WEATHER are the 5 towns with a full page of their own (weather/<slug>.html), chosen 2026-12-25 by monthly searches in Sri Lanka
 ("nuwara eliya weather" 40,500, "kandy weather" 40,500, Jaffna and Anuradhapura 18,100 each, Galle 14,800).
-Add more towns only if these bring clicks.
+Write more full pages only if these bring clicks.
 
 hi/lo = average daily high/low in C, mm = average rain, wet = average days with 1 mm of rain or more, January to December.
 Source: WMO Climate Normals 1991-2020 for Sri Lanka, published by NOAA (Kandy uses the Katugastota station).
@@ -82,3 +83,17 @@ TOWN_WEATHER = [
        ("What is the driest month in Galle?","February, with about 71 mm of rain over 6 days on average. January and March are nearly as dry."),
        ("Is December a good time to visit Galle?","Yes, mostly. Rain drops to about 176 mm over 11 days and the sea is usually calmer. The second half of the month is busy, so book early.")]),
 ]
+
+# Every town in seo_data.TOWNS, by region, in the order shown on weather/. The build stops if one is missing.
+LIVE_TOWNS = [
+ ("Hill country", ["Kandy","Nuwara Eliya","Ella","Haputale","Bandarawela","Badulla","Hatton","Kitulgala","Matale","Kegalle","Ratnapura","Mahiyanganaya","Wellawaya","Monaragala"]),
+ ("South coast", ["Galle","Unawatuna","Hikkaduwa","Weligama","Mirissa","Matara","Dickwella","Tangalle","Hambantota","Tissamaharama","Embilipitiya"]),
+ ("Colombo and the west coast", ["Colombo","Negombo","Kalutara","Bentota","Chilaw","Puttalam","Kalpitiya","Kurunegala"]),
+ ("Ancient cities", ["Anuradhapura","Polonnaruwa","Sigiriya","Dambulla","Habarana"]),
+ ("East coast", ["Trincomalee","Nilaveli","Pasikudah","Batticaloa","Arugam Bay","Ampara"]),
+ ("North", ["Jaffna","Kilinochchi","Mullaitivu","Mannar","Vavuniya"]),
+]
+# Heights in metres where MET's own terrain model is clearly off (checked 2026-12-25). Others use MET's height.
+ALT = {"Ella": 1041, "Haputale": 1431, "Bandarawela": 1225}
+# Main town of a district, where the name differs.
+DISTRICT_TOWN = {"Gampaha": "Negombo", "Moneragala": "Monaragala"}
