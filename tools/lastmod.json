@@ -7,6 +7,10 @@
 "441c743f801a9207",
 "2026-12-22"
 ],
+"assistant-data.json": [
+"5653be69c80358de",
+"2026-12-25"
+],
 "blog/best-beaches-for-swimming-in-sri-lanka.html": [
 "11394349c43e5ce2",
 "2026-12-25"
@@ -260,11 +264,11 @@
 "2026-12-13"
 ],
 "index.html": [
-"0e923e3d72d3cf39",
+"a5048ce078bf997b",
 "2026-12-25"
 ],
 "llms.txt": [
-"ffc110c68f9091ed",
+"0eed19ce14222e54",
 "2026-12-25"
 ],
 "long-weekends/august-14-16-2027.html": [
@@ -3420,19 +3424,19 @@
 "2026-12-22"
 ],
 "privacy.html": [
-"0168b4b3606bdb4f",
+"138d766b691afba2",
 "2026-12-25"
 ],
 "routes/adventure-route.html": [
-"6fc385c7ad4a032c",
+"bd607144bf552c26",
 "2026-12-25"
 ],
 "routes/cultural-triangle-route.html": [
-"8799331b74fb1e02",
+"b17b68651923db0b",
 "2026-12-25"
 ],
 "routes/hill-country-route.html": [
-"e90bc2d64f386df0",
+"058215af7c029c5e",
 "2026-12-25"
 ],
 "routes/index.html": [
@@ -3440,39 +3444,39 @@
 "2026-12-25"
 ],
 "routes/northern-sri-lanka-route.html": [
-"352fcb3ab5746404",
+"f50706db44e9ae74",
 "2026-12-25"
 ],
 "routes/southern-coast-route.html": [
-"753bb5f2bf8605e2",
+"2b11f7af44c3460c",
 "2026-12-25"
 ],
 "routes/sri-lanka-10-day-itinerary.html": [
-"a537594736e0d554",
+"0f5c2b402bdbe043",
 "2026-12-25"
 ],
 "routes/sri-lanka-14-day-itinerary.html": [
-"dc63e01093de2c96",
+"16a845ea131a2997",
 "2026-12-25"
 ],
 "routes/sri-lanka-21-day-itinerary.html": [
-"9a3d2745544cf063",
+"92dc917ee3411d09",
 "2026-12-25"
 ],
 "routes/sri-lanka-3-day-itinerary.html": [
-"192029124247db5d",
+"b44c89b227b734e3",
 "2026-12-25"
 ],
 "routes/sri-lanka-5-day-itinerary.html": [
-"8c26afcf1d6b752d",
+"ea2ad51653185441",
 "2026-12-25"
 ],
 "routes/sri-lanka-7-day-itinerary.html": [
-"a9d51e5de8ceefa7",
+"22eee986a22945d7",
 "2026-12-25"
 ],
 "routes/wildlife-and-nature-route.html": [
-"7f758b66c591d61e",
+"ee29a9ee097afb84",
 "2026-12-25"
 ],
 "terms.html": [
@@ -3516,7 +3520,7 @@
 "2026-12-25"
 ],
 "trip-quiz/index.html": [
-"a57dddebc815740f",
+"29501b0a6a335697",
 "2026-12-25"
 ],
 "weather/anuradhapura.html": [

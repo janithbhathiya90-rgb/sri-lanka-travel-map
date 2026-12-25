@@ -99,10 +99,12 @@
   }
 
   /* Phone back button / back swipe closes the open menu, dialog or photo instead of leaving the page. */
-  function overlay() { return document.querySelector(".slight") || document.querySelector(".smodal") || document.querySelector("#drawer.open"); }
+  function overlay() { return document.querySelector(".slight") || document.querySelector(".smodal") || document.querySelector(".tview") || document.querySelector("#assistant.open") || document.querySelector("#drawer.open"); }
   function shut(o) {
     if (o.classList.contains("slight")) o.click();
     else if (o.classList.contains("smodal")) { var x = o.querySelector(".sx"); if (x) x.click(); }
+    else if (o.classList.contains("tview")) o.querySelector(".tx").click();
+    else if (o.id === "assistant") o.querySelector(".ax").click();
     else { var d = o.querySelector(".dx"); if (d) d.click(); }
   }
   var marked = null;
@@ -117,8 +119,10 @@
   }, true);
   new MutationObserver(function () { setTimeout(sync, 0); }).observe(document.body, { childList: true, subtree: false });
   addEventListener("DOMContentLoaded", function () {
-    var d = document.getElementById("drawer");
-    if (d) new MutationObserver(function () { setTimeout(sync, 0); }).observe(d, { attributes: true, attributeFilter: ["class"] });
+    ["drawer", "assistant"].forEach(function (id) {
+      var d = document.getElementById(id);
+      if (d) new MutationObserver(function () { setTimeout(sync, 0); }).observe(d, { attributes: true, attributeFilter: ["class"] });
+    });
   });
 
   /* Capture phase so the map app's own menu and welcome handlers never see the install buttons. */

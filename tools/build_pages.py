@@ -865,6 +865,8 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Popular places
 """ + "".join(f"- [{p['name']}]({BASE}place/{p['slug']}.html): {p['subcategory']} in {p['district']} District. {lead2(p['description'])}\n" for p in top[:80])
 write("llms.txt", llms)
+# ---------- travel assistant: places we have written up count as well known ----------
+write("assistant-data.json", json.dumps({"popular": sorted(k for k in NOTES if k in by)}, separators=(",", ":")) + "\n")
 
 # ---------- sitemap (with images) + robots ----------
 ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]

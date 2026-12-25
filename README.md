@@ -32,3 +32,9 @@ Static site, no build step. Served with GitHub Pages.
 ## Trip quiz
 
 `trip-quiz/` is built by `tools/quiz.py`. `tools/quiz_plans.py` maps every answer (interest, style, days) to a list of days taken from `routes.json`, plus linking days of its own; the build stops if two days no longer join up or a place has gone. The page logic is in `assets/quiz.js`. Link straight to a result with `trip-quiz/#beach.relax.budget.family.7`.
+
+## Travel assistant and saved itineraries
+
+- `assistant.js` is the chat panel; `assistant-core.js` works out the answers from `places.json`, `routes.json`, `budget/prices.json` and `assistant-data.json` (well-known places, written by `tools/build_pages.py`). It runs in the browser with no AI service, so it costs nothing.
+- Any element with `data-ask` (or a link ending `?ask`) opens it. `data-ask="question"` or `/?ask=question` asks straight away.
+- `trips.js` keeps itineraries in My trips and syncs them to the `trips` table (`supabase/trips.sql`). Other pages can hand over an itinerary with `/#trip=<base64url JSON>`; the format is described at the top of the file.
