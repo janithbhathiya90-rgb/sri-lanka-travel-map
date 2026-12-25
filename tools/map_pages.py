@@ -57,7 +57,7 @@ def build(g):
         ("Which river flows through Kandy?", "The Mahaweli Ganga flows around the city of Kandy.")]),
       ("sri-lanka-tourist-map", "Tourist map", "Sri Lanka Tourist Map: 45 Places to Visit (Free PDF)", "Free Sri Lanka tourist map with 45 famous places, national parks, beaches and main roads. Download an A4 PDF or picture.",
        f"{len(NUM['sri-lanka-tourist-map'])} famous places on one page: ancient cities, national parks, beaches, waterfalls and hill country viewpoints, with the main roads between them.",
-       numbers("sri-lanka-tourist-map", "Type", lambda p: p["subcategory"]) + '<p><a href="../blog/sri-lanka-itinerary-7-10-14-days.html">See how to fit these into 7, 10 or 14 days</a></p>',
+       numbers("sri-lanka-tourist-map", "Type", lambda p: p["subcategory"]) + '<p><a href="../routes/">See how to fit these into 7, 10 or 14 days</a></p>',
        [("What are the must-see places in Sri Lanka?", "Sigiriya, the Temple of the Tooth in Kandy, Ella and the Nine Arches Bridge, Galle Fort, Yala National Park, Anuradhapura, Polonnaruwa and the south coast beaches are on most first trips. All are on this map."),
         ("Can I use this map offline?", "Yes. Save the PDF or the picture to your phone and it opens without internet.")]),
       ("sri-lanka-waterfalls-map", "Waterfalls map", "Sri Lanka Waterfalls Map: Free PDF with Heights", f"Free map of Sri Lanka's waterfalls: {len(NUM['sri-lanka-waterfalls-map'])} numbered falls with names and heights, and {nfall - len(NUM['sri-lanka-waterfalls-map'])} more marked. A4 PDF or picture.",
@@ -84,7 +84,7 @@ def build(g):
 <figcaption class="btns"><a class="btn go" href="files/{key}.pdf" download data-map="{key}" data-format="pdf">Download PDF <small>A4, {size(f+".pdf")}</small></a><a class="btn" href="files/{key}.png" download data-map="{key}" data-format="png">Save picture <small>{size(f+".png")}</small></a></figcaption></figure>'''
     track = '<script>document.addEventListener("click",function(ev){var a=ev.target.closest("a[data-map]");if(a){window.dataLayer=window.dataLayer||[];dataLayer.push({event:"map_download",map_name:a.dataset.map,map_format:a.dataset.format})}});</script>'
     use = f'''<h2 id="use">Printing and sharing</h2><p>Print the PDF on A4 paper at "Fit to page". Send the picture on WhatsApp or save it to your phone. The maps are free to print, copy and share, also at school, as long as the credit line at the bottom stays on them. Borders, roads and rivers come from {CREDIT}, simplified for print, so they are not for legal or survey use.</p>'''
-    tile = lambda k, t, sub: f'<a class="mapcard" href="{k}.html"><img src="files/{k}-preview.jpg" alt="" width="900" height="1272" loading="lazy"><b>{e(t)}</b><small>{e(sub)}</small></a>'
+    tile = lambda k, t, sub, lazy=True: f'<a class="mapcard" href="{k}.html"><img src="files/{k}-preview.jpg" alt="" width="900" height="1272"{" loading=\"lazy\"" if lazy else ""}><b>{e(t)}</b><small>{e(sub)}</small></a>'
     SUB = {"sri-lanka-district-map": "All 25 districts", "sri-lanka-province-map": "9 provinces and capitals", "sri-lanka-road-map": "Expressways, A roads, railways", "sri-lanka-river-map": "Main rivers and reservoirs", "sri-lanka-tourist-map": "45 famous places", "sri-lanka-waterfalls-map": "Names and heights", "sri-lanka-beach-map": "Coloured by season", "sri-lanka-blank-map": "For school and colouring"}
     mine = '<div class="cta"><strong>How much of Sri Lanka have you seen?</strong><span>Tap the districts you have visited and get a picture of your own map to share. Free, no sign-in.</span><a class="btn go" href="my-sri-lanka-map.html">Make my map</a></div>'
     def img_ld(key, name, desc): return {"@context": "https://schema.org", "@type": "ImageObject", "name": name, "description": desc, "contentUrl": f"{BASE}maps/files/{key}.png", "thumbnailUrl": f"{BASE}maps/files/{key}-preview.jpg", "creditText": f"{SITE}, map data © OpenStreetMap contributors", "creator": {"@id": BASE+"#org"}, "copyrightNotice": "Map data © OpenStreetMap contributors", "acquireLicensePage": f"{BASE}maps/#use", "license": "https://www.openstreetmap.org/copyright"}
@@ -105,7 +105,7 @@ def build(g):
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
 {mine}
-<h2>More free maps</h2><div class="mapgrid small4">{''.join(tile(k, n, SUB[k]) for k, n in [x for x in names.items() if x[0] != key][:4])}</div>
+<h2>More free maps</h2><div class="mapgrid small4">{''.join(tile(k, n, SUB[k]) for k, n in (list(names.items()) * 2)[list(names).index(key) + 1:][:4])}</div>
 <p class="small"><a href="./">All printable maps</a> · Last updated %%UPDATED%%</p>
 </article>{track}"""
         path = f"maps/{key}.html"; prev = f"maps/files/{key}-preview.jpg"
@@ -123,7 +123,7 @@ def build(g):
 {cr_html}
 <h1>Sri Lanka maps to print and share</h1>
 <p class="lead">Free maps of Sri Lanka as an A4 PDF or a picture: districts, provinces, roads, rivers, waterfalls, beaches and a blank outline for school. No sign-up. For directions and photos, <a href="../">open the live map</a>.</p>
-<div class="mapgrid">{''.join(tile(k, names[k], SUB[k]) for k in order)}<a class="mapcard mine" href="my-sri-lanka-map.html"><span class="minimap" aria-hidden="true"><svg viewBox="50 50 970 1600">{''.join(f'<path d="{d}"{' class="on"' if n in ("Colombo", "Gampaha", "Kandy", "Galle", "Matara", "Nuwara Eliya", "Badulla", "Matale", "Anuradhapura", "Trincomalee", "Hambantota") else ""}/>' for n, d in G["web"].items())}</svg></span><b>My Sri Lanka map</b><small>Tap where you have been, then share it</small></a></div>
+<div class="mapgrid">{''.join(tile(k, names[k], SUB[k], i > 1) for i, k in enumerate(order))}<a class="mapcard mine" href="my-sri-lanka-map.html"><span class="minimap" aria-hidden="true"><svg viewBox="50 50 970 1600">{''.join(f'<path d="{d}"{' class="on"' if n in ("Colombo", "Gampaha", "Kandy", "Galle", "Matara", "Nuwara Eliya", "Badulla", "Matale", "Anuradhapura", "Trincomalee", "Hambantota") else ""}/>' for n, d in G["web"].items())}</svg></span><b>My Sri Lanka map</b><small>Tap where you have been, then share it</small></a></div>
 <h2>Sri Lanka tourist map</h2>
 <p>The one to take on a trip: 45 famous places, the national parks, the main cities and the roads between them. <a href="sri-lanka-tourist-map.html">See the list of places</a>.</p>
 {sheet("sri-lanka-tourist-map", "Tourist map of Sri Lanka with 45 famous places", True)}

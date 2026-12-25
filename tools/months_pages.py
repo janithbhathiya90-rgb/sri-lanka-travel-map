@@ -90,6 +90,7 @@ def build(g):
 <h2>Questions about {nm}</h2>
 {faq_html(faq)}
 <nav class="pn" aria-label="Other months"><a href="{prv.lower()}.html"><small>Before</small>{prv}</a><a href="{nxt.lower()}.html"><small>Next</small>{nxt}</a></nav>
+<p>Other months: {' · '.join(f'<a href="{x["name"].lower()}.html">{x["name"]}</a>' for x in MONTHS if x["name"] != nm)}</p>
 <p><a href="./">All months compared</a> · <a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></p>
 <p class="small">Averages for {', '.join(f'<a href="{u}" rel="noopener">{t}</a>' for t, u in CLIMATE_PAGES)} from the climate tables on Wikipedia (CC BY-SA). The "for a trip" rating is ours. Weather varies from year to year, so check the forecast. Last updated %%UPDATED%%</p>
 </article>"""
