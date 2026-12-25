@@ -65,23 +65,27 @@ const css=`
 .tview button:focus-visible,.trow:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 @media(max-width:639px){.tview{padding:0;place-items:end stretch}.tview>div{width:100%;max-height:92dvh;border-radius:26px 26px 0 0}}
 .tnum{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 12px "Lato",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.tclear{position:fixed;left:12px;z-index:16;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Lato",sans-serif;padding:0 18px;min-height:44px;box-shadow:var(--shadow);cursor:pointer;bottom:calc(164px + env(safe-area-inset-bottom))}`;
+.tclear{position:fixed;left:12px;z-index:16;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Lato",sans-serif;padding:0 18px;min-height:44px;box-shadow:var(--shadow);cursor:pointer}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const count=t=>t.days.reduce((n,d)=>n+d.stops.length,0);
 const stopHTML=id=>{const p=LM.byId[id];if(!p)return"";const c=LM.COL[p.category];return`<button class="tstop" type="button" data-place="${esc(id)}" style="--c:${c}"><span class="im"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(p.subcategory)} · ${esc(p.nearest_town||p.district)}</small></span></button>`};
 const daysHTML=t=>t.days.map((d,i)=>`<div class="tday"><h3>Day ${i+1}${d.title?`: ${esc(d.title)}`:""}</h3>${d.base&&!d.title.includes(d.base)?`<p>Stay in ${esc(d.base)}</p>`:""}${d.note?`<p>${esc(d.note)}</p>`:""}${d.stops.map(stopHTML).join("")}</div>`).join("");
-let marks=[],closeView=null;
-function clearMap(){marks.forEach(m=>m.remove());marks=[];const m=LM.map;try{if(m.getLayer("trip-line"))m.removeLayer("trip-line");if(m.getSource("trip-line"))m.removeSource("trip-line")}catch(_){}const b=$("tclear");if(b)b.remove()}
+let marks=[],closeView=null,faded=[];
+/* While a trip is on the map the other places step back, so its numbers are easy to follow. */
+const FADE=[["clusters","circle-opacity"],["clusters","circle-stroke-opacity"],["cluster-n","text-opacity"],["pts","circle-opacity"],["pts","circle-stroke-opacity"]];
+function fade(on){const m=LM.map;try{if(on&&!faded.length)FADE.forEach(([l,k])=>{if(m.getLayer(l)){faded.push([l,k,m.getPaintProperty(l,k)]);m.setPaintProperty(l,k,.22)}});else if(!on){faded.forEach(([l,k,v])=>m.setPaintProperty(l,k,v));faded=[]}}catch(_){}}
+function clearMap(){fade(false);marks.forEach(m=>m.remove());marks=[];const m=LM.map;try{if(m.getLayer("trip-line"))m.removeLayer("trip-line");if(m.getSource("trip-line"))m.removeSource("trip-line")}catch(_){}const b=$("tclear");if(b)b.remove()}
 function showOnMap(t){
  clearMap();const pts=t.days.flatMap((d,i)=>d.stops.map(id=>({p:LM.byId[id],n:i+1}))).filter(x=>x.p);if(!pts.length)return;
  if(LM.showMap)LM.showMap();
+ const tip=$("maphint");if(tip)tip.remove();fade(true);
  const m=LM.map,co=pts.map(x=>[x.p.lon,x.p.lat]);
  pts.forEach(({p,n})=>{const e=document.createElement("button");e.type="button";e.className="tnum";e.textContent=n;e.setAttribute("aria-label",`Day ${n}: ${p.name}`);e.addEventListener("click",v=>{v.stopPropagation();LM.openPlace(p.id)});marks.push(new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(m))});
  try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#c8452a","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
  const b=co.reduce((a,c)=>a.extend(c),new maplibregl.LngLatBounds(co[0],co[0]));
- setTimeout(()=>{m.setPadding({top:0,bottom:0,left:0,right:0});const pd=LM.pad();if(document.body.classList.contains("asking"))pd.right=Math.max(pd.right,456);m.fitBounds(b,{padding:pd,maxZoom:12,duration:600})},60);
- const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}document.body.appendChild(x);
+ setTimeout(()=>{m.setPadding({top:0,bottom:0,left:0,right:0});const pd=LM.pad();if(document.body.classList.contains("asking"))pd.right=Math.max(pd.right,456);else if(innerWidth<640){pd.top+=60;pd.bottom+=84;pd.right=76}m.fitBounds(b,{padding:pd,maxZoom:12,duration:600})},60);
+ const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);
 }
 /* saved: a trip from My trips (can be deleted); otherwise one that can be saved */
 function open(trip,saved){
