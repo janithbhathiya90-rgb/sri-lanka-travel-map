@@ -38,3 +38,9 @@ Static site, no build step. Served with GitHub Pages.
 - `stays/` is built by `tools/stays_page.py`; the page logic is in `assets/stays.js`. The list, `stays.json`, comes from OpenStreetMap ([ODbL](https://opendatacommons.org/licenses/odbl/)): run `python3 tools/stays/build.py fetch`, then `python3 tools/stays/build.py`, then rebuild the pages.
 - Budget levels are a guide from the property type and star rating, never a stay's own price. Keep the wording that says so.
 - Link straight to a search with `stays/?near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/?place=W-001`.
+
+## Travel assistant and saved itineraries
+
+- `assistant.js` is the chat panel; `assistant-core.js` works out the answers from `places.json`, `routes.json`, `budget/prices.json` and `assistant-data.json` (well-known places, written by `tools/build_pages.py`). It runs in the browser with no AI service, so it costs nothing.
+- Any element with `data-ask` (or a link ending `?ask`) opens it. `data-ask="question"` or `/?ask=question` asks straight away.
+- `trips.js` keeps itineraries in My trips and syncs them to the `trips` table (`supabase/trips.sql`). Other pages can hand over an itinerary with `/#trip=<base64url JSON>`; the format is described at the top of the file.

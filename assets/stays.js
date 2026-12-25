@@ -1,4 +1,4 @@
-/* Accommodation finder (stays/). List: ../stays.json, built by tools/stays/build.py. Links: ?near=ella or ?place=W-001, plus km, t, b and f. */
+/* Accommodation finder (stays/). List: ../stays.json, built by tools/stays/build.py. Links: ?near=ella, ?place=W-001 or ?near=Name&at=lat,lon, plus km, t, b and f. */
 (function () {
 "use strict";
 const $ = id => document.getElementById(id), root = document.querySelector(".stays"), form = $("sform");
@@ -74,6 +74,7 @@ function update(move) {
   }
   const u = new URLSearchParams(); // the visitor's own location never goes in the link
   if (from && !from.me) from.id ? u.set("place", from.id) : u.set("near", slug(from.name)); else if (word) u.set("near", word);
+  if (from && from.at) u.set("at", from.lat + "," + from.lon);
   if (from && !from.me) u.set("km", $("s-km").value);
   for (const k of ["t", "b", "f"]) { const v = picked(k); if (v.length) u.set(k, v.join(".")); }
   history.replaceState(null, "", location.pathname + (u.size || String(u) ? "?" + u : ""));
@@ -157,6 +158,9 @@ function start() {
     const typedNow = $("s-where").value.trim();
     if (typedNow) setWhere(typedNow);
     else if (id && (from = spots.find(x => x.id === id) || null)) $("s-where").value = from.name;
+    else if (n && u.get("at")) { const c = u.get("at").split(",").map(Number); // a town the assistant knows
+      if (c[0] > 5.6 && c[0] < 10.1 && c[1] > 79.3 && c[1] < 82.2) from = towns.find(x => slug(x.name) === slug(n)) || { name: n.slice(0, 40), lat: c[0], lon: c[1], at: 1 };
+      if (from) { $("s-where").value = from.name; if (from.at) spots.push(from); } }
     else if (n) { const s = towns.find(x => slug(x.name) === slug(n)); const t = s ? s.name : n.replace(/-/g, " "); $("s-where").value = t; setWhere(t); }
     update(true); onWide();
   }).catch(() => { $("s-count").textContent = "The list could not load. Check your connection."; $("s-list").innerHTML = '<button class="btn go" type="button" id="s-retry">Try again</button>'; $("s-retry").onclick = () => { $("s-count").textContent = "Loading places to stay…"; $("s-list").innerHTML = ""; start(); }; });

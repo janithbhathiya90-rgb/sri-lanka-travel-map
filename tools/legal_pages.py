@@ -15,14 +15,14 @@ def pages():
     privacy = f"""<h1>Privacy policy</h1><p class="byline">Last updated {PRIVACY_UPDATED}</p>
 <p class="lead">Sri Lanka Travel Map is a free travel map of Sri Lanka. This page explains what we collect, why, and the choices you have. We keep it as short and plain as we can.</p>
 <h2>If you just browse</h2>
-<p>You can use the map, place pages and guides without an account. Places you save or mark as visited are stored only in your own browser (local storage) until you sign in. If you tap "Near me", your location is used in your browser to sort places by distance and is not sent to us.</p>
+<p>You can use the map, place pages and guides without an account. Places you save or mark as visited are stored only in your own browser (local storage) until you sign in. If you tap "Near me", your location is used in your browser to sort places by distance and is not sent to us. Questions you type into the travel assistant are answered inside your browser and are not sent to us.</p>
 <p>To show the site we rely on a few services that receive your IP address and browser details like any website does: GitHub Pages (hosting), OpenFreeMap (map tiles), Google Fonts (fonts), Wikimedia Commons (some photos) and, on our weather pages, MET Norway (the forecast). Directions links open Google Maps, which has its own privacy policy.</p>
 <h2>If you create an account</h2>
 <ul>
 <li><b>Account details:</b> your email address, a password (stored securely by our login provider, never visible to us) and the name you choose. If you sign in with Google, Google shares your name, email address and profile picture with us; we never see your Google password.</li>
 <li><b>Profile:</b> anything you add, such as a username, home town and bio. Your name, username and profile are public.</li>
 <li><b>What you post:</b> photos, captions, visit dates, comments and likes. These are public and linked to your name.</li>
-<li><b>Your map activity:</b> places you save (private to you) and places you mark as visited (counted on the public leaderboard).</li>
+<li><b>Your map activity:</b> places and day-by-day itineraries you save (private to you, unless you share an itinerary link) and places you mark as visited (counted on the public leaderboard).</li>
 <li><b>Place suggestions and reports</b> you send, which only our moderators can see.</li>
 </ul>
 <p>We use this only to run Sri Lanka Travel Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
@@ -41,7 +41,7 @@ def pages():
 <h2>Your choices</h2>
 <ul>
 <li>Edit your profile or delete any post or comment at any time.</li>
-<li>Delete your account from your profile ("Delete my account"). This permanently removes your account, photos, posts, comments, likes, visits and saves.</li>
+<li>Delete your account from your profile ("Delete my account"). This permanently removes your account, photos, posts, comments, likes, visits, saves and itineraries.</li>
 <li>For any other privacy question or request, {c}.</li>
 </ul>
 <h2>Children</h2><p>Sri Lanka Travel Map is not meant for children under 13. If you are under 18, ask a parent or guardian before creating an account.</p>

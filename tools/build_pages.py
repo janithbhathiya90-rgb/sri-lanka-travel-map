@@ -9,7 +9,7 @@ from place_notes import NOTES, LINK_NAMES
 from fees import FEES
 from practical_pages import build as practical_build, fee_section, fee_faq
 from town_guides import TOWN_GUIDES, CHECKED
-from town_weather import TOWN_WEATHER, MON, SOURCE_URL
+from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MON, SOURCE_URL
 from plan_links import PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
@@ -271,6 +271,21 @@ def linkify(text, self_id=None, depth=1, limit=5, seen=None):
     return LINK_RE.sub(sub, e(text))
 
 WX = {w["slug"]: w for w in TOWN_WEATHER}
+WXT = {w["town"]: w for w in TOWN_WEATHER}
+LIVE = {}
+for t_, la_, lo_ in TOWNS:
+    w_ = WXT.get(t_)
+    LIVE[t_] = dict(town=t_, lat=w_["lat"], lon=w_["lon"], alt=w_["alt"]) if w_ else dict(town=t_, lat=la_, lon=lo_, **({"alt": ALT[t_]} if t_ in ALT else {}))
+assert sorted(LIVE) == sorted(t for _, ts in LIVE_TOWNS for t in ts), "LIVE_TOWNS in town_weather.py must list every town in seo_data.TOWNS once"
+WCREDIT = 'Weather: <a href="https://www.met.no/en" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>), summarised by us.'
+WJS = "?v=" + hashlib.sha1(open("assets/weather.js", "rb").read()).hexdigest()[:8]
+def wlink(t, up="../"): return f'{up}weather/{WXT[t]["slug"]}.html' if t in WXT else f'{up}weather/#{slug(t)}'
+def live_box(t):
+    """Current conditions and five days for one town, for pages one folder deep."""
+    return f"""<div class="wbox wlive" data-w="{e(json.dumps(LIVE[t], ensure_ascii=False))}"><p class="small" role="status">Loading the live weather for {e(t)}...</p><noscript><p class="note">Live weather needs JavaScript.</p></noscript></div>
+<p class="small">{WCREDIT} <a href="../weather/">Weather in other towns</a></p>
+<script defer src="../assets/weather.js{WJS}"></script>"""
+def live_line(t, href="#weather"): return f'<a class="wline" href="{href}" data-wn="{e(json.dumps(LIVE[t], ensure_ascii=False))}">Weather in {e(t)}</a>'
 def dist(a, b): return km(a["lat"], a["lon"], b["lat"], b["lon"])
 DSLUG = {d: f"{slug(d)}-district" for d in {p["district"] for p in P if p["district"]}}
 # Nearby and same-category links point to pages with real content; thin pages get one short text line instead.
@@ -474,6 +489,7 @@ def town_guide(d, h, g, cr_html, lead, lists):
 <p class="byline">By the <a href="../about.html">{SITE} team</a> · Updated %%UPDATED%% · Roads and trains checked {CHECKED}</p>
 {picture(ph) if ph else ''}
 <div class="quick"><strong>Quick answer</strong><p>{e(g["quick"])}</p></div>
+{live_line(t)}
 <nav class="jump" aria-label="On this page">{''.join(f'<a href="#{i}">{e(n)}</a>' for i, n in jump)}</nav>
 {''.join(f'<p>{e(x)}</p>' for x in g["intro"])}
 <h2 id="day">One day in {e(t)}: a simple plan</h2>
@@ -491,7 +507,9 @@ def town_guide(d, h, g, cr_html, lead, lists):
 {('<dl class="facts">' + ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in facts) + '</dl>') if facts else ''}<p>{e(g["getting"])}</p>
 <h2 id="when">Best time to visit {e(t)}</h2>
 <p>{e(g["best"])}</p>
-{f'<p><a class="btn" href="../weather/{w["slug"]}.html">{e(t)} weather: 5-day forecast and every month</a></p>' if w else ''}
+{f'<p><a class="btn" href="../weather/{w["slug"]}.html">{e(t)} weather: what to expect in every month</a></p>' if w else ''}
+<h2 id="weather">{e(t)} weather now and for the next 5 days</h2>
+{live_box(t)}
 <h2>Questions travellers ask about {e(t)}</h2>
 {faq_html(faq)}
 <h2 id="all">All places to visit in {e(d)} District</h2>
@@ -513,7 +531,7 @@ for h in DHUB:
     for p in good:
         for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
     gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
-    tg = TOWN_GUIDES.get(d)
+    tg = TOWN_GUIDES.get(d); dt = DISTRICT_TOWN.get(d, d)
     lists = f"""{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
 <h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
@@ -532,6 +550,8 @@ for h in DHUB:
 <p class="lead">{e(lead)}</p>
 <h2>Best places to start with</h2>
 <ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a>: {e(lead2(p["description"]))}</li>' for p in top)}</ul>
+<h2 id="weather">Weather in {e(dt)} now and for the next 5 days</h2>
+{live_box(dt)}
 {lists}
 </section>"""
     thin_hub = len(good) < 5
@@ -581,13 +601,11 @@ def out_links(t, own):
         if sl != own: t = t.replace(phrase, f'<a href="{sl}.html">{phrase}</a>', 1)
     return t
 
-# ---------- weather pages (test of 5 towns) ----------
+# ---------- weather pages ----------
 shutil.rmtree("weather", ignore_errors=True)
 r0 = lambda v: str(int(v + 0.5))
 def wlabel(n): return "Mostly dry" if n < 8 else "Some rain" if n < 13.5 else "Often wet"
 def wlinks(ids): return [[p["name"].split(" (")[0].split(",")[0], f'../place/{p["slug"]}.html'] for p in (by[i] for i in ids if i in by) if not thin(p)]
-WCREDIT = 'Forecast: <a href="https://www.met.no/en" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>), summarised by us for each day.'
-WJS = "?v=" + hashlib.sha1(open("assets/weather.js", "rb").read()).hexdigest()[:8]
 for w in TOWN_WEATHER:
     t = w["town"]; path = f"weather/{w['slug']}.html"
     cr_html, cr_ld = crumbs([("Weather", "weather/"), (t, None)], 1)
@@ -599,9 +617,9 @@ for w in TOWN_WEATHER:
     ph = next((by[i] for i in w["dry"] if by[i].get("img")), None)
     body = f"""<article class="wrap post">
 {cr_html}
-<h1>{e(t)} weather: 5-day forecast and best months</h1>
+<h1>{e(t)} weather: live now, 5-day forecast and best months</h1>
 <p class="lead">{e(w["lead"])}</p>
-<div class="wbox" data-w="{e(json.dumps(data, ensure_ascii=False))}"><p class="small" role="status">Loading the live forecast for {e(t)}...</p><noscript><p class="note">The live forecast needs JavaScript. The usual weather for each month is below.</p></noscript></div>
+<div class="wbox" data-w="{e(json.dumps(data, ensure_ascii=False))}"><p class="small" role="status">Loading the live weather for {e(t)}...</p><noscript><p class="note">Live weather needs JavaScript. The usual weather for each month is below.</p></noscript></div>
 <p class="small">{WCREDIT} Forecasts for the hills and for afternoon storms can be wrong. For official warnings, see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>
 <h2 id="months">{e(t)} weather by month</h2>
 {''.join(f'<p>{e(x)}</p>' for x in w["about"])}
@@ -614,16 +632,21 @@ for w in TOWN_WEATHER:
 <div class="cta"><strong>Planning a day in {e(t)}?</strong><span>See our guide with a one-day plan, local food and how to get there.</span><a class="btn go" href="{dg}">{e(t)} town guide</a></div>
 <h2>Questions about {e(t)} weather</h2>
 {faq_html(w["faq"])}
-<h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in TOWN_WEATHER if x is not w)}<li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
+<h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in TOWN_WEATHER if x is not w)}<li><a href="./">Live weather in all {len(LIVE)} towns</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
 <p class="small">Last updated %%UPDATED%%</p>
 <script>(function(){{var r=document.querySelector('[data-m="'+new Date(Date.now()+198e5).getUTCMonth()+'"]');if(r)r.className="now"}})()</script>
 <script defer src="../assets/weather.js{WJS}"></script>
 </article>"""
     page_ld = {"@context":"https://schema.org","@type":"WebPage","name":f"{t} weather","url":BASE+path,"dateModified":"%%UPDATED%%","about":{"@type":"City","name":t,"geo":{"@type":"GeoCoordinates","latitude":w["lat"],"longitude":w["lon"]}},"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE}}
-    write(path, layout(f"{t} Weather: 5-Day Forecast & Best Months", trim(w["lead"]), path, body, 1, ph["img"] if ph else None, [page_ld, cr_ld, faq_ld(w["faq"])],
+    write(path, layout(f"{t} Weather Today: Live, 5-Day Forecast & Months", trim(w["lead"]), path, body, 1, ph["img"] if ph else None, [page_ld, cr_ld, faq_ld(w["faq"])],
         card={"title": f"{t} weather", "kicker": "5-day forecast", "sub": "Rain and temperature for every month", "color": "#1f7fd6", "icon": ""}))
     pages.append((path, ph["img"] if ph else None))
 cr_html, cr_ld = crumbs([("Weather", None)], 1)
+GUIDE_OF = {DISTRICT_TOWN.get(d, d): f"../explore/{DSLUG[d]}.html" for d in DSLUG}
+if "things-to-do-in-ella" in PBY: GUIDE_OF["Ella"] = "../blog/things-to-do-in-ella.html"
+def wcard(t):
+    g = f' data-guide="{GUIDE_OF[t]}"' if t in GUIDE_OF and t not in WXT else ""
+    return f'<a class="wtown" href="{WXT[t]["slug"] + ".html" if t in WXT else "#" + slug(t)}"{g}><b>{e(t)}</b><span class="wmini" data-wm="{e(json.dumps(LIVE[t], ensure_ascii=False))}">Loading...</span></a>'
 driest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambda i: w["mm"][i]*w["wet"][i])[:3])])
 wettest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambda i: -w["mm"][i])[:2])])
 wfaq = [("Which part of Sri Lanka is dry now?", "As a rule, the south and west coasts and the hills are driest from about December to March, and the north and east from about May to September. When one side has its monsoon, the other is usually sunny."),
@@ -631,20 +654,23 @@ wfaq = [("Which part of Sri Lanka is dry now?", "As a rule, the south and west c
 body = f"""<section class="wrap">
 {cr_html}
 <h1>Sri Lanka weather by town</h1>
-<p class="lead">Check the next five days in {join_and([w["town"] for w in TOWN_WEATHER])}, see what each month is usually like, and get ideas that suit the weather.</p>
-<div class="cats">{''.join(f'<a class="wtown" href="{w["slug"]}.html"><b>{e(w["town"])}</b><span class="wmini" data-wm="{e(json.dumps(dict(lat=w["lat"], lon=w["lon"], alt=w["alt"])))}">Loading today...</span></a>' for w in TOWN_WEATHER)}</div>
-<p class="small">{WCREDIT}</p>
-<h2>Driest and wettest months</h2>
+<p class="lead">See the weather right now in {len(LIVE)} towns across Sri Lanka. Tap a town for rain, wind and the next five days.</p>
+<nav class="jump" aria-label="Regions">{''.join(f'<a href="#r-{slug(r)}">{e(r)}</a>' for r, _ in LIVE_TOWNS)}<a href="#months">Best months</a></nav>
+<div id="wpanel" hidden><h2 tabindex="-1">Weather now</h2><div class="wbox wlive"></div><p class="wguide"></p></div>
+{''.join(f'<h2 id="r-{slug(r)}">{e(r)}</h2><div class="cats">' + ''.join(wcard(t) for t in ts) + '</div>' for r, ts in LIVE_TOWNS)}
+<noscript><p class="note">Live weather needs JavaScript. The usual weather for the main towns is below.</p></noscript>
+<p class="small">{WCREDIT} Figures are estimates for each hour, not readings from a thermometer in the town. For official warnings, see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>
+<h2 id="months">Driest and wettest months</h2>
 <div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Town</th><th scope="col">Driest months</th><th scope="col">Wettest months</th><th scope="col">Average highs</th></tr></thead><tbody>{''.join(f'<tr><td><a href="{w["slug"]}.html">{e(w["town"])}</a></td><td>{driest(w)}</td><td>{wettest(w)}</td><td>{r0(min(w["hi"]))} to {r0(max(w["hi"]))}°C</td></tr>' for w in TOWN_WEATHER)}</tbody></table></div>
 <p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>.</p>
 <h2>Sri Lanka's two monsoons</h2>
 {faq_html(wfaq)}
-<p>For a month by month plan of the whole island, read <a href="../blog/best-time-to-visit-sri-lanka.html">the best time to visit Sri Lanka</a>. More towns will follow if you find these pages useful.</p>
+<p>For a month by month plan of the whole island, read <a href="../blog/best-time-to-visit-sri-lanka.html">the best time to visit Sri Lanka</a>.</p>
 <p class="small">Last updated %%UPDATED%%</p>
 <script defer src="../assets/weather.js{WJS}"></script>
 </section>"""
-write("weather/index.html", layout(f"Sri Lanka Weather by Town: Forecast & Best Months", "Five-day forecasts and month by month weather for Kandy, Nuwara Eliya, Galle, Jaffna and Anuradhapura, with ideas for dry and rainy days.", "weather/", body, 1, None, [cr_ld, faq_ld(wfaq)],
-    card={"title": "Sri Lanka weather by town", "kicker": "5-day forecasts", "sub": "Kandy, Nuwara Eliya, Galle, Jaffna and Anuradhapura", "color": "#1f7fd6", "icon": ""}))
+write("weather/index.html", layout(f"Sri Lanka Weather Today: Live in {len(LIVE)} Towns", f"Live weather in {len(LIVE)} Sri Lankan towns, from Colombo and Kandy to Ella, Mirissa and Arugam Bay: temperature, rain and wind now, plus 5-day forecasts.", "weather/", body, 1, None, [cr_ld, faq_ld(wfaq)],
+    card={"title": "Sri Lanka weather by town", "kicker": "Live weather", "sub": f"Now and the next 5 days in {len(LIVE)} towns", "color": "#1f7fd6", "icon": ""}))
 pages.append(("weather/", None))
 
 # ---------- blog ----------
@@ -690,6 +716,7 @@ for post, items, intro, outro in BUILT:
 <p class="byline">By the <a href="../about.html">{SITE} team</a> · Published {post.get('date', TODAY)} · Updated %%UPDATED%%</p>
 {f'<img class="cover" src="../{e(cover)}" alt="{e(cover_alt)}" width="{csz[0]}" height="{csz[1]}" fetchpriority="high"><p class="small cred"><a href="{e(cp["photo_page"])}" rel="noopener">{e(cp["name"])}. {e(photo_caption(cp))}</a></p>' if cover else ''}
 {f'<div class="quick"><strong>Quick answer</strong><p>{e(quick)}</p></div>' if quick else ''}
+{live_line("Ella", wlink("Ella")) + f'<script defer src="../assets/weather.js{WJS}"></script>' if post["slug"] == "things-to-do-in-ella" else ''}
 {''.join(f'<p class="lead">{linkify(x, limit=lim, seen=seen)}</p>' if i==0 else f'<p>{linkify(x, limit=lim, seen=seen)}</p>' for i,x in enumerate(intro))}
 {before}
 {table}
@@ -869,6 +896,8 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Popular places
 """ + "".join(f"- [{p['name']}]({BASE}place/{p['slug']}.html): {p['subcategory']} in {p['district']} District. {lead2(p['description'])}\n" for p in top[:80])
 write("llms.txt", llms)
+# ---------- travel assistant: places we have written up count as well known ----------
+write("assistant-data.json", json.dumps({"popular": sorted(k for k in NOTES if k in by)}, separators=(",", ":")) + "\n")
 
 # ---------- sitemap (with images) + robots ----------
 ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
