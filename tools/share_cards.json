@@ -138,26 +138,26 @@
 "explore-anuradhapura-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/ca6f6f030d8d.jpg",
-"kicker": "35 places on the map",
+"img": "img/098efea9bbb0.jpg",
+"kicker": "Town guide",
 "sub": "North Central Province, Sri Lanka",
-"title": "Places to visit in Anuradhapura District"
+"title": "Places to visit in Anuradhapura"
 },
 "explore-badulla-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/cb1cc14b96cb.jpg",
-"kicker": "78 places on the map",
+"img": "img/2935aef0f0a5.jpg",
+"kicker": "Town guide",
 "sub": "Uva Province, Sri Lanka",
-"title": "Places to visit in Badulla District"
+"title": "Places to visit in Badulla"
 },
 "explore-batticaloa-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/8b1b486968fb.jpg",
-"kicker": "10 places on the map",
+"img": "img/c3e210276178.jpg",
+"kicker": "Town guide",
 "sub": "Eastern Province, Sri Lanka",
-"title": "Places to visit in Batticaloa District"
+"title": "Places to visit in Batticaloa"
 },
 "explore-beaches": {
 "color": "#e08a12",
@@ -187,17 +187,17 @@
 "color": "#c8452a",
 "icon": "",
 "img": "img/f0483c3a7541.jpg",
-"kicker": "18 places on the map",
+"kicker": "Town guide",
 "sub": "Western Province, Sri Lanka",
-"title": "Places to visit in Colombo District"
+"title": "Places to visit in Colombo"
 },
 "explore-galle-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/4164badba15d.jpg",
-"kicker": "40 places on the map",
+"img": "img/acd328582515.jpg",
+"kicker": "Town guide",
 "sub": "Southern Province, Sri Lanka",
-"title": "Places to visit in Galle District"
+"title": "Places to visit in Galle"
 },
 "explore-gampaha-district": {
 "color": "#c8452a",
@@ -242,10 +242,10 @@
 "explore-jaffna-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/79a702feecbc.jpg",
-"kicker": "29 places on the map",
+"img": "img/ae40ec9c19a5.jpg",
+"kicker": "Town guide",
 "sub": "Northern Province, Sri Lanka",
-"title": "Places to visit in Jaffna District"
+"title": "Places to visit in Jaffna"
 },
 "explore-kalutara-district": {
 "color": "#c8452a",
@@ -258,10 +258,10 @@
 "explore-kandy-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/7d3086c4910e.jpg",
-"kicker": "56 places on the map",
+"img": "img/eb8974ee0cd2.jpg",
+"kicker": "Town guide",
 "sub": "Central Province, Sri Lanka",
-"title": "Places to visit in Kandy District"
+"title": "Places to visit in Kandy"
 },
 "explore-kegalle-district": {
 "color": "#c8452a",
@@ -314,10 +314,10 @@
 "explore-matara-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/a599d3e8a382.jpg",
-"kicker": "29 places on the map",
+"img": "img/2c77a4f433d9.jpg",
+"kicker": "Town guide",
 "sub": "Southern Province, Sri Lanka",
-"title": "Places to visit in Matara District"
+"title": "Places to visit in Matara"
 },
 "explore-monaragala-district": {
 "color": "#c8452a",
@@ -338,18 +338,18 @@
 "explore-nuwara-eliya-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/6e0a2892e65c.jpg",
-"kicker": "81 places on the map",
+"img": "img/b86684021ebf.jpg",
+"kicker": "Town guide",
 "sub": "Central Province, Sri Lanka",
-"title": "Places to visit in Nuwara Eliya District"
+"title": "Places to visit in Nuwara Eliya"
 },
 "explore-polonnaruwa-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/60ac100ed673.jpg",
-"kicker": "17 places on the map",
+"img": "img/0a7263765444.jpg",
+"kicker": "Town guide",
 "sub": "North Central Province, Sri Lanka",
-"title": "Places to visit in Polonnaruwa District"
+"title": "Places to visit in Polonnaruwa"
 },
 "explore-puttalam-district": {
 "color": "#c8452a",
@@ -370,10 +370,10 @@
 "explore-trincomalee-district": {
 "color": "#c8452a",
 "icon": "",
-"img": "img/56662870c0ef.jpg",
-"kicker": "20 places on the map",
+"img": "img/f8e6e1e4eb28.jpg",
+"kicker": "Town guide",
 "sub": "Eastern Province, Sri Lanka",
-"title": "Places to visit in Trincomalee District"
+"title": "Places to visit in Trincomalee"
 },
 "explore-vavuniya-district": {
 "color": "#c8452a",
@@ -6654,5 +6654,53 @@
 "kicker": "7-day route",
 "sub": "Wilpattu, Habarana, Nuwara Eliya and Udawalawe and more",
 "title": "Wildlife and nature route"
+},
+"weather": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "",
+"kicker": "5-day forecasts",
+"sub": "Kandy, Nuwara Eliya, Galle, Jaffna and Anuradhapura",
+"title": "Sri Lanka weather by town"
+},
+"weather-anuradhapura": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/94e4ec5c4a8a.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Anuradhapura weather"
+},
+"weather-galle": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/7109dcd03828.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Galle weather"
+},
+"weather-jaffna": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/a9eb7bf55a90.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Jaffna weather"
+},
+"weather-kandy": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/74c607e9a206.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Kandy weather"
+},
+"weather-nuwara-eliya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/b86684021ebf.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Nuwara Eliya weather"
 }
 }

@@ -21,11 +21,32 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 - [232 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
 - [21 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
 
+## Town guides
+- [Places to visit in Colombo](https://srilankatravelmap.com/explore/colombo-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Galle](https://srilankatravelmap.com/explore/galle-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Kandy](https://srilankatravelmap.com/explore/kandy-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Nuwara Eliya](https://srilankatravelmap.com/explore/nuwara-eliya-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Trincomalee](https://srilankatravelmap.com/explore/trincomalee-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Jaffna](https://srilankatravelmap.com/explore/jaffna-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Anuradhapura](https://srilankatravelmap.com/explore/anuradhapura-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Badulla](https://srilankatravelmap.com/explore/badulla-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Matara](https://srilankatravelmap.com/explore/matara-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Batticaloa](https://srilankatravelmap.com/explore/batticaloa-district.html): one-day plan, food, travel from Colombo and best time
+- [Places to visit in Polonnaruwa](https://srilankatravelmap.com/explore/polonnaruwa-district.html): one-day plan, food, travel from Colombo and best time
+
+## Weather
+- [Nuwara Eliya weather](https://srilankatravelmap.com/weather/nuwara-eliya.html): Nuwara Eliya is cool all year. Days average 19 to 23°C and nights 10 to 14°C, about ten degrees cooler than Colombo. February and March are the driest months, and October and November the wettest.
+- [Kandy weather](https://srilankatravelmap.com/weather/kandy.html): Kandy is warm by day and pleasant at night, with average highs of 28 to 32°C and lows of 19 to 22°C. January to March is the driest time. October and November are the wettest months.
+- [Jaffna weather](https://srilankatravelmap.com/weather/jaffna.html): Jaffna is hot and mostly dry, with average highs of 29 to 34°C. Almost 70% of the year's rain falls from October to December. January to March is dry and the most comfortable time to visit.
+- [Anuradhapura weather](https://srilankatravelmap.com/weather/anuradhapura.html): Anuradhapura is hot all year, with average highs of 30 to 35°C. June to August is the driest time and October to December the wettest. January and February are the most comfortable months for walking around the ruins.
+- [Galle weather](https://srilankatravelmap.com/weather/galle.html): Galle is warm and humid all year, with average highs of 29 to 32°C. January to March is the driest time and has the calmest sea. May and October are the wettest months.
+
 ## Plan a trip
 - [Ready-made routes](https://srilankatravelmap.com/routes/): 12 itineraries, 3 to 21 days
 - [Long weekends 2027](https://srilankatravelmap.com/long-weekends/): 9 breaks with trip ideas
 - [Where to go this month](https://srilankatravelmap.com/months/): Weather and places in season
 - [Festivals and events 2027](https://srilankatravelmap.com/events/): Peraheras, poya days and seasons
+- [Weather by town](https://srilankatravelmap.com/weather/): 5-day forecasts and the best months
 - [Travel budget calculator](https://srilankatravelmap.com/budget/): What will your trip cost?
 
 ## Ready-made routes
