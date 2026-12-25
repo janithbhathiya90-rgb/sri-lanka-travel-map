@@ -8,6 +8,7 @@ from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
 from place_notes import NOTES, LINK_NAMES
 from plan_links import PLAN
 import budget_page
+import planner_pages
 try:
     from PIL import Image
 except ImportError:
@@ -602,11 +603,14 @@ html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
 LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", "blog/": "blog/index.html"}
+# ---------- long weekend planner and festival calendar ----------
+WEEKENDS_JS = planner_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
 ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(PLAN, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
@@ -651,7 +655,7 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 write("llms.txt", llms)
 
 # ---------- sitemap (with images) + robots ----------
-ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
+ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
 LM["index.html"] = [ixh, LM["index.html"][1] if LM.get("index.html", [None])[0] == ixh else TODAY]
 LMK[""] = "index.html"
 urls = [("", "icons/share.jpg")] + pages
