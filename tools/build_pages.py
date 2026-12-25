@@ -9,7 +9,7 @@ from place_notes import NOTES, LINK_NAMES
 from fees import FEES
 from practical_pages import build as practical_build, fee_section, fee_faq
 from town_guides import TOWN_GUIDES, CHECKED
-from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MON, SOURCE_URL
+from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MAP_FIRST, MON, SOURCE_URL
 from plan_links import GROUPS, PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
@@ -292,7 +292,11 @@ def live_box(t):
     return f"""<div class="wbox wlive" data-w="{e(json.dumps(LIVE[t], ensure_ascii=False))}"><p class="small" role="status">Loading the live weather for {e(t)}...</p><noscript><p class="note">Live weather needs JavaScript.</p></noscript></div>
 <p class="small">{WCREDIT} <a href="../weather/">Weather in other towns</a></p>
 <script defer src="../assets/weather.js{WJS}"></script>"""
-def live_line(t, href="#weather"): return f'<a class="wline" href="{href}" data-wn="{e(json.dumps(LIVE[t], ensure_ascii=False))}">Weather in {e(t)}</a>'
+def live_line(t, href="#weather", near=""): return f'<a class="wline" href="{href}" data-wn="{e(json.dumps({**LIVE[t], **({"near": near} if near else {})}, ensure_ascii=False))}">Weather in {e(t)}</a>'
+def place_weather(p):
+    """The nearest town's live weather, on a place page."""
+    t, k = min(((n, km(p["lat"], p["lon"], v["lat"], v["lon"])) for n, v in LIVE.items()), key=lambda x: x[1])
+    return live_line(t, wlink(t), f"{fmt_km(k)} away" if k >= 2 else "") + f'<script defer src="../assets/weather.js{WJS}"></script>'
 def dist(a, b): return km(a["lat"], a["lon"], b["lat"], b["lon"])
 DSLUG = {d: f"{slug(d)}-district" for d in {p["district"] for p in P if p["district"]}}
 # Nearby and same-category links point to pages with real content; thin pages get one short text line instead.
@@ -360,6 +364,7 @@ for p in P:
 <h1>{e(nm)}</h1>
 <p class="where"><a href="../explore/{DSLUG[p['district']]}.html">{e(p['district'])} District</a> · {e(p['province'])} Province</p>
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Show on map</a>{SHARE}</div>
+{place_weather(p)}
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
 <h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>
@@ -665,6 +670,7 @@ body = f"""<section class="wrap">
 {cr_html}
 <h1>Sri Lanka weather by town</h1>
 <p class="lead">See the weather right now in {len(LIVE)} towns across Sri Lanka. Tap a town for rain, wind and the next five days.</p>
+<p><a class="btn" href="../#weather">See the weather on the map</a></p>
 <nav class="jump" aria-label="Regions">{''.join(f'<a href="#r-{slug(r)}">{e(r)}</a>' for r, _ in LIVE_TOWNS)}<a href="#months">Best months</a></nav>
 <div id="wpanel" hidden><h2 tabindex="-1">Weather now</h2><div class="wbox wlive"></div><p class="wguide"></p></div>
 {''.join(f'<h2 id="r-{slug(r)}">{e(r)}</h2><div class="cats">' + ''.join(wcard(t) for t in ts) + '</div>' for r, ts in LIVE_TOWNS)}
@@ -863,6 +869,14 @@ ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*XP\*/.*?/\*END\*/", lambda m: f"/*XP*/{xj}/*END*/", ix2, flags=re.S)
+order = MAP_FIRST + [t for _, ts in LIVE_TOWNS for t in ts if t not in MAP_FIRST]
+wj = json.dumps([[t, LIVE[t]["lat"], LIVE[t]["lon"], LIVE[t].get("alt", 0), wlink(t, "")] for t in order], ensure_ascii=False, separators=(",", ":"))
+ix2 = re.sub(r"/\*WT\*/.*?/\*END\*/", lambda m: f"/*WT*/{wj}/*END*/", ix2, flags=re.S)
+MWJS = "?v=" + hashlib.sha1(open("map-weather.js", "rb").read()).hexdigest()[:8]
+ix2 = re.sub(r"assets/weather\.js\?v=\w+", "assets/weather.js" + WJS, re.sub(r"map-weather\.js\?v=\w+", "map-weather.js" + MWJS, ix2))
+sw = open("sw.js", encoding="utf-8").read()  # the offline copy must name the same versions
+sw2 = re.sub(r'"assets/weather\.js[^"]*"', f'"assets/weather.js{WJS}"', re.sub(r'"map-weather\.js[^"]*"', f'"map-weather.js{MWJS}"', sw))
+if sw2 != sw: open("sw.js", "w", encoding="utf-8").write(sw2)
 ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'

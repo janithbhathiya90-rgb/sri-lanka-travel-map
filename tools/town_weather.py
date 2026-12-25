@@ -95,5 +95,7 @@ LIVE_TOWNS = [
 ]
 # Heights in metres where MET's own terrain model is clearly off (checked 2026-12-25). Others use MET's height.
 ALT = {"Ella": 1041, "Haputale": 1431, "Bandarawela": 1225}
+# Order in which towns keep their badge on the map when there is no room for all; the rest follow in LIVE_TOWNS order.
+MAP_FIRST = ["Colombo","Kandy","Galle","Jaffna","Trincomalee","Nuwara Eliya","Anuradhapura","Batticaloa","Hambantota","Puttalam","Arugam Bay","Mannar","Ella","Ratnapura","Mullaitivu","Polonnaruwa","Mirissa","Sigiriya","Negombo","Matara","Badulla"]
 # Main town of a district, where the name differs.
 DISTRICT_TOWN = {"Gampaha": "Negombo", "Moneragala": "Monaragala"}

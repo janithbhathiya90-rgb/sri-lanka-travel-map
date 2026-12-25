@@ -155,7 +155,7 @@
     var o = JSON.parse(el.getAttribute("data-wn"));
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var c = current(s.j, Date.now()); if (!c) throw new Error("old");
-      el.innerHTML = icon(c.icon) + "<span><b>Now in " + o.town + ": " + Math.round(c.temp) + "°C, " + c.text.toLowerCase() + "</b> 5-day forecast</span>"; el.lmDone = true;
+      el.innerHTML = icon(c.icon) + "<span><b>Now in " + o.town + (o.near ? " (" + o.near + ")" : "") + ": " + Math.round(c.temp) + "°C, " + c.text.toLowerCase() + "</b> 5-day forecast</span>"; el.lmDone = true;
     }).catch(function () { if (!el.lmDone) el.textContent = "Weather in " + o.town; });
   }
   /* data-wm: a town on the weather list */
@@ -167,7 +167,7 @@
     }).catch(function () { if (!el.lmDone) el.textContent = "Not available just now"; });
   }
 
-  window.LMWeather = { summarise: summarise, verdict: verdict, current: current };
+  window.LMWeather = { summarise: summarise, verdict: verdict, current: current, load: load, icon: icon };
   try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("lmw:") === 0) localStorage.removeItem(k); }); } catch (_) {}
   var shown = [];
   function start(el, fn) { shown.push(function () { fn(el); }); fn(el); }
