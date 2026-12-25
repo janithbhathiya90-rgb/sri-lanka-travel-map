@@ -1,6 +1,10 @@
-"""Rows of the "Plan your trip" section in the side menu and page footer: (path, title, icon, short blurb)."""
+"""Rows of the "Plan your trip" section in the side menu and the page footer.
+Each row: (path from the site root, title, icon name from ICON in index.html, short line under the title)."""
 PLAN = [
- ("ticket-prices/", "Ticket prices and hours", "ticket", "What you pay at the gate"),
- ("trains/", "Train times", "train", "What is running now"),
- ("buses/", "Bus fares", "bus", "Normal, AC and highway buses"),
+    ("long-weekends/", "Long weekends 2027", "cal", "9 breaks with trip ideas"),
+    ("events/", "Festivals and events 2027", "flag", "Peraheras, poya days and seasons"),
+    ("budget/", "Travel budget calculator", "wallet", "What will your trip cost?"),
+    ("ticket-prices/", "Ticket prices and hours", "ticket", "What you pay at the gate"),
+    ("trains/", "Train times", "train", "What is running now"),
+    ("buses/", "Bus fares", "bus", "Normal, AC and highway buses"),
 ]

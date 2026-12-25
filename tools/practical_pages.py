@@ -1,6 +1,6 @@
 """Builds /ticket-prices/, /trains/ (hub and one page per route) and /buses/ from fees.py and transport.py.
 Called by build_pages.py with its helpers, so these pages share the site layout."""
-import datetime, html
+import datetime, html, re
 from fees import FEES, SOURCES, UNSURE, FREE, CHECKED as FEES_CHECKED
 import transport as T
 
@@ -14,8 +14,11 @@ def source(f): return SOURCES[f["src"]][0], f.get("url") or SOURCES[f["src"]][1]
 def stale(iso, days, msg):
     return (f'<p class="note" id="stale" hidden>{e(msg)}</p><script>(function(){{var d=(Date.now()-Date.parse("{iso}"))/864e5;'
             f'if(d>{days})document.getElementById("stale").hidden=false}})()</script>')
+NONE = '<span aria-label="none">–</span>'
 def tbl(caption, head, rows):
-    """Cells are HTML; escape before calling."""
+    """Cells are HTML; escape before calling. Times and prices are kept on one line so they read well on phones."""
+    keep = lambda c: re.sub(r"(\d) (am|pm)\b", "\\1\u00a0\\2", re.sub(r"\bRs (\d)", "Rs\u00a0\\1", c))
+    rows = [[keep(c) for c in r] for r in rows]
     return ('<div class="tblwrap"><table class="tbl"><caption>' + e(caption) + '</caption><thead><tr>' + "".join(f'<th scope="col">{e(h)}</th>' for h in head)
             + '</tr></thead><tbody>' + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + '</tbody></table></div>')
 def ext(url, text): return f'<a href="{e(url)}" rel="noopener">{e(text)}</a>'
@@ -52,8 +55,9 @@ def build(c):
     for g in order:
         L = sorted(groups[g], key=lambda t: by[t[0]]["name"])
         park = g.startswith("National parks")
-        rows = [(place(i) + ("" if f["official"] else " *"), e(f["local"]), e(f["foreign"])) + (() if park else (e(f["hours"] or "Not confirmed"),)) for i, f in L]
-        head = ["Place", "Sri Lankans", "Foreign visitors"] + ([] if park else ["Opening hours"])
+        under = lambda f: "" if park else "<br><small>" + (f'Open {e(f["hours"][0].lower() + f["hours"][1:])}' if f["hours"] else "Opening hours not confirmed") + "</small>"
+        rows = [(place(i) + ("" if f["official"] else " *") + under(f), e(f["local"]), e(f["foreign"])) for i, f in L]
+        head = ["Place" if park else "Place and opening hours", "Sri Lankans", "Foreign visitors"]
         note = ""
         if park:
             f = L[0][1]
@@ -142,8 +146,8 @@ def build(c):
         tabs = []
         for (cap, dests, rows), dep in zip(r["tables"], r["heads"] if r["tables"] else ()):
             rows = [x for x in rows if not x[-1] or x[-1] >= TODAY]
-            tabs.append(f"<h2>{e(cap)}</h2>" + tbl(f"{cap}: direct trains", [dep] + dests + ["Days", "Train"],
-                [tuple(e(v or "Not on this train") for v in x[2:-2]) + (e(x[-2]), f"{e(x[0])}, no. {e(x[1])}") for x in rows]))
+            tabs.append(f"<h2>{e(cap)}</h2>" + tbl(f"{cap}: direct trains", [dep] + dests + ["Days and train"],
+                [tuple(e(v) or NONE for v in x[2:-2]) + (f"{e(x[-2])}<br><small>{e(x[0])}, no. {e(x[1])}</small>",) for x in rows]))
         f0 = r["fares"][0]
         rfaq = [(f"Is the train from {r['a']} to {r['b']} running?", ("Yes. " if r["state"] == "running" else "") + (r["quick"] if r["state"] == "closed" else "This line was running when we last checked. " + CHK)),
                 (f"How much is the train ticket from {r['a']} to {r['b']}?", f"An unreserved adult ticket is {f0[1]} in second class and {f0[2]} in third class. Children pay half. Intercity trains and reserved seats cost more." + (" No trains run on this route now." if r["state"] == "closed" else "")),
@@ -154,7 +158,7 @@ def build(c):
 {WARN}
 <div class="quick"><strong>Quick answer</strong><p>{e(r['quick'])}</p></div>
 {''.join(tabs)}
-{'<p class="small">Trains can be late or cancelled, and some run differently on Poya days and public holidays. Call 1971 on the day.</p>' if tabs else ''}
+{'<p class="small">A dash means the train does not serve that station. Trains can be late or cancelled, and some run differently on Poya days and public holidays. Call 1971 on the day.</p>' if tabs else ''}
 <h2>{'Fares' if tabs else 'Train fares, for when the line reopens'}</h2>
 {fares(r['fares'])}
 <p>Children pay half. Intercity trains and reserved seats cost more.</p>
@@ -175,7 +179,7 @@ def build(c):
         add(f"trains/{r['slug']}.html", r["title"], d, body, rfaq, [("Trains", "trains/"), (r["title"], None)], img, "Train times", "Timetable, fares and booking")
 
     # ---------- buses ----------
-    rs = lambda x: f"Rs {x}" if x else "No service listed"
+    rs = lambda x: x or NONE
     faq = [("How much is the bus from Colombo to Kandy?", "Rs 521 on a normal bus, Rs 1,018 on an AC bus and Rs 1,230 on the highway bus from Colombo. From Makumbura the highway bus is Rs 1,210."),
            ("How much is the highway bus from Makumbura to Galle?", "Rs 930. Buses leave about every 30 minutes from 5:30 am to 8 pm and take about 1 hour 20 minutes."),
            ("What is the lowest bus fare in Sri Lanka?", "Rs 34 on a normal bus, since 6 July 2026."),
@@ -185,9 +189,10 @@ def build(c):
 {stale(T.CHECKED, 60, "It has been more than two months since we checked these fares. Ask at the bus stand before you travel.")}
 <div class="quick"><strong>Quick answer</strong><p>A normal bus from Colombo costs Rs 521 to Kandy, Rs 496 to Galle, Rs 844 to Nuwara Eliya and Rs 1,701 to Jaffna. AC buses cost about twice as much. Highway buses from Makumbura cost Rs 930 to Galle, Rs 1,170 to Matara and Rs 1,210 to Kandy.</p></div>
 <h2>Fares by route</h2>
-{tbl("Full fares between cities, one way", ["Route", "Normal", "Semi-luxury", "AC", "Bus no."], [(f"{e(a)} to {e(b)}", rs(x), rs(y), rs(z), e(n)) for a, b, n, x, y, z in T.BUSES])}
+{tbl("Full fares between cities, one way, in rupees", ["Route", "Normal", "Semi-luxury", "AC"], [(f"{e(a)} to {e(b)}<br><small>Bus {e(n)}</small>", rs(x), rs(y), rs(z)) for a, b, n, x, y, z in T.BUSES])}
+<p class="small">A dash means the official list has no bus of that type on the route.</p>
 <h2>Highway bus fares</h2>
-{tbl("Expressway bus fares, one way", ["Route", "Fare", "Bus no."], [(f"{e(a)} to {e(b)}", rs(x), e(n)) for a, b, n, x in T.HIGHWAY])}
+{tbl("Expressway bus fares, one way, in rupees", ["Route", "Fare"], [(f"{e(a)} to {e(b)}<br><small>Bus {e(n)}</small>", rs(x)) for a, b, n, x in T.HIGHWAY])}
 <p>Makumbura is the bus and train hub in Kottawa, at the start of the Southern Expressway.</p>
 <h2>First and last buses</h2>
 {tbl("Bus times on popular routes", ["Route", "First", "Last", "How often", "Trip time"], [(f"{e(a)}<br><small>{e(b)}</small>", e(x), e(y), e(z), e(w)) for a, b, x, y, z, w in T.BUS_TIMES])}

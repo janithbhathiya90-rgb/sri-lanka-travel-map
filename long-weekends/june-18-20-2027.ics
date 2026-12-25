@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sri Lanka Travel Map//Long weekends//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Poson Poya weekend
+BEGIN:VEVENT
+UID:june-18-20-2027@srilankatravelmap.com
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:Long weekend: Poson Poya weekend
+DESCRIPTION:Trip ideas\, weather and what is on for this long weekend.\nh
+ ttps://srilankatravelmap.com/long-weekends/june-18-20-2027.html
+URL:https://srilankatravelmap.com/long-weekends/june-18-20-2027.html
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-P21D
+DESCRIPTION:Three weeks to go: Long weekend: Poson Poya weekend
+END:VALARM
+END:VEVENT
+END:VCALENDAR

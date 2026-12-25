@@ -7,8 +7,10 @@ from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
 from place_notes import NOTES, LINK_NAMES
 from fees import FEES
-from plan_links import PLAN
 from practical_pages import build as practical_build, fee_section, fee_faq
+from plan_links import PLAN
+import budget_page
+import planner_pages
 try:
     from PIL import Image
 except ImportError:
@@ -123,14 +125,14 @@ def share_card(path, og_img, card):
     return f if os.path.exists(f) else og_img
 NO_ADS = {"404.html", "privacy.html", "terms.html", "community.html"}
 
-def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None):
+def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
     home = up or "./"
     sec = path.split("/")[0]
     cur = lambda k: ' aria-current="page"' if sec == k else ''
     foot_cats = " · ".join(f'<a href="{up}explore/{CSLUG[c]}.html">{e(c)}</a>' for c,_ in CATS)
-    foot_plan = " · ".join(f'<a href="{up}{pth}">{e(t)}</a>' for pth, t, _, _ in PLAN)
+    foot_plan = " · ".join(f'<a href="{up}{x[0]}">{e(x[1])}</a>' for x in PLAN)
     foot_posts = "".join(f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS)
     canon = BASE + path
     og = BASE + og_img if og_img else BASE + "icons/share.jpg"
@@ -161,7 +163,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Playfair+Display:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#16323a">
-{ld}
+{head}{ld}
 </head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -170,7 +172,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}blog/"{cur("blog")}>Guides</a></nav></div></header>
 <main>{body}</main>
 <footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
-<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><p>Plan your trip: {foot_plan}</p></div>
+<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><h2 class="fh">Plan your trip</h2><p>{foot_plan}</p></div>
 <div><h2 class="fh">Travel guides</h2><ul>{foot_posts}</ul></div></div>
 <p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
 <p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
@@ -559,6 +561,20 @@ for q in practical_build(dict(by=by, crumbs=crumbs, faq_html=faq_html, faq_ld=fa
     write(fn, layout(fit_title(f'{q["title"]} | {SITE}', q["title"]), trim(q["desc"]), q["path"], q["body"], 1, q["img"], q["ld"], "article", card=q["card"]))
     pages.append((q["path"], q["img"]))
 
+# ---------- travel budget calculator (prices in tools/budget_data.py) ----------
+cr, cr_ld = crumbs([("Travel budget calculator", None)], 1)
+bfaq = budget_page.faq()
+bbody = f"""<article class="wrap bud">{cr}{budget_page.body(by)}
+<h2>Common questions</h2>{faq_html(bfaq)}
+<h2>Plan the rest of your trip</h2><ul class="more"><li><a href="../blog/sri-lanka-itinerary-7-10-14-days.html">Sri Lanka itinerary: 7, 10 and 14 days</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka, month by month</a></li><li><a href="../">Find places on the map</a></li></ul>
+<p class="small">Last updated %%UPDATED%%</p></article>"""
+bapp = {"@context":"https://schema.org","@type":"WebApplication","name":"Sri Lanka travel budget calculator","url":BASE+"budget/","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"},"publisher":{"@id":BASE+"#org"}}
+write("budget/index.html", layout("Sri Lanka travel budget calculator: trip cost per person", "Free Sri Lanka trip cost calculator. Estimate accommodation, food, transport and activities per person, in rupees or dollars, for locals and foreigners.", "budget/", bbody, 1, None, [bapp, cr_ld, faq_ld(bfaq)],
+    head=budget_page.HEAD, card={"title": "What will your Sri Lanka trip cost?", "kicker": "Travel budget calculator", "sub": "Stay, food, transport and activities, per person", "color": "#c8452a", "icon": ""}))
+pages.append(("budget/", None))
+# The same prices as plain data, for other tools on the site
+json.dump({"checked": budget_page.CHECKED, "currency": "LKR", **budget_page.DATA}, open("budget/prices.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 # ---------- about ----------
 nphoto = sum(1 for p in P if p.get("img"))
 about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
@@ -593,18 +609,20 @@ nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
 html404 = layout(f"Page not found | {SITE}", f"This page could not be found on {SITE}.", "404.html", nf, 0, robots="noindex")
 html404 = html404.replace('href="./"', f'href="{BASE}"')
 html404 = html404.replace('src="assets/', f'src="{BASE}assets/')
-for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html", *[q[0] for q in PLAN]):
+for pre in ("icons/", "manifest", "assets/", "explore/", "blog/", "privacy.html", "terms.html", "community.html", "about.html", *sorted({x[0] for x in PLAN})):
     html404 = html404.replace(f'href="{pre}', f'href="{BASE}{pre}')
 html404 = html404.replace('<link rel="canonical"', '<link rel="x-canonical"')
 write("404.html", html404)
 
-LMK = {"explore/": "explore/index.html", "blog/": "blog/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}}
+LMK = {"explore/": "explore/index.html", "budget/": "budget/index.html", **{d + "/": d + "/index.html" for d in ("ticket-prices", "trains", "buses")}, "blog/": "blog/index.html"}
+# ---------- long weekend planner and festival calendar ----------
+WEEKENDS_JS = planner_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
-pj = json.dumps([list(q) for q in PLAN], ensure_ascii=False)
-ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{pj}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(PLAN, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
@@ -613,7 +631,7 @@ menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico
         f'<div class="dgrid"><a href="#" data-act="map" style="--c:var(--coral)"><i data-ico="map"></i>Map</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a></div>'
         '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
         '<p class="dh">Categories</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
-        '<p class="dh">Plan your trip</p>' + "".join(f'<a class="dguide" href="{pth}"><i data-ico="{ic}"></i>{e(t)}</a>' for pth, t, ic, _ in PLAN) +
+        '<p class="dh">Plan your trip</p>' + "".join(f'<a class="dguide" href="{x[0]}"><i data-ico="{x[2]}"></i><span>{e(x[1])}<small>{e(x[3])}</small></span></a>' for x in PLAN) +
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
         '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a></p>')
@@ -640,10 +658,10 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 - [All places by category]({BASE}explore/)
 - [About {SITE}]({BASE}about.html): sources and how places are checked
 
-## Plan a trip
-""" + "".join(f"- [{t}]({BASE}{pth}): {b}\n" for pth, t, _, b in PLAN) + """
 ## Categories
 """ + "".join(f"- [{CATCOUNT[c]} {LABEL[c]} in Sri Lanka]({BASE}explore/{CSLUG[c]}.html)\n" for c,_ in CATS) + """
+## Plan a trip
+""" + "".join(f"- [{x[1]}]({BASE}{x[0]}): {x[3]}\n" for x in PLAN) + """
 ## Travel guides
 """ + "".join(f"- [{q['title']}]({BASE}blog/{q['slug']}.html): {q['desc']}\n" for q in G) + """
 ## Popular places
@@ -651,7 +669,7 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 write("llms.txt", llms)
 
 # ---------- sitemap (with images) + robots ----------
-ixh = hashlib.sha1(re.sub(r"/\*GUIDES\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
+ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
 LM["index.html"] = [ixh, LM["index.html"][1] if LM.get("index.html", [None])[0] == ixh else TODAY]
 LMK[""] = "index.html"
 urls = [("", "icons/share.jpg")] + pages

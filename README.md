@@ -14,3 +14,9 @@ Static site, no build step. Served with GitHub Pages.
 - Share https://srilankatravelmap.com/?install to open the install instructions directly.
 - `offline.html` is shown for pages that were never opened while online.
 - `store/` holds the App Store (1024 px) and Google Play (512 px) icons. Bump `VERSION` in `sw.js` when you change the precache list.
+
+## Long weekend planner and festival calendar
+
+- Content: `tools/planner_data.py` (gazetted holidays, trips, weekends, events). Pages: `tools/planner_pages.py`, called by `tools/build_pages.py`. They write `long-weekends/` (with `.ics` calendar files) and `events/`.
+- The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
+- `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
