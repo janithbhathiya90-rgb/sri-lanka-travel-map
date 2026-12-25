@@ -118,7 +118,7 @@ def crumbs(trail, depth):
     up = "../"*depth
     full = [("Home", "index.html")] + ([("Plan your trip", "plan/")] if trail[0][0] in PLAN_CRUMBS else []) + trail
     h = '<nav class="crumbs" aria-label="Breadcrumb"><ol>' + "".join(
-        (f'<li><a href="{up}{pth}">{e(n)}</a></li>' if pth and i < len(full)-1 else f'<li aria-current="page">{e(n)}</li>') for i,(n,pth) in enumerate(full)) + '</ol></nav>'
+        (f'<li><a href="{(up or "./") if pth == "index.html" else up + pth}">{e(n)}</a></li>' if pth and i < len(full)-1 else f'<li aria-current="page">{e(n)}</li>') for i,(n,pth) in enumerate(full)) + '</ol></nav>'
     ld = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":i+1,"name":n, **({"item":BASE+("" if pth=="index.html" else pth)} if pth and i < len(full)-1 else {})} for i,(n,pth) in enumerate(full)]}
     return h, ld
@@ -201,7 +201,9 @@ pages = []  # (path, priority)
 def write(path, content, hkey=None):
     """Writes a page. '%%UPDATED%%' in the content becomes the date the page content last changed."""
     m = re.search(r"<main>.*</main>", content, re.S)
-    h = hashlib.sha1((hkey or (m.group(0) if m else content)).encode()).hexdigest()[:16]
+    # The breadcrumb's Home link once pointed to index.html. Hash that old form, so the link change alone doesn't make every page look updated.
+    body = re.sub(r'href="(\.\./|\./)">Home<', lambda k: f'href="{"" if k[1] == "./" else k[1]}index.html">Home<', m.group(0)) if m else content
+    h = hashlib.sha1((hkey or body).encode()).hexdigest()[:16]
     old = LM.get(path)
     date = old[1] if old and old[0] == h else TODAY
     LM[path] = [h, date]
@@ -344,6 +346,12 @@ for p in P:
     nm = p["name"]
     s2 = "" if sub.lower() in nm.lower() else f"{sub}, "
     title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', f'{nm}, Sri Lanka', nm)
+    if fee and fee["group"]:  # people search for "<place> ticket price"
+        what = "Ticket Price, Opening Hours" if fee["hours"] else "Ticket Price, Best Time"
+        title = fit_title(f"{nm}: {what} & Map", f"{nm}: {what}", f"{nm}: Ticket Price & Map", f"{nm}: Ticket Price")
+        loc, fgn = fee["short"]
+        price = (f"{loc} for Sri Lankans, " if not loc.startswith("ask") else "") + f"{fgn} for foreign adults"
+        meta = trim(f'{nm} ticket price: {price[:1].lower() + price[1:] if price.startswith("Free") else price}. {"Opening hours, map" if fee["hours"] else "Map"} and directions.')
     cr_html, cr_ld = crumbs([("Places","explore/"),(p["category"],f"explore/{CSLUG[p['category']]}.html"),(p["name"],None)], 1)
     gl = guides_for(p)
     faq = [(f'Where is {nm}?', f'{nm} is {"" if intown else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]

@@ -23,7 +23,7 @@ STATUS = [
 
 # One entry per route page. rows: (train, number, departs, arrives, days, until or None)
 ROUTES = [
- dict(slug="colombo-to-galle-and-matara", a="Colombo Fort", b="Galle", title="Colombo to Galle and Matara train times", state="running",
+ dict(slug="colombo-to-galle-and-matara", a="Colombo Fort", b="Galle", title="Colombo to Galle and Matara train timetable and fares", state="running",
   h1="Colombo to Galle and Matara train timetable",
   quick="Trains from Colombo Fort to Galle run from early morning to 7:30 pm and take about 2 hours 10 minutes to 3 hours. Good choices are the 6:50 am, 10:30 am, 2:40 pm and 3:50 pm trains, which run daily and go on to Matara. An unreserved ticket to Galle is Rs 500 in second class or Rs 240 in third class.",
   tables=[("Colombo Fort to Galle and Matara", ["Galle", "Matara"], [
@@ -56,7 +56,7 @@ ROUTES = [
          "Most seats are unreserved. Arrive early on Friday evenings, before Poya days and on long weekends."],
   bus="The highway bus is often quicker: Makumbura to Galle takes about 1 hour 20 minutes and costs Rs 930. Buses leave about every 30 minutes from 5:30 am to 8 pm.",
   src=["colombo-to-galle", "colombo-to-matara", "galle-to-colombo", "matara-to-colombo"], places=["HE-056", "B-025", "HE-064", "HE-059", "HE-065"]),
- dict(slug="colombo-to-kandy", a="Colombo Fort", b="Kandy", title="Colombo to Kandy train: is it running now?", state="closed",
+ dict(slug="colombo-to-kandy", a="Colombo Fort", b="Kandy", title="Colombo to Kandy train timetable: is it running now?", state="closed",
   h1="Colombo to Kandy train: is it running now?",
   quick="No. As of 23 December 2026 there are no trains between Colombo and Kandy. The line is closed beyond Rambukkana after a landslide in October 2026 and earlier cyclone damage. Take a bus instead: the highway bus from Colombo costs Rs 1,230 and takes about 3 hours 30 minutes.",
   tables=[], fares=[("Colombo Fort to Kandy, when trains return", "Rs 500", "Rs 240"), ("Colombo Fort to Rambukkana, running now", "Rs 400", "Rs 200")],
@@ -65,7 +65,7 @@ ROUTES = [
          "When will it reopen? The November 2026 budget speech set a target of January to March 2027 for Kandy. In December, railway officials told Parliament that services to Badulla should resume by 15 January 2027. Treat both as targets, not promises."],
   bus="Highway buses leave Bastian Mawatha in Colombo from about 4:25 am to 11 pm. AC buses on route 1 cost Rs 1,018, take about 4 hours and run from about 3:45 am to 10:05 pm. A normal bus costs Rs 521.",
   src=["colombo-to-kandy", "colombo-to-rambukkana"], places=["HE-013", "HC-014", "WL-031", "HE-016", "H-019"]),
- dict(slug="nanu-oya-to-ella", a="Nanu Oya", b="Ella", title="Nanu Oya to Ella train times and fares", state="running",
+ dict(slug="nanu-oya-to-ella", a="Nanu Oya", b="Ella", title="Nanu Oya to Ella train timetable and fares", state="running",
   h1="Nanu Oya to Ella train timetable (and how to get there from Kandy)",
   quick="Trains from Nanu Oya to Ella leave at 9:00 am every day and at 2:30 pm every day except Wednesday. The ride takes 2 hours 25 minutes and costs Rs 300 in second class or Rs 160 in third class, unreserved. There is no train from Kandy or Colombo to Nanu Oya now, so go to Nuwara Eliya by road first.",
   tables=[("Nanu Oya to Ella and Badulla", ["Ella", "Badulla"], [
@@ -85,7 +85,7 @@ ROUTES = [
          "Coming from Colombo: the bus to Nuwara Eliya takes about 6 to 7 hours and costs Rs 844 (normal) or Rs 1,619 (AC)."],
   bus="A few direct buses run from Kandy to Ella and take about 6 hours. From Colombo, take a Badulla bus and get off at Bandarawela, which is close to Ella.",
   src=["nanuoya-to-ella", "ella-to-nanuoya"], places=["H-030", "H-006", "HC-001", "HC-002", "HC-004", "H-005"], guide=("kandy-to-ella-train", "Kandy to Ella train guide: stops and what to see")),
- dict(slug="colombo-to-anuradhapura", a="Colombo Fort", b="Anuradhapura", title="Colombo to Anuradhapura train times", state="running",
+ dict(slug="colombo-to-anuradhapura", a="Colombo Fort", b="Anuradhapura", title="Colombo to Anuradhapura train timetable and fares", state="running",
   h1="Colombo to Anuradhapura train timetable",
   quick="Five trains a day run from Colombo Fort to Anuradhapura. The fastest leaves at 5:45 am and arrives at 9:18 am. Others leave at 6:40 am, 1:45 pm, 3:50 pm and 8:00 pm. An unreserved ticket is Rs 750 in second class or Rs 360 in third class.",
   tables=[("Colombo Fort to Anuradhapura", ["Anuradhapura"], [
@@ -106,7 +106,7 @@ ROUTES = [
          "Extra trains are often added for Poson Poya and long weekends."],
   bus="A normal bus from Colombo costs Rs 861 to 989 depending on the route, and an AC bus Rs 1,651 to 1,891.",
   src=["colombo-to-anuradhapura", "anuradhapura-to-colombo"], places=["HE-002", "HE-003", "HE-004", "HE-008", "WL-007"]),
- dict(slug="colombo-to-jaffna", a="Colombo Fort", b="Jaffna", title="Colombo to Jaffna train times and fares", state="running",
+ dict(slug="colombo-to-jaffna", a="Colombo Fort", b="Jaffna", title="Colombo to Jaffna train timetable and fares", state="running",
   h1="Colombo to Jaffna train timetable",
   quick="Three trains a day run from Colombo Fort to Jaffna: 5:45 am (arrives 11:50 am), 6:40 am (arrives 1:59 pm) and the night mail at 8:00 pm (arrives 3:47 am). An unreserved ticket is Rs 1,150 in second class or Rs 580 in third class. Reserved seats cost more.",
   tables=[("Colombo Fort to Jaffna", ["Jaffna"], [
@@ -123,7 +123,7 @@ ROUTES = [
          "Book early for Nallur Festival, Thai Pongal and school holidays."],
   bus="A normal bus from Colombo costs Rs 1,701, semi-luxury Rs 2,552 and AC Rs 3,256 to 3,320. The trip takes about 7 to 8 hours on the AC buses.",
   src=["colombo-to-jaffna", "jaffna-to-colombo"], places=["HE-058", "HE-043", "X-008", "X-001", "HE-044"], guide=("jaffna-delft-island-and-the-north", "Jaffna, Delft Island and the north")),
- dict(slug="colombo-to-trincomalee", a="Colombo Fort", b="Trincomalee", title="Colombo to Trincomalee train times", state="running",
+ dict(slug="colombo-to-trincomalee", a="Colombo Fort", b="Trincomalee", title="Colombo to Trincomalee train timetable and fares", state="running",
   h1="Colombo to Trincomalee train timetable",
   quick="One direct train a day runs from Colombo Fort to Trincomalee: the night mail at 9:30 pm, which arrives at 5:45 am. It returns from Trincomalee at 7:30 pm and reaches Colombo Fort at 4:32 am. An unreserved ticket is Rs 950 in second class or Rs 460 in third class.",
   tables=[("Colombo Fort to Trincomalee", ["Trincomalee"], [("Trincomalee Night Mail", "7083", "9:30 pm", "5:45 am next day", "Daily", None)]),
@@ -134,7 +134,7 @@ ROUTES = [
          "In November 2026, reserved seats on the night train were Rs 2,900 in AC and Rs 1,800 in second class, plus a 5% booking fee online."],
   bus="A normal bus from Colombo costs Rs 1,125 and an AC bus Rs 2,147. The trip takes about 5 to 6 hours.",
   src=["colombo-to-trincomalee", "trincomalee-to-colombo"], places=["B-052", "HE-042", "B-053", "HE-057", "H-048"]),
- dict(slug="colombo-to-polonnaruwa-and-batticaloa", a="Colombo Fort", b="Batticaloa", title="Colombo to Batticaloa train times", state="running",
+ dict(slug="colombo-to-polonnaruwa-and-batticaloa", a="Colombo Fort", b="Batticaloa", title="Colombo to Batticaloa train timetable and fares", state="running",
   h1="Colombo to Polonnaruwa and Batticaloa train timetable",
   quick="Three trains a day run from Colombo Fort to Polonnaruwa and Batticaloa: 6:00 am, 3:15 pm and 7:00 pm. The fastest is the 3:15 pm Pulathisi, which takes about 6 hours to Polonnaruwa and 8 hours 20 minutes to Batticaloa. An unreserved ticket to Batticaloa is Rs 1,050 in second class or Rs 520 in third class.",
   tables=[("Colombo Fort to Polonnaruwa and Batticaloa", ["Polonnaruwa", "Batticaloa"], [

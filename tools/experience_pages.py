@@ -98,9 +98,9 @@ def build(g):
                 f'<div class="srow">{bar(s["m"], "Good months at " + nm)}<b class="smon">{e(mtext(s["m"]))}</b></div>'
                 f'<p class="links">{more}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={dest}" rel="noopener">Directions</a></p></div></li>')
     def acard(a, sub=None):
-        im = photo(a["cover"])[0]; ms = months_of(a)
+        im = photo(a["cover"])[0]; first = a is ACT[0]; ms = months_of(a)
         spots = json.dumps([[spot_name(s, by), list(s["m"])] for s in a["spots"]], ensure_ascii=False)
-        pic = f'<img src="../{e(im)}" alt="" loading="lazy" decoding="async" width="500" height="375">' if im else f'<span class="aph" style="--c:{a["color"]}">{POT}</span>'
+        pic = f'<img src="../{e(im)}" alt=""{"" if first else " loading=\"lazy\""} decoding="async" width="500" height="375">' if im else f'<span class="aph" style="--c:{a["color"]}">{POT}</span>'
         return (f'<a class="acard" href="{a["slug"]}.html" data-spots="{e(spots)}">{pic}<span class="atx"><b>{e(a["name"])}</b><small>{e(sub or a["short"])}</small>'
                 f'<small class="when">{e("Any month" if len(ms) == 12 and all(len(s["m"]) == 12 for s in a["spots"]) else "Somewhere in season all year" if len(ms) == 12 else "In season " + mtext(sorted(ms)))}</small></span></a>')
 

@@ -75,7 +75,7 @@ def build(c):
     for f in FEES.values():
         s = SOURCES[f["src"]]
         if s not in srcs: srcs.append(s)
-    body = f"""<h1>Sri Lanka entrance fees and opening hours</h1>
+    body = f"""<h1>Sri Lanka ticket prices: entrance fees and opening hours</h1>
 <p class="byline">Prices checked on {nice(FEES_CHECKED)} by the <a href="../about.html">{SITE} team</a></p>
 {stale(FEES_CHECKED, 60, "It has been more than two months since we checked these prices. Please confirm them before you travel.")}
 <div class="quick"><strong>Quick answer</strong><p>Sri Lankans pay little or nothing at most places: about Rs 120 at Sigiriya, Rs 200 at Peradeniya Botanical Gardens, Rs 295 at Dehiwala Zoo and Pinnawala, and nothing at the Temple of the Tooth. Foreign adults pay US$35 at Sigiriya, US$30 each at Anuradhapura and Polonnaruwa, and Rs 3,000 at the Temple of the Tooth.</p></div>
@@ -100,7 +100,7 @@ def build(c):
 <ul class="more">{''.join(f'<li>{ext(u, n_)}</li>' for n_, u in srcs)}</ul>
 <p class="small">The Central Cultural Fund's list was read through travel guides that quote it, because its page did not open for us. Last updated %%UPDATED%%.</p>
 <p><a href="../trains/">Train times</a> · <a href="../buses/">Bus fares</a> · <a href="../">Open the map</a></p>"""
-    add("ticket-prices/", "Sri Lanka entrance fees and opening hours", "Entrance fees in Sri Lanka for locals and foreigners: Sigiriya, Yala, Peradeniya, Dehiwala Zoo, Pinnawala and more, with opening hours and date checked.",
+    add("ticket-prices/", "Sri Lanka ticket prices: entrance fees and opening hours", "Ticket prices in Sri Lanka for locals and foreigners: Sigiriya, Yala, Peradeniya, Dehiwala Zoo, Pinnawala and more, with opening hours and date checked.",
         body, faq, [("Ticket prices", None)], by["HE-001"].get("img"), sub="For Sri Lankans and foreign visitors")
 
     # ---------- trains ----------
@@ -123,7 +123,7 @@ def build(c):
            ("When will trains to Kandy start again?", "There is no confirmed date. The November 2026 budget speech set a target of January to March 2027 for Kandy. In December, railway officials told Parliament that services to Badulla should resume by 15 January 2027."),
            ("What is the railway phone number in Sri Lanka?", "Call 1971, the Sri Lanka Railways hotline, for running times and delays."),
            ("How early can I book a train ticket?", "Reserved seats open 30 days before the journey, and online booking closes 2 hours before departure.")]
-    body = f"""<h1>Sri Lanka train times: what is running now</h1>
+    body = f"""<h1>Sri Lanka train timetable: what is running now</h1>
 <p class="byline">{CHK}</p>
 {WARN}
 <div class="quick"><strong>Quick answer</strong><p>Trains run from Colombo to Galle, Matara, Anuradhapura, Jaffna, Trincomalee, Polonnaruwa and Batticaloa. No trains reach Kandy, because the line is closed beyond Rambukkana. The scenic Nanu Oya to Ella and Badulla section is open, with two trains each way a day.</p></div>
@@ -140,7 +140,7 @@ def build(c):
 {faq_html(faq)}
 <p class="small">Sources: {ext("https://www.slrailwayforum.com/guides/train-status", "line status")} and {ext("https://www.slrailwayforum.com/timetable", "timetable")} from SL Railway Forum, an independent passenger site that follows the railway's published schedule; {ext(T.BOOK + "faq", "Sri Lanka Railways booking rules")}. Last updated %%UPDATED%%.</p>
 <p><a href="../buses/">Bus fares</a> · <a href="../ticket-prices/">Ticket prices</a> · <a href="../blog/kandy-to-ella-train.html">Kandy to Ella train guide</a></p>"""
-    add("trains/", "Sri Lanka train times: what is running now", "Sri Lanka train timetable and line status: Colombo to Galle, Jaffna, Kandy, Ella, Trincomalee and Batticaloa, with fares, booking steps and date checked.",
+    add("trains/", "Sri Lanka train timetable: what is running now", "Sri Lanka train timetable and line status: Colombo to Galle, Jaffna, Kandy, Ella, Trincomalee and Batticaloa, with fares and how to book seats.",
         body, faq, [("Trains", None)], by["H-030"].get("img"), sub="Timetables, fares and booking")
     for r in T.ROUTES:
         tabs = []
@@ -175,7 +175,7 @@ def build(c):
 <ul class="more"><li><a href="./">All lines: what is running now</a></li>{''.join(f'<li><a href="{x["slug"]}.html">{e(x["title"])}</a></li>' for x in others)}{f'<li><a href="../blog/{r["guide"][0]}.html">{e(r["guide"][1])}</a></li>' if r.get("guide") else ''}</ul>
 <p class="small">Timetable from SL Railway Forum, which follows the published Sri Lanka Railways schedule: {', '.join(ext(T.FORUM + s, s.replace("-", " ").title().replace(" To ", " to ").replace("Nanuoya", "Nanu Oya")) for s in r['src'])}. Bus fares from the {ext("https://www.ntc.gov.lk/bus_fare/2026/July/Inter%20Provincial%20Full%20Bus%20Fare.pdf", "National Transport Commission, 6 July 2026")}. Last updated %%UPDATED%%.</p>"""
         img = next((by[i]["img"] for i in r["places"] if by[i].get("img")), None)
-        d = f"{r['a']} to {r['b']} train times in both directions, fares, booking steps and bus options, with the date we checked them." if tabs else "Is the Colombo to Kandy train running? Current line status, expected reopening, and the bus times and fares to use instead."
+        d = f"{r['a']} to {r['b']} train timetable in both directions, with fares, how to book seats and bus options. We show the date we checked the times." if tabs else "Is the Colombo to Kandy train running? Current line status, expected reopening, and the bus times and fares to use instead."
         add(f"trains/{r['slug']}.html", r["title"], d, body, rfaq, [("Trains", "trains/"), (r["title"], None)], img, "Train times", "Timetable, fares and booking")
 
     # ---------- buses ----------
@@ -184,7 +184,7 @@ def build(c):
            ("How much is the highway bus from Makumbura to Galle?", "Rs 930. Buses leave about every 30 minutes from 5:30 am to 8 pm and take about 1 hour 20 minutes."),
            ("What is the lowest bus fare in Sri Lanka?", "Rs 34 on a normal bus, since 6 July 2026."),
            ("How much is the bus from Colombo to Jaffna?", "Rs 1,701 on a normal bus, Rs 2,552 on a semi-luxury bus and Rs 3,256 on an AC bus. Some AC buses take a longer route and charge Rs 3,320.")]
-    body = f"""<h1>Sri Lanka bus fares and highway bus times</h1>
+    body = f"""<h1>Highway bus timetable and bus fares in Sri Lanka</h1>
 <p class="byline">Fares in force since {nice(T.BUS_DATE)}, checked by us on {nice(T.CHECKED)}</p>
 {stale(T.CHECKED, 60, "It has been more than two months since we checked these fares. Ask at the bus stand before you travel.")}
 <div class="quick"><strong>Quick answer</strong><p>A normal bus from Colombo costs Rs 521 to Kandy, Rs 496 to Galle, Rs 844 to Nuwara Eliya and Rs 1,701 to Jaffna. AC buses cost about twice as much. Highway buses from Makumbura cost Rs 930 to Galle, Rs 1,170 to Matara and Rs 1,210 to Kandy.</p></div>
@@ -194,7 +194,7 @@ def build(c):
 <h2>Highway bus fares</h2>
 {tbl("Expressway bus fares, one way, in rupees", ["Route", "Fare"], [(f"{e(a)} to {e(b)}<br><small>Bus {e(n)}</small>", rs(x)) for a, b, n, x in T.HIGHWAY])}
 <p>Makumbura is the bus and train hub in Kottawa, at the start of the Southern Expressway.</p>
-<h2>First and last buses</h2>
+<h2>Bus timetable: first and last buses</h2>
 {tbl("Bus times on popular routes", ["Route", "First", "Last", "How often", "Trip time"], [(f"{e(a)}<br><small>{e(b)}</small>", e(x), e(y), e(z), e(w)) for a, b, x, y, z, w in T.BUS_TIMES])}
 <p>These times come from published timetables, and very early or late buses may not run every day. For other routes, ask at the bus stand. We only list times we could find a source for.</p>
 <h2>Which bus to take</h2>
@@ -204,6 +204,6 @@ def build(c):
 {faq_html(faq)}
 <p class="small">Sources: National Transport Commission {ext("https://www.ntc.gov.lk/bus_fare/2026/July/Inter%20Provincial%20Full%20Bus%20Fare.pdf", "city to city fares")} and {ext("https://ntc.gov.lk/bus_fare/2026/July/EXPRESS%20WAY%20FARE.pdf", "highway fares")}, with normal bus fares from {ext("https://induwara.lk/tools/sri-lanka-bus-fare-calculator", "a copy of the same list")}. Bus times from {ext("https://wonderofceylon.com/highway-bus-timetable", "Wonder of Ceylon, November 2026")}. Last updated %%UPDATED%%.</p>
 <p><a href="../trains/">Train times</a> · <a href="../ticket-prices/">Ticket prices</a> · <a href="../">Open the map</a></p>"""
-    add("buses/", "Sri Lanka bus fares and highway bus times", "Sri Lanka bus ticket prices since July 2026: Colombo to Kandy, Galle, Jaffna, Badulla and more, with highway bus fares from Makumbura and first and last buses.",
+    add("buses/", "Highway bus timetable and bus fares in Sri Lanka", "Highway bus timetable for Galle, Matara, Kandy and the airport, with first and last buses, plus normal and AC bus fares from Colombo since July 2026.",
         body, faq, [("Buses", None)], by["HC-019"].get("img"), sub="Normal, AC and highway buses")
     return out
