@@ -48,7 +48,6 @@ TOWN_GUIDES = {
   getting="Trains on the coastal line run from Colombo Fort to Galle along the sea, and expressway buses leave from Makumbura and other stops. The fort is a short walk from both the railway station and the bus stand.",
   best="December to March has the calmest sea and the least rain. May and September to November are the wettest months on average. The fort is worth a visit all year, but beaches here are often too rough for swimming from about May to September.",
   days="One day is enough for the fort and one beach. Stay two or three days to add Hikkaduwa, Koggala and the tea estates inland.",
-  weather="galle",
   faq=[("Can you visit Galle as a day trip from Colombo?", "Yes. It is around 2 hours each way by the Southern Expressway. Leave early, see the fort in the morning, swim at Unawatuna in the afternoon and head back after sunset."),
        ("Is Galle Fort free to enter?", "Yes, you can walk into the fort and around the ramparts for free, at any time, because people live there. Some museums inside charge for entry.")]),
 
@@ -79,7 +78,6 @@ TOWN_GUIDES = {
   getting="Buses run from Colombo all day and are the simplest public option. Trains to Kandy were not running when we last checked, because the line above Rambukkana is closed for repairs after Cyclone Ditwah and later landslides. Check with Sri Lanka Railways before you plan around a train.",
   best="January to March is the driest time, with cool evenings. October and November are the wettest months. The Esala Perahera, in July or August, is the biggest event of the year: book rooms months ahead and expect closed roads.",
   days="One full day for the town and Peradeniya, two for the temple loop, Ambuluwawa Tower or Hanthana. Use three or more if you want to hike in the Knuckles.",
-  weather="kandy",
   faq=[("What can you do in Kandy in one day?", "See the Temple of the Tooth in the morning, spend late morning in the Royal Botanic Gardens at Peradeniya, visit the Ceylon Tea Museum or the Embekke temple loop in the afternoon, and finish with a walk by Kandy Lake."),
        ("Is there a train from Colombo to Kandy now?", "No train was reaching Kandy when we last checked in " + CHECKED + ". The line is closed between Rambukkana and Kandy for repairs. Use a bus or car, and check with Sri Lanka Railways for reopening news.")]),
 
@@ -102,7 +100,6 @@ TOWN_GUIDES = {
   getting="Buses run from Colombo and Kandy. The nearest station is Nanu Oya, about 8 km from town. When we last checked, trains were running between Nanu Oya, Ella and Badulla, but not up from Colombo or Kandy, because parts of the line are still closed for repairs.",
   best="January to April has the best chance of clear mornings, and nights in January and February are the coldest, averaging about 10°C. April is the holiday season, with flower shows, races, full hotels and heavy traffic. October and November are the wettest months.",
   days="Two days and one night is the sweet spot: one early morning for Horton Plains and one easy day for the town, tea and gardens.",
-  weather="nuwara-eliya",
   faq=[("What should I pack for Nuwara Eliya?", "A warm jacket or fleece, long trousers, socks, closed shoes and a rain jacket or umbrella. Nights average about 10 to 14°C all year, and it can feel colder in the wind at Horton Plains."),
        ("Is one day enough for Nuwara Eliya?", "You can see Gregory Lake, Victoria Park, a tea factory and Hakgala in one day. To add Horton Plains you need to stay the night before, because you have to start before dawn.")]),
 
@@ -146,7 +143,6 @@ TOWN_GUIDES = {
   getting="Direct trains and overnight buses run from Colombo. The Northern line was running when we last checked. For the islands, go by road to Kurikadduwan jetty, about an hour from town, for ferries to Nainativu and Delft; check that day's times locally.",
   best="January to March is dry and the most comfortable. April to August is hot, with daytime highs around 32 to 34°C. October to December is the rainy season, and November alone brings about a third of the year's rain. The Nallur festival, usually in August, fills the town for 25 days.",
   days="Three days is ideal: the town, the north coast and one day for Delft or Nainativu.",
-  weather="jaffna",
   faq=[("Can you do Delft Island as a day trip from Jaffna?", "Yes, if you take an early ferry. Kurikadduwan jetty is about an hour from Jaffna by road and the crossing takes about another hour. Boats are few, so check the return time before you set out."),
        ("What should I wear at Nallur Kovil?", "Cover your shoulders and knees and leave shoes and hats outside. Men are asked to remove their shirts before going in.")]),
 
@@ -169,7 +165,6 @@ TOWN_GUIDES = {
   getting="Direct trains on the Northern line and frequent buses run from Colombo. The Northern line was running when we last checked. Bicycles can be hired at many guesthouses.",
   best="It is hot all year, so time of day matters more than month. January to March and June to September are the driest months. March and April are the hottest, with highs near 35°C. October to December brings most of the rain. Poson Poya in June is the biggest pilgrimage, with huge crowds here and at Mihintale.",
   days="One full day for the Sacred City and Mihintale. Add a second for the Avukana Buddha Statue, Kalawewa and Ritigala.",
-  weather="anuradhapura",
   faq=[("What should I wear in Anuradhapura?", "White or light clothes that cover shoulders and knees. You take off shoes and hats at every stupa and shrine, and the stone gets very hot, so carry socks for midday."),
        ("Can I see Anuradhapura and Mihintale in one day?", "Yes. Start at the Sri Maha Bodhi early, see the main stupas by late morning, rest at midday, and reach Mihintale in the late afternoon.")]),
 
