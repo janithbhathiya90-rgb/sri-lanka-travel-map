@@ -21,3 +21,9 @@ Static site, no build step. Served with GitHub Pages.
 - Month pages: `tools/months_data.py` (climate averages, ratings, picks) and `tools/months_pages.py`. They write `months/` and `months/season.json`, which the "In season now" button on the map reads (from each place's `best_time`).
 - The holiday list comes from the yearly gazette. Check moon-dependent dates and "expected" events again when the organisers announce them.
 - `tools/plan_links.py` lists the links in the "Plan your trip" part of the side menu and footer.
+
+## Travel assistant and saved itineraries
+
+- `assistant.js` is the chat panel; `assistant-core.js` works out the answers from `places.json`, `routes.json`, `budget/prices.json` and `assistant-data.json` (well-known places, written by `tools/build_pages.py`). It runs in the browser with no AI service, so it costs nothing.
+- Any element with `data-ask` (or a link ending `?ask`) opens it. `data-ask="question"` or `/?ask=question` asks straight away.
+- `trips.js` keeps itineraries in My trips and syncs them to the `trips` table (`supabase/trips.sql`). Other pages can hand over an itinerary with `/#trip=<base64url JSON>`; the format is described at the top of the file.
