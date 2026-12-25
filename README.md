@@ -44,3 +44,7 @@ Static site, no build step. Served with GitHub Pages.
 - `assistant.js` is the chat panel; `assistant-core.js` works out the answers from `places.json`, `routes.json`, `budget/prices.json` and `assistant-data.json` (well-known places, written by `tools/build_pages.py`). It runs in the browser with no AI service, so it costs nothing.
 - Any element with `data-ask` (or a link ending `?ask`) opens it. `data-ask="question"` or `/?ask=question` asks straight away.
 - `trips.js` keeps itineraries in My trips and syncs them to the `trips` table (`supabase/trips.sql`). Other pages can hand over an itinerary with `/#trip=<base64url JSON>`; the format is described at the top of the file.
+
+## Things to do (experiences)
+
+`experiences/` is built by `tools/experience_pages.py` from `tools/experiences_data.py` (ten activities, their places, good months, questions to ask and safety notes). The same data fills "Things to do nearby" on place pages, district pages and in the map's place panel (`XP` in `index.html`). `now` notes and `CHECKED` need a look every three weeks; pages warn readers by themselves after 21 days.

@@ -191,6 +191,100 @@
 "sub": "Peraheras, poya days and seasons",
 "title": "Sri Lanka festivals and events 2027"
 },
+"experiences": {
+"color": "#c8452a",
+"icon": "",
+"img": "img/da86a20099f1.jpg",
+"kicker": "Experiences",
+"sub": "Where to go, the best months and what to ask first",
+"title": "Things to do in Sri Lanka"
+},
+"experiences-cooking-classes": {
+"color": "#c8452a",
+"grid": [
+"img/e5f184480de9.jpg",
+"img/7109dcd03828.jpg",
+"img/acd328582515.jpg",
+"img/55dc5a822d56.jpg"
+],
+"icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
+"img": "",
+"kicker": "Things to do",
+"sub": "Curries, sambol and hoppers",
+"title": "Cooking classes in Sri Lanka"
+},
+"experiences-cultural-shows": {
+"color": "#8d153a",
+"icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
+"img": "img/eb8974ee0cd2.jpg",
+"kicker": "Things to do",
+"sub": "Drums, dancers and fire walking",
+"title": "Traditional dance and culture in Sri Lanka"
+},
+"experiences-cycling-and-trekking": {
+"color": "#9a5b25",
+"icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
+"img": "img/822a790a9f48.jpg",
+"kicker": "Things to do",
+"sub": "Ruins by bike, hills on foot",
+"title": "Cycling and trekking in Sri Lanka"
+},
+"experiences-scuba-diving": {
+"color": "#1f7fd6",
+"icon": "<path d=\"M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z\" fill=\"currentColor\"/>",
+"img": "img/6860d0484b9a.jpg",
+"kicker": "Things to do",
+"sub": "Reefs, wrecks and first dives",
+"title": "Scuba diving in Sri Lanka"
+},
+"experiences-snorkelling": {
+"color": "#0f9c9c",
+"icon": "<path d=\"M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z\" fill=\"currentColor\"/>",
+"img": "img/3fd22d5616ac.jpg",
+"kicker": "Things to do",
+"sub": "Turtles and reef fish near shore",
+"title": "Snorkelling in Sri Lanka"
+},
+"experiences-surfing-lessons": {
+"color": "#0a97c2",
+"icon": "<path d=\"M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z\" fill=\"currentColor\"/>",
+"img": "img/da86a20099f1.jpg",
+"kicker": "Things to do",
+"sub": "Learn on soft beach waves",
+"title": "Surfing lessons in Sri Lanka"
+},
+"experiences-tea-factory-tours": {
+"color": "#3f8f2f",
+"icon": "<path d=\"M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z\" fill=\"currentColor\"/>",
+"img": "img/60c7a0a63d67.jpg",
+"kicker": "Things to do",
+"sub": "From leaf to cup in the hills",
+"title": "Tea factory tours in Sri Lanka"
+},
+"experiences-village-experiences": {
+"color": "#5f7d1f",
+"icon": "<path d=\"M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z\" fill=\"currentColor\"/>",
+"img": "img/562fcfbfe4d0.jpg",
+"kicker": "Things to do",
+"sub": "Bullock cart, boat and a home lunch",
+"title": "Village experiences in Sri Lanka"
+},
+"experiences-whale-watching": {
+"color": "#16616e",
+"icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
+"img": "img/d1b874643bd9.jpg",
+"kicker": "Things to do",
+"sub": "Blue whales and dolphins by boat",
+"title": "Whale watching in Sri Lanka"
+},
+"experiences-wildlife-safaris": {
+"color": "#2b8a4e",
+"icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
+"img": "img/a4918f2f6f16.jpg",
+"kicker": "Things to do",
+"sub": "Leopards and elephants by jeep",
+"title": "Wildlife safaris in Sri Lanka"
+},
 "explore-ampara-district": {
 "color": "#c8452a",
 "icon": "",

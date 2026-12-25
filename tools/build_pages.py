@@ -15,6 +15,7 @@ import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
 import planner_pages, months_pages, route_pages, map_pages, stays_page
 import quiz
+import experience_pages
 try:
     from PIL import Image
 except ImportError:
@@ -361,6 +362,7 @@ for p in P:
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
 {f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
+{experience_pages.place_block(globals(), p)}
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
 {'<p class="small">Also close by, still waiting for details: '+', '.join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in close)+'.</p>' if close else ''}
@@ -432,6 +434,7 @@ for c, col in CATS:
 <div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a>{MAPBTN.get(c, "")}</div>
 <nav class="jump" aria-label="Jump to province">{''.join(f'<a href="#{slug(pv)}">{e(pv)} <small>{len(xs)}</small></a>' for pv,xs in provs)}</nav>
 {''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+'</div>' for pv,xs in provs)}
+{experience_pages.category_block(globals(), c)}
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
 {('<h2>Guides</h2><ul class="more">'+''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in rel)+'</ul>') if rel else ''}
@@ -532,7 +535,8 @@ for h in DHUB:
         for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
     gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
     tg = TOWN_GUIDES.get(d); dt = DISTRICT_TOWN.get(d, d)
-    lists = f"""{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
+    lists = f"""{experience_pages.district_block(globals(), d)}
+{''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
 <h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
@@ -840,6 +844,8 @@ nice_date = lambda iso: (lambda d: f"{d.day} {d:%B %Y}")(datetime.date.fromisofo
 stays_page.build(globals())
 # ---------- printable maps and My Sri Lanka map ----------
 map_pages.build(globals())
+# ---------- things to do (experiences/) ----------
+experience_pages.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
 gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
@@ -847,6 +853,8 @@ ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix
 ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(PLAN, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
+xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
+ix2 = re.sub(r"/\*XP\*/.*?/\*END\*/", lambda m: f"/*XP*/{xj}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
