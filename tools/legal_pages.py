@@ -2,7 +2,8 @@
 Set CONTACT to the site's contact email once it exists."""
 CONTACT = "info@srilankatravelmap.com"
 UPDATED = "15 December 2026"
-PRIVACY_UPDATED = "24 December 2026"
+TERMS_UPDATED = "25 December 2026"
+PRIVACY_UPDATED = "25 December 2026"
 
 def _contact():
     return (f'email <a href="mailto:{CONTACT}">{CONTACT}</a>' if CONTACT else
@@ -29,8 +30,8 @@ def pages():
 <h2 id="hotjar">How we see what works on the site</h2>
 <p>We use Hotjar, a service from Contentsquare, to learn how people use the site so we can improve it. It records things like the pages you open, taps, clicks and scrolling, and your device and browser type, and it can replay a visit. It uses cookies and browser storage to recognise repeat visits for up to 13 months. What you type into forms is hidden before it is sent. Contentsquare explains more in its <a href="https://contentsquare.com/privacy-center/" rel="noopener">privacy center</a>.</p>
 <p>If you visit from the European Economic Area, the UK or Switzerland, Hotjar only runs if you accept analytics cookies in the consent message. You can change your choice with "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
-<h2>Affiliate links</h2>
-<p>Some links, such as hotel and activity booking links, are affiliate links. If you book through one, the booking site (for example Agoda, through the CJ Affiliate network) may set its own cookie to record that you came from us, and we may earn a small commission at no extra cost to you. We don't receive your booking or payment details. Those sites have their own privacy policies.</p>
+<h2>Links to hotels and booking sites</h2>
+<p>Our <a href="stays/">places to stay</a> list links to hotels' own websites and to Google. These are ordinary links and we don't earn a commission from them. Those sites have their own privacy policies.</p>
 <h2 id="advertising">Advertising</h2>
 <p>Some pages show ads served by Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn more in <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses information from sites that use its services</a>. The interactive map itself does not show ads.</p>
 <p>If you visit from the European Economic Area, the UK or Switzerland, Google asks for your consent before ad or analytics cookies are used, and until you choose, Google tags run without them. To change your choice later, tap "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
@@ -45,7 +46,7 @@ def pages():
 </ul>
 <h2>Children</h2><p>Sri Lanka Travel Map is not meant for children under 13. If you are under 18, ask a parent or guardian before creating an account.</p>
 <h2>Changes</h2><p>If we change this policy we'll update the date above, and tell signed-in users about important changes.</p>"""
-    terms = f"""<h1>Terms of use</h1><p class="byline">Last updated {UPDATED}</p>
+    terms = f"""<h1>Terms of use</h1><p class="byline">Last updated {TERMS_UPDATED}</p>
 <p class="lead">By using Sri Lanka Travel Map you agree to these terms. If you don't agree, please don't use the site.</p>
 <h2>Travel information</h2>
 <p>Place details, directions, seasons and fees are a guide only. They come from open data, public sources and travellers, and can be wrong or out of date. Places can be dangerous: rivers rise quickly, trails can be unmarked, and some areas need permits. Check local conditions, follow official advice and signs, and use your own judgement. You visit places at your own risk.</p>
@@ -57,8 +58,8 @@ def pages():
 <p>We may hide or remove content that breaks the rules, and we're not obliged to review everything. If you see something wrong, use Report.</p>
 <h2>Third-party content</h2>
 <p>Some photos come from Wikimedia Commons under their own licences and are credited on each page. Map data is © OpenStreetMap contributors. Directions are provided by Google Maps.</p>
-<h2>Affiliate links and bookings</h2>
-<p>Sri Lanka Travel Map is free to use and is supported in part by affiliate links. When you book a hotel or activity through some links, we may earn a commission at no extra cost to you. This never decides which places we list or how we describe them. Bookings are made with the booking site, not with us, so prices, availability, payments, changes and refunds are handled under that site's terms.</p>
+<h2>Places to stay and bookings</h2>
+<p>Sri Lanka Travel Map is free to use and is supported by advertising. We list places to stay for information only, from open map data. We don't take bookings or earn a commission from them. Prices, availability, payments, changes and refunds are between you and the stay or the booking site you choose.</p>
 <h2>No warranty</h2>
 <p>Sri Lanka Travel Map is provided free and "as is". To the extent the law allows, we aren't liable for losses arising from using the site or relying on its information.</p>
 <h2>Contact</h2><p>To get in touch, {c}.</p>"""

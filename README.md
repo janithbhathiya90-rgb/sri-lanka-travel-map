@@ -32,3 +32,9 @@ Static site, no build step. Served with GitHub Pages.
 ## Trip quiz
 
 `trip-quiz/` is built by `tools/quiz.py`. `tools/quiz_plans.py` maps every answer (interest, style, days) to a list of days taken from `routes.json`, plus linking days of its own; the build stops if two days no longer join up or a place has gone. The page logic is in `assets/quiz.js`. Link straight to a result with `trip-quiz/#beach.relax.budget.family.7`.
+
+## Accommodation finder
+
+- `stays/` is built by `tools/stays_page.py`; the page logic is in `assets/stays.js`. The list, `stays.json`, comes from OpenStreetMap ([ODbL](https://opendatacommons.org/licenses/odbl/)): run `python3 tools/stays/build.py fetch`, then `python3 tools/stays/build.py`, then rebuild the pages.
+- Budget levels are a guide from the property type and star rating, never a stay's own price. Keep the wording that says so.
+- Link straight to a search with `stays/?near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/?place=W-001`.
