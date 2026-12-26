@@ -305,6 +305,20 @@ h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl str
 .qbtn.hot{background:var(--ink);color:var(--bg)}
 .card.potd{background:color-mix(in srgb,var(--acc) 12%,transparent);margin:6px 0;position:relative}
 a.card{text-decoration:none;color:inherit}
+/* First view of the places list: short groups instead of a mixed list */
+.hsec{padding:0 6px;margin:0 0 22px}.hsec .card{width:calc(100% + 16px);margin-inline:-8px}
+.hsec h2{margin:0;font-size:18px;line-height:1.2}.hsec .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hsec .hmore{flex:none;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--coral);text-decoration:none;cursor:pointer}
+@media(prefers-color-scheme:dark){.hsec .hmore{color:var(--acc)}}
+.hsec .hmore:hover{text-decoration:underline}.hsec .hsub{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.4}
+.hsec .why{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--mute)}
+.hpop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
+.htile{display:block;align-self:start;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);border-radius:18px}
+.htile i{display:block;aspect-ratio:3/2;border-radius:18px;background:var(--c) center/cover}
+.htile b{display:block;margin:7px 2px 0;font-size:14.5px;line-height:1.25}.htile small{display:block;margin:1px 2px 0;font-size:12.5px;color:var(--mute)}
+.htile:hover b{text-decoration:underline}.htile:focus-visible,.hsec .hmore:focus-visible,.hwide:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hwide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:8px}
+.hwide:hover{background:var(--line)}
 .card.potd:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
 .potd .pbadge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:#1b1300;border-radius:999px;padding:2px 8px;margin-bottom:4px}
 .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick .qbtn{flex:none}
@@ -646,10 +660,10 @@ function chips(){
  const n={};P.forEach(p=>n[p.category]=(n[p.category]||0)+1);
  $("chips").innerHTML=`<button class="chip" type="button" data-c="" aria-pressed="${!on.size}" aria-label="Show all categories" style="--c:#16323a"><span class="ic"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>All <b>${P.length}</b></button>`+CATS.map(([c,col,ic])=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${on.has(c)}" style="--c:${col}"><span class="ic">${svg(ic,13)}</span>${esc(c)} <b>${n[c]||0}</b></button>`).join("");
 }
-function cardHTML(p){
+function cardHTML(p,why){
  return `<button class="card${cur===p.id?" on":""}" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]}">
  <span class="thumb${p.img?"":" np"}"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":svg(ICO[p.category],30)}${BEEN.has(p.id)?`<i class="heart bn">${CHK}</i>`:SAVED.has(p.id)?`<i class="heart">${HRT}</i>`:""}</span>
- <span><span class="t">${esc(p.name)}</span><span class="meta">${me&&p.d!=null?`<span class="dist">${fmtKm(p.d)}</span>·`:""}<span class="dot"></span>${esc(p.subcategory)} · ${esc(p.district)}</span>${p.img?"":`<span class="tag">Be the first to add a photo</span>`}</span></button>`;
+ <span><span class="t">${esc(p.name)}</span><span class="meta">${me&&p.d!=null?`<span class="dist">${fmtKm(p.d)}</span>·`:""}<span class="dot"></span>${esc(p.subcategory)} · ${esc(p.district)}</span>${why?`<span class="why">${esc(why)}</span>`:""}${p.img?"":`<span class="tag">Be the first to add a photo</span>`}</span></button>`;
 }
 let shown=0,cache=[];
 function render(){
@@ -660,11 +674,35 @@ function render(){
  $("title").textContent=(on.size===1?[...on][0]:q?`Results for “${q}”`:where?"Places":"Explore Sri Lanka")+where;
  $("count").textContent=`${cache.length} place${cache.length===1?"":"s"}`+(on.size||q||$("nophoto").checked||nFilters()?` of ${P.length}`:` · ${P.length-photos} waiting for a first photo`);
  $("clear").hidden=!(on.size||q||$("nophoto").checked||nFilters());
- shown=0;$("list").innerHTML="";more();
- if(POTD&&!on.size&&!q&&!nFilters()&&sort==="top"){const c=$("list").children[3];c?c.insertAdjacentHTML("afterend",POTD):0;const z=$("list").children[1];z&&z.insertAdjacentHTML("afterend",QUIZ);const w=$("list").children[7],h=nextBreak();if(w&&h)w.insertAdjacentHTML("afterend",h)}
+ shown=0;$("list").innerHTML="";if(!on.size&&!q&&!nFilters()&&!$("nophoto").checked&&sort==="top"){shown=cache.length;$("list").innerHTML=homeHTML();return}
+ more();
  if(!cache.length)$("list").innerHTML=`<p class="empty">No places match yet.<br>Try another word or clear the filters.</p>`;
 }
-function more(){const next=cache.slice(shown,shown+40);shown+=next.length;$("list").insertAdjacentHTML("beforeend",next.map(cardHTML).join(""))}
+/* First view: a few short groups. Searching, picking a category or filter, Nearest and A-Z all show the normal list. */
+const POPULAR=["HE-001","H-030","B-025","HE-013","HE-056","WL-001"];/* Sigiriya, Ella, Mirissa, Kandy, Galle, Yala */
+function homeHTML(){
+ const m=new Date(Date.now()+330*6e4).getUTCMonth(),[mn,mtext,picks]=MPICKS[m];
+ const now=picks.filter(([i])=>byId[i]&&byId[i].img&&!POPULAR.includes(i)).slice(0,3),pop=POPULAR.map(i=>byId[i]).filter(Boolean);
+ const head=(t,more)=>`<div class="hh"><h2>${t}</h2>${more||""}</div>`;
+ const link=(u,g,t,sub,img,badge)=>`<a class="card${badge?" potd":""}" href="${u}" data-h="${g}"><span class="thumb" style="background-image:url('${esc(img)}')"></span><span>${badge?`<span class="pbadge">${badge}</span>`:""}<span class="t">${esc(t)}</span><span class="meta">${esc(sub)}</span></span></a>`;
+ let near=head("Near you")+`<p class="hsub">See the closest beaches, waterfalls and viewpoints.</p><button class="hwide" type="button" data-hnear>${svg("pin",17)}Show places near me</button>`;
+ if(me){if(inLK(me)){const L=[...P].sort((a,b)=>a.d-b.d).slice(0,8).sort((a,b)=>(b.img?1:0)-(a.img?1:0)).slice(0,3).sort((a,b)=>a.d-b.d);
+   near=head("Near you",'<button class="hmore" type="button" data-hsort="near">See all, nearest first</button>')+`<div data-hg="near">${L.map(p=>cardHTML(p)).join("")}</div>`}
+  else near=head("Near you")+'<p class="hsub">You seem to be outside Sri Lanka. Once you arrive, this shows the places closest to you.</p>'}
+ const w=nextBreak();
+ return `<section class="hsec">${head(`Good to visit in ${mn}`,`<a class="hmore" href="months/${mn.toLowerCase()}.html" data-h="month_guide">${mn} guide</a>`)}<p class="hsub">${esc(mtext)}</p><div data-hg="month">${now.map(([i,why])=>cardHTML(byId[i],why)).join("")}</div></section>
+ <section class="hsec">${head("Popular places",'<a class="hmore" href="blog/places-to-visit-in-sri-lanka.html" data-h="popular_guide">25 best places</a>')}<div class="hpop" data-hg="popular">${pop.map(p=>`<button class="htile" type="button" data-id="${p.id}" style="--c:${COL[p.category]}"><i${p.img?` style="background-image:url('${esc(p.img)}')"`:""}></i><b>${esc(p.name)}</b><small>${esc(p.nearest_town||p.district)}</small></button>`).join("")}</div></section>
+ <section class="hsec">${near}</section>
+ <section class="hsec">${head("Plan your trip",'<button class="hmore" type="button" data-hplan>All trip tools</button>')}${link("trip-quiz/","quiz","Find your perfect trip","Get a day-by-day plan made for you","img/e5f184480de9.jpg","5-question quiz")}${link("routes/","routes","Ready-made routes","12 itineraries, 3 to 21 days","img/4624d6c6162a.jpg")}${w?link(`long-weekends/${w.slug}.html`,"weekend",w.title,w.sub,w.img):""}</section>
+ <button class="hwide" type="button" data-hsort="az">Browse all ${P.length} places</button>`}
+$("list").addEventListener("click",e=>{
+ const log=(g,i)=>{if(typeof dataLayer!=="undefined")dataLayer.push({event:"home_group_click",group:g,item:i||""})},b=e.target.closest("[data-hnear],[data-hsort],[data-hplan],[data-h]"),g=e.target.closest("[data-hg]"),c=e.target.closest("[data-id]");
+ if(g&&c)return log(g.dataset.hg,c.dataset.id);if(!b)return;
+ if(b.dataset.h)return log(b.dataset.h);
+ if(b.dataset.hsort){log(b.dataset.hsort==="az"?"all_places":"near_all");setSort(b.dataset.hsort);$("listscroll").focus({preventScroll:true})}
+ else if("hplan" in b.dataset){log("plan_tools");goTab("plan")}
+ else{log("near_ask");locate(()=>{if(!inLK(me))toast("You seem to be outside Sri Lanka");render()})}});
+function more(){const next=cache.slice(shown,shown+40);shown+=next.length;$("list").insertAdjacentHTML("beforeend",next.map(p=>cardHTML(p)).join(""))}
 $("listscroll").addEventListener("scroll",e=>{const s=e.target;if(s.scrollTop+s.clientHeight>s.scrollHeight-400&&shown<cache.length)more()},{passive:true});
 
 /* ---------- Place page ---------- */
@@ -804,7 +842,7 @@ function fitShown(){if(!ready||!cache.length||cache.length===P.length)return;con
 $("fnear").addEventListener("change",()=>{const go=()=>{fillFilters();closePlace();if(sort!=="near")setSort("near");else render();fitShown()};if($("fnear").value&&!me)locate(go);else go()});
 $("clear").addEventListener("click",()=>{on.clear();$("q").value="";$("nophoto").checked=false;["fprov","fdist","fnear","fmine"].forEach(i=>$(i).value="");fillFilters();chips();render();map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
 $("home").addEventListener("click",()=>{closePlace();map.setPadding({top:0,bottom:0,left:0,right:0});map.fitBounds(LK,{padding:pad(),duration:RM?0:700})});
-$("list").addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&c.dataset.id)openPlace(c.dataset.id)});
+$("list").addEventListener("click",e=>{const c=e.target.closest("[data-id]");if(c)openPlace(c.dataset.id)});
 document.querySelector(".sort").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s==="near"&&!me){locate(()=>setSort("near"));return}setSort(b.dataset.s)});
 function setSort(s){sort=s;document.querySelectorAll(".sort button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));render();$("listscroll").scrollTop=0}
@@ -902,20 +940,18 @@ function renderMine(){
  <h3>Badges · ${bd.filter(b=>b.ok).length} of ${bd.length}</h3><div class="badges">${bd.map(b=>`<div class="badge${b.ok?"":" lock"}" style="--c:${b.c}"><i>${svg(b.i,20)}</i>${esc(b.n)}<small>${esc(b.d)}</small></div>`).join("")}</div>
  <h3>Your progress</h3>${CATS.map(([c,col])=>{const t=P.filter(p=>p.category===c).length,g=P.filter(p=>p.category===c&&BEEN.has(p.id)).length;return`<div class="bar" style="--c:${col}"><b>${esc(c)}</b><em>${g} / ${t}</em><u><i style="width:${t?g/t*100:0}%"></i></u></div>`}).join("")}
  <h3>Saved for your next trip · ${saved.length}</h3>
- ${saved.length?`<div class="quick" style="margin:0 0 6px"><a class="qbtn hot" href="${url}" target="_blank" rel="noopener">Plan a route${saved.length>10?" (first 10)":""}</a></div>${saved.map(cardHTML).join("")}`:`<p class="empty" style="padding:14px 6px">Tap Save on any place to build your bucket list, then plan a route in one tap.</p>`}
+ ${saved.length?`<div class="quick" style="margin:0 0 6px"><a class="qbtn hot" href="${url}" target="_blank" rel="noopener">Plan a route${saved.length>10?" (first 10)":""}</a></div>${saved.map(p=>cardHTML(p)).join("")}`:`<p class="empty" style="padding:14px 6px">Tap Save on any place to build your bucket list, then plan a route in one tap.</p>`}
  ${n?"":`<p class="empty" style="padding:14px 6px">Mark places you've visited with “I've been here” to level up and unlock badges.</p>`}`;
  document.dispatchEvent(new CustomEvent("lm:mine"));/* trips.js lists saved itineraries */
 }
 $("mine").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openPlace(c.dataset.id)});
-let POTD="";
-/* Next long weekend card in the list; dates come from tools/planner_data.py */
+/* Month name, one line on where to go and [place id, why now] picks; written by tools/build_pages.py from tools/months_data.py */
+const MPICKS=/*MPICKS*/[["January","Go to the south coast for calm seas and whales, and to the hill country for clear, cold mornings.",[["B-025","Calm sea, and whale boats go out most mornings."],["H-001","The path is lit all night. Choose a weekday to avoid the long queue near the top."],["W-002","Still full from the October to December rains."],["H-005","Clear mornings, but bring a warm jacket: it can be close to freezing before dawn."],["WL-009","Migratory birds fill the lagoons, sometimes with flamingos among them."],["HE-056","Dry, breezy evenings on the ramparts."]]],["February","February has the best weather of the year overall.",[["WL-014","The clearest month for the view from World's End."],["HE-001","Dry, and cooler than March. Start the climb at opening time."],["H-030","Sunny mornings make it easy to wait for a train."],["WL-001","The good season for Yala starts as water gets scarce."],["B-017","Clear, calm water for a swim or a snorkel."],["H-010","The driest time for the Knuckles trails, with fewer leeches."]]],["March","Choose the hills or the south coast.",[["H-012","Open views and dry trails before the April showers."],["H-007","Dry paths make the climb much easier. Start before 6 am."],["WL-026","Still a good month for blue whales off Mirissa."],["B-063","Calm enough for morning dolphin boats."],["WL-002","Elephants come down to the reservoir as the land dries out."],["B-034","Long, quiet beaches at their sunny best."]]],["April","Go to the east coast as its season opens, or to Nuwara Eliya for the April season.",[["HC-019","Flower shows, races and a crowded, cheerful town all month."],["B-052","The calm season on the east coast begins."],["B-040","Surf season starts at the main point."],["HC-015","The roses are at their best around April and May."],["WL-008","Waterbirds begin nesting at the Kumana Villu."],["B-046","Warm, shallow water for families."]]],["May","Go east. Trincomalee, Nilaveli and Pasikudah are calm and dry while the south-west monsoon arrives on the other side.",[["B-053","Clear water and boats from Nilaveli to the coral."],["B-052","Calm sea and long sunny days."],["WS-006","The main kitesurfing season starts around the middle of the month."],["HE-010","Hot but mostly dry. Go early, by bicycle."],["WL-001","A good month for leopards, before the school holidays."],["W-006","The falls on the wet side of the hills begin to fill."]]],["June","Go to the east coast or the ancient cities.",[["HE-008","The home of the Poson festival. Go on another weekend if you prefer quiet."],["B-040","Steady waves on the main point."],["B-053","Some of the clearest water of the year."],["X-001","Calmer seas for the ferry crossing."],["W-009","The falls on the western slopes are full, so look but do not swim."],["WL-007","A quiet, dry-season alternative to Yala."]]],["July","Go to the east coast for beaches and surf, or to Minneriya, where the elephant Gathering begins.",[["WL-004","The Gathering begins as the tank shrinks."],["HE-027","Nightly processions during the Esala festival. Check the dates first."],["B-040","Peak surf season, with a lively town."],["WS-009","Snorkelling with turtles and reef sharks."],["W-008","Strong flow on the falls around Talawakele."],["WS-006","Strong, steady wind for kitesurfing."]]],["August","Go to Minneriya for the peak of the elephant Gathering, to Kandy for the Esala Perahera, or to the east coast for dry beach days.",[["WL-004","Hundreds of elephants on the dry tank bed, best in the late afternoon."],["HE-013","The home of the Esala Perahera, expected around 6 to 17 August 2027."],["HE-043","The 25-day Nallur festival is usually held around now."],["B-046","Still, warm water and dry days."],["H-020","Dry rock and clear sunrises over Sigiriya."],["H-011","The Knuckles have a second dry spell from July to September."]]],["September","Go to Minneriya and Kaudulla for elephants, or to the ancient cities, without the August crowds.",[["WL-005","The herds often move here from Minneriya as the season goes on."],["HE-002","Dry and quiet. Cycle early and late in the day."],["B-052","One of the last good beach months on this coast."],["WL-015","A drier window in the rainforest, with active birdlife."],["H-022","Shady forest paths, before the rains."],["HE-012","Easy to join with a safari at Minneriya."]]],["October","Keep plans flexible and stay near towns and heritage sites.",[["HE-056","Museums, cafes and churches for the rainy hours."],["HE-013","Plenty under cover, and pretty between the showers."],["WL-002","Elephants all year, while parts of Yala are closed."],["W-010","The Uva falls start to fill."],["HE-070","A windy evening walk with street food, close to home."],["HE-001","Few visitors. Climb early, and never in a thunderstorm."]]],["November","Go late in the month, and head for the south coast, where the sun returns first.",[["B-014","The sea begins to calm, and turtles feed over the reef."],["WL-026","Whale season starts off Mirissa."],["B-024","Gentle waves return for beginners."],["W-001","Sri Lanka's tallest waterfall is well fed by the rains."],["WL-009","Migratory birds arrive in number."],["HE-073","A good stop for a rainy afternoon near Koggala."]]],["December","Go to the south and west coasts, which are sunny and lively.",[["B-025","Beach season, with whale boats on calm mornings."],["H-001","The pilgrim season opens with Unduvap Poya."],["W-002","Full and loud after the rains. Leave the upper pools for a drier month."],["B-017","Safe swimming in a sheltered bay."],["HE-056","Christmas lights inside the old walls."],["B-003","Carols and midnight Mass in the big coastal churches."]]]]/*END*/;
+/* Next long weekend card in the first view; dates come from tools/planner_data.py */
 const WEEKENDS=/*WEEKENDS*/[["january-15-17-2027", "2027-01-15", "2027-01-17", "Thai Pongal weekend", "15 to 17 January", "img/ae40ec9c19a5.jpg"], ["january-22-24-2027", "2027-01-22", "2027-01-24", "Duruthu Poya weekend", "22 to 24 January", "img/a3654ff2ce13.jpg"], ["march-20-22-2027", "2027-03-20", "2027-03-22", "Medin Poya weekend", "20 to 22 March", "img/acd328582515.jpg"], ["march-26-28-2027", "2027-03-26", "2027-03-28", "Good Friday and Easter weekend", "26 to 28 March", "img/e5bfd38b3b21.jpg"], ["may-15-17-2027", "2027-05-15", "2027-05-17", "Hadji weekend", "15 to 17 May", "img/394bd16b61ec.jpg"], ["june-18-20-2027", "2027-06-18", "2027-06-20", "Poson Poya weekend", "18 to 20 June", "img/94e4ec5c4a8a.jpg"], ["august-14-16-2027", "2027-08-14", "2027-08-16", "Nikini Poya weekend", "14 to 16 August", "img/ee267377557f.jpg"], ["october-15-17-2027", "2027-10-15", "2027-10-17", "Vap Poya weekend", "15 to 17 October", "img/eb8974ee0cd2.jpg"], ["december-11-13-2027", "2027-12-11", "2027-12-13", "Unduvap Poya weekend", "11 to 13 December", "img/b3f088a88204.jpg"]]/*END*/;
-const QUIZ=`<a class="card potd" href="trip-quiz/"><span class="thumb" style="background-image:url('img/e5f184480de9.jpg')"></span><span><span class="pbadge">5-question quiz</span><span class="t">Find your perfect trip</span><span class="meta">Get a day-by-day plan made for you</span></span></a>`;
-function nextBreak(){const t=new Date(Date.now()+330*6e4),d0=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()),w=WEEKENDS.find(x=>Date.parse(x[2]+"T00:00:00Z")>=d0);if(!w)return"";
+function nextBreak(){const t=new Date(Date.now()+330*6e4),d0=Date.UTC(t.getUTCFullYear(),t.getUTCMonth(),t.getUTCDate()),w=WEEKENDS.find(x=>Date.parse(x[2]+"T00:00:00Z")>=d0);if(!w)return null;
  const n=Math.round((Date.parse(w[1]+"T00:00:00Z")-d0)/864e5);
- return `<a class="card potd" href="long-weekends/${w[0]}.html"><span class="thumb" style="background-image:url('${esc(w[5])}')"></span><span><span class="pbadge">${n>0?"Next long weekend":"This long weekend"}</span><span class="t">${esc(w[4])}</span><span class="meta">${esc(w[3])}${n>0?` · ${n===1?"tomorrow":`in ${n} days`}`:""}</span></span></a>`}
-function potd(){const pool=P.filter(p=>p.img);if(!pool.length)return;const d=new Date(),k=d.getFullYear()*372+d.getMonth()*31+d.getDate();const p=pool[k%pool.length];
- POTD=`<button class="card potd" type="button" data-id="${esc(p.id)}" style="--c:${COL[p.category]}"><span class="thumb" style="background-image:url('${esc(p.img)}')"></span><span><span class="pbadge">Place of the day</span><span class="t">${esc(p.name)}</span><span class="meta"><span class="dot"></span>${esc(p.subcategory)} · ${esc(p.district)}</span></span></button>`;render()}
+ return{slug:w[0],img:w[5],title:w[4],sub:`${n>0?"Next long weekend":"This long weekend"} · ${w[3]}${n>0?`, ${n===1?"tomorrow":`in ${n} days`}`:""}`}}
 $("suggest").addEventListener("click",()=>{if(window.LMS)document.dispatchEvent(new CustomEvent("lm:suggest"));else toast("Suggesting places works on the live site.")});
 $("qplan").addEventListener("click",()=>goTab("plan"));
 $("me").addEventListener("click",()=>{if(!window.LMS)toast("Accounts work on the live site.")});
@@ -1002,7 +1038,7 @@ if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 fetch("places.json").then(r=>r.json()).then(list=>{
  const dup=list.filter(p=>p.dup_of);P=list.filter(p=>!p.dup_of).map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category).toLowerCase(),p));
  byId=Object.fromEntries(P.map(p=>[p.id,p]));dup.forEach(d=>{if(byId[d.dup_of])byId[d.id]=byId[d.dup_of]});
- fillFilters();chips();render();potd();$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";
+ fillFilters();chips();render();$("mycount").textContent=BEEN.size||SAVED.size?String(BEEN.size+SAVED.size):"";
  const h=location.hash.slice(1);if(h&&byId[h])openPlace(h,true,false);
  else if(h.startsWith("c=")){const c=CATS.find(x=>cslug(x[0])===h.slice(2));if(c){on.add(c[0]);chips();render();history.replaceState(null,"",location.pathname);setTimeout(fitShown,300)}}
  else if(h==="plan"){history.replaceState(null,"",location.pathname);goTab("plan")}
