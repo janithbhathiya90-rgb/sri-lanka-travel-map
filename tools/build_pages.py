@@ -9,7 +9,8 @@ from place_notes import NOTES, LINK_NAMES
 from fees import FEES
 from practical_pages import build as practical_build, fee_section, fee_faq
 from town_guides import TOWN_GUIDES, CHECKED
-from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT, DISTRICT_TOWN, MAP_FIRST, MON, SOURCE_URL
+from town_weather import TOWN_WEATHER, LIVE_TOWNS, ALT as HEIGHT, DISTRICT_TOWN, MAP_FIRST, MON, SOURCE_URL
+from small_towns import SMALL_TOWNS, EXTRA_LIVE, STATIONS, STATION_AT
 from plan_links import GROUPS, PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
@@ -279,12 +280,15 @@ def linkify(text, self_id=None, depth=1, limit=5, seen=None):
         return f'<a href="{"../"*depth}place/{p["slug"]}.html">{m.group(0)}</a>'
     return LINK_RE.sub(sub, e(text))
 
-WXT = {w["town"]: w for w in TOWN_WEATHER}
+ALL_WEATHER = TOWN_WEATHER + SMALL_TOWNS
+WXT = {w["town"]: w for w in ALL_WEATHER}
+assert len(WXT) == len({w["slug"] for w in ALL_WEATHER}) == len(ALL_WEATHER), "a town is listed twice"
+HEIGHT.update({t: a for t, (_, _, a) in EXTRA_LIVE.items() if a})
 LIVE = {}
-for t_, la_, lo_ in TOWNS:
+for t_, la_, lo_ in TOWNS + [(t, a, o) for t, (a, o, _) in EXTRA_LIVE.items()]:
     w_ = WXT.get(t_)
-    LIVE[t_] = dict(town=t_, lat=w_["lat"], lon=w_["lon"], alt=w_["alt"]) if w_ else dict(town=t_, lat=la_, lon=lo_, **({"alt": ALT[t_]} if t_ in ALT else {}))
-assert sorted(LIVE) == sorted(t for _, ts in LIVE_TOWNS for t in ts), "LIVE_TOWNS in town_weather.py must list every town in seo_data.TOWNS once"
+    LIVE[t_] = dict(town=t_, lat=w_["lat"], lon=w_["lon"], alt=w_["alt"]) if w_ else dict(town=t_, lat=la_, lon=lo_, **({"alt": HEIGHT[t_]} if t_ in HEIGHT else {}))
+assert sorted(LIVE) == sorted(t for _, ts in LIVE_TOWNS for t in ts), "LIVE_TOWNS in town_weather.py must list every town in seo_data.TOWNS and EXTRA_LIVE once"
 WCREDIT = 'Weather: <a href="https://www.met.no/en" rel="noopener">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>), summarised by us.'
 WJS = "?v=" + hashlib.sha1(open("assets/weather.js", "rb").read()).hexdigest()[:8]
 def wlink(t, up="../"): return f'{up}weather/{WXT[t]["slug"]}.html' if t in WXT else f'{up}weather/#{slug(t)}'
@@ -631,17 +635,32 @@ wettest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambd
 two_driest = lambda w: join_and([MON[i] for i in sorted(sorted(range(12), key=lambda i: w["mm"][i]*w["wet"][i])[:2])])
 def wlabel(n): return "Mostly dry" if n < 8 else "Some rain" if n < 13.5 else "Often wet"
 def wlinks(ids): return [[p["name"].split(" (")[0].split(",")[0], f'../place/{p["slug"]}.html'] for p in (by[i] for i in ids if i in by) if not thin(p)]
-for w in TOWN_WEATHER:
+REAL = {"Negombo": "Katunayake", "Arugam Bay": "Pottuvil"}   # the station behind that town's page
+def station(n): return STATIONS.get(n) or next(w for w in TOWN_WEATHER if w["town"] == n)
+for w in ALL_WEATHER:
     t = w["town"]; path = f"weather/{w['slug']}.html"
     cr_html, cr_ld = crumbs([("Weather", "weather/"), (t, None)], 1)
     data = dict(town=t, lat=w["lat"], lon=w["lon"], alt=w["alt"], dry=wlinks(w["dry"]), rain=wlinks(w["rain"]), dryTip=w["dry_tip"], rainTip=w["rain_tip"])
-    top_mm = max(w["mm"])
+    small = "near" in w
+    if small:
+        a, b = (station(n) for n in w["near"]); an, bn = (REAL.get(n, n) for n in w["near"])
+        da, db = (r0(km(w["lat"], w["lon"], *STATION_AT.get(n, (station(n)["lat"], station(n)["lon"])))) for n in w["near"])
+        sl = lambda n: f'<a href="{WXT[n]["slug"]}.html">{e(REAL.get(n, n))}</a>' if n in WXT else e(n)
+        rows = "".join(f'<tr data-m="{i}"><th scope="row">{MON[i][:3]}<span class="mfull">{MON[i][3:]}</span></th><td>{r0(a["hi"][i])}° / {r0(a["lo"][i])}°</td><td>{r0(a["mm"][i])} mm</td><td>{r0(b["hi"][i])}° / {r0(b["lo"][i])}°</td><td>{r0(b["mm"][i])} mm</td></tr>' for i in range(12))
+        months = f"""<h3>Figures from the nearest weather stations</h3>
+<p>{e(t)} has no weather station with public long-term averages, so we do not show other towns' numbers as its own. These are the averages at {sl(w['near'][0])}, about {da} km away, and {sl(w['near'][1])}, about {db} km away. {e(w["between"])}</p>
+<div class="tblwrap"><table class="tbl wtbl"><caption>Average day and night temperature and rain near {e(t)}, 1991 to 2020</caption><thead><tr><th scope="col">Month</th><th scope="col">{e(an)}</th><th scope="col">Rain</th><th scope="col">{e(bn)}</th><th scope="col">Rain</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>. Distances are straight lines.</p>"""
+    top_mm = 0 if small else max(w["mm"])
     row = lambda i: f'<tr data-m="{i}"><th scope="row">{MON[i][:3]}<span class="mfull">{MON[i][3:]}</span></th><td>{r0(w["hi"][i])}°</td><td>{r0(w["lo"][i])}°</td><td>{r0(w["mm"][i])} mm<span class="rbar" style="width:{max(2, w["mm"][i]/top_mm*100):.0f}%"></span></td><td>{r0(w["wet"][i])}</td><td>{wlabel(w["wet"][i])}</td></tr>'
     tg = TOWN_GUIDES.get(w["district"])
     gt = ("../blog/things-to-do-in-ella.html", "Things to do in Ella", "See our guide with the best walks, waterfalls and viewpoints.") if t == "Ella" else (f'../explore/{DSLUG[w["district"]]}.html',) + ((f"{t} town guide", "See our guide with a one-day plan, local food and how to get there.") if tg and tg["town"] == t else (f'Places to visit in {w["district"]} District', f"See the places to visit in and around {t} on one page."))
-    near_w = sorted((x for x in TOWN_WEATHER if x is not w), key=lambda x: km(w["lat"], w["lon"], x["lat"], x["lon"]))
+    near_w = sorted((x for x in ALL_WEATHER if x is not w), key=lambda x: km(w["lat"], w["lon"], x["lat"], x["lon"]))[:12]
     cards_ = lambda ids: '<div class="grid">' + "".join(card(by[i], 1) for i in ids if i in by and not thin(by[i])) + '</div>'
     ph = next((by[i] for i in w["dry"] if by[i].get("img")), None)
+    if not small: months = f"""<div class="tblwrap"><table class="tbl wtbl"><caption>Average weather in {e(t)}{" (measured at " + e(w["station"]) + ")" if w.get("station_note") else ""}, 1991 to 2020</caption><thead><tr><th scope="col">Month</th><th scope="col">Day</th><th scope="col">Night</th><th scope="col">Rain</th><th scope="col">Rainy days</th><th scope="col">In short</th></tr></thead><tbody>{''.join(row(i) for i in range(12))}</tbody></table></div>
+<p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>, {e(w["station"])} station. {e(w["station_note"]) + " " if w.get("station_note") else ""}A rainy day has at least 1 mm of rain.</p>"""
+    js_usual = 'p.innerHTML="<b>Usual for "+c[0]+" nearby:</b> "+c[2]+" of rain at __A__ and "+c[4]+" at __B__, with days of about "+c[1].split("°")[0]+"°C and "+c[3].split("°")[0]+"°C.";'.replace('__A__', an).replace('__B__', bn) if small else 'p.innerHTML="<b>Usual for "+c[0]+":</b> about "+c[1]+"C by day and "+c[2]+"C at night, with "+c[3]+" of rain over "+c[4]+" days in the month.";'
     body = f"""<article class="wrap post">
 {cr_html}
 <h1>{e(t)} weather today, 5-day forecast and best months</h1>
@@ -651,8 +670,7 @@ for w in TOWN_WEATHER:
 <p class="small">{WCREDIT} Forecasts for the hills and for afternoon storms can be wrong. For official warnings, see the <a href="https://meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>
 <h2 id="months">{e(t)} weather by month</h2>
 {''.join(f'<p>{e(x)}</p>' for x in w["about"])}
-<div class="tblwrap"><table class="tbl wtbl"><caption>Average weather in {e(t)}{" (measured at " + e(w["station"]) + ")" if w.get("station_note") else ""}, 1991 to 2020</caption><thead><tr><th scope="col">Month</th><th scope="col">Day</th><th scope="col">Night</th><th scope="col">Rain</th><th scope="col">Rainy days</th><th scope="col">In short</th></tr></thead><tbody>{''.join(row(i) for i in range(12))}</tbody></table></div>
-<p class="small">Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>, {e(w["station"])} station. {e(w["station_note"]) + " " if w.get("station_note") else ""}A rainy day has at least 1 mm of rain.</p>
+{months}
 <h2>Best time to visit {e(t)}</h2><p>{e(w["best"])}</p>
 <h2>What to pack</h2><p>{e(w["pack"])}</p>
 <h2>Where to go on a dry day</h2><p>{e(w["dry_tip"])}</p>{cards_(w["dry"])}
@@ -662,13 +680,13 @@ for w in TOWN_WEATHER:
 {faq_html(w["faq"])}
 <h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in near_w)}<li><a href="./">Live weather in all {len(LIVE)} towns</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
 <p class="small">Last updated %%UPDATED%%</p>
-<script>(function(){{var r=document.querySelector('[data-m="'+new Date(Date.now()+198e5).getUTCMonth()+'"]');if(!r)return;r.className="now";var c=[].map.call(r.cells,function(x){{return x.textContent}}),p=document.getElementById("wusual");p.innerHTML="<b>Usual for "+c[0]+":</b> about "+c[1]+"C by day and "+c[2]+"C at night, with "+c[3]+" of rain over "+c[4]+" days in the month.";p.hidden=false}})()</script>
+<script>(function(){{var r=document.querySelector('[data-m="'+new Date(Date.now()+198e5).getUTCMonth()+'"]');if(!r)return;r.className="now";var c=[].map.call(r.cells,function(x){{return x.textContent}}),p=document.getElementById("wusual");{js_usual}p.hidden=false}})()</script>
 <script defer src="../assets/weather.js{WJS}"></script>
 </article>"""
     page_ld = {"@context":"https://schema.org","@type":"WebPage","name":f"{t} weather","url":BASE+path,"dateModified":"%%UPDATED%%","about":{"@type":"City","name":t,"geo":{"@type":"GeoCoordinates","latitude":w["lat"],"longitude":w["lon"]}},"isPartOf":{"@type":"WebSite","name":SITE,"url":BASE}}
-    meta = trim(f"{t} weather now, a 5-day forecast, and average temperature and rain for every month. Driest: {two_driest(w)}. Wettest: {wettest(w)}.")
+    meta = trim(f"{t} weather now and a 5-day forecast. {w['lead']}") if small else trim(f"{t} weather now, a 5-day forecast, and average temperature and rain for every month. Driest: {two_driest(w)}. Wettest: {wettest(w)}.")
     write(path, layout(fit_title(f"{t} Weather Today, 5-Day Forecast & Best Months", f"{t} Weather Today & 5-Day Forecast"), meta, path, body, 1, ph["img"] if ph else None, [page_ld, cr_ld, faq_ld(w["faq"])],
-        card={"title": f"{t} weather", "kicker": "5-day forecast", "sub": "Rain and temperature for every month", "color": "#1f7fd6", "icon": ""}))
+        card={"title": f"{t} weather", "kicker": "5-day forecast", "sub": "Live now, with the best months to visit" if small else "Rain and temperature for every month", "color": "#1f7fd6", "icon": ""}))
     pages.append((path, ph["img"] if ph else None))
 cr_html, cr_ld = crumbs([("Weather", None)], 1)
 GUIDE_OF = {DISTRICT_TOWN.get(d, d): f"../explore/{DSLUG[d]}.html" for d in DSLUG}
@@ -928,7 +946,7 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 ## Town guides
 """ + "".join(f"- [Places to visit in {g['town']}]({BASE}explore/{DSLUG[d]}.html): one-day plan, food, travel from Colombo and best time\n" for d, g in TOWN_GUIDES.items()) + """
 ## Weather
-""" + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in TOWN_WEATHER) + """
+""" + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in ALL_WEATHER) + """
 ## Plan a trip
 """ + "".join(f"- [{x[1]}]({BASE}{x[0].removeprefix("./")}): {x[3]}\n" for x in PLAN) + """
 ## Ready-made routes

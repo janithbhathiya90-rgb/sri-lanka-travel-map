@@ -1,8 +1,8 @@
 """Weather pages. LIVE_TOWNS (end of file) get current conditions and a 5-day forecast on weather/, and the main town of each
-district also on its explore/ page. TOWN_WEATHER are the 15 towns with a full page of their own (weather/<slug>.html). First 5 chosen by searches in
+district also on its explore/ page. TOWN_WEATHER are the towns with a full page and averages of their own (weather/<slug>.html). First 5 chosen by searches in
 Sri Lanka ("nuwara eliya weather" 40,500 a month, "kandy weather" 40,500, Jaffna and Anuradhapura 18,100 each, Galle 14,800); 10 more added 2026-12-26.
-A town gets a page only when a real weather station stands in it or close by (station_note says so on the page). No page for
-Sigiriya, Dambulla, Matara or Polonnaruwa: their nearest stations are too far away for honest averages.
+Later the same day Bandarawela, Mannar, Vavuniya and Puttalam. A town belongs in this list only when a real weather station stands
+in it or close by (station_note says so on the page). Other towns are in small_towns.py.
 
 hi/lo = average daily high/low in C, mm = average rain, wet = average days with 1 mm of rain or more, January to December.
 Source: WMO Climate Normals 1991-2020 for Sri Lanka, published by NOAA (Kandy uses the Katugastota station).
@@ -227,16 +227,74 @@ TOWN_WEATHER = [
   faq=[("What is the rainiest month in Hambantota?","November, with about 222 mm over 13 days on average. December and October are next, at about 130 mm each."),
        ("Is Hambantota good in July?","For safaris, yes. July averages only 31 mm of rain, with highs of about 32°C. The sea is usually too rough for swimming."),
        ("Is Hambantota hotter than Galle?","The two are very close by day, within about three degrees all year. The big difference is rain: Hambantota gets less than half as much as Galle.")]),
+ dict(slug="bandarawela", town="Bandarawela", district="Badulla", lat=6.8259, lon=80.9982, alt=1225, station="Bandarawela",
+  hi=[22.9,24.4,26.1,26.3,27.0,26.5,26.4,26.4,26.1,25.0,23.7,22.7], lo=[14.9,14.9,15.4,16.9,17.9,18.1,18.0,17.7,17.3,16.8,16.4,15.8],
+  mm=[153.0,96.4,137.6,236.4,171.2,90.5,71.2,67.8,165.4,347.1,338.1,231.3], wet=[14.5,10.3,11.2,18.5,14.6,7.4,6.9,8.1,12.9,22.3,24.2,19.5],
+  lead="Bandarawela is known for its mild climate: average highs of 23 to 27°C and nights of 15 to 18°C all year. June to August is the driest season. October and November are the wettest, with rain on more than 20 days each.",
+  about=["At about 1,225 m the town is warm enough to sit outside by day and cool enough to sleep without a fan. The gap between the hottest and coolest month is only about four degrees.",
+         "Because it lies east of the main ridge, Bandarawela stays fairly dry in the south-west monsoon. Its wet season comes later, with the inter-monsoon storms and the north-east monsoon."],
+  best="June to August, and February, are the easiest months for walks and day trips to Ella and Haputale. The April holidays are busy, and April is also a wet month.",
+  pack="Bring a light jumper for the evening, comfortable shoes and an umbrella. You will not need the heavy jacket that Nuwara Eliya calls for.",
+  dry=["H-008","H-007","H-030","HC-003","X-036"], rain=["HC-010","HC-011","HC-002"],
+  dry_tip="Use Bandarawela as a quiet base: Lipton's Seat at sunrise one day, Ella Rock the next.",
+  rain_tip="Visit the Dambatenne or Halpewatte tea factory, or stay in with a pot of tea. Hill roads get foggy after 3 pm in the wet months.",
+  faq=[("Is Bandarawela colder than Nuwara Eliya?","No. Nuwara Eliya is about 650 m higher, and its days are about 3 to 8 degrees cooler. Bandarawela has the milder climate."),
+       ("Which months are driest in Bandarawela?","July and August, with about 70 mm of rain each. January is wetter than many visitors expect, at 153 mm over 15 days."),
+       ("Do you need a warm jacket in Bandarawela?","A light jumper is enough. Average lows are 15°C in January and February and 18°C in the middle of the year.")]),
+ dict(slug="mannar", town="Mannar", district="Mannar", lat=8.9810, lon=79.9044, alt=0, station="Mannar",
+  station_note="Its averages cover 28 of the 30 years.",
+  hi=[29.4,30.8,32.6,33.1,32.3,31.5,31.1,31.0,31.0,31.0,29.8,29.1], lo=[23.9,23.9,24.7,25.8,27.4,27.4,26.6,26.4,26.3,25.5,24.7,24.2],
+  mm=[54.1,28.3,34.7,88.9,61.2,5.9,8.5,13.1,52.6,166.1,257.1,176.9], wet=[4.6,3.2,3.7,6.8,4.1,1.6,1.6,1.9,3.4,9.8,13.9,10.7],
+  lead="Mannar is one of the driest corners of Sri Lanka, with about 950 mm of rain a year. Days are 29 to 33°C and nights are warm. More than 60% of the rain falls from October to December.",
+  about=["June, July and August together bring less than 30 mm of rain. A strong south-west wind blows across the island in those months, and it is the reason for the wind farm along the coast.",
+         "From about November to March thousands of migrant birds, including flamingos in some years, feed in the shallow lagoons. The end of the rains is when the wetlands look their best."],
+  best="January to March: dry, a little cooler and in the middle of the bird season. June to September is dry, but the wind and dust are tiring.",
+  pack="Bring binoculars, a hat with a strap, sunglasses against wind and sand, and more water than usual. Carry a rain jacket from October to December.",
+  dry=["WL-025","X-024","X-022","HE-062","X-026"], rain=["HE-061","X-023","HE-062"],
+  dry_tip="Watch birds at Vankalai soon after sunrise, then drive out to Talaimannar and the start of Adam's Bridge.",
+  rain_tip="The fort, the baobab and Thiruketheeswaram Kovil are easy stops between showers. Sand tracks to the beaches can flood.",
+  faq=[("When can you see flamingos in Mannar?","Usually between about December and March, but numbers change a lot from year to year. Ask locally which lagoon they are using."),
+       ("How dry is Mannar in July?","July averages under 9 mm of rain and only one or two rainy days."),
+       ("What is the hottest month in Mannar?","April, with an average high of 33.1°C. May and June have the warmest nights, averaging 27.4°C.")]),
+ dict(slug="vavuniya", town="Vavuniya", district="Vavuniya", lat=8.7514, lon=80.4971, alt=0, station="Vavuniya",
+  station_note="Its averages cover 29 of the 30 years.",
+  hi=[29.9,31.5,34.3,34.9,34.3,34.4,34.7,34.6,34.5,32.6,30.6,29.6], lo=[20.9,21.1,22.4,24.0,25.0,25.1,24.9,24.7,24.4,23.6,22.7,21.9],
+  mm=[107.0,76.2,43.1,123.1,95.4,21.1,36.9,63.9,88.7,230.0,276.0,249.1], wet=[7.1,4.7,3.9,9.2,5.8,2.1,2.6,4.1,5.7,13.3,17.1,12.5],
+  lead="Vavuniya is one of the hotter towns on the northern plain. Average highs are above 34°C from March to September. December to February is milder, with nights near 21°C. October to December is the rainy season.",
+  about=["The town is far from both coasts, so there is no sea breeze to cool the afternoon. The difference between day and night is larger than in Jaffna or Mannar.",
+         "April brings a short wet spell with thunder, and then June and July are almost dry. The tanks around the town shrink until the October rain fills them again."],
+  best="January and February are the most comfortable months to stop here on the way to Jaffna or to visit Madhu. Avoid the middle of the day from March to September.",
+  pack="Light, loose clothes, a hat and a full water bottle. Bring a rain jacket from October to December and modest clothes for Madhu and the temples.",
+  dry=["HE-051","X-021","X-020"], rain=["X-020","HE-051"],
+  dry_tip="Visit Madhu early, before the heat, and walk by Vavuniya Tank near sunset.",
+  rain_tip="Madukanda temple is close to the town and quick to see between showers. The A9 road is good in most weather, but slow down in heavy rain.",
+  faq=[("What is the hottest month in Vavuniya?","April, with an average high of 34.9°C. July and August are nearly as hot and much drier."),
+       ("When does it rain in Vavuniya?","October to December, with 230 to 276 mm a month. November has about 17 rainy days."),
+       ("Is Vavuniya hotter than Jaffna?","By day, yes: about one to three degrees hotter for most of the year. At night it is cooler, because it is inland.")]),
+ dict(slug="puttalam", town="Puttalam", district="Puttalam", lat=8.0362, lon=79.8283, alt=0, station="Puttalam",
+  hi=[30.7,32.3,33.5,33.2,32.5,31.7,31.5,31.7,31.8,31.3,30.7,30.0], lo=[21.4,21.7,23.4,24.7,26.5,26.7,26.3,26.2,25.9,24.7,23.5,22.6],
+  mm=[50.5,42.1,56.9,154.4,101.8,32.1,23.5,23.3,69.2,230.6,254.6,143.7], wet=[5.6,4.2,4.5,9.5,6.5,4.2,2.1,3.4,5.8,12.8,15.3,10.8],
+  lead="Puttalam is dry and sunny, with days of 30 to 34°C. There are two dry seasons, January to March and June to September. October and November bring the most rain, and April has a smaller peak.",
+  about=["The salt pans beside the lagoon tell you about the climate. They need sun, wind and long dry spells, and Puttalam has all three for much of the year.",
+         "Nights change more than days. They fall to about 21°C in January and stay near 27°C in June."],
+  best="January to March is best for combining Puttalam with Wilpattu and Kalpitiya. June to September is good for Wilpattu too, as water becomes scarce and animals come to the lakes.",
+  pack="Sun protection, a scarf for dust in the park and insect repellent for the lagoon side. Rain gear is only needed in April and from October to December.",
+  dry=["WS-006","B-064","WL-028","WL-007","WL-023"], rain=["WL-023","B-064"],
+  dry_tip="Go to Wilpattu for the morning, or drive up the peninsula to Kalpitiya for the lagoon.",
+  rain_tip="Anawilundawa's ponds are full of birds after rain. Tracks in Wilpattu can close in very wet weeks, so check first.",
+  faq=[("What are the driest months in Puttalam?","July and August, with about 23 mm of rain each. February is the driest of the cooler months, at 42 mm."),
+       ("Is Puttalam hot?","Yes. March is hottest by day, averaging 33.5°C, and nights from May to August stay above 26°C."),
+       ("When is the best time to visit Wilpattu from Puttalam?","February to October is the drier part of the year for the park, with June to September best for seeing animals at the water.")]),
 ]
 
-# Every town in seo_data.TOWNS, by region, in the order shown on weather/. The build stops if one is missing.
+# Every town in seo_data.TOWNS and small_towns.EXTRA_LIVE, by region, in the order shown on weather/. The build stops if one is missing.
 LIVE_TOWNS = [
- ("Hill country", ["Kandy","Nuwara Eliya","Ella","Haputale","Bandarawela","Badulla","Hatton","Kitulgala","Matale","Kegalle","Ratnapura","Mahiyanganaya","Wellawaya","Monaragala"]),
- ("South coast", ["Galle","Unawatuna","Hikkaduwa","Weligama","Mirissa","Matara","Dickwella","Tangalle","Hambantota","Tissamaharama","Embilipitiya"]),
- ("Colombo and the west coast", ["Colombo","Negombo","Kalutara","Bentota","Chilaw","Puttalam","Kalpitiya","Kurunegala"]),
- ("Ancient cities", ["Anuradhapura","Polonnaruwa","Sigiriya","Dambulla","Habarana"]),
- ("East coast", ["Trincomalee","Nilaveli","Pasikudah","Batticaloa","Arugam Bay","Ampara"]),
- ("North", ["Jaffna","Kilinochchi","Mullaitivu","Mannar","Vavuniya"]),
+ ("Hill country and foothills", ["Kandy","Nuwara Eliya","Ella","Haputale","Bandarawela","Badulla","Hatton","Kitulgala","Matale","Kegalle","Ratnapura","Mahiyanganaya","Wellawaya","Monaragala","Balangoda","Belihuloya","Udawalawe","Deniyaya","Maskeliya","Talawakele","Gampola","Nawalapitiya","Welimada","Passara","Mawanella","Buttala","Bibile"]),
+ ("South", ["Galle","Unawatuna","Hikkaduwa","Weligama","Mirissa","Matara","Dickwella","Tangalle","Hambantota","Tissamaharama","Embilipitiya","Ambalangoda","Koggala","Ahangama","Akuressa","Ambalantota","Kataragama"]),
+ ("Colombo and the west coast", ["Colombo","Negombo","Kalutara","Bentota","Chilaw","Puttalam","Kalpitiya","Kurunegala","Gampaha","Panadura","Horana","Beruwala","Avissawella","Kuliyapitiya"]),
+ ("Ancient cities", ["Anuradhapura","Polonnaruwa","Sigiriya","Dambulla","Habarana","Mihintale","Kekirawa","Medawachchiya"]),
+ ("East coast", ["Trincomalee","Nilaveli","Pasikudah","Batticaloa","Arugam Bay","Ampara","Kantale","Kalmunai","Akkaraipattu"]),
+ ("North", ["Jaffna","Kilinochchi","Mullaitivu","Mannar","Vavuniya","Chavakachcheri","Valvettithurai"]),
 ]
 # Heights in metres where MET's own terrain model is clearly off (checked 2026-12-25). Others use MET's height.
 ALT = {"Ella": 1041, "Haputale": 1431, "Bandarawela": 1225}
