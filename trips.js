@@ -49,22 +49,22 @@ function save(trip,then){
 function remove(id){put(KEY,get(KEY).filter(t=>t.id!==id));put(GONE,[...new Set([...get(GONE),id])]);paint();sync()}
 
 const css=`
-.trow{display:flex;gap:12px;align-items:center;width:100%;border:0;background:var(--soft);color:var(--ink);border-radius:18px;padding:12px;margin:0 0 8px;font:inherit;text-align:left;cursor:pointer}
-.trow i{flex:none;width:44px;height:44px;border-radius:14px;background:var(--coral);color:#fff;display:grid;place-items:center;font:700 18px "Lato",sans-serif}
+.trow{display:flex;gap:12px;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:12px 2px;font:inherit;text-align:left;cursor:pointer}
+.trow i{flex:none;width:44px;height:44px;border-radius:12px;background:var(--sea);color:var(--ink);display:grid;place-items:center;font:700 18px "Lato",sans-serif}
 .trow b{display:block;font-size:15px}.trow small{color:var(--mute);font-size:13px}
 .tview{position:fixed;inset:0;z-index:58;background:rgba(5,15,22,.55);display:grid;place-items:center;padding:16px}
 .tview>div{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .tview .th{display:flex;gap:12px;align-items:flex-start;padding:18px 18px 10px}.tview h2{margin:0;font-size:22px;flex:1;line-height:1.25}
 .tview .tx{flex:none;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 .tview .tb{overflow:auto;padding:0 18px 12px}.tview .tf{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.tview .tf button{flex:1 1 auto;border:0;border-radius:18px;min-height:46px;padding:10px 14px;font:700 15px "Lato",sans-serif;background:var(--soft);color:var(--ink);cursor:pointer}.tview .tf .go{background:var(--coral);color:#fff}
+.tview .tf button{flex:1 1 auto;border:0;border-radius:999px;min-height:46px;padding:10px 14px;font:700 15px "Lato",sans-serif;background:var(--soft);color:var(--ink);cursor:pointer}.tview .tf .go{background:var(--btn);color:var(--on)}
 .tday{padding:12px 0;border-top:1px solid var(--line)}.tday:first-child{border:0}.tday h3{margin:0 0 2px;font:700 16px "Lato",sans-serif}.tday p{margin:4px 0 6px;color:var(--mute);font-size:14px;line-height:1.45}
 .tstop{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:6px 0;min-height:56px;cursor:pointer}
 .tstop .im{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,var(--bg)) center/cover;color:var(--c);display:grid;place-items:center}
 .tstop b{display:block;font-size:15px}.tstop small{color:var(--mute);font-size:13px}
-.tview button:focus-visible,.trow:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
-@media(max-width:639px){.tview{padding:0;place-items:end stretch}.tview>div{width:100%;max-height:92dvh;border-radius:26px 26px 0 0}}
-.tnum{width:26px;height:26px;border-radius:50%;background:var(--coral);color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 12px "Lato",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.tview button:focus-visible,.trow:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media(max-width:639px){.tview{padding:0;place-items:end stretch}.tview>div{width:100%;max-height:92dvh;border-radius:20px 20px 0 0}}
+.tnum{width:26px;height:26px;border-radius:50%;background:#1a56a0;color:#fff;border:2px solid #fff;display:grid;place-items:center;font:700 12px "Lato",sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}
 .tclear{position:fixed;left:12px;z-index:16;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Lato",sans-serif;padding:0 18px;min-height:44px;box-shadow:var(--shadow);cursor:pointer}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
@@ -82,7 +82,7 @@ function showOnMap(t){
  fade(true);
  const m=LM.map,co=pts.map(x=>[x.p.lon,x.p.lat]);
  pts.forEach(({p,n})=>{const e=document.createElement("button");e.type="button";e.className="tnum";e.textContent=n;e.setAttribute("aria-label",`Day ${n}: ${p.name}`);e.addEventListener("click",v=>{v.stopPropagation();LM.openPlace(p.id)});marks.push(new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(m))});
- try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#c8452a","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
+ try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#1a56a0","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
  const b=co.reduce((a,c)=>a.extend(c),new maplibregl.LngLatBounds(co[0],co[0]));
  setTimeout(()=>{m.setPadding({top:0,bottom:0,left:0,right:0});const pd=LM.pad();if(document.body.classList.contains("asking"))pd.right=Math.max(pd.right,456);else if(innerWidth<640){pd.top+=60;pd.bottom+=84;pd.right=76}m.fitBounds(b,{padding:pd,maxZoom:12,duration:600})},60);
  const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide Trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);

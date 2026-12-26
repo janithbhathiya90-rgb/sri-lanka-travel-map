@@ -11,21 +11,19 @@ const near = (lat, lon) => TOWNS.map(t => [t, km(lat, lon, t.lat, t.lon)]).sort(
 const today = D => D ? (D.over ? W.verdict(D).text : "Today: " + W.verdict(D).text.toLowerCase()) : "";
 
 const st = document.createElement("style");
-st.textContent = `.wxfab{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px 0 9px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);font:700 14px/1.2 "Lato",sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
+st.textContent = `.wxfab{display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 9px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);font:700 14px/1.2 "Lato",sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
 .wxfab svg{width:30px;height:30px;flex:none}.wxfab small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
-.wxfab.on{background:var(--ink);color:var(--bg)}.wxfab.on small{color:inherit}
+.wxfab.on{background:var(--acc);color:#13233a}.wxfab.on small{color:inherit}
 .wxb{display:flex;align-items:center;gap:4px;border:0;border-radius:14px;padding:3px 9px 3px 4px;min-height:40px;background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.28);font:700 15px/1.1 "Lato",sans-serif;cursor:pointer;text-align:left}
 .wxb svg{width:28px;height:28px;flex:none}.wxb small{display:block;font-weight:400;font-size:11.5px}
-.wxfab:focus-visible,.wxb:focus-visible,.wxbar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wxfab:focus-visible,.wxb:focus-visible,.wxbar button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .wxpop .maplibregl-popup-content{background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;font:400 14px/1.45 "Lato",sans-serif;box-shadow:var(--shadow)}
 .wxpop b{display:block;font-size:15px}.wxpop .t{font-size:24px;font-weight:700;margin-right:6px}.wxpop p{margin:4px 0}.wxpop a{color:var(--link);font-weight:700}
 .wxpop .maplibregl-popup-tip{display:none}.wxpop .maplibregl-popup-close-button{width:36px;height:36px;font-size:20px;color:var(--ink);border-radius:12px}
 .pwx{display:flex;align-items:center;gap:10px;min-height:60px;margin:12px 0;padding:6px 14px 6px 8px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
-.pwx svg{width:38px;height:38px;flex:none}.pwx small{display:block;font-size:12.5px;color:var(--mute)}.pwx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pwx svg{width:38px;height:38px;flex:none}.pwx small{display:block;font-size:12.5px;color:var(--mute)}.pwx:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 @media(max-width:799px) and (min-height:501px),(max-width:639px){.top .wxfab{pointer-events:auto;margin:10px 0 0 auto}body:has(.maphint:not([hidden])) .top .wxfab{margin-top:88px}body.srch .wxfab,body:has(#sheet.detail) .wxfab{display:none}}
 @media(min-width:640px) and (max-width:999px) and (max-height:500px){.wxfab span{font-size:0}}
-@media(min-width:800px),(min-width:640px) and (max-height:500px){.fabs .wxfab{position:absolute;right:150px;bottom:0}}
-@media(min-width:1360px){header.top{display:flex;align-items:flex-start;gap:10px}.top .searchbar{flex:1 1 300px;min-width:0}.top .wxfab{pointer-events:auto;flex:none;height:56px;border-radius:18px;padding:0 16px 0 11px}.top .chips{display:none}}
 .wxbar a{color:inherit}.wxpop .cr{font-size:12px;color:var(--mute)}`;
 document.head.appendChild(st);
 
@@ -33,10 +31,10 @@ document.head.appendChild(st);
 const fab = document.createElement("button");
 fab.type = "button"; fab.className = "wxfab"; fab.id = "wxfab"; fab.setAttribute("aria-pressed", "false");
 fab.innerHTML = W.icon("part") + "<span>Weather by Town<small>Live</small></span>";
-/* Wide screens: beside the search bar. Phones: under the category chips, over the sea. In between: with the other map buttons. */
-const wide = matchMedia("(min-width:1360px)"), phone = matchMedia("(max-width:799px) and (min-height:501px),(max-width:639px)");
-function seat() { if (wide.matches) document.querySelector(".top .searchbar").after(fab); else if (phone.matches) document.querySelector("header.top").append(fab); else $("fabs").prepend(fab); }
-wide.addEventListener("change", seat); phone.addEventListener("change", seat); seat();
+/* Phones: under the category chips, over the sea. Wider screens: with the other map buttons. */
+const phone = matchMedia("(max-width:799px) and (min-height:501px),(max-width:639px)");
+function seat() { if (phone.matches) document.querySelector("header.top").append(fab); else $("fabs").prepend(fab); }
+phone.addEventListener("change", seat); seat();
 let on = false, turn = 0;
 function pick() {
   if (map.getZoom() > map.getMinZoom() + 1.6) { const c = map.getCenter(); return near(c.lat, c.lng)[0]; }
@@ -106,7 +104,7 @@ function open() {
 fab.addEventListener("click", () => on ? toggle(false) : open());
 map.on("moveend", () => { place(); button(); });
 /* Looking for places again brings them back */
-document.addEventListener("click", e => { if (on && e.target.closest("#chips button, #rcats button, #svp button")) toggle(false); });
+document.addEventListener("click", e => { if (on && e.target.closest("#chips button, #svp button")) toggle(false); });
 $("q").addEventListener("input", () => toggle(false));
 setInterval(() => { if (document.hidden) return; button(); marks.forEach((x, t) => fill(t, x.el)); }, 10 * 60e3);
 

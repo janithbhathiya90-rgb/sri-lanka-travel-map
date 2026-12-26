@@ -9,7 +9,7 @@ function start(){if(started)return;started=true;
 function bounds(lines){var b=new maplibregl.LngLatBounds();lines.forEach(function(l){l.forEach(function(c){b.extend(c)})});return b}
 function draw(days){
  var div=document.createElement("div");div.className="live";box.appendChild(div);var map;
- try{map=new maplibregl.Map({container:div,style:"https://tiles.openfreemap.org/styles/liberty",bounds:bounds(days),fitBoundsOptions:{padding:36},maxBounds:[[77.5,4.4],[84,11.4]],cooperativeGestures:true,attributionControl:{compact:true}})}catch(_){div.remove();return}
+ try{map=new maplibregl.Map({container:div,style:new URL("../map-style.json",location.href).href,bounds:bounds(days),fitBoundsOptions:{padding:36},maxBounds:[[77.5,4.4],[84,11.4]],cooperativeGestures:true,attributionControl:{compact:true}})}catch(_){div.remove();return}
  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
  var marks=[];
  map.on("load",function(){
@@ -17,7 +17,7 @@ function draw(days){
   map.addSource("r",{type:"geojson",data:{type:"FeatureCollection",features:days.map(function(c,i){return{type:"Feature",properties:{d:i+1},geometry:{type:"LineString",coordinates:c}}})}});
   var lay={"line-join":"round","line-cap":"round"};
   map.addLayer({id:"rc",type:"line",source:"r",layout:lay,paint:{"line-color":"#fff","line-width":7}});
-  map.addLayer({id:"rl",type:"line",source:"r",layout:lay,paint:{"line-color":"#c8452a","line-width":4}});
+  map.addLayer({id:"rl",type:"line",source:"r",layout:lay,paint:{"line-color":"#1a56a0","line-width":4}});
   var seen={};
   D.stops.forEach(function(s){var key=s[4];if(seen[key]){seen[key].days.push(s[0]);return}
    var b=document.createElement("button");b.type="button";b.className="sk";b.style.setProperty("--c",s[5]);b.setAttribute("aria-label",s[1]+", day "+s[0]);
@@ -30,7 +30,7 @@ function draw(days){
  });
  chips.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var d=+b.dataset.d;
   chips.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-  map.setPaintProperty("rl","line-color",d?["case",["==",["get","d"],d],"#c8452a","#8a9aa0"]:"#c8452a");
+  map.setPaintProperty("rl","line-color",d?["case",["==",["get","d"],d],"#1a56a0","#8a9aa0"]:"#1a56a0");
   map.setPaintProperty("rl","line-opacity",d?["case",["==",["get","d"],d],1,.55]:1);
   marks.forEach(function(k){k.m.getElement().style.display=!d||k.days.indexOf(d)>-1?"":"none";if(k.m.getPopup().isOpen())k.m.togglePopup()});
   var B=bounds(d?[days[d-1]]:days);if(d)D.stops.forEach(function(s){if(s[0]===d)B.extend([s[3],s[2]])});

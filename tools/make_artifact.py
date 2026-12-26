@@ -7,7 +7,7 @@ def r(a, b):
     global s
     assert a in s, a[:80]; s = s.replace(a, b, 1)
 L = json.load(open(OUT + "/map/layers-light.json")); D = json.load(open(OUT + "/map/layers-dark.json"))
-r('style:"https://tiles.openfreemap.org/styles/liberty"', 'style:{version:8,glyphs:"lkg://{fontstack}/{range}",sprite:ABS+"map/sprites/"+(DARK?"dark":"light"),sources:{protomaps:{type:"vector",tiles:["lk://{z}/{x}/{y}"],maxzoom:12,bounds:[79.4,5.8,82.1,10]}},layers:DARK?LAYERS_D:LAYERS_L},maxZoom:16')
+r('style:"map-style.json"', 'style:{version:8,glyphs:"lkg://{fontstack}/{range}",sprite:ABS+"map/sprites/"+(DARK?"dark":"light"),sources:{protomaps:{type:"vector",tiles:["lk://{z}/{x}/{y}"],maxzoom:12,bounds:[79.4,5.8,82.1,10]}},layers:DARK?LAYERS_D:LAYERS_L},maxZoom:16')
 r('customAttribution:"Places:', 'customAttribution:"Map: © OpenStreetMap contributors, Protomaps · Places:')
 r(' map.addLayer({id:"cluster-n",type:"symbol",source:"places",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["Noto Sans Bold"],"text-size":13,"text-allow-overlap":true},paint:{"text-color":"#fff"}});\n', '')
 r(' ready=true;render();', ' map.on("render",counts);\n ready=true;render();')

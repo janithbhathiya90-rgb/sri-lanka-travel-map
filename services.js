@@ -25,17 +25,17 @@ const icon = (k, s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}"
 
 document.head.insertAdjacentHTML("beforeend", `<style>
 .fabs{align-items:flex-end;pointer-events:none}.fabs>*{pointer-events:auto}
-.svfab{display:flex;align-items:center;gap:8px;height:48px;padding:0 15px 0 13px;border:0;border-radius:16px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);font:700 14px "Lato",sans-serif;cursor:pointer}
-.svfab.on{background:var(--ink);color:var(--bg)}
-.svfab b{min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#1b1300;font-size:12px;line-height:20px;text-align:center}.svfab b:empty{display:none}
-.svfab:focus-visible,.svp button:focus-visible,.svp a:focus-visible,.svnear button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.svp{position:fixed;z-index:45;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;right:16px;bottom:40px;width:348px;max-height:min(620px,calc(100vh - 56px));border-radius:24px}
+.svfab{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 15px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);font:700 14px "Lato",sans-serif;cursor:pointer}
+.svfab.on{background:var(--acc);color:#13233a}
+.svfab b{min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#13233a;font-size:12px;line-height:20px;text-align:center}.svfab b:empty{display:none}
+.svfab:focus-visible,.svp button:focus-visible,.svp a:focus-visible,.svnear button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.svp{position:fixed;z-index:45;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;right:16px;bottom:40px;width:348px;max-height:min(620px,calc(100vh - 56px));border-radius:20px}
 .svp .svh{display:flex;align-items:center;gap:8px;padding:14px 12px 8px 18px;flex:none}.svp h2{margin:0;flex:1;font-size:20px;line-height:1.2}.svp h2:focus{outline:0}
 .svp .svx{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);font-size:22px;line-height:1;cursor:pointer;flex:none}
 .svp .svclr{border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700;font-size:13.5px;min-height:44px;padding:0 8px;cursor:pointer}
 .svp .svt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 10px;flex:none}
 .svp .svt button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:none;padding:5px 8px 5px 6px;min-height:44px;font-weight:700;font-size:13px;line-height:1.15;text-align:left;cursor:pointer}
-.svp .svt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.svp .svt button[aria-pressed=true]{background:var(--acc);color:#13233a;border-color:var(--acc)}
 .svi{width:28px;height:28px;border-radius:9px;background:var(--c);display:grid;place-items:center;flex:none;font-style:normal}
 .svp .svb{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:0 14px 14px;border-top:1px solid var(--line)}
 .svp .svfrom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);padding:4px 4px 0}
@@ -49,15 +49,14 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .svp .svn{font-size:12px;color:var(--mute);line-height:1.45;margin:12px 4px 0}.svp .svn a{color:inherit}
 /* Odd number of services: the last button fills the row */
 .svp .svt button:last-child:nth-child(odd){grid-column:1/-1}
-@media(prefers-color-scheme:dark){.svp .svclr,.svp .svfrom button{color:var(--acc)}}
 .svpop{font-weight:400;font-size:13px;line-height:1.4;max-width:230px}.svpop b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.svpop div{display:flex;gap:6px;margin-top:8px}
-.svpop a{flex:1;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#c8452a;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}.svpop a+a{background:#f6ead9;color:#16323a}
+.svpop a{flex:1;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--btn);color:var(--on);text-decoration:none;font-weight:700;white-space:nowrap}.svpop a+a{background:#f0f6fc;color:#13233a}
 .svnear{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.svnear button{display:flex;align-items:center;gap:9px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);padding:8px;text-align:left;cursor:pointer;min-height:48px;font:inherit}
+.svnear button{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);padding:8px;text-align:left;cursor:pointer;min-height:48px;font:inherit}
 .svnear b{display:block;font-size:13px;line-height:1.2}.svnear small{font-size:12.5px;color:var(--mute)}
 .block .svall{margin-top:8px;width:100%}
 @media(max-width:799px) and (min-height:501px),(max-width:639px){
- .svp{left:0;right:0;bottom:0;width:auto;max-height:62vh;border-radius:28px 28px 0 0;padding-bottom:var(--safeb)}
+ .svp{left:0;right:0;bottom:0;width:auto;max-height:62vh;border-radius:20px 20px 0 0;padding-bottom:var(--safeb)}
  .svp .svt{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 14px 10px}.svp .svt::-webkit-scrollbar{display:none}.svp .svt button{flex:none;padding-right:12px;white-space:nowrap}
  .svp:not(.has) .svt{display:grid}.svp:not(.has) .svt button{white-space:normal}
 }
@@ -67,8 +66,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 }
 /* Sideways phones and small tablets: no room for two panels and a map, so the places panel steps aside while Services is open */
 @media(min-width:800px) and (max-width:999px),(min-width:640px) and (max-width:999px) and (max-height:500px){body.svopen .sheet{visibility:hidden}}
-/* Wide screens: the filter panel sits above the round buttons, so Services goes beside them and its panel takes the filters' place while open */
-@media(min-width:1000px){.svfab{position:absolute;right:60px;bottom:0;white-space:nowrap}.svp{top:16px;bottom:auto;max-height:calc(100vh - 56px)}body.svopen .rpanel{visibility:hidden}}
 </style>`);
 
 /* ---------- Data ---------- */
@@ -207,7 +204,7 @@ async function addLayers() {
   if (layersOn) return; layersOn = true;
   await Promise.all(KEYS.map(img));
   map.addSource("svc", { type: "geojson", data: empty, cluster: true, clusterRadius: 44, clusterMaxZoom: 13 });
-  map.addLayer({ id: "svc-c", type: "circle", source: "svc", filter: ["has", "point_count"], paint: { "circle-color": "#16323a", "circle-radius": ["step", ["get", "point_count"], 13, 10, 16, 100, 20], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } }, "sel-halo");
+  map.addLayer({ id: "svc-c", type: "circle", source: "svc", filter: ["has", "point_count"], paint: { "circle-color": "#13233a", "circle-radius": ["step", ["get", "point_count"], 13, 10, 16, 100, 20], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } }, "sel-halo");
   map.addLayer({ id: "svc-n", type: "symbol", source: "svc", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true }, paint: { "text-color": "#fff" } }, "sel-halo");
   map.addLayer({ id: "svc-p", type: "symbol", source: "svc", filter: ["!", ["has", "point_count"]], layout: { "icon-image": ["concat", "svc-", ["get", "k"]], "icon-allow-overlap": true } }, "sel-halo");
   map.on("click", "svc-c", async e => { const f = e.features[0], z = await map.getSource("svc").getClusterExpansionZoom(f.properties.cluster_id); map.easeTo({ center: f.geometry.coordinates, zoom: z + .3, padding: viewPad(), duration: RM ? 0 : 500 }); });

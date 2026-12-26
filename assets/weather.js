@@ -69,9 +69,9 @@
   }
   function clock(h) { return (h % 12 || 12) + (h < 12 ? " am" : " pm"); }
 
-  var SUN = '<circle cx="24" cy="24" r="9" fill="#ff9f43"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.400l4.2-4.2M33.2 14.800l4.2-4.2" stroke="#ff9f43" stroke-width="3" stroke-linecap="round"/>',
+  var SUN = '<circle cx="24" cy="24" r="9" fill="#f5a623"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.400l4.2-4.2M33.2 14.800l4.2-4.2" stroke="#f5a623" stroke-width="3" stroke-linecap="round"/>',
     CLOUD = '<path d="M14 33a8 8 0 0 1-.6-16A11 11 0 0 1 34.5 19 7.2 7.2 0 0 1 35 33z" fill="#8fa9b3"/>',
-    PEEK = '<circle cx="33" cy="15" r="8" fill="#ff9f43"/>', DROPS = '<path d="M16 37l-2 5M24.5 37l-2 5M33 37l-2 5" stroke="#1f7fd6" stroke-width="3" stroke-linecap="round"/>',
+    PEEK = '<circle cx="33" cy="15" r="8" fill="#f5a623"/>', DROPS = '<path d="M16 37l-2 5M24.5 37l-2 5M33 37l-2 5" stroke="#1f7fd6" stroke-width="3" stroke-linecap="round"/>',
     BOLT = '<path d="M25 30l-6 9h5l-2 7 8-10h-5l3-6z" fill="#e08a12"/>',
     MOON = '<path d="M31 33A15 15 0 0 1 20 9a16 16 0 1 0 19 21 15 15 0 0 1-8 3z" fill="#8fa9b3"/>',
     ART = { sun: SUN, moon: MOON, part: PEEK + CLOUD, cloud: CLOUD, shower: PEEK + CLOUD + DROPS, rain: CLOUD + DROPS, storm: CLOUD + BOLT };
