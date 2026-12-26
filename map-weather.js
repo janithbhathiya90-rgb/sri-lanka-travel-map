@@ -1,4 +1,4 @@
-/* Live weather on the map: a "Weather by town" button with the temperature, town badges over the map, and the nearest town's weather
+/* Live weather on the map: a "Weather by Town" button with the temperature, town badges over the map, and the nearest town's weather
    on an open place. Data and rules live in assets/weather.js; towns come from WT in index.html (written by tools/build_pages.py). */
 (() => {
 "use strict";
@@ -32,7 +32,7 @@ document.head.appendChild(st);
 /* ---------- Button: your nearest town, the middle of a zoomed-in map, or Colombo ---------- */
 const fab = document.createElement("button");
 fab.type = "button"; fab.className = "wxfab"; fab.id = "wxfab"; fab.setAttribute("aria-pressed", "false");
-fab.innerHTML = W.icon("part") + "<span>Weather by town<small>Live</small></span>";
+fab.innerHTML = W.icon("part") + "<span>Weather by Town<small>Live</small></span>";
 /* Wide screens: beside the search bar. Phones: under the category chips, over the sea. In between: with the other map buttons. */
 const wide = matchMedia("(min-width:1360px)"), phone = matchMedia("(max-width:799px) and (min-height:501px),(max-width:639px)");
 function seat() { if (wide.matches) document.querySelector(".top .searchbar").after(fab); else if (phone.matches) document.querySelector("header.top").append(fab); else $("fabs").prepend(fab); }
@@ -47,7 +47,7 @@ function button() {
   const t = pick(), my = ++turn;
   if (on) return;
   get(t).then(({ c }) => { if (my !== turn || on) return;
-    fab.innerHTML = W.icon(c.icon) + `<span>Weather by town<small>${Math.round(c.temp)}° ${esc(t.name)}</small></span>`;
+    fab.innerHTML = W.icon(c.icon) + `<span>Weather by Town<small>${Math.round(c.temp)}° ${esc(t.name)}</small></span>`;
     fab.setAttribute("aria-label", `Show live weather on the map. ${t.name} now: ${Math.round(c.temp)}°C, ${c.text.toLowerCase()}`);
   }).catch(() => {});
 }
@@ -80,7 +80,7 @@ function card(t) {
   if (pop) pop.remove();
   pop = new maplibregl.Popup({ className: "wxpop", maxWidth: "270px", offset: 22, focusAfterOpen: false }).setLngLat([t.lon, t.lat]).setHTML(`<b>${esc(t.name)}</b><p>Loading…</p>`).addTo(map);
   const mine = pop;
-  get(t).then(({ c, days }) => mine.setHTML(`<b>${esc(t.name)} now</b><p><span class="t">${Math.round(c.temp)}°C</span>${c.text}</p><p>${c.mm === null ? "" : `Rain this hour: ${c.mm < .1 ? "none" : Math.round(c.mm * 10) / 10 + " mm"}<br>`}Wind: ${Math.round(c.wind)} km/h</p><p>${today(days[0])}</p><a href="${t.url}">5-day forecast</a><p class="cr">Estimate for this hour, MET Norway</p>`),
+  get(t).then(({ c, days }) => mine.setHTML(`<b>${esc(t.name)} Now</b><p><span class="t">${Math.round(c.temp)}°C</span>${c.text}</p><p>${c.mm === null ? "" : `Rain this hour: ${c.mm < .1 ? "none" : Math.round(c.mm * 10) / 10 + " mm"}<br>`}Wind: ${Math.round(c.wind)} km/h</p><p>${today(days[0])}</p><a href="${t.url}">5-Day Forecast</a><p class="cr">Estimate for this hour, MET Norway</p>`),
     () => mine.setHTML(`<b>${esc(t.name)}</b><p>The live weather could not load. Check your connection and try again.</p>`));
   track("weather_map_town", { weather_town: t.name });
 }
@@ -89,7 +89,7 @@ function toggle(v) {
   on = v; fab.classList.toggle("on", on); fab.setAttribute("aria-pressed", on);
   LAYERS.forEach(l => map.getLayer(l) && map.setLayoutProperty(l, "visibility", on ? "none" : "visible"));
   if (on) {
-    fab.innerHTML = W.icon("part") + "<span>Weather by town<small>Back to places</small></span>"; fab.setAttribute("aria-label", "Hide the weather and show places again");
+    fab.innerHTML = W.icon("part") + "<span>Weather by Town<small>Back to Places</small></span>"; fab.setAttribute("aria-label", "Hide the weather and show places again");
     bar = document.createElement("div"); bar.className = "maperr maphint wxbar"; bar.setAttribute("role", "status");
     bar.innerHTML = '<span>Tap a town for its weather, or zoom in for more towns. Data: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a></span><button class="mx" type="button" aria-label="Hide the weather">×</button>';
     bar.querySelector("button").addEventListener("click", () => { toggle(false); fab.focus({ preventScroll: true }); });
@@ -116,8 +116,8 @@ function onPlace(id) {
   const p = LM.byId[id], el = $("pwx"); if (!p || !el) return;
   const [t, d] = near(p.lat, p.lon);
   el.href = t.url; el.hidden = false; el.innerHTML = W.icon("cloud") + `<span>Weather in ${esc(t.name)}<small>Loading…</small></span>`;
-  get(t).then(({ c, days }) => { el.innerHTML = W.icon(c.icon) + `<span><b>Now in ${esc(t.name)}: ${Math.round(c.temp)}°C, ${c.text.toLowerCase()}</b><small>${d < 2 ? "" : fmtKm(d) + " away · "}${today(days[0])} · 5-day forecast</small></span>`; })
-    .catch(() => { el.querySelector("small").textContent = "5-day forecast"; });
+  get(t).then(({ c, days }) => { el.innerHTML = W.icon(c.icon) + `<span><b>Now in ${esc(t.name)}: ${Math.round(c.temp)}°C, ${c.text.toLowerCase()}</b><small>${d < 2 ? "" : fmtKm(d) + " away · "}${today(days[0])} · 5-Day Forecast</small></span>`; })
+    .catch(() => { el.querySelector("small").textContent = "5-Day Forecast"; });
 }
 document.addEventListener("lm:place", e => onPlace(e.detail));
 if (LM.cur) onPlace(LM.cur);

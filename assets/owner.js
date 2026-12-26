@@ -5,7 +5,7 @@
 const URL_ = "https://vcagxbtpwmefsvhkxzkl.supabase.co", KEY = "sb_publishable_pCMl0cyn6Mb0H2qpUKyn4A_V4xHitsm"; // public by design; the database rules do the protecting
 const $ = id => document.getElementById(id), app = $("owner"), form = $("oform"), auth = $("oauth");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const TYPE = { hotel: "Hotel", villa: "Villa or bungalow", guest: "Guesthouse", homestay: "Homestay", hostel: "Hostel", camp: "Camping site", eco: "Eco-lodge", boutique: "Boutique hotel" };
+const TYPE = { hotel: "Hotel", villa: "Villa or Bungalow", guest: "Guesthouse", homestay: "Homestay", hostel: "Hostel", camp: "Camping Site", eco: "Eco-Lodge", boutique: "Boutique Hotel" };
 const FAC = ["wifi", "pool", "ac", "food", "beach", "access"]; // order of the bits in stays.json
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const photo = n => `${URL_}/storage/v1/object/public/stays/${n}`, thumb = n => n.replace(/\.jpg$/, "-t.jpg");
@@ -43,7 +43,7 @@ function paintMine() {
   const ids = [...new Set(mine.map(r => r.stay_id))], box = $("omine"); box.hidden = !ids.length;
   $("owho").hidden = !me; if (me) $("owho-n").textContent = me.email || "your account";
   $("olist").innerHTML = ids.map(id => { const r = mine.find(x => x.stay_id === id), [t, c] = state(id);
-    return `<div class="oitem" data-id="${esc(id)}"><div><b>${esc(r.name)}</b><span class="ost ${c}">${esc(t)}</span></div><div class="sa"><button type="button" data-a="edit">Edit</button>${r.status === "pending" ? '<button type="button" data-a="withdraw">Withdraw</button>' : ""}${managed.has(id) ? `<a href="./?near=${slug(r.name)}">See it in the finder</a><button type="button" data-a="down">Take down</button>` : ""}</div></div>`; }).join("");
+    return `<div class="oitem" data-id="${esc(id)}"><div><b>${esc(r.name)}</b><span class="ost ${c}">${esc(t)}</span></div><div class="sa"><button type="button" data-a="edit">Edit</button>${r.status === "pending" ? '<button type="button" data-a="withdraw">Withdraw</button>' : ""}${managed.has(id) ? `<a href="./?near=${slug(r.name)}">See It in the Finder</a><button type="button" data-a="down">Take Down</button>` : ""}</div></div>`; }).join("");
 }
 // Removes only photos that no other listing of this account still uses
 async function dropPhotos(names, gone) {
@@ -94,7 +94,7 @@ function choose(s) {
 const nice = x => { const m = String(x && x.message || x); return /fetch|network|load failed/i.test(m) ? "No connection. Check your internet and try again." : m; };
 function setMode(m) {
   mode = m; const up = m === "signup";
-  $("oa-h").textContent = up ? "Create a free account" : "Sign in"; $("oa-name").hidden = !up; $("oa-go").textContent = up ? "Create account" : "Sign in";
+  $("oa-h").textContent = up ? "Create a Free Account" : "Sign In"; $("oa-name").hidden = !up; $("oa-go").textContent = up ? "Create Account" : "Sign In";
   $("oa-pw").autocomplete = up ? "new-password" : "current-password"; $("oa-legal").hidden = !up;
   $("oa-sw").textContent = up ? "I already have an account" : "Create an account instead"; say("oa-err", "");
 }
@@ -211,7 +211,7 @@ function read() {
 form.addEventListener("submit", async e => {
   e.preventDefault(); say("o-err", ""); const r = read(); if (!r) return;
   const b = $("o-send"), up = [], n = photos.filter(p => p.big).length; b.disabled = true;
-  const done = () => { b.disabled = false; b.textContent = "Send for review"; };
+  const done = () => { b.disabled = false; b.textContent = "Send for Review"; };
   try {
     let k = 0;
     for (const p of photos) if (p.big) {

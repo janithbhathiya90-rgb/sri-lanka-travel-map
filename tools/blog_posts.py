@@ -21,7 +21,7 @@ def near_ella(c):
     intro = ["Ella is the base camp of Sri Lanka's hill country. Most travellers come for Little Adam's Peak and the Nine Arch Bridge, but the hills around the town hide a remarkable number of waterfalls within an easy tuk-tuk ride.",
              f"Here are {len(items)} waterfalls within about 25 km of Ella town, closest first, with directions for each. Distances are straight-line, so allow extra time on the winding hill roads.",
              "Ravana Falls sits right on the main road and gets busy by late morning. For quieter spots, go early or pick one of the smaller falls further down this list."]
-    outro = ["Combine two or three of these in a day by tuk-tuk, and save the ones you want to visit on Sri Lanka Travel Map. Tap “Plan a route” in My trips to open them as one Google Maps route."]
+    outro = ["Combine two or three of these in a day by tuk-tuk, and save the ones you want to visit on Sri Lanka Travel Map. Tap “Plan a route” in My Trips to open them as one Google Maps route."]
     return items, intro, outro
 
 def beaches(c):
