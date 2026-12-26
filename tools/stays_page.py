@@ -104,7 +104,7 @@ def owner(g, chip):
     body = f"""<article class="wrap owner">{cr}
 <h1>List your place to stay for free</h1>
 <p class="lead">Do you run a hotel, villa, guesthouse, homestay, hostel or campsite in Sri Lanka? Add your prices, facilities and photos so travellers can find you.</p>
-<ol class="osteps"><li><b>Find your place</b>It may already be on our list of {ROUND:,}+ stays.</li><li><b>Add your details</b>Prices, facilities, a phone number and up to 5 photos.</li><li><b>We check it</b>Then travellers see it in our finder.</li></ol>
+<ol class="osteps"><li><b>Find Your Place</b>It may already be on our list of {ROUND:,}+ stays.</li><li><b>Add Your Details</b>Prices, facilities, a phone number and up to 5 photos.</li><li><b>We Check It</b>Then travellers see it in our finder.</li></ol>
 <div id="owner">
 <p id="owho" hidden><span>Signed in as <b id="owho-n"></b></span><button class="olink" type="button" id="o-out">Sign out</button></p>
 <section class="obox" id="omine" hidden><h2>Your listings</h2><div id="olist"></div></section>

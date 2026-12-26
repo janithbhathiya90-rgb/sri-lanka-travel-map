@@ -1,6 +1,6 @@
-/* Sri Lanka Travel Map: day-by-day trips saved to My trips.
+/* Sri Lanka Travel Map: day-by-day trips saved to My Trips.
    Shared by the travel assistant, the quiz and the ready-made routes.
-     LMTrips.save({title, source, days:[{title, base, stops:["W-001"], note}]})   asks for sign-in, stores it, shows it in My trips
+     LMTrips.save({title, source, days:[{title, base, stops:["W-001"], note}]})   asks for sign-in, stores it, shows it in My Trips
      LMTrips.open(trip)                                                          shows a trip with a Save button
      LMTrips.link(trip)                                                          link any page can use: /#trip=<base64url of the UTF-8 JSON above>
    Kept in this browser (lm_trips) and synced to the trips table (supabase/trips.sql) when signed in. */
@@ -40,7 +40,7 @@ function save(trip,then){
  const c=clean(trip);if(!c){LM.toast("That trip has no places we know yet");return}
  /* Google sign-in reloads the page, so remember what was being saved and finish it on return. */
  const go=async()=>{try{sessionStorage.removeItem(WAIT)}catch(_){}const t={...c,id:uuid(),at:new Date().toISOString()},u=await user().catch(()=>null);if(u)t.uid=u.id;
-  put(KEY,[t,...get(KEY)]);LM.toast("Saved to My trips");paint();then&&then(t);
+  put(KEY,[t,...get(KEY)]);LM.toast("Saved to My Trips");paint();then&&then(t);
   if(await push(t))put(KEY,get(KEY).map(x=>x.id===t.id?{...x,up:1}:x))};
  try{if(window.LMAUTH&&!window.LMAUTH.signedIn())sessionStorage.setItem(WAIT,JSON.stringify({at:Date.now(),trip:c}))}catch(_){}
  if(window.LMAUTH&&!window.LMAUTH.require("Sign in to save this itinerary to your trips.",go))return;
@@ -69,8 +69,8 @@ const css=`
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 const count=t=>t.days.reduce((n,d)=>n+d.stops.length,0);
-const stopHTML=id=>{const p=LM.byId[id];if(!p)return"";const c=LM.COL[p.category];return`<button class="tstop" type="button" data-place="${esc(id)}" style="--c:${c}"><span class="im"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(p.subcategory)} · ${esc(p.nearest_town||p.district)}</small></span></button>`};
-const daysHTML=t=>t.days.map((d,i)=>`<div class="tday"><h3>Day ${i+1}${d.title?`: ${esc(d.title)}`:""}</h3>${d.base&&!d.title.includes(d.base)?`<p>Stay in ${esc(d.base)}</p>`:""}${d.note?`<p>${esc(d.note)}</p>`:""}${d.stops.map(stopHTML).join("")}</div>`).join("");
+const stopHTML=id=>{const p=LM.byId[id];if(!p)return"";const c=LM.COL[p.category];return`<button class="tstop" type="button" data-place="${esc(id)}" style="--c:${c}"><span class="im"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(LM.tc(p.subcategory))} · ${esc(p.nearest_town||p.district)}</small></span></button>`};
+const daysHTML=t=>t.days.map((d,i)=>`<div class="tday"><h3>Day ${i+1}${d.title?`: ${esc(LM.tc(d.title))}`:""}</h3>${d.base&&!d.title.includes(d.base)?`<p>Stay in ${esc(d.base)}</p>`:""}${d.note?`<p>${esc(d.note)}</p>`:""}${d.stops.map(stopHTML).join("")}</div>`).join("");
 let marks=[],closeView=null,faded=[];
 /* While a trip is on the map the other places step back, so its numbers are easy to follow. */
 const FADE=[["clusters","circle-opacity"],["clusters","circle-stroke-opacity"],["cluster-n","text-opacity"],["pts","circle-opacity"],["pts","circle-stroke-opacity"]];
@@ -85,15 +85,15 @@ function showOnMap(t){
  try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#c8452a","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
  const b=co.reduce((a,c)=>a.extend(c),new maplibregl.LngLatBounds(co[0],co[0]));
  setTimeout(()=>{m.setPadding({top:0,bottom:0,left:0,right:0});const pd=LM.pad();if(document.body.classList.contains("asking"))pd.right=Math.max(pd.right,456);else if(innerWidth<640){pd.top+=60;pd.bottom+=84;pd.right=76}m.fitBounds(b,{padding:pd,maxZoom:12,duration:600})},60);
- const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);
+ const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide Trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);
 }
-/* saved: a trip from My trips (can be deleted); otherwise one that can be saved */
+/* saved: a trip from My Trips (can be deleted); otherwise one that can be saved */
 function open(trip,saved){
  const t=saved?trip:clean(trip);if(!t){LM.toast("That trip link doesn't work any more");return}
  if(closeView)closeView();
  const back=document.activeElement,w=document.createElement("div");w.className="tview";w.setAttribute("role","dialog");w.setAttribute("aria-modal","true");w.setAttribute("aria-label",t.title);
- w.innerHTML=`<div><div class="th"><h2>${esc(t.title)}</h2><button class="tx" type="button" aria-label="Close">×</button></div><div class="tb" tabindex="-1">${daysHTML(t)}<p style="color:var(--mute);font-size:13px">Check opening times, tickets and road conditions before you go.</p></div>
- <div class="tf">${saved?"":`<button class="go" type="button" data-t="save">Save to My trips</button>`}<button type="button" data-t="map"${saved?' class="go"':""}>Show on map</button><button type="button" data-t="share">Share</button>${saved?`<button type="button" data-t="del">Delete</button>`:""}</div></div>`;
+ w.innerHTML=`<div><div class="th"><h2>${esc(LM.tc(t.title))}</h2><button class="tx" type="button" aria-label="Close">×</button></div><div class="tb" tabindex="-1">${daysHTML(t)}<p style="color:var(--mute);font-size:13px">Check opening times, tickets and road conditions before you go.</p></div>
+ <div class="tf">${saved?"":`<button class="go" type="button" data-t="save">Save to My Trips</button>`}<button type="button" data-t="map"${saved?' class="go"':""}>Show on Map</button><button type="button" data-t="share">Share</button>${saved?`<button type="button" data-t="del">Delete</button>`:""}</div></div>`;
  const close=()=>{w.remove();closeView=null;document.removeEventListener("keydown",key,true);if(back&&back.isConnected)back.focus({preventScroll:true})};closeView=close;
  const key=e=>{if(document.querySelector(".smodal"))return;if(e.key==="Escape"){e.stopPropagation();close()}else if(e.key==="Tab"){const f=[...w.querySelectorAll("button")],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i<0||i===f.length-1)){e.preventDefault();f[0].focus()}}};
  document.addEventListener("keydown",key,true);
@@ -110,7 +110,7 @@ function open(trip,saved){
 }
 function paint(){
  const el=$("mytrips");if(!el)return;const L=get(KEY);
- el.innerHTML=`<h3>My itineraries · ${L.length}</h3>`+(L.length?L.map(t=>`<button class="trow" type="button" data-trip="${esc(t.id)}"><i>${t.days.length}</i><span><b>${esc(t.title)}</b><small>${t.days.length} day${t.days.length===1?"":"s"} · ${count(t)} places</small></span></button>`).join(""):`<p class="empty" style="padding:14px 6px">Ask the travel assistant to plan a trip, then save it here.</p>`)+`<div class="quick" style="margin:0 0 6px"><button class="qbtn hot" type="button" data-ask>Plan a new trip</button></div>`;
+ el.innerHTML=`<h3>My Itineraries · ${L.length}</h3>`+(L.length?L.map(t=>`<button class="trow" type="button" data-trip="${esc(t.id)}"><i>${t.days.length}</i><span><b>${esc(LM.tc(t.title))}</b><small>${t.days.length} day${t.days.length===1?"":"s"} · ${count(t)} places</small></span></button>`).join(""):`<p class="empty" style="padding:14px 6px">Ask the travel assistant to plan a trip, then save it here.</p>`)+`<div class="quick" style="margin:0 0 6px"><button class="qbtn hot" type="button" data-ask>Plan a New Trip</button></div>`;
 }
 $("mine").addEventListener("click",e=>{const r=e.target.closest("[data-trip]");if(r){const t=get(KEY).find(x=>x.id===r.dataset.trip);if(t)open(t,true)}});
 document.addEventListener("lm:mine",paint);

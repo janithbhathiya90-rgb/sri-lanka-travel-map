@@ -131,7 +131,7 @@
   function strip(s, name) {
     var c = current(s.j, Date.now()); if (!c) return "";
     return '<div class="wnow">' + icon(c.icon) + '<p><b>Now in ' + name + '</b><span class="wbig">' + Math.round(c.temp) + "°C</span> " + c.text + "</p><dl>" +
-      (c.mm === null ? "" : "<div><dt>Rain this hour</dt><dd>" + (c.mm < 0.1 ? "None" : (Math.round(c.mm * 10) / 10) + " mm") + "</dd></div>") +
+      (c.mm === null ? "" : "<div><dt>Rain This Hour</dt><dd>" + (c.mm < 0.1 ? "None" : (Math.round(c.mm * 10) / 10) + " mm") + "</dd></div>") +
       "<div><dt>Wind</dt><dd>" + Math.round(c.wind) + " km/h</dd></div>" + (c.hum ? "<div><dt>Humidity</dt><dd>" + Math.round(c.hum) + "%</dd></div>" : "") +
       "</dl><small>Estimate for " + clock(c.hour) + ", Sri Lanka time. Updates every hour.</small></div>";
   }
@@ -172,7 +172,7 @@
     var o = JSON.parse(el.getAttribute("data-wn"));
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var c = current(s.j, Date.now()); if (!c) throw new Error("old");
-      el.innerHTML = icon(c.icon) + "<span><b>Now in " + o.town + (o.near ? " (" + o.near + ")" : "") + ": " + Math.round(c.temp) + "°C, " + c.text.toLowerCase() + "</b> 5-day forecast</span>"; el.lmDone = true;
+      el.innerHTML = icon(c.icon) + "<span><b>Now in " + o.town + (o.near ? " (" + o.near + ")" : "") + ": " + Math.round(c.temp) + "°C, " + c.text.toLowerCase() + "</b> 5-Day Forecast</span>"; el.lmDone = true;
     }).catch(function () { if (!el.lmDone) el.textContent = "Weather in " + o.town; });
   }
   /* data-wm: a town on the weather list */
@@ -181,7 +181,7 @@
     return load(o.lat, o.lon, o.alt).then(function (s) {
       var c = current(s.j, Date.now()), D = summarise(s.j, Date.now())[0]; if (!c || !D) throw new Error("old");
       el.innerHTML = icon(c.icon) + "<span><strong>" + Math.round(c.temp) + "°</strong> " + c.text + "<br>" + (D.over ? verdict(D).text : "Today: " + verdict(D).text.toLowerCase()) + "</span>"; el.lmDone = true;
-    }).catch(function () { if (!el.lmDone) el.textContent = "5-day forecast"; });
+    }).catch(function () { if (!el.lmDone) el.textContent = "5-Day Forecast"; });
   }
 
   window.LMWeather = { summarise: summarise, verdict: verdict, current: current, load: load, icon: icon };
@@ -204,7 +204,7 @@
     var o = JSON.parse(a.querySelector("[data-wm]").getAttribute("data-wm")), g = a.getAttribute("data-guide"), box = panel.querySelector(".wbox");
     o.town = a.querySelector("b").textContent; panel.hidden = false;
     panel.querySelector("h2").textContent = o.town + " weather now";
-    panel.querySelector(".wguide").innerHTML = g ? '<a class="btn" href="' + g + '">Places to visit near ' + o.town + "</a>" : "";
+    panel.querySelector(".wguide").innerHTML = g ? '<a class="btn" href="' + g + '">Places to Visit Near ' + o.town + "</a>" : "";
     if (!box.lmOn) { box.lmOn = true; shown.push(function () { town(box); }); }
     box.lmDone = false; box.setAttribute("data-w", JSON.stringify(o)); box.innerHTML = '<p class="small" role="status">Loading the weather for ' + o.town + "...</p>"; town(box);
     panel.scrollIntoView({ block: "start" }); panel.querySelector("h2").focus({ preventScroll: true });

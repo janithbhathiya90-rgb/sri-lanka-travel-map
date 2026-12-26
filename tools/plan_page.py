@@ -33,7 +33,7 @@ def build(c):
 <h1>Plan your Sri Lanka trip</h1>
 <p class="lead">Free tools for every step, from choosing dates to checking bus fares. New here? Start with the quiz or a ready-made route.</p>
 {"".join(f'<h2>{e(t)}</h2><div class="tools">{"".join(tool(r, col, "../") for r in rows)}</div>' for t, col, rows in GROUPS)}
-<div class="cta"><strong>Already know where you want to go?</strong><span>Find it among {len(P)} places on the map, then save it to My trips.</span><a class="btn go" href="../">Open the map</a></div>
+<div class="cta"><strong>Already know where you want to go?</strong><span>Find it among {len(P)} places on the map, then save it to My Trips.</span><a class="btn go" href="../">Open the map</a></div>
 </section>"""
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Plan your Sri Lanka trip", "url": BASE + "plan/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + r[0].removeprefix("./"), "name": r[1]} for i, r in enumerate(PLAN)]}}

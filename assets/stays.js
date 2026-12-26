@@ -4,11 +4,11 @@
 "use strict";
 const $ = id => document.getElementById(id), root = document.querySelector(".stays"), form = $("sform");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const TYPE = { hotel: "Hotel", villa: "Villa or bungalow", guest: "Guesthouse", homestay: "Homestay", hostel: "Hostel", camp: "Camping site", eco: "Eco-lodge", boutique: "Boutique hotel" };
-const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a beach", ac: "Air conditioning", food: "Restaurant", access: "Wheelchair access", parking: "Parking", breakfast: "Breakfast", hotwater: "Hot water", kitchen: "Kitchen", family: "Family rooms" };
+const TYPE = { hotel: "Hotel", villa: "Villa or Bungalow", guest: "Guesthouse", homestay: "Homestay", hostel: "Hostel", camp: "Camping Site", eco: "Eco-Lodge", boutique: "Boutique Hotel" };
+const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a Beach", ac: "Air Conditioning", food: "Restaurant", access: "Wheelchair Access", parking: "Parking", breakfast: "Breakfast", hotwater: "Hot Water", kitchen: "Kitchen", family: "Family Rooms" };
 const UNIT = { room: "per room a night", bed: "per bed a night", place: "for the whole place a night", tent: "per tent a night", person: "per person a night" };
 const DB = "https://vcagxbtpwmefsvhkxzkl.supabase.co", KEY = "sb_publishable_pCMl0cyn6Mb0H2qpUKyn4A_V4xHitsm"; // public by design
-const BUD = ["", "Budget", "Mid-range", "High-end"];
+const BUD = ["", "Budget", "Mid-Range", "High-End"];
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches, wide = matchMedia("(min-width:800px)");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * 6371; };
@@ -31,7 +31,7 @@ function near(me) { from = { name: "you", lat: me[0], lon: me[1], me: true }; wo
 $("s-me").addEventListener("click", () => {
   const b = $("s-me"), say = t => { $("s-count").textContent = t; };
   if (!navigator.geolocation) return say("This browser can't share your location. Type a town instead.");
-  b.disabled = true; b.textContent = "Finding…"; const done = () => { b.disabled = false; b.textContent = "Near me"; };
+  b.disabled = true; b.textContent = "Finding…"; const done = () => { b.disabled = false; b.textContent = "Near Me"; };
   navigator.geolocation.getCurrentPosition(p => { done(); const c = p.coords;
     if (c.latitude < 5.6 || c.latitude > 10.1 || c.longitude < 79.3 || c.longitude > 82.2) return say("You seem to be outside Sri Lanka. Type a town instead.");
     near([c.latitude, c.longitude]);
@@ -55,16 +55,16 @@ function card(h) {
   const o = h.own, rs = n => "Rs " + n.toLocaleString("en"), pics = o && o.photos.length ? `<div class="sp">${o.photos.map((n, i) => `<a href="${DB}/storage/v1/object/public/stays/${esc(n)}" target="_blank" rel="noopener"><img src="${DB}/storage/v1/object/public/stays/${esc(n.replace(/\.jpg$/, "-t.jpg"))}" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : "";
   const price = o && o.price_from ? `<p class="spr"><b>${o.price_to && o.price_to > o.price_from ? `${rs(o.price_from)} to ${o.price_to.toLocaleString("en")}` : "From " + rs(o.price_from)}</b> ${UNIT[o.price_unit]}</p>` : "";
   const src = o ? `Details from the owner, ${new Date(o.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}` : `Map details from ${h.y}`;
-  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3>${esc(h.name)}</h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa">${links(h)}<button type="button" data-map="${h.i}">Show on map</button>${o ? "" : `<a class="sown" href="owner.html?stay=${h.id}" rel="nofollow" data-go="own">Own this stay?</a>`}</div></article>`;
+  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3>${esc(h.name)}</h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa">${links(h)}<button type="button" data-map="${h.i}">Show on Map</button>${o ? "" : `<a class="sown" href="owner.html?stay=${h.id}" rel="nofollow" data-go="own">Own This Stay?</a>`}</div></article>`;
 }
 function links(h) {
   const q = encodeURIComponent(`${h.name} ${h.town[0]} Sri Lanka`);
-  return `<a href="https://www.google.com/travel/search?q=${q}" target="_blank" rel="noopener" data-go="prices">Check prices</a>${h.tel ? `<a href="tel:${esc(h.tel)}" data-go="call">Call</a>` : ""}${h.web ? `<a href="${esc(h.web)}" target="_blank" rel="noopener nofollow" data-go="website">Website</a>` : ""}<a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}" target="_blank" rel="noopener" data-go="directions">Directions</a>`;
+  return `<a href="https://www.google.com/travel/search?q=${q}" target="_blank" rel="noopener" data-go="prices">Check Prices</a>${h.tel ? `<a href="tel:${esc(h.tel)}" data-go="call">Call</a>` : ""}${h.web ? `<a href="${esc(h.web)}" target="_blank" rel="noopener nofollow" data-go="website">Website</a>` : ""}<a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}" target="_blank" rel="noopener" data-go="directions">Directions</a>`;
 }
 function more() {
   const old = $("s-next"); if (old) old.remove();
   const next = rows.slice(shown, shown + 20); shown += next.length;
-  $("s-list").insertAdjacentHTML("beforeend", next.map(card).join("") + (shown < rows.length ? '<button class="btn" type="button" id="s-next">Show more</button>' : ""));
+  $("s-list").insertAdjacentHTML("beforeend", next.map(card).join("") + (shown < rows.length ? '<button class="btn" type="button" id="s-next">Show More</button>' : ""));
 }
 function update(move) {
   if (!S.length) return;
@@ -76,7 +76,7 @@ function update(move) {
   $("s-list").innerHTML = "";
   if (n) more(); else {
     const next = from && [...$("s-km").options].map(o => +o.value).find(v => v > +$("s-km").value);
-    $("s-list").innerHTML = `<div class="sempty"><p>${word ? "No stay, town or place has that name. Check the spelling or try the nearest town." : F ? "Nothing matches all of these filters. Remove one, or search a wider area." : "We don't know any stays this close."}</p>${next ? `<button class="btn go" type="button" id="s-wide" data-km="${next}">Search within ${next} km</button> ` : ""}${F ? '<button class="btn" type="button" id="s-nof">Remove filters</button>' : ""}</div>`;
+    $("s-list").innerHTML = `<div class="sempty"><p>${word ? "No stay, town or place has that name. Check the spelling or try the nearest town." : F ? "Nothing matches all of these filters. Remove one, or search a wider area." : "We don't know any stays this close."}</p>${next ? `<button class="btn go" type="button" id="s-wide" data-km="${next}">Search Within ${next} km</button> ` : ""}${F ? '<button class="btn" type="button" id="s-nof">Remove Filters</button>' : ""}</div>`;
   }
   const u = new URLSearchParams(); // the visitor's own location never goes in the link
   if (from && !from.me) from.id ? u.set("place", from.id) : u.set("near", slug(from.name)); else if (word) u.set("near", word);
@@ -184,7 +184,7 @@ function start() {
       if (from) { $("s-where").value = from.name; if (from.at) spots.push(from); } }
     else if (n) { const s = towns.find(x => slug(x.name) === slug(n)); const t = s ? s.name : n.replace(/-/g, " "); $("s-where").value = t; setWhere(t); }
     update(true); onWide();
-  }).catch(() => { $("s-count").textContent = "The list could not load. Check your connection."; $("s-list").innerHTML = '<button class="btn go" type="button" id="s-retry">Try again</button>'; $("s-retry").onclick = () => { $("s-count").textContent = "Loading places to stay…"; $("s-list").innerHTML = ""; start(); }; });
+  }).catch(() => { $("s-count").textContent = "The list could not load. Check your connection."; $("s-list").innerHTML = '<button class="btn go" type="button" id="s-retry">Try Again</button>'; $("s-retry").onclick = () => { $("s-count").textContent = "Loading places to stay…"; $("s-list").innerHTML = ""; start(); }; });
 }
 start();
 })();

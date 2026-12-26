@@ -11,7 +11,7 @@ let me=null,profile=null;const photoUrl=p=>p?`${URL_}/storage/v1/object/public/p
 const ago=t=>{const s=(Date.now()-new Date(t))/1e3;if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";if(s<2592e3)return Math.floor(s/86400)+"d ago";return new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})};
 const nice=x=>{const m=(x&&x.message)||String(x||"");return /fetch|network|timeout|Load failed|NetworkError/i.test(m)?"Couldn't connect. Check your internet and try again.":m||"Something went wrong. Please try again."};
 const tmo=(q,ms=12000)=>Promise.race([q,new Promise(r=>setTimeout(()=>r({data:null,error:{message:"timeout"}}),ms))]);
-const retryBox=(msg,id)=>`<div class="sempty">${msg}<br><button class="sbtn ghost" type="button" id="${id}" style="margin-top:10px">Try again</button></div>`;
+const retryBox=(msg,id)=>`<div class="sempty">${msg}<br><button class="sbtn ghost" type="button" id="${id}" style="margin-top:10px">Try Again</button></div>`;
 const nameOf=r=>r.display_name||r.username||"Traveller";
 const initials=n=>(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
 const av=(r,s=34)=>r&&r.avatar_url?`<img class="sav" src="${esc(r.avatar_url)}" alt="" style="width:${s}px;height:${s}px">`:`<span class="sav" style="width:${s}px;height:${s}px">${esc(initials(nameOf(r||{})))}</span>`;
@@ -72,14 +72,14 @@ let pendingView=null;
 
 /* ---------- auth ---------- */
 function authModal(why,mode="signup",then){
- modal(`<h2 id="sat">${mode==="signup"?"Join Sri Lanka Travel Map":"Welcome back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
- <button class="sgoogle" type="button" id="sgoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>Continue with Google</button><div class="sor">or use email</div>
- <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your name</label><input id="sname" autocomplete="name" maxlength="60"></div>
+ modal(`<h2 id="sat">${mode==="signup"?"Join Sri Lanka Travel Map":"Welcome Back"}</h2><p class="sub">${esc(why||"Share photos, track the places you've been and help other travellers.")}</p>
+ <button class="sgoogle" type="button" id="sgoogle"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5z"/></svg>Continue With Google</button><div class="sor">or use email</div>
+ <form id="saf"><div id="snm"${mode==="signup"?"":" hidden"}><label for="sname">Your Name</label><input id="sname" autocomplete="name" maxlength="60"></div>
  <label for="semail">Email</label><input id="semail" type="email" autocomplete="email" required>
  <label for="spw">Password</label><input id="spw" type="password" autocomplete="${mode==="signup"?"new-password":"current-password"}" minlength="6" required>
- ${mode==="signup"?`<p style="font-size:12px;color:var(--mute);margin:12px 0 0">By creating an account you agree to our <a href="${SITEB}terms.html" target="_blank">terms</a>, <a href="${SITEB}community.html" target="_blank">community rules</a> and <a href="${SITEB}privacy.html" target="_blank">privacy policy</a>.</p>`:""}<div class="serr" id="serr"></div><button class="sbtn full" id="sgo" type="submit">${mode==="signup"?"Create account":"Sign in"}</button></form>
- <p style="text-align:center;margin:12px 0 0;font-size:14px" id="ssw">${mode==="signup"?'Already a member? <button class="slink" type="button" data-m="signin">Sign in</button>':'New here? <button class="slink" type="button" data-m="signup">Create an account</button>'}</p>
- <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot password?</button></p>`,(el,close)=>{
+ ${mode==="signup"?`<p style="font-size:12px;color:var(--mute);margin:12px 0 0">By creating an account you agree to our <a href="${SITEB}terms.html" target="_blank">terms</a>, <a href="${SITEB}community.html" target="_blank">community rules</a> and <a href="${SITEB}privacy.html" target="_blank">privacy policy</a>.</p>`:""}<div class="serr" id="serr"></div><button class="sbtn full" id="sgo" type="submit">${mode==="signup"?"Create Account":"Sign In"}</button></form>
+ <p style="text-align:center;margin:12px 0 0;font-size:14px" id="ssw">${mode==="signup"?'Already a member? <button class="slink" type="button" data-m="signin">Sign In</button>':'New here? <button class="slink" type="button" data-m="signup">Create an Account</button>'}</p>
+ <p style="text-align:center;margin:4px 0 0"><button class="slink" type="button" id="sforgot"${mode==="signin"?"":" hidden"}>Forgot Password?</button></p>`,(el,close)=>{
   el.querySelector("#sgoogle").addEventListener("click",async e=>{const b=e.currentTarget,er=el.querySelector("#serr");b.disabled=true;er.textContent="";
    try{sessionStorage.setItem("lm_auth_back",location.hash||"");if(pendingView)sessionStorage.setItem("lm_auth_view",pendingView)}catch(_){}
    const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:"select_account"}}});
@@ -102,13 +102,13 @@ function profileModal(){
  const p=profile||{};
  modal(`<div class="srow" style="gap:12px;margin-bottom:8px">${av(p,52)}<div><h2 style="margin:0">${esc(nameOf(p))}</h2><p class="sub" style="margin:0">${esc(me.email||"")}</p></div></div>
  <p class="sub" id="sstats">Loading your stats…</p>
- <form id="spf"><label for="pdn">Display name</label><input id="pdn" maxlength="60" value="${esc(p.display_name||"")}">
+ <form id="spf"><label for="pdn">Display Name</label><input id="pdn" maxlength="60" value="${esc(p.display_name||"")}">
  <label for="pun">Username (a–z, 0–9, _)</label><input id="pun" maxlength="24" pattern="[a-z0-9_]{3,24}" value="${esc(p.username||"")}">
- <label for="pht">Home town</label><input id="pht" maxlength="60" value="${esc(p.home_town||"")}">
- <label for="pbio">About you</label><textarea id="pbio" maxlength="280">${esc(p.bio||"")}</textarea>
+ <label for="pht">Home Town</label><input id="pht" maxlength="60" value="${esc(p.home_town||"")}">
+ <label for="pbio">About You</label><textarea id="pbio" maxlength="280">${esc(p.bio||"")}</textarea>
  <div class="serr" id="perr"></div>
- <div class="srow end"><button class="sbtn ghost" type="button" id="pout">Sign out</button><button class="sbtn" type="submit">Save</button></div></form>
- <p style="font-size:13px;margin:18px 0 0;color:var(--mute)" id="pmore"><a href="${SITEB}privacy.html">Privacy</a> · <a href="${SITEB}terms.html">Terms</a> · <a href="${SITEB}community.html">Community rules</a> · <button class="slink" type="button" id="pdel" style="color:#c0392b">Delete my account</button></p>`,async(el,close)=>{
+ <div class="srow end"><button class="sbtn ghost" type="button" id="pout">Sign Out</button><button class="sbtn" type="submit">Save</button></div></form>
+ <p style="font-size:13px;margin:18px 0 0;color:var(--mute)" id="pmore"><a href="${SITEB}privacy.html">Privacy</a> · <a href="${SITEB}terms.html">Terms</a> · <a href="${SITEB}community.html">Community rules</a> · <button class="slink" type="button" id="pdel" style="color:#c0392b">Delete My Account</button></p>`,async(el,close)=>{
   el.querySelector("#pout").addEventListener("click",async()=>{await sb.auth.signOut();close();LM.toast("Signed out")});
   el.querySelector("#pdel").addEventListener("click",async e=>{const b=e.target;if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Tap again to delete your account, photos, comments and likes forever";return}
    b.disabled=true;b.textContent="Deleting…";
@@ -192,7 +192,7 @@ async function loadComments(id,box){
 let placeSeq=0;
 async function renderPlace(pid){
  const el=$("social");if(!el)return;const seq=++placeSeq,p=LM.byId[pid];
- el.innerHTML=`<div class="block"><h3>Traveller photos</h3><div class="scta"><div><b>Been to ${esc(p?p.name:"this place")}?</b><span>Share a photo and tips for other travellers.</span></div><button class="sbtn" type="button" id="spost">Share</button></div><div class="sposts" id="splist"><small style="color:var(--mute)">Loading photos…</small></div></div>`;
+ el.innerHTML=`<div class="block"><h3>Traveller Photos</h3><div class="scta"><div><b>Been to ${esc(p?p.name:"this place")}?</b><span>Share a photo and tips for other travellers.</span></div><button class="sbtn" type="button" id="spost">Share</button></div><div class="sposts" id="splist"><small style="color:var(--mute)">Loading photos…</small></div></div>`;
  $("spost").onclick=()=>composer(pid);
  const{data,error}=await tmo(sb.from("feed").select("*").eq("place_id",pid).order("created_at",{ascending:false}).limit(30));
  if(seq!==placeSeq)return;const list=$("splist");if(!list)return;
@@ -204,7 +204,7 @@ async function renderPlace(pid){
  const withPhoto=data.filter(r=>r.photo_path);
  if(p&&!p.img&&withPhoto.length){const first=withPhoto[withPhoto.length-1],hero=document.querySelector("#place .hero");
   if(hero){hero.classList.remove("np");hero.style.backgroundImage=`url('${photoUrl(first.photo_path)}')`;hero.style.position=hero.style.position||"relative";
-   hero.querySelectorAll(":scope>div").forEach(d=>d.style.display="none");const t=document.createElement("span");t.className="sfirst";t.textContent="First photo by "+nameOf(first);hero.appendChild(t)}}
+   hero.querySelectorAll(":scope>div").forEach(d=>d.style.display="none");const t=document.createElement("span");t.className="sfirst";t.textContent="First Photo by "+nameOf(first);hero.appendChild(t)}}
 }
 document.addEventListener("lm:place",e=>renderPlace(e.detail));
 document.addEventListener("lm:add",e=>composer(e.detail));
@@ -216,9 +216,9 @@ function composer(pid){
  const p=LM.byId[pid];if(!p)return;if(!needAuth(`Sign in to share your photo of ${p.name}.`))return;
  let blob=null,thumb=null;
  modal(`<h2>Share ${esc(p.name)}</h2><p class="sub">Your photo helps other travellers decide where to go.</p>
- <label class="spick" id="cpick" for="cfile">Tap to choose a photo</label><input id="cfile" type="file" accept="image/*" hidden>
- <label for="ccap">Caption and tips</label><textarea id="ccap" maxlength="1000" placeholder="Road conditions, best time to visit, entry fee, parking…"></textarea>
- <label for="cwhen">When did you visit?</label><input id="cwhen" type="month" max="${new Date().toISOString().slice(0,7)}">
+ <label class="spick" id="cpick" for="cfile">Tap to Choose a Photo</label><input id="cfile" type="file" accept="image/*" hidden>
+ <label for="ccap">Caption and Tips</label><textarea id="ccap" maxlength="1000" placeholder="Road conditions, best time to visit, entry fee, parking…"></textarea>
+ <label for="cwhen">When Did You Visit?</label><input id="cwhen" type="month" max="${new Date().toISOString().slice(0,7)}">
  <div class="serr" id="cerr"></div><button class="sbtn full" id="cgo" type="button">Post</button>`,(el,close)=>{
   el.querySelector("#cfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const pk=el.querySelector("#cpick");pk.textContent="Preparing photo…";
    try{blob=await resize(f);thumb=await resize(f,720);pk.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pk.textContent=""}catch(x){pk.textContent=x.message;blob=null}});
@@ -236,8 +236,8 @@ function composer(pid){
 let feedMode="latest";
 async function renderFeed(){
  const el=$("feed");if(!el)return;
- el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map community"}</b><span>${me?"Share a photo from any place page.":"Photos from travellers around Sri Lanka. Sign up free to post your own, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join to post</button>'}</div>
- <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
+ el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map Community"}</b><span>${me?"Share a photo from any place page.":"Photos from travellers around Sri Lanka. Sign up free to post your own, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join to Post</button>'}</div>
+ <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest Photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top Travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});
  const body=$("fbody");
@@ -255,12 +255,12 @@ document.addEventListener("lm:feed",renderFeed);
 document.addEventListener("lm:suggest",()=>{
  if(!needAuth("Sign in to add a missing place."))return;
  const cats=Object.keys(LM.COL),c=LM.map.getCenter();let ll={lat:+c.lat.toFixed(5),lon:+c.lng.toFixed(5)};
- modal(`<h2>Add a missing place</h2><p class="sub">We'll review it and add it to the map.</p>
- <label for="gname">Place name</label><input id="gname" maxlength="120" required>
- <label for="gcat">Category</label><select id="gcat">${cats.map(x=>`<option>${esc(x)}</option>`).join("")}</select>
- <label>Location</label><div class="srow"><span id="gll" style="flex:1;font-size:14px">Map centre: ${ll.lat}, ${ll.lon}</span><button class="sbtn ghost" type="button" id="ghere">Use my location</button></div>
- <label for="gnote">Directions or notes</label><textarea id="gnote" maxlength="1000" placeholder="How to get there, what makes it special…"></textarea>
- <div class="serr" id="gerr"></div><button class="sbtn full" id="ggo" type="button">Send suggestion</button>`,(el,close)=>{
+ modal(`<h2>Add a Missing Place</h2><p class="sub">We'll review it and add it to the map.</p>
+ <label for="gname">Place Name</label><input id="gname" maxlength="120" required>
+ <label for="gcat">Category</label><select id="gcat">${cats.map(x=>`<option value="${esc(x)}">${esc(LM.tc(x))}</option>`).join("")}</select>
+ <label>Location</label><div class="srow"><span id="gll" style="flex:1;font-size:14px">Map centre: ${ll.lat}, ${ll.lon}</span><button class="sbtn ghost" type="button" id="ghere">Use My Location</button></div>
+ <label for="gnote">Directions or Notes</label><textarea id="gnote" maxlength="1000" placeholder="How to get there, what makes it special…"></textarea>
+ <div class="serr" id="gerr"></div><button class="sbtn full" id="ggo" type="button">Send Suggestion</button>`,(el,close)=>{
   el.querySelector("#ghere").onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{ll={lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5)};el.querySelector("#gll").textContent=`Your location: ${ll.lat}, ${ll.lon}`},()=>{el.querySelector("#gerr").textContent="Couldn't get your location. Move the map to the place instead."})};
   el.querySelector("#ggo").onclick=async()=>{const er=el.querySelector("#gerr"),name=el.querySelector("#gname").value.trim();if(name.length<2){er.textContent="Add the place name.";return}
    if(ll.lat<5.5||ll.lat>10.2||ll.lon<79.3||ll.lon>82.2){er.textContent="That location is outside Sri Lanka. Move the map to the place.";return}

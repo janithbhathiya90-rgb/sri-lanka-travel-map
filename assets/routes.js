@@ -22,7 +22,7 @@ function draw(days){
   D.stops.forEach(function(s){var key=s[4];if(seen[key]){seen[key].days.push(s[0]);return}
    var b=document.createElement("button");b.type="button";b.className="sk";b.style.setProperty("--c",s[5]);b.setAttribute("aria-label",s[1]+", day "+s[0]);
    var p=document.createElement("div"),t=document.createElement("span"),sm=document.createElement("small"),a=document.createElement("a");
-   t.textContent=s[1];sm.textContent="Day "+s[0];a.textContent="Photos and details";a.href="../place/"+s[4]+".html";p.append(t,sm,a);
+   t.textContent=s[1];sm.textContent="Day "+s[0];a.textContent="Photos and Details";a.href="../place/"+s[4]+".html";p.append(t,sm,a);
    var m=new maplibregl.Marker({element:b}).setLngLat([s[3],s[2]]).setPopup(new maplibregl.Popup({offset:14,maxWidth:"240px"}).setDOMContent(p)).addTo(map);
    seen[key]={days:[s[0]],m:m};marks.push(seen[key])});
   D.nights.forEach(function(n){var k=document.createElement("div");k.className="mk";k.textContent=n[0];k.title="Sleep in "+n[1];new maplibregl.Marker({element:k}).setLngLat([n[2][1],n[2][0]]).addTo(map)});
