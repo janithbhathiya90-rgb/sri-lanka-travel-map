@@ -70,7 +70,7 @@
    ]
   },
   {
-   "name": "Hikes & viewpoints",
+   "name": "Hikes & Viewpoints",
    "short_name": "Hikes",
    "url": "/?source=shortcut#c=hikes-and-viewpoints",
    "icons": [
@@ -81,7 +81,7 @@
    ]
   },
   {
-   "name": "Travel guides",
+   "name": "Travel Guides",
    "short_name": "Guides",
    "url": "/blog/",
    "icons": [
