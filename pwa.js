@@ -59,7 +59,7 @@
     if (document.querySelector(".smodal.inst")) return;
     var back = document.activeElement, w = document.createElement("div");
     w.className = "smodal inst"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "insth");
-    w.innerHTML = '<div><button class="sx" type="button" aria-label="Close">×</button><div class="ihd"><img src="icons/icon-192.png" alt="" width="60" height="60"><h2 id="insth">Get the Sri Lanka Travel Map app</h2></div><div class="ibd"></div></div>';
+    w.innerHTML = '<div><button class="sx" type="button" aria-label="Close">×</button><div class="ihd"><img src="icons/icon-192.png" alt="" width="60" height="60"><h2 id="insth">Get the Sri Lanka Travel Map App</h2></div><div class="ibd"></div></div>';
     var kind;
     refresh = function () {
       var g = guide(); kind = g[0];

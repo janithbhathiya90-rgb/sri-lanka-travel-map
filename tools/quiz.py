@@ -3,6 +3,7 @@ build() writes trip-quiz/index.html and trip-quiz/data.json; the page logic is i
 The itineraries are put together in tools/quiz_plans.py from routes.json (the ready-made travel routes)."""
 import json, os
 from quiz_plans import expand, TILT
+from title_case import title
 
 HEAD = '<link rel="stylesheet" href="../assets/quiz.css">\n'
 PHOTOS = {"beach": "B-025", "mountains": "H-006", "wildlife": "WL-002", "culture": "HE-001", "adventure": "H-007", "relax": "B-017"}
@@ -46,12 +47,13 @@ def build(g):
     routes = routes if isinstance(routes, list) else routes["routes"]
     days, plans = expand(routes, by)
     used = {d["r"] for d in days.values() if "r" in d}
+    days = {k: {**d, "t": title(d["t"])} for k, d in days.items()}
     ids = sorted({s for d in days.values() for s in d["s"]} | {i for i in PICKS if i in by})
     missing = [i for i in PICKS if i not in by or not by[i].get("img")]
     if missing: raise SystemExit(f"quiz: recommended places without a page or photo: {missing}")
     data = {"places": {i: {"n": by[i]["name"], "s": by[i]["slug"], "d": by[i]["district"], **({"i": by[i]["img"]} if by[i].get("img") else {})} for i in ids},
             "picks": PICKS, "days": days, "plans": plans, "tilt": TILT,
-            "routes": {r["slug"]: {"t": r.get("h1") or r["title"], "n": r["days"], "season": r["notes"]["season"]} for r in routes if r["slug"] in used},
+            "routes": {r["slug"]: {"t": title(r.get("h1") or r["title"]), "n": r["days"], "season": r["notes"]["season"]} for r in routes if r["slug"] in used},
             "save": os.path.exists("trips.js")}  # the Save button needs the map app's My trips to accept #trip= links
     os.makedirs("trip-quiz", exist_ok=True)
     txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))

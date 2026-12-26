@@ -5,12 +5,12 @@
    - Map style, fonts and map tiles: cached as you browse (capped), so areas you viewed work offline.
    - Supabase (accounts, posts) and analytics are never cached. */
 /* When pwa.js changes, bump its ?v= here and in index.html: returning visitors otherwise run the old cached script on their first visit. */
-const VERSION = "v30";
+const VERSION = "v33";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [
   "./", "index.html", "offline.html", "manifest.webmanifest", "places.json",
-  "maplibre-gl.js", "maplibre-gl.css", "supabase.js", "social.js", "trips.js", "assistant.js", "assistant-core.js", "assistant-data.json", "services.js?v=4", "assets/weather.js?v=0681c74d", "map-weather.js?v=0b53a30a", "pwa.js?v=10", "assets/site.css",
+  "maplibre-gl.js", "maplibre-gl.css", "supabase.js", "social.js", "trips.js", "assistant.js", "assistant-core.js", "assistant-data.json", "services.js?v=5", "assets/weather.js?v=eef6c954", "map-weather.js?v=4731fac1", "pwa.js?v=11", "assets/site.css",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg"
 ];
 const LIMITS = { [PAGES]: 80, [TILES]: 2500, [MEDIA]: 300 };

@@ -31,7 +31,7 @@ const st=document.createElement("style");st.textContent=css;document.head.append
 
 let core=null,data=null,prev=null,busy=false,back=null;
 const el=document.createElement("section");el.className="as";el.id="assistant";el.setAttribute("role","dialog");el.setAttribute("aria-label","Travel assistant");
-el.innerHTML=`<div class="ah"><div><h2>Travel assistant</h2><p>Answers from the places on our map</p></div><button class="ax" type="button" aria-label="Close the assistant">×</button></div>
+el.innerHTML=`<div class="ah"><div><h2>Travel Assistant</h2><p>Answers from the places on our map</p></div><button class="ax" type="button" aria-label="Close the assistant">×</button></div>
 <div class="log" role="log" aria-live="polite" tabindex="-1"></div>
 <form><input type="text" maxlength="${MAXQ}" autocomplete="off" enterkeyhint="send" aria-label="Your question" placeholder="Ask about a place or a trip" data-hj-suppress><button type="submit">Ask</button></form>
 <p class="fine">Check opening times, tickets and roads before you go.</p>`;
@@ -46,7 +46,7 @@ function bubble(cls,html){const d=document.createElement("div");d.className=cls;
 const chipsHTML=(L,links)=>L.length||links&&links.length?`<div class="chips2">${(links||[]).map(([t,u])=>`<a href="${esc(u)}">${esc(t)}</a>`).join("")}${L.map(c=>`<button type="button" data-q="${esc(c)}">${esc(c)}</button>`).join("")}</div>`:"";
 function greet(){if(log.childElementCount)return;bubble("a",`<p>Where are you going, and what do you enjoy? I can find places and plan your days.</p>`+chipsHTML(core?core.START:["What can I do in Ella for two days?","Find beaches near Galle","Plan a seven-day trip under USD 1,000","Find family-friendly activities","What can I visit near Kandy?"]))}
 function show(r){
- const t=r.plan,d=bubble("a",r.text.split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")+(t?`<div class="pl">${LMTrips.daysHTML(t)}<div class="pb"><button class="go" type="button" data-p="save">Save to My trips</button><button type="button" data-p="map">Show on map</button></div></div>`:r.places.map(LMTrips.stopHTML).join(""))+chipsHTML(r.chips||[],r.links));
+ const t=r.plan,d=bubble("a",r.text.split(/\n+/).filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join("")+(t?`<div class="pl">${LMTrips.daysHTML(t)}<div class="pb"><button class="go" type="button" data-p="save">Save to My Trips</button><button type="button" data-p="map">Show on Map</button></div></div>`:r.places.map(LMTrips.stopHTML).join(""))+chipsHTML(r.chips||[],r.links));
  d._trip=t;return d;
 }
 async function ask(q){

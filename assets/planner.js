@@ -12,7 +12,7 @@
  if(box&&next){var a=next.querySelector("h2 a"),s=document.createElement("small"),b=document.createElement("strong"),p=document.createElement("span"),l=document.createElement("a");
   s.textContent=left(next.dataset.start,next.dataset.end)==="On now"?"This long weekend":"Next long weekend: "+left(next.dataset.start,next.dataset.end);b.textContent=a.textContent;
   p.textContent=next.querySelector(".dt b").textContent+" "+next.querySelector(".dt").lastChild.textContent+", "+next.querySelector(".small").firstChild.textContent.trim();
-  l.className="btn go";l.href=a.getAttribute("href");l.textContent="See the trip ideas";
+  l.className="btn go";l.href=a.getAttribute("href");l.textContent="See the Trip Ideas";
   box.append(s,b,p,document.createElement("br"),l);box.hidden=false}
  var f=$("pick");if(!f)return;f.hidden=false;f.addEventListener("submit",function(e){e.preventDefault()});
  var city=$("city"),tag="",KEY="lm_plan";

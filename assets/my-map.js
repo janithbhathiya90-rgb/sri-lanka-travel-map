@@ -41,8 +41,8 @@
     /* Suggest districts in provinces already started first: they are usually the nearest. */
     var seen = {}; D.forEach(function (d) { if (mine[d[0]]) seen[d[1]] = 1; });
     left.sort(function (a, b) { return (seen[b[1]] || 0) - (seen[a[1]] || 0); });
-    var h = document.createElement("h2"), ul = document.createElement("ul"); h.textContent = "Where to next?";
-    left.slice(0, 3).forEach(function (d) { var li = document.createElement("li"), a = document.createElement("a"); a.href = "../explore/" + d[2] + ".html"; a.textContent = "Places to visit in " + d[0]; li.appendChild(a); ul.appendChild(li); });
+    var h = document.createElement("h2"), ul = document.createElement("ul"); h.textContent = "Where to Next?";
+    left.slice(0, 3).forEach(function (d) { var li = document.createElement("li"), a = document.createElement("a"); a.href = "../explore/" + d[2] + ".html"; a.textContent = "Places to Visit in " + d[0]; li.appendChild(a); ul.appendChild(li); });
     el.appendChild(h); el.appendChild(ul);
   }
 
@@ -122,7 +122,7 @@
     var m = /^#v=([0-9a-z]+)$/.exec(location.hash), f = m && decode(m[1]);
     if (!f || (count(mine) && encode(mine) === m[1])) return;
     friend = f; var el = $("friend"), b = document.createElement("button"), n = count(f);
-    el.textContent = "This traveller has visited " + n + " of " + ALL + " districts. "; b.type = "button"; b.textContent = count(mine) ? "Back to my map" : "Make my own map"; b.onclick = startOwn; el.appendChild(b); el.hidden = false; paint();
+    el.textContent = "This traveller has visited " + n + " of " + ALL + " districts. "; b.type = "button"; b.textContent = count(mine) ? "Back to My Map" : "Make My Own Map"; b.onclick = startOwn; el.appendChild(b); el.hidden = false; paint();
   }
   window.addEventListener("hashchange", fromLink);
   paint(); fromLink();

@@ -10,15 +10,15 @@ const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* key: [button label, singular, colour, icon (24x24, white on the colour)] */
 const S = "stroke='#fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'";
 const T = {
-  bank: ["ATMs & banks", "Bank", "#1d6b4f", `<path d='M3 9.5 12 4l9 5.5zM5.5 12.5v5M10 12.5v5M14 12.5v5M18.5 12.5v5M3.5 20.5h17' ${S}/>`],
-  hospital: ["Hospitals & clinics", "Medical centre", "#c62839", `<path d='M12 4.5v15M4.5 12h15' stroke='#fff' stroke-width='5' fill='none'/>`],
+  bank: ["ATMs & Banks", "Bank", "#1d6b4f", `<path d='M3 9.5 12 4l9 5.5zM5.5 12.5v5M10 12.5v5M14 12.5v5M18.5 12.5v5M3.5 20.5h17' ${S}/>`],
+  hospital: ["Hospitals & Clinics", "Medical Centre", "#c62839", `<path d='M12 4.5v15M4.5 12h15' stroke='#fff' stroke-width='5' fill='none'/>`],
   pharmacy: ["Pharmacies", "Pharmacy", "#0b8494", `<path d='M8.5 21a4.6 4.6 0 0 1-3.3-7.9l7.9-7.9a4.6 4.6 0 0 1 6.6 6.6l-7.9 7.9A4.6 4.6 0 0 1 8.5 21zM9 9.2l6.7 6.7' ${S}/>`],
   shop: ["Supermarkets", "Supermarket", "#a8560f", `<path d='M3 4h2.5l2.3 11h10l2.2-8H6.5' ${S}/><circle cx='9' cy='19.5' r='1.7' fill='#fff'/><circle cx='16.5' cy='19.5' r='1.7' fill='#fff'/>`],
-  fuel: ["Petrol stations", "Petrol station", "#5a4a9c", `<path d='M4.5 20.500V5a1.5 1.5 0 0 1 1.5-1.500h6A1.5 1.5 0 0 1 13.5 5v15.500M3 20.500h12M7 8h4M13.5 12h2a1.5 1.5 0 0 1 1.5 1.500V16a1.7 1.7 0 0 0 3.4 0V9L17.5 6' ${S}/>`],
-  police: ["Police stations", "Police station", "#1f3f8f", `<path d='M12 3.5 19 6v5.500c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V6zM9 12l2.2 2.200L15.2 10' ${S}/>`],
-  info: ["Tourist information", "Tourist information", "#2272b8", `<path d='M12 11v8' stroke='#fff' stroke-width='3.4' fill='none' stroke-linecap='round'/><circle cx='12' cy='5.6' r='2.2' fill='#fff'/>`],
-  toilet: ["Public toilets", "Public toilet", "#4a5c66", `<circle cx='7.5' cy='4.8' r='2' fill='#fff'/><circle cx='16.5' cy='4.8' r='2' fill='#fff'/><path d='M7.5 9v11M5 9.500h5M16.5 8.5 13.5 15h6zM16.5 15v5M12 3v18' ${S}/>`],
-  parking: ["Parking", "Car park", "#33589c", `<path d='M8.5 20V4.500h4.800a4.4 4.4 0 0 1 0 8.800H8.5' stroke='#fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`]
+  fuel: ["Petrol Stations", "Petrol Station", "#5a4a9c", `<path d='M4.5 20.500V5a1.5 1.5 0 0 1 1.5-1.500h6A1.5 1.5 0 0 1 13.5 5v15.500M3 20.500h12M7 8h4M13.5 12h2a1.5 1.5 0 0 1 1.5 1.500V16a1.7 1.7 0 0 0 3.4 0V9L17.5 6' ${S}/>`],
+  police: ["Police Stations", "Police Station", "#1f3f8f", `<path d='M12 3.5 19 6v5.500c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V6zM9 12l2.2 2.200L15.2 10' ${S}/>`],
+  info: ["Tourist Information", "Tourist Information", "#2272b8", `<path d='M12 11v8' stroke='#fff' stroke-width='3.4' fill='none' stroke-linecap='round'/><circle cx='12' cy='5.6' r='2.2' fill='#fff'/>`],
+  toilet: ["Public Toilets", "Public Toilet", "#4a5c66", `<circle cx='7.5' cy='4.8' r='2' fill='#fff'/><circle cx='16.5' cy='4.8' r='2' fill='#fff'/><path d='M7.5 9v11M5 9.500h5M16.5 8.5 13.5 15h6zM16.5 15v5M12 3v18' ${S}/>`],
+  parking: ["Parking", "Car Park", "#33589c", `<path d='M8.5 20V4.500h4.800a4.4 4.4 0 0 1 0 8.800H8.5' stroke='#fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`]
 };
 const KEYS = Object.keys(T), CARD = new Set(["bank", "hospital", "pharmacy", "shop", "fuel", "toilet"]);
 const icon = (k, s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${T[k][3]}</svg>`;
@@ -90,7 +90,7 @@ fab.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" str
 $("fabs").prepend(fab);
 const box = document.createElement("section");
 box.className = "svp"; box.id = "svp"; box.hidden = true; box.setAttribute("aria-label", "Nearby services");
-box.innerHTML = `<div class="svh"><h2 tabindex="-1">Nearby services</h2><button class="svclr" type="button" hidden>Clear</button><button class="svx" type="button" aria-label="Close services">×</button></div>
+box.innerHTML = `<div class="svh"><h2 tabindex="-1">Nearby Services</h2><button class="svclr" type="button" hidden>Clear</button><button class="svx" type="button" aria-label="Close services">×</button></div>
 <div class="svt" role="group" aria-label="Choose services">${KEYS.map(k => `<button type="button" data-k="${k}" aria-pressed="false" style="--c:${T[k][2]}"><i class="svi">${icon(k)}</i>${esc(T[k][0])}</button>`).join("")}</div><div class="svb" aria-live="polite"></div>`;
 document.body.appendChild(box);
 const body = box.querySelector(".svb");
@@ -132,15 +132,15 @@ function paint() {
     '<div class="svsos"><a href="tel:119"><b>119</b>Police</a><a href="tel:1990"><b>1990</b>Ambulance</a><a href="tel:1912"><b>1912</b>Tourist help</a></div>' : "";
   if (!on.size) { body.innerHTML = '<p class="svm">Choose what you need and it shows on the map, nearest first.</p>' + sos; return; }
   if (!data) {
-    body.innerHTML = loading ? '<p class="svm">Loading services…</p>' : '<p class="svm">We couldn\'t load the services. Check your connection and try again.</p><button class="pbtn" type="button" data-retry>Try again</button>';
+    body.innerHTML = loading ? '<p class="svm">Loading services…</p>' : '<p class="svm">We couldn\'t load the services. Check your connection and try again.</p><button class="pbtn" type="button" data-retry>Try Again</button>';
     return;
   }
   if (!from) from = meFrom() || mapFrom();
   if (from.t === "map" && from.far) {
-    body.innerHTML = sos + '<p class="svm">Zoom in to a town, or use your location, to see what is nearest.</p><button class="pbtn go" type="button" data-me>Use my location</button>'; return;
+    body.innerHTML = sos + '<p class="svm">Zoom in to a town, or use your location, to see what is nearest.</p><button class="pbtn go" type="button" data-me>Use My Location</button>'; return;
   }
   const rows = nearest([...on], from, 25), label = from.t === "me" ? "Nearest to you" : from.t === "place" ? "Nearest to " + esc(from.name) : "Nearest to the middle of the map";
-  body.innerHTML = sos + `<div class="svfrom"><span>${label}</span>${from.t === "map" ? '<button type="button" data-me>Use my location</button>' : '<button type="button" data-area>Search map area</button>'}</div>` +
+  body.innerHTML = sos + `<div class="svfrom"><span>${label}</span>${from.t === "map" ? '<button type="button" data-me>Use My Location</button>' : '<button type="button" data-area>Search Map Area</button>'}</div>` +
     rows.map(([s, d]) => `<button class="svr" type="button" data-id="${s.id}" style="--c:${T[s.k][2]}"><i class="svi">${icon(s.k)}</i><span><b>${esc(s.name)}</b><small>${esc([s.type !== s.name ? s.type : "", s.note].filter(Boolean).join(" · "))}</small></span><em>${fmtKm(d)}</em></button>`).join("") +
     '<p class="svn">Straight-line distances. Services come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, so some may be missing or closed. Check before a long trip.</p>';
 }
@@ -228,7 +228,7 @@ function placeBlock(id) {
   const p = LM.byId[id], host = $("svnear"); if (!p || !host) return;
   const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect();
     getData().then(() => { if (!host.isConnected) return;
-      host.innerHTML = `<h3>Services nearby</h3><div class="svnear">${KEYS.filter(k => CARD.has(k)).map(k => { const [s, d] = nearest([k], p, 1)[0]; return `<button type="button" data-k="${k}" style="--c:${T[k][2]}"><i class="svi">${icon(k)}</i><span><b>${esc(k === "bank" ? "ATM or bank" : k === "hospital" ? "Hospital or clinic" : T[k][1])}</b><small>${fmtKm(d)} away</small></span></button>`; }).join("")}</div><button class="pbtn svall" type="button">See all services</button>`;
+      host.innerHTML = `<h3>Services Nearby</h3><div class="svnear">${KEYS.filter(k => CARD.has(k)).map(k => { const [s, d] = nearest([k], p, 1)[0]; return `<button type="button" data-k="${k}" style="--c:${T[k][2]}"><i class="svi">${icon(k)}</i><span><b>${esc(k === "bank" ? "ATM or Bank" : k === "hospital" ? "Hospital or Clinic" : T[k][1])}</b><small>${fmtKm(d)} away</small></span></button>`; }).join("")}</div><button class="pbtn svall" type="button">See All Services</button>`;
       host.onclick = e => { const b = e.target.closest("button"); if (b) { e.stopPropagation(); openFor(p, b.dataset.k); } };
     }, () => host.remove());
   }, { root: $("place"), rootMargin: "300px" });

@@ -68,7 +68,7 @@ F.addEventListener("click",function(e){var b=e.target.closest("[data-step]");if(
 document.querySelector(".bcur").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.value;
   [].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});draw()});
 $("bshare").addEventListener("click",function(){var t=this,s=state(),r=calc(D,s),u=location.origin+link(s);
-  function ok(){t.textContent="Link copied";setTimeout(function(){t.textContent="Share this budget"},2500)}
+  function ok(){t.textContent="Link copied";setTimeout(function(){t.textContent="Share This Budget"},2500)}
   if(navigator.share)navigator.share({title:"Sri Lanka trip budget",text:"Our Sri Lanka trip: about "+money(r.pp)+" per person for "+plural(s.days,"day"),url:u}).catch(function(){});
   else if(navigator.clipboard)navigator.clipboard.writeText(u).then(ok,function(){})});
 /* A shared link fills the form in. Unknown values are ignored. */

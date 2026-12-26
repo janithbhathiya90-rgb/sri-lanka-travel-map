@@ -5,21 +5,21 @@
 
 /* ---------- Questions ---------- */
 const Q = [
-  { k: "interest", q: "What do you want most from this trip?", opts: [
+  { k: "interest", q: "What Do You Want Most From This Trip?", opts: [
     { v: "beach", t: "Beach", s: "Sea, sand and sunsets" }, { v: "mountains", t: "Mountains", s: "Tea hills, hikes and waterfalls" },
     { v: "wildlife", t: "Wildlife", s: "Elephants, leopards and birds" }, { v: "culture", t: "Culture", s: "Ancient cities and temples" }] },
-  { k: "style", q: "Adventure or relaxation?", opts: [
+  { k: "style", q: "Adventure or Relaxation?", opts: [
     { v: "adventure", t: "Adventure", s: "Early starts, climbs and full days" }, { v: "relax", t: "Relaxation", s: "Slow mornings and fewer stops" }] },
-  { k: "budget", q: "Budget or luxury?", opts: [
+  { k: "budget", q: "Budget or Luxury?", opts: [
     { v: "budget", t: "Budget", s: "Guesthouses, buses and trains", i: "bag" }, { v: "luxury", t: "Luxury", s: "Boutique hotels and a private driver", i: "star" }] },
-  { k: "who", q: "Who are you travelling with?", three: 1, opts: [
-    { v: "alone", t: "On my own", i: "one" }, { v: "friends", t: "With friends", i: "many" }, { v: "family", t: "With family", i: "home" }] },
-  { k: "days", q: "How many days do you have?", three: 1, opts: [
-    { v: 3, t: "3 days", s: "A long weekend, one region" }, { v: 5, t: "5 days", s: "One region, done well" }, { v: 7, t: "7 days", s: "Two regions" },
-    { v: 10, t: "10 days", s: "Two or three regions" }, { v: 14, t: "14 days", s: "Most of the island" }, { v: 21, t: "21 days", s: "The full loop" }] }
+  { k: "who", q: "Who Are You Travelling With?", three: 1, opts: [
+    { v: "alone", t: "On My Own", i: "one" }, { v: "friends", t: "With Friends", i: "many" }, { v: "family", t: "With Family", i: "home" }] },
+  { k: "days", q: "How Many Days Do You Have?", three: 1, opts: [
+    { v: 3, t: "3 Days", s: "A long weekend, one region" }, { v: 5, t: "5 Days", s: "One region, done well" }, { v: 7, t: "7 Days", s: "Two regions" },
+    { v: 10, t: "10 Days", s: "Two or three regions" }, { v: 14, t: "14 Days", s: "Most of the island" }, { v: 21, t: "21 Days", s: "The full loop" }] }
 ];
 const DAYS = [3, 5, 7, 10, 14, 21];
-const SHORT = { beach: "Beach", mountains: "Mountains", wildlife: "Wildlife", culture: "Culture", adventure: "Adventure", relax: "Relaxation", budget: "Budget", luxury: "Luxury", alone: "On my own", friends: "With friends", family: "With family" };
+const SHORT = { beach: "Beach", mountains: "Mountains", wildlife: "Wildlife", culture: "Culture", adventure: "Adventure", relax: "Relaxation", budget: "Budget", luxury: "Luxury", alone: "On My Own", friends: "With Friends", family: "With Family" };
 
 /* ---------- Matching ---------- */
 /* The plan for these answers: D.plans lists day codes, D.days holds each day (see tools/quiz_plans.py). */
@@ -44,10 +44,10 @@ function recommend(a, plan, D) {
 }
 
 const NAMES = {
-  beach: { adventure: "Surf, reefs and salty hair", relax: "Slow days by the sea" },
-  mountains: { adventure: "Peaks, waterfalls and wild trails", relax: "Tea hills and misty mornings" },
-  wildlife: { adventure: "Safaris and wild corners", relax: "Easy days with elephants" },
-  culture: { adventure: "Rock fortresses and lost cities", relax: "Temples, old towns and good tea" }
+  beach: { adventure: "Surf, Reefs and Salty Hair", relax: "Slow Days by the Sea" },
+  mountains: { adventure: "Peaks, Waterfalls and Wild Trails", relax: "Tea Hills and Misty Mornings" },
+  wildlife: { adventure: "Safaris and Wild Corners", relax: "Easy Days With Elephants" },
+  culture: { adventure: "Rock Fortresses and Lost Cities", relax: "Temples, Old Towns and Good Tea" }
 };
 function tips(a, plan) {
   const t = [], has = id => plan.days.some(d => d.s.includes(id));
@@ -66,7 +66,7 @@ function tips(a, plan) {
     : "<b>Pace:</b> do one main thing a day and leave the afternoon free. Drop any stop that feels like a rush.");
   return t;
 }
-/* Shared by the static-page link into the map app's My trips (trips.js). */
+/* Shared by the static-page link into the map app's My Trips (trips.js). */
 function tripLink(t) { return "../#trip=" + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(t)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 
 function parse(h) {
@@ -99,7 +99,7 @@ const PH = JSON.parse(box.dataset.photos);
 function ask(focus) {
   const q = Q[step];
   lead(true); dropMap();
-  box.innerHTML = `<div class="qtop">${step || edit ? `<button type="button" class="qback">‹ ${edit ? "Back to my trip" : "Back"}</button>` : ""}<p class="qstep">Question ${step + 1} of ${Q.length}</p></div>
+  box.innerHTML = `<div class="qtop">${step || edit ? `<button type="button" class="qback">‹ ${edit ? "Back to My Trip" : "Back"}</button>` : ""}<p class="qstep">Question ${step + 1} of ${Q.length}</p></div>
 <div class="qbar" aria-hidden="true"><i style="width:${(step + 1) / Q.length * 100}%"></i></div>
 <h2 tabindex="-1" id="qh">${q.q}</h2>
 <div class="qopts${q.three ? " three" : ""}" role="group" aria-labelledby="qh">${q.opts.map(o => `<button type="button" class="qopt${PH[o.v] ? " ph" : ""}" data-v="${o.v}" aria-pressed="${A[q.k] === o.v}"${PH[o.v] ? ` style="background-image:url('../${PH[o.v]}')"` : ""}>${o.i ? icon(o.i) : ""}<b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ""}</button>`).join("")}</div>`;
@@ -127,7 +127,7 @@ function share(b) {
   const u = location.href, t = document.querySelector(".qtitle").textContent;
   track("quiz_share", { quiz: code() });
   if (navigator.share) navigator.share({ title: t, text: "My Sri Lanka trip: " + t, url: u }).catch(() => {});
-  else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { b.textContent = "Link copied"; setTimeout(() => b.textContent = "Share my trip", 2500); }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(u).then(() => { b.textContent = "Link copied"; setTimeout(() => b.textContent = "Share My Trip", 2500); }).catch(() => {});
 }
 addEventListener("hashchange", route);
 function route() { const a = parse(location.hash); if (a) { A = a; edit = false; result(); } else { A = {}; step = 0; edit = false; ask(); } }
@@ -135,29 +135,29 @@ function route() { const a = parse(location.hash); if (a) { A = a; edit = false;
 function hours(m) { if (m < 60) return `about ${m} minutes`; const h = Math.round(m / 30) / 2; return `about ${h === 1 ? "1 hour" : h + " hours"}`; }
 function result() {
   box.innerHTML = '<p class="lead" role="status">Putting your trip together…</p>';
-  load().then(paint).catch(e => { if (e instanceof Error) console.error(e); box.innerHTML = '<p class="note" role="alert">We couldn\'t load your trip. Check your connection and try again.</p><p><button type="button" class="btn go" data-act="retry">Try again</button></p>'; });
+  load().then(paint).catch(e => { if (e instanceof Error) console.error(e); box.innerHTML = '<p class="note" role="alert">We couldn\'t load your trip. Check your connection and try again.</p><p><button type="button" class="btn go" data-act="retry">Try Again</button></p>'; });
 }
 function paint() {
   dropMap(); lead(false);
   const plan = compose(A, D), rec = recommend(A, plan, D), pl = D.places;
-  const title = `${NAMES[A.interest][A.style]}: ${A.days} days in Sri Lanka`;
+  const title = `${NAMES[A.interest][A.style]}: ${A.days} Days in Sri Lanka`;
   const bases = []; plan.days.forEach(d => { if (!bases.includes(d.b) && (d.day < plan.days.length || d.b !== "Colombo")) bases.push(d.b); });
   const main = D.routes[plan.near], end = plan.days[plan.days.length - 1].b;
-  const chip = Q.map((q, i) => `<button type="button" data-edit="${i}" aria-label="Change answer: ${q.k === "days" ? A.days + " days" : SHORT[A[q.k]]}">${q.k === "days" ? A.days + " days" : SHORT[A[q.k]]}</button>`).join("");
+  const chip = Q.map((q, i) => `<button type="button" data-edit="${i}" aria-label="Change answer: ${q.k === "days" ? A.days + " Days" : SHORT[A[q.k]]}">${q.k === "days" ? A.days + " Days" : SHORT[A[q.k]]}</button>`).join("");
   const trip = { title, source: "quiz", days: plan.days.map(d => ({ title: d.t, base: d.b, stops: d.s.slice(0, 12), note: d.x.slice(0, 400) })) };
   box.innerHTML = `<div class="qres"><div class="qans" role="group" aria-label="Your answers, tap one to change it">${chip}</div>
 <h2 class="qtitle" tabindex="-1">${esc(title)}</h2>
 <p class="lead">${end === "Colombo" ? "Starts and ends in Colombo." : `Starts in Colombo and ends in ${esc(end)}.`} You'll stay in ${esc(bases.length > 1 ? bases.slice(0, -1).join(", ") + " and " + bases[bases.length - 1] : bases[0])}.</p>
-<div class="btns">${D.save ? `<a class="btn go" id="qsave" href="${esc(tripLink(trip))}">Save to My trips</a>` : ""}<button type="button" class="btn${D.save ? "" : " go"}" data-act="share">Share my trip</button><button type="button" class="btn" data-act="print">Print</button><button type="button" class="btn" data-act="again">Start again</button></div>
-<h2>Recommended for you</h2>
+<div class="btns">${D.save ? `<a class="btn go" id="qsave" href="${esc(tripLink(trip))}">Save to My Trips</a>` : ""}<button type="button" class="btn${D.save ? "" : " go"}" data-act="share">Share My Trip</button><button type="button" class="btn" data-act="print">Print</button><button type="button" class="btn" data-act="again">Start Again</button></div>
+<h2>Recommended for You</h2>
 <div class="qrecs">${rec.map(r => { const p = pl[r.id]; return `<a class="qrec" href="../place/${p.s}.html"><img src="../${esc(p.i)}" alt="" loading="lazy" decoding="async" width="280" height="140"><span>${r.day ? `<em>Day ${r.day}</em>` : ""}<b>${esc(p.n)}</b><small>${esc(p.d)} District</small></span></a>`; }).join("")}</div>
-<h2>Your ${A.days}-day itinerary</h2>
+<h2>Your ${A.days}-Day Itinerary</h2>
 <div class="qmap" id="qmap" role="region" aria-label="Map of where you stay each night"></div>
 ${plan.days.map(d => `<section class="qday"><b>DAY<span>${d.day}</span></b><div><h3>${esc(d.t)}</h3>
 <p class="qmeta">${d.m ? `Driving: ${hours(d.m)}` : "No driving"} · ${d.day === plan.days.length ? "Ends in" : "Stay in"} ${esc(d.b)}</p>
 <p>${esc(d.x)}</p>${d.tip ? `<p class="qtip"><b>Tip:</b> ${esc(d.tip)}</p>` : ""}
 <ul class="qstops">${d.s.map(id => { const p = pl[id]; return `<li><a href="../place/${p.s}.html">${p.i ? `<img src="../${esc(p.i)}" alt="" loading="lazy" decoding="async" width="44" height="36">` : ""}${esc(p.n)}</a></li>`; }).join("")}</ul></div></section>`).join("")}
-<h2>Make it work for you</h2>
+<h2>Make It Work for You</h2>
 <ul class="qtips">${A.days === 21 ? `<li><b>Make it yours:</b> ${esc(D.tilt[A.interest])}</li>` : ""}<li><b>When to go:</b> ${esc(main.season)} <a href="../months/">Check your month</a>.</li>${tips(A, plan).map(t => `<li>${t}</li>`).join("")}</ul>
 <p>${plan.exact ? "This is our ready-made route" : plan.used.length ? "Built with days from our ready-made routes" : "Have more time? See our ready-made route"}: ${(plan.used.length ? plan.used : [plan.near]).map(u => `<a href="../routes/${esc(u)}.html">${esc(D.routes[u].t)}</a>`).join(", ")}. Next, <a href="../budget/?days=${A.days}&amp;stay=${A.budget === "budget" ? "guest" : "lux"}&amp;move=${A.budget === "budget" ? "bus" : "driver"}&amp;people=${{ alone: 1, friends: 4, family: 4 }[A.who]}">work out what your trip will cost</a>.</p>
 <p class="small">Driving times, opening hours, tickets and road conditions change. Check locally before you travel.</p></div>`;

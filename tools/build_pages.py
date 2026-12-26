@@ -16,6 +16,7 @@ import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
 import planner_pages, months_pages, route_pages, map_pages, stays_page
 import quiz
+from title_case import title as tcase, page as tpage
 import experience_pages, plan_page
 try:
     from PIL import Image
@@ -129,7 +130,7 @@ def crumbs(trail, depth):
 CARDS = {}
 def share_card(path, og_img, card):
     key = path.replace(".html", "").strip("/").replace("/", "-")
-    CARDS[key] = {**card, "img": og_img or ""}
+    CARDS[key] = {**card, **{k: tcase(card[k]) for k in ("title", "kicker") if card.get(k)}, "img": og_img or ""}
     f = f"img/share/{key}.jpg"
     return f if os.path.exists(f) else og_img
 NO_ADS = {"404.html", "privacy.html", "terms.html", "community.html", "stays/owner.html"}
@@ -227,6 +228,7 @@ def write(path, content, hkey=None):
     date = old[1] if old and old[0] == h else TODAY
     LM[path] = [h, date]
     content = content.replace("%%UPDATED%%", date)
+    if path.endswith(".html"): content = tpage(content)  # after the hash, so Capital Case alone doesn't make a page look updated
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(content)
     return date
@@ -910,10 +912,10 @@ experience_pages.build(globals())
 plan_page.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()
-gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False)
+gj = json.dumps([[q["slug"], tcase(q["title"])] for q,_,_ in posts], ensure_ascii=False)
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
-ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(GROUPS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
-ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps([[tcase(t), c, [[u, tcase(n), i, d] for u, n, i, d in rows]] for t, c, rows in GROUPS], ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps([[*w[:3], tcase(w[3]), *w[4:]] for w in WEEKENDS_JS], ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 from months_data import MONTHS as MONTH_GUIDES
 def month_line(q):
     """The first sentence of a month's summary, or two when the first is very short ("Go east.")."""
@@ -943,7 +945,7 @@ menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico
         '<button class="dapp" type="button" data-act="install"><i data-ico="get"></i><span><b>Get the app</b><small>Free, no app store needed</small></span></button>'
         '<button class="dadd" type="button" data-act="suggest"><i data-ico="plus"></i>Add a missing place</button>'
         '<p class="dfoot"><a href="about.html">About</a> · <a href="community.html">Community rules</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a></p>')
-ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + menu + m.group(2), ix2, count=1, flags=re.S)
+ix2 = re.sub(r'(<nav aria-label="Site menu" id="dnav"[^>]*>).*?(</nav>)', lambda m: m.group(1) + tpage(menu) + m.group(2), ix2, count=1, flags=re.S)
 def icard(m):
     pid = m.group(1); p = by.get(pid)
     href = f'place/{p["slug"]}.html' if p else "#"

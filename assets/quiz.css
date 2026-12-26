@@ -1,7 +1,7 @@
 .quiz{min-height:430px;margin:18px 0 10px}
 .qtop{display:flex;align-items:center;gap:12px;min-height:44px}
 .qback{border:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;padding:0 10px 0 0}
-.qstep{font-size:14px;font-weight:700;color:var(--mute);margin:0 0 0 auto}
+.qstep{font-size:13px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--mute);margin:0 0 0 auto}
 .qbar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin:4px 0 20px}
 .qbar i{display:block;height:100%;border-radius:9px;background:var(--coral);transition:width .25s}
 .quiz h2{margin:0 0 14px;font-size:27px;outline:0}

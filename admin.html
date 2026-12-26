@@ -28,7 +28,7 @@
 <h1>Admin</h1>
 <div id="msg">Checking your account…</div>
 <div id="app" hidden>
- <div class="tabs2"><button data-t="stats" aria-pressed="true">Stats</button><button data-t="reports" aria-pressed="false">Reports</button><button data-t="suggestions" aria-pressed="false">Suggested places</button><button data-t="stays" aria-pressed="false">Stays</button><button data-t="posts" aria-pressed="false">Latest posts</button></div>
+ <div class="tabs2"><button data-t="stats" aria-pressed="true">Stats</button><button data-t="reports" aria-pressed="false">Reports</button><button data-t="suggestions" aria-pressed="false">Suggested Places</button><button data-t="stays" aria-pressed="false">Stays</button><button data-t="posts" aria-pressed="false">Latest Posts</button></div>
  <div id="list"></div>
 </div>
 </main>
@@ -59,20 +59,20 @@ async function render(){
   if(t!==tab)return;
   if(error)return L.textContent=error.message;
   L.innerHTML=`<div class="stats">${STATS.map(([k,label])=>`<div class="stat"><small>${label}</small><b>${data[k].total}</b><small>${data[k].week} in the last 7 days</small></div>`).join("")}</div>
-   <h2>Newest profiles</h2>${data.newest.length?`<ul class="joined">${data.newest.map(n=>`<li><span>${esc(n.name)}</span><span>${when(n.joined)}</span></li>`).join("")}</ul>`:"<p>No profiles yet.</p>"}`;
+   <h2>Newest Profiles</h2>${data.newest.length?`<ul class="joined">${data.newest.map(n=>`<li><span>${esc(n.name)}</span><span>${when(n.joined)}</span></li>`).join("")}</ul>`:"<p>No profiles yet.</p>"}`;
  } else if(tab==="reports"){
   const{data,error}=await sb.from("reports").select("id,reason,created_at,post_id,comment_id,posts(id,place_id,caption,photo_path,hidden,created_at,user_id,profiles!posts_user_id_fkey(display_name,username)),comments(id,body,hidden)").order("created_at",{ascending:false}).limit(100);
   if(t!==tab)return;
   if(error)return L.textContent=error.message;
   L.innerHTML=data.length?data.map(r=>`<div class="row" data-r="${r.id}" data-p="${r.post_id||""}" data-path="${esc(r.posts?.photo_path||"")}"><div class="meta">Reported ${when(r.created_at)}${r.reason?" · "+esc(r.reason):""}</div>
    ${r.posts?postBlock(r.posts):r.comments?`<div>Comment: ${esc(r.comments.body)}</div>`:"<div class=meta>Content already removed</div>"}
-   <div class="acts">${r.posts?`<button data-a="hide">${r.posts.hidden?"Unhide":"Hide post"}</button><button class="bad" data-a="delete">Delete post</button><a href="index.html#${esc(r.posts.place_id)}" target="_blank">Open place</a>`:""}<button class="good" data-a="dismiss">Dismiss report</button></div></div>`).join(""):"<p>No reports. 🎉</p>";
+   <div class="acts">${r.posts?`<button data-a="hide">${r.posts.hidden?"Unhide":"Hide post"}</button><button class="bad" data-a="delete">Delete Post</button><a href="index.html#${esc(r.posts.place_id)}" target="_blank">Open place</a>`:""}<button class="good" data-a="dismiss">Dismiss Report</button></div></div>`).join(""):"<p>No reports. 🎉</p>";
  } else if(tab==="suggestions"){
   const{data,error}=await sb.from("place_suggestions").select("*").order("created_at",{ascending:false}).limit(200);
   if(t!==tab)return;
   if(error)return L.textContent=error.message;
   const pend=data.filter(s=>s.status==="pending"),ok=data.filter(s=>s.status==="approved");
-  L.innerHTML=(ok.length?`<p><button id="dl" class="btn">Download ${ok.length} approved as CSV</button> Send this file to Claude to add them to the map.</p>`:"")+
+  L.innerHTML=(ok.length?`<p><button id="dl" class="btn">Download ${ok.length} Approved as CSV</button> Send this file to Claude to add them to the map.</p>`:"")+
    (pend.length?pend.map(s=>`<div class="row" data-s="${s.id}"><div><b>${esc(s.name)}</b> · ${esc(s.category)}</div>${s.note?`<div>${esc(s.note)}</div>`:""}<div class="meta">${when(s.created_at)} · ${s.lat}, ${s.lon}</div>
    <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}" target="_blank" rel="noopener">View location</a><button class="good" data-a="approve">Approve</button><button class="bad" data-a="reject">Reject</button></div></div>`).join(""):"<p>No pending suggestions.</p>");
   const dl=$("dl");if(dl)dl.onclick=()=>{const rows=[["name","category","lat","lon","note","created_at"],...ok.map(s=>[s.name,s.category,s.lat,s.lon,s.note||"",s.created_at])];
@@ -83,22 +83,22 @@ async function render(){
   if(t!==tab)return;
   if(a.error||p.error||c.error)return L.textContent=(a.error||p.error||c.error).message;
   const clash=new Set((c.data||[]).map(x=>typeof x==="object"?x.stay_conflicts:x)),old=new Map((list?list.stays:[]).map(r=>[r[10],r])),live=new Set(p.data.map(x=>x.stay_id));
-  L.innerHTML=`<h2>Waiting for you (${a.data.length})</h2><p>Check that the sender runs the place before you approve. The safest check is to call the phone number that was on the map before, or one on the stay's own website, not only the number they sent.</p>`+
+  L.innerHTML=`<h2>Waiting for You (${a.data.length})</h2><p>Check that the sender runs the place before you approve. The safest check is to call the phone number that was on the map before, or one on the stay's own website, not only the number they sent.</p>`+
    (a.data.map(s=>{const o=old.get(s.stay_id),money=n=>n?"Rs "+n.toLocaleString("en"):"";
     const km=o?Math.hypot((s.lat-o[0])*110.6,(s.lon-o[1])*110):0,tr=[["Name",s.name,o&&o[2]],["Type",STYPE[s.type],o&&STYPE[list.types[o[3]]]],["Price",s.price_from?money(s.price_from)+(s.price_to?" to "+money(s.price_to):"")+" / "+s.price_unit:"",""],["Facilities",s.facilities.join(", "),o&&list.facilities.filter((_,n)=>o[5]>>n&1).join(", ")],["Phone",s.phone,o&&o[7]],["Website",s.website,o&&o[8]],["Location",km>.05?km.toFixed(1)+" km from the map pin":o?"Same as the map":"New pin",""],["About",s.about,""]];
     return `<div class="row" data-st="${s.id}"><div><b>${esc(s.name)}</b><span class="meta"> · sent by ${esc(s.profiles?.display_name||s.profiles?.username||"unnamed account")} · ${when(s.created_at)}</span></div>
     ${clash.has(s.id)?'<div class="warn">Another account already manages this stay. Approving hands it to this sender.</div>':live.has(s.stay_id)?'<div class="meta">This changes a listing that is already on the site.</div>':o?"":'<div class="meta">This place is not on the map list yet.</div>'}
     ${s.photos.length?`<div class="ph">${s.photos.map(n=>`<a href="${stayPh(n)}" target="_blank" rel="noopener"><img src="${stayPh(thumb(n))}" alt=""></a>`).join("")}</div>`:""}
-    <table><tr><th></th><th>Sent now</th><th>On the map before</th></tr>${tr.map(([k,v,w])=>`<tr><th>${k}</th><td>${esc(v||"-")}</td><td>${esc(w||"-")}</td></tr>`).join("")}</table>
+    <table><tr><th></th><th>Sent Now</th><th>On the Map Before</th></tr>${tr.map(([k,v,w])=>`<tr><th>${k}</th><td>${esc(v||"-")}</td><td>${esc(w||"-")}</td></tr>`).join("")}</table>
     <div><b>How to check it's theirs:</b> ${esc(s.proof)}</div>
     <label>Reason, if you reject it (the sender sees this)<input maxlength="300" data-note></label>
     <div class="acts"><a href="https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lon}" target="_blank" rel="noopener">View location</a><a href="https://www.google.com/search?q=${encodeURIComponent(s.name+" Sri Lanka")}" target="_blank" rel="noopener">Search Google</a>${s.website?`<a href="${esc(s.website)}" target="_blank" rel="noopener nofollow">Website</a>`:""}<button class="good" data-a="stay-ok"${clash.has(s.id)?" data-replace=1":""}>${clash.has(s.id)?"Approve and change owner":"Approve"}</button><button class="bad" data-a="stay-no">Reject</button></div></div>`}).join("")||"<p>Nothing is waiting.</p>")+
-   `<h2>On the site (${p.data.length})</h2>`+(p.data.map(s=>`<div class="row" data-pub="${esc(s.stay_id)}"><div><b>${esc(s.name)}</b><span class="meta"> · ${STYPE[s.type]} · ${s.photos.length} photo${s.photos.length===1?"":"s"} · approved ${when(s.updated_at)}</span></div><div class="acts"><a href="stays/?near=${encodeURIComponent(s.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))}" target="_blank">Open</a><button class="bad" data-a="stay-down">Take down</button></div></div>`).join("")||"<p>No owner listings yet.</p>");
+   `<h2>On the Site (${p.data.length})</h2>`+(p.data.map(s=>`<div class="row" data-pub="${esc(s.stay_id)}"><div><b>${esc(s.name)}</b><span class="meta"> · ${STYPE[s.type]} · ${s.photos.length} photo${s.photos.length===1?"":"s"} · approved ${when(s.updated_at)}</span></div><div class="acts"><a href="stays/?near=${encodeURIComponent(s.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))}" target="_blank">Open</a><button class="bad" data-a="stay-down">Take Down</button></div></div>`).join("")||"<p>No owner listings yet.</p>");
  } else {
   const{data,error}=await sb.from("posts").select("id,place_id,caption,photo_path,hidden,created_at,user_id,profiles!posts_user_id_fkey(display_name,username)").order("created_at",{ascending:false}).limit(60);
   if(t!==tab)return;
   if(error)return L.textContent=error.message;
-  L.innerHTML=data.length?data.map(p=>`<div class="row" data-p="${p.id}" data-path="${esc(p.photo_path||"")}">${postBlock(p)}<div class="acts"><button data-a="hide">${p.hidden?"Unhide":"Hide post"}</button><button class="bad" data-a="delete">Delete post</button><a href="index.html#${esc(p.place_id)}" target="_blank">Open place</a></div></div>`).join(""):"<p>No posts yet.</p>";
+  L.innerHTML=data.length?data.map(p=>`<div class="row" data-p="${p.id}" data-path="${esc(p.photo_path||"")}">${postBlock(p)}<div class="acts"><button data-a="hide">${p.hidden?"Unhide":"Hide post"}</button><button class="bad" data-a="delete">Delete Post</button><a href="index.html#${esc(p.place_id)}" target="_blank">Open place</a></div></div>`).join(""):"<p>No posts yet.</p>";
  }
 }
 $("list").addEventListener("click",async e=>{
