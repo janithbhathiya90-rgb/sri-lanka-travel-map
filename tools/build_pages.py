@@ -950,6 +950,8 @@ def icard(m):
     return f'<a class="icard" href="{href}" data-id="{pid}" tabindex="-1">{m.group(2)}</a>'
 ix2 = re.sub(r'<(?:button|a) class="icard" (?:type="button" |href="[^"]*" )?data-id="([A-Z]+-\d+)" tabindex="-1">(.*?)</(?:button|a)>', icard, ix2, flags=re.S)
 ix2 = re.sub(r'(<b data-n=")\d+(" id="istatp">)\d+(</b>)', lambda m: f"{m.group(1)}{len(P)}{m.group(2)}{len(P)}{m.group(3)}", ix2)
+for key, n in (("istatw", sum(len(ts) for _, ts in LIVE_TOWNS)), ("istatr", len(json.load(open("routes.json", encoding="utf-8"))))):  # welcome screen counts
+    ix2 = re.sub(rf'(<b data-n=")\d+(" id="{key}">)\d+(</b>)', lambda m: f"{m.group(1)}{n}{m.group(2)}{n}{m.group(3)}", ix2)
 if ix2 != ix: open("index.html", "w", encoding="utf-8").write(ix2)
 
 # ---------- llms.txt (a plain summary for AI assistants) ----------
