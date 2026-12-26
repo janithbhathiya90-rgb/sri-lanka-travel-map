@@ -31,6 +31,8 @@ const CATW=[
  ["Heritage",/heritage|histor(y|ic|ical)|cultur(e|al)|temples?|kovils?|ruins?|ancient|museums?|\bforts?\b|stupas?|unesco|churches|religious|archaeolog/],
  ["Hill country",/\btea\b|hill country|train rides?|\btrains?\b|botanic|gardens?|plantations?/]
 ];
+/* Caves, water sports and hill country are no longer categories on the map, but people still ask for them */
+const kind=p=>{const t=p.subcategory;return /^cave$/i.test(t)?"Caves":/^(surf spot|kitesurfing|water sports|rafting|diving|kayaking|snorkelling)$/i.test(t)&&p.category!=="Wildlife"?"Water sports":/^(scenic train|tea estate|botanical garden|hill town|mountain pass)$/i.test(t)?"Hill country":p.category};
 /* a finer word inside a category: "surfing" shouldn't list diving */
 const SUBW=[[/(?<!kite ?)surf/,/\bsurf/i,"surf spots"],[/snorkel/,/snorkel/i,"snorkelling spots"],[/div(e|ing)\b|scuba/,/diving/i,"dive spots"],[/raft/,/rafting/i,"rafting spots"],[/kayak/,/kayak/i,"kayaking spots"],[/whales?|dolphins?/,/whale/i,"whale and dolphin spots"],[/turtles?/,/turtle/i,"turtle hatcheries"],[/birds?|birding/,/bird/i,"birdwatching spots"],[/\btea\b/,/tea estate/i,"tea estates"],[/trains?/,/train/i,"train rides"],[/botanic|gardens?/,/botanic/i,"botanic gardens"],[/hot ?(water )?springs?/,/hot spring/i,"hot springs"],[/museums?/,/museum/i,"museums"],[/kovils?/,/kovil|hindu/i,"kovils"],[/\bforts?\b/,/fort/i,"forts"],[/national parks?|safaris?|elephants?|leopards?/,/national park|wildlife centre/i,"wildlife parks"],[/kite ?surf/,/kite/i,"kitesurfing spots"]];
 const NUM={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,fourteen:14,fifteen:15,twenty:20,a:1,an:1,couple:2,"a couple of":2};
@@ -109,23 +111,23 @@ const HARD=/peak|hike/i,FAR=/national park|forest reserve|rainforest|rafting|sce
 const FAMCAT={Beaches:3,Wildlife:3,"Hill country":2,"Lakes, rivers & springs":1,Heritage:1};
 function ok(p,s){
  if(p.dup_of)return false;
- if(s.cats.length&&!s.cats.includes(p.category)&&!s.subs.some(r=>r.test(p.subcategory)))return false;
- if(s.subs.length){const sub=s.subs.some(r=>r.test(p.subcategory)||r.test(p.name)),plain=s.cats.length>1&&!["Water sports","Wildlife","Hill country","Lakes, rivers & springs","Heritage"].includes(p.category);if(!sub&&!plain)return false}
- if((s.family||s.easy)&&(HARD.test(p.subcategory)&&!/little adam|lipton|pitawala/i.test(p.name)||p.category==="Camping"&&!s.cats.includes("Camping")||/diving|rafting|surf spot|kitesurf/i.test(p.subcategory)&&!s.cats.includes("Water sports")))return false;
+ if(s.cats.length&&!s.cats.includes(kind(p))&&!s.subs.some(r=>r.test(p.subcategory)))return false;
+ if(s.subs.length){const sub=s.subs.some(r=>r.test(p.subcategory)||r.test(p.name)),plain=s.cats.length>1&&!["Water sports","Wildlife","Hill country","Lakes, rivers & springs","Heritage"].includes(kind(p));if(!sub&&!plain)return false}
+ if((s.family||s.easy)&&(HARD.test(p.subcategory)&&!/little adam|lipton|pitawala/i.test(p.name)||kind(p)==="Camping"&&!s.cats.includes("Camping")||/diving|rafting|surf spot|kitesurf/i.test(p.subcategory)&&!s.cats.includes("Water sports")))return false;
  return true;
 }
 function score(p,s,pop){
  let v=(pop.has(p.id)?5:0)+(p.img?2:0)+(p.needs_check?0:2);
  if(s.hidden)v=(p.needs_check?1:3)+(pop.has(p.id)?-3:1)+(p.img?1:0);
  if(FLAG.has(p.id)&&!s.hidden)v+=3;
- if(s.boost&&s.boost.includes(p.category))v+=6;
- if(s.family)v+=FAMCAT[p.category]||0;
+ if(s.boost&&s.boost.includes(kind(p)))v+=6;
+ if(s.family)v+=FAMCAT[kind(p)]||0;
  if(s.month>=0||s.now!=null)v+=season(p,s.month>=0?s.month:s.now);
  return v;
 }
 /* South and west coasts are calm about November to April, the east about April to September. */
 export const coast=p=>p.lon>81.1&&p.lat>6.5||p.lat>8.4&&p.lon>80.9?"east":p.lat<6.6||p.lon<80.05&&p.lat<8.5?"southwest":"";
-function season(p,m){if(!/Beaches|Water sports/.test(p.category)&&!/whale/i.test(p.subcategory))return 0;const c=coast(p);
+function season(p,m){if(!/Beaches|Water sports/.test(kind(p))&&!/whale/i.test(p.subcategory))return 0;const c=coast(p);
  if(c==="east")return m>=3&&m<=8?2:m>=10||m<=1?-4:0;if(c==="southwest")return m>=10||m<=3?2:m>=4&&m<=8?-4:0;return 0}
 export function rank(P,s,pop,at,radius){
  let L=P.filter(p=>ok(p,s));
@@ -137,7 +139,7 @@ export function rank(P,s,pop,at,radius){
 /* Popular sights are often listed twice in different ways (Horton Plains / World's End); skip near-duplicates. */
 function distinct(L,n,mix,k=3){const out=[],cnt={};for(const p of L){if(out.length>=n)break;
  if(out.some(o=>km(o,p)<.15||norm(o.name).split(" (")[0]===norm(p.name).split(" (")[0]))continue;
- if(mix&&(cnt[p.category]||0)>=Math.ceil(n/k))continue;cnt[p.category]=(cnt[p.category]||0)+1;out.push(p)}return out}
+ if(mix&&(cnt[kind(p)]||0)>=Math.ceil(n/k))continue;cnt[kind(p)]=(cnt[kind(p)]||0)+1;out.push(p)}return out}
 
 /* ---------- itineraries ---------- */
 /* Overnight stops in travel order: [town, fewest days, most days, how important]. */
@@ -175,7 +177,7 @@ function allocate(route,days){
 function fill(P,s,pop,at,days,used,firstLight,route){
  /* on a moving trip each sight belongs to the stop it is closest to */
  if(route&&route.length>1)P=P.filter(p=>{const d=km(at,p);return!route.some(b=>b!==at&&km(b,p)<d-1)});
- const got={},want=p=>s.cats.length>1?score(p,s,pop)-4*(got[p.category]||0):score(p,s,pop);
+ const got={},want=p=>s.cats.length>1?score(p,s,pop)-4*(got[kind(p)]||0):score(p,s,pop);
  const out=[],own=s.cats.length?s:null;let radius=32;
  const pool=()=>rank(P,{...s,skip:null},pop,at,radius).filter(p=>!used.has(p.id));
  let L=pool();if(L.length<days*2){radius=60;L=pool()}
@@ -184,7 +186,7 @@ function fill(P,s,pop,at,days,used,firstLight,route){
  L=distinct(L,Math.max(days*5,8),!s.cats.length||s.cats.length>2,2.5);
  for(let d=0;d<days;d++){
   const room=d===0&&firstLight?2:3,day=[];let w=0,hard=0;
-  const take=p=>{const ww=FAR.test(p.subcategory)?2:HARD.test(p.subcategory)?1.5:1,h=HARD.test(p.subcategory)?1:0;if(w+ww>room+.01||hard+h>1||day.some(o=>km(o,p)<.15))return false;day.push(p);used.add(p.id);got[p.category]=(got[p.category]||0)+1;w+=ww;hard+=h;return true};
+  const take=p=>{const ww=FAR.test(p.subcategory)?2:HARD.test(p.subcategory)?1.5:1,h=HARD.test(p.subcategory)?1:0;if(w+ww>room+.01||hard+h>1||day.some(o=>km(o,p)<.15))return false;day.push(p);used.add(p.id);got[kind(p)]=(got[kind(p)]||0)+1;w+=ww;hard+=h;return true};
   const seed=L.filter(p=>!used.has(p.id)).map((p,i)=>[p,s.cats.length>1?want(p)-km(at,p)/8:-i]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0];if(seed)take(seed);
   if(day.length){const near=L.filter(p=>!used.has(p.id)).map(p=>[p,km(day[0],p)]).filter(x=>x[1]<18).sort((a,b)=>a[1]/6-want(a[0])-(b[1]/6-want(b[0])));for(const[p]of near)if(w<room)take(p)}
   if(w<room-.5){const ref=day[0]||at;for(const p of extra.filter(p=>!used.has(p.id)&&km(ref,p)<22))if(w<room)take(p)}
@@ -277,10 +279,10 @@ export function answer(q,P,opt={}){
   const mo=money(s,opt.prices,pl.days.flatMap(d=>d.stops));if(mo.text)bits.push(mo.text);
   if(s.family)bits.push("I left out steep hikes and rougher water sports.");
   const wet=pl.days.flatMap(d=>d.stops).map(i=>byId[i]).filter(p=>p&&season(p,s.month>=0?s.month:now)<0);
-  const want=[...s.cats,...s.boost].filter(c=>!pl.days.some(d=>d.stops.some(i=>byId[i]&&(byId[i].category===c||c==="Water sports"&&/surf|snorkel/i.test(byId[i].subcategory)))));
+  const want=[...s.cats,...s.boost].filter(c=>!pl.days.some(d=>d.stops.some(i=>byId[i]&&(kind(byId[i])===c||c==="Water sports"&&/surf|snorkel/i.test(byId[i].subcategory)))));
   if(want.length)bits.push(`I couldn't find ${list(want.map(c=>LABEL[c]))} close enough to this route.`);
   if(wet.length)bits.push(`The sea is often rough around ${list([...new Set(wet.map(p=>p.nearest_town))].slice(0,2))} in ${cap(MONTHS[s.month>=0?s.month:now])}, so check before swimming.`);
-  const ch=[];if(s.days<21)ch.push(`Make it ${s.days+(s.days<4?1:2)} days`);const has=c=>pl.days.some(d=>d.stops.some(i=>byId[i]&&byId[i].category===c)),can=c=>!has(c)&&![...s.cats,...s.boost].includes(c)&&(!s.base||P.some(p=>p.category===c&&km(s.base,p)<32));
+  const ch=[];if(s.days<21)ch.push(`Make it ${s.days+(s.days<4?1:2)} days`);const has=c=>pl.days.some(d=>d.stops.some(i=>byId[i]&&kind(byId[i])===c)),can=c=>!has(c)&&![...s.cats,...s.boost].includes(c)&&(!s.base||P.some(p=>kind(p)===c&&km(s.base,p)<32));
   for(const c of["Beaches","Waterfalls","Wildlife"])if(can(c)&&ch.length<3)ch.push("Add "+LABEL[c].replace(" spots",""));if(!s.family)ch.push("Make it family-friendly");
   return{...out(bits.join(" "),pl.days.flatMap(d=>d.stops).map(i=>byId[i]).filter(Boolean),{title:pl.title,source:"assistant",days:pl.days},ch.slice(0,4)),links:[...(mo.link?[["Check the costs",mo.link]]:[]),...(pl.url?[["Read the full route",pl.url]]:[])]};
  }
@@ -299,6 +301,6 @@ export function answer(q,P,opt={}){
  return out(`Here are ${L.length} ${fam}${what}${where}${at&&far>1?`, all within ${far} km in a straight line`:""}.${sea}`,L,null,pp?chips.filter(c=>!/^Plan/.test(c)):chips);
 }
 const cap=t=>t[0].toUpperCase()+t.slice(1);
-function seaNote(L,m){const b=L.filter(p=>/Beaches|Water sports/.test(p.category));if(!b.length)return"";const bad=b.filter(p=>season(p,m)<0);if(bad.length===b.length)return` The sea there is often rough in ${cap(MONTHS[m])}, so check before swimming.`;return bad.length?` Some of these have rough seas in ${cap(MONTHS[m])}.`:` ${cap(MONTHS[m])} is usually a good month for the sea here.`}
-const LABEL={"Waterfalls":"waterfalls","Beaches":"beaches","Hikes & viewpoints":"hikes and viewpoints","Camping":"camping spots","Lakes, rivers & springs":"lakes, rivers and springs","Caves":"caves","Wildlife":"wildlife spots","Water sports":"water sports spots","Heritage":"heritage sites","Hill country":"hill country sights"};
+function seaNote(L,m){const b=L.filter(p=>/Beaches|Water sports/.test(kind(p)));if(!b.length)return"";const bad=b.filter(p=>season(p,m)<0);if(bad.length===b.length)return` The sea there is often rough in ${cap(MONTHS[m])}, so check before swimming.`;return bad.length?` Some of these have rough seas in ${cap(MONTHS[m])}.`:` ${cap(MONTHS[m])} is usually a good month for the sea here.`}
+const LABEL={"Waterfalls":"waterfalls","Beaches":"beaches","Hikes & viewpoints":"hikes and viewpoints","Camping":"camping spots","Lakes, rivers & springs":"lakes, rivers and springs","Caves":"caves","Wildlife":"wildlife spots","Water sports":"water sports spots","Heritage":"heritage sites","Hill country":"tea estates, gardens and hill country sights"};
 export const START=["What can I do in Ella for two days?","Find beaches near Galle","Plan a seven-day trip under USD 1,000","Find family-friendly activities","What can I visit near Kandy?"];

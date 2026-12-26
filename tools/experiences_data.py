@@ -20,7 +20,7 @@ PHOTOS = {
 }
 
 ACT = [
-dict(slug="surfing-lessons", name="Surfing lessons", short="Learn on soft beach waves", cat="Water sports", color="#0a97c2", cover="B-024", radius=25,
+dict(slug="surfing-lessons", name="Surfing lessons", short="Learn on soft beach waves", cat="Beaches", ico="surf", color="#0a97c2", cover="B-024", radius=25,
   h1="Surfing lessons in Sri Lanka: where and when to learn",
   title="Surfing Lessons in Sri Lanka: Best Beaches and Season", desc="Where to learn to surf in Sri Lanka: Weligama, Hikkaduwa, Hiriketiya and Arugam Bay by month, how a lesson works and what to ask before you pay.",
   quick="Weligama is the easiest place to learn to surf in Sri Lanka, with a wide sandy bay and many surf schools. Go to the south coast from November to April, and to Arugam Bay on the east coast from May to September.",
@@ -45,7 +45,7 @@ dict(slug="surfing-lessons", name="Surfing lessons", short="Learn on soft beach 
        ("Is Arugam Bay good for beginners?", "Yes, if you choose the right spot. Baby Point and Whiskey Point suit beginners. Main Point is for experienced surfers.")],
   related=["snorkelling", "whale-watching", "scuba-diving"], guides=["best-beaches-in-sri-lanka-by-season", "best-places-for-solo-travellers-in-sri-lanka"]),
 
-dict(slug="scuba-diving", name="Scuba diving", short="Reefs, wrecks and first dives", cat="Water sports", color="#1f7fd6", cover="WL-034", radius=25,
+dict(slug="scuba-diving", name="Scuba diving", short="Reefs, wrecks and first dives", cat="Beaches", ico="surf", color="#1f7fd6", cover="WL-034", radius=25,
   h1="Scuba diving in Sri Lanka: dive sites and seasons",
   title="Scuba Diving in Sri Lanka: Best Dive Sites by Season", desc="Where to dive in Sri Lanka and when: Hikkaduwa, Unawatuna, Negombo, Kalpitiya, Trincomalee and the HMS Hermes wreck, with levels and safety tips.",
   quick="Dive the west and south coasts (Negombo, Hikkaduwa, Unawatuna, Weligama) from about November to April, and the east coast (Trincomalee, Pigeon Island, Batticaloa) from about May to October. Beginners can try a first dive with an instructor at most of these places.",
@@ -72,7 +72,7 @@ dict(slug="scuba-diving", name="Scuba diving", short="Reefs, wrecks and first di
        ("Can you dive the HMS Hermes?", "Only with technical dive training. The wreck lies on its side at about 52 m off Batticaloa. PADI gives April to September as the best time.")],
   related=["snorkelling", "whale-watching", "surfing-lessons"], guides=["best-beaches-in-sri-lanka-by-season"]),
 
-dict(slug="snorkelling", name="Snorkelling", short="Turtles and reef fish near shore", cat="Water sports", color="#0f9c9c", cover="B-053", radius=25,
+dict(slug="snorkelling", name="Snorkelling", short="Turtles and reef fish near shore", cat="Beaches", ico="surf", color="#0f9c9c", cover="B-053", radius=25,
   h1="Snorkelling in Sri Lanka: best spots by month",
   title="Snorkelling in Sri Lanka: 7 Best Spots by Month", desc="The best snorkelling in Sri Lanka: Pigeon Island, Hikkaduwa, Polhena, Jungle Beach and Bar Reef, with the right months and how to protect the reef.",
   quick="Pigeon Island near Trincomalee has the best snorkelling in Sri Lanka, from about May to September. From December to April go to the south coast instead: Hikkaduwa and Polhena have shallow reefs you can reach from the beach.",
@@ -165,7 +165,7 @@ dict(slug="cooking-classes", name="Cooking classes", short="Curries, sambol and 
        ("How long does a cooking class take?", "About two to three hours for cooking and eating, or up to half a day with a market visit.")],
   related=["village-experiences", "tea-factory-tours", "cultural-shows"], guides=["things-to-do-in-ella", "best-places-for-couples-in-sri-lanka"]),
 
-dict(slug="village-experiences", name="Village experiences", short="Bullock cart, boat and a home lunch", cat="Hill country", color="#5f7d1f", cover="H-015", radius=20,
+dict(slug="village-experiences", name="Village experiences", short="Bullock cart, boat and a home lunch", cat="Heritage", ico="leaf", color="#5f7d1f", cover="H-015", radius=20,
   h1="Village experiences in Sri Lanka: what they are like",
   title="Sri Lanka Village Tours: Habarana, Sigiriya and Meemure", desc="What happens on a Sri Lankan village tour: bullock cart, lake boat, home-cooked lunch. Compare Habarana, Sigiriya, Madu Ganga and Meemure.",
   quick="The classic village tour is at Hiriwadunna near Habarana, close to Sigiriya. In about half a day you ride a bullock cart, cross a lake by small boat, watch lunch being cooked and eat it from a lotus leaf. For real village life with no show, stay a night in Meemure.",
@@ -185,7 +185,7 @@ dict(slug="village-experiences", name="Village experiences", short="Bullock cart
        ("Is a village tour good for children?", "Yes. The cart and boat are short and there is a lot to touch and taste. Bring hats and mosquito repellent.")],
   related=["cooking-classes", "wildlife-safaris", "cycling-and-trekking"], guides=["cultural-triangle-sri-lanka-guide", "best-places-for-families-in-sri-lanka"]),
 
-dict(slug="tea-factory-tours", name="Tea factory tours", short="From leaf to cup in the hills", cat="Hill country", color="#3f8f2f", cover="HC-007", radius=20,
+dict(slug="tea-factory-tours", name="Tea factory tours", short="From leaf to cup in the hills", cat="Heritage", ico="leaf", color="#3f8f2f", cover="HC-007", radius=20,
   h1="Tea factory tours in Sri Lanka: which one to visit",
   title="Tea Factory Tours in Sri Lanka: Nuwara Eliya, Ella, Kandy", desc="Compare tea factory tours in Sri Lanka: Pedro, Damro Labookellie, Dambatenne, Halpewatte, Handunugoda and the Ceylon Tea Museum in Kandy.",
   quick="Visit Pedro or Damro Labookellie from Nuwara Eliya, Halpewatte from Ella, Dambatenne from Haputale and the Ceylon Tea Museum from Kandy. Go in the morning, because machines often stop later in the day. A visit takes about an hour and ends with a cup of tea.",

@@ -39,7 +39,7 @@ def nearby(lat, lon, by, km, limit=4):
 def link(g, a, sub, up):
     """Small card that links to an activity page."""
     e = g["e"]
-    return f'<a class="xp" href="{up}experiences/{a["slug"]}.html" style="--c:{a["color"]}"><i>{g["icon"](a["cat"], 20)}</i><span><b>{e(a["name"])}</b><small>{e(sub)}</small></span></a>'
+    return f'<a class="xp" href="{up}experiences/{a["slug"]}.html" style="--c:{a["color"]}"><i>{g["icon"](a.get("ico", a["cat"]), 20)}</i><span><b>{e(a["name"])}</b><small>{e(sub)}</small></span></a>'
 
 def place_block(g, p):
     L = nearby(p["lat"], p["lon"], g["by"], g["km"])
@@ -64,9 +64,9 @@ def category_block(g, c):
     return f'<h2>Things to do</h2><div class="xps">{"".join(link(g, a, a["short"], "../") for a in L)}</div>' if L else ""
 
 def app_data(g):
-    """For the place panel of the map app: [slug, name, colour, icon category, radius, [[lat, lon, name, months, place id], ...]]."""
+    """For the place panel of the map app: [slug, name, colour, category or icon name, radius, [[lat, lon, name, months, place id], ...]]."""
     by = g["by"]
-    return [[a["slug"], a["name"], a["color"], a["cat"], a["radius"], [[round(x, 4) for x in spot_ll(s, by)] + [spot_name(s, by), mtext(s["m"]), s.get("p", "")] for s in a["spots"]]] for a in ACT]
+    return [[a["slug"], a["name"], a["color"], a.get("ico", a["cat"]), a["radius"], [[round(x, 4) for x in spot_ll(s, by)] + [spot_name(s, by), mtext(s["m"]), s.get("p", "")] for s in a["spots"]]] for a in ACT]
 
 def build(g):
     e, by, crumbs, faq_html, faq_ld = (g[k] for k in ("e", "by", "crumbs", "faq_html", "faq_ld"))
@@ -90,7 +90,7 @@ def build(g):
         p = by.get(s.get("p")); nm = spot_name(s, by); la, lo = spot_ll(s, by)
         dest = f"{la},{lo}" if p else quote(s.get("find") or f"{nm}, Sri Lanka")
         k = s["img"] if "img" in s else (p["id"] if p and p.get("img") else None)
-        th = f'<img class="sph" src="../{e(photo(k)[0])}" alt="" loading="lazy" decoding="async" width="150" height="112">' if k else f'<span class="sph np">{g["icon"](a["cat"], 34)}</span>'
+        th = f'<img class="sph" src="../{e(photo(k)[0])}" alt="" loading="lazy" decoding="async" width="150" height="112">' if k else f'<span class="sph np">{g["icon"](a.get("ico", a["cat"]), 34)}</span>'
         href = f'../place/{p["slug"]}.html' if p else f'../{s["href"]}' if s.get("href") else None
         ttl = f'<a href="{href}">{e(nm)}</a>' if href else e(nm)
         more = f'<a href="../#{p["id"]}">Show on map</a>' if p else ""
@@ -154,7 +154,7 @@ def build(g):
         il = {"@context": "https://schema.org", "@type": "ItemList", "name": a["h1"], "itemListElement": [{"@type": "ListItem", "position": i, "name": spot_name(s, by), **({"url": f'{BASE}place/{by[s["p"]]["slug"]}.html'} if s.get("p") else {"url": f"{BASE}{path}#{g['slug'](spot_name(s, by))}"})} for i, s in enumerate(a["spots"], 1)]}
         art = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "url": BASE + path, "image": BASE + (im or "icons/share.jpg"), "dateModified": "%%UPDATED%%", "author": g["ORG"], "publisher": g["ORG"]}
         write(path, layout(a["title"], a["desc"], path, body, 1, im, [art, il, cr_ld, faq_ld(a["faq"])], "article", None, alt or a["h1"],
-              card={"title": f'{a["name"]} in Sri Lanka', "kicker": "Things to do", "sub": a["short"], "color": a["color"], "icon": g["ICON"][g["CICO"][a["cat"]]], **share_grid(a, by)}, head=HEAD))
+              card={"title": f'{a["name"]} in Sri Lanka', "kicker": "Things to do", "sub": a["short"], "color": a["color"], "icon": g["ICON"][a.get("ico") or g["CICO"][a["cat"]]], **share_grid(a, by)}, head=HEAD))
         pages.append((path, im))
 
     # ---------- hub ----------
