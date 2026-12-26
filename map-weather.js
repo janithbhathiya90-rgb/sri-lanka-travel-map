@@ -18,7 +18,7 @@ st.textContent = `.wxfab{display:flex;align-items:center;gap:8px;height:48px;pad
 .wxb svg{width:28px;height:28px;flex:none}.wxb small{display:block;font-weight:400;font-size:11.5px}
 .wxfab:focus-visible,.wxb:focus-visible,.wxbar button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .wxpop .maplibregl-popup-content{background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;font:400 14px/1.45 "Lato",sans-serif;box-shadow:var(--shadow)}
-.wxpop b{display:block;font-size:15px}.wxpop .t{font-size:24px;font-weight:700;margin-right:6px}.wxpop p{margin:4px 0}.wxpop a{color:var(--coral);font-weight:700}
+.wxpop b{display:block;font-size:15px}.wxpop .t{font-size:24px;font-weight:700;margin-right:6px}.wxpop p{margin:4px 0}.wxpop a{color:var(--link);font-weight:700}
 .wxpop .maplibregl-popup-tip{display:none}.wxpop .maplibregl-popup-close-button{width:36px;height:36px;font-size:20px;color:var(--ink);border-radius:12px}
 .pwx{display:flex;align-items:center;gap:10px;min-height:60px;margin:12px 0;padding:6px 14px 6px 8px;border-radius:14px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.35}
 .pwx svg{width:38px;height:38px;flex:none}.pwx small{display:block;font-size:12.5px;color:var(--mute)}.pwx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -89,7 +89,6 @@ function toggle(v) {
   on = v; fab.classList.toggle("on", on); fab.setAttribute("aria-pressed", on);
   LAYERS.forEach(l => map.getLayer(l) && map.setLayoutProperty(l, "visibility", on ? "none" : "visible"));
   if (on) {
-    const tip = document.querySelector("#maphint .mx"); if (tip) tip.click();
     fab.innerHTML = W.icon("part") + "<span>Weather by town<small>Back to places</small></span>"; fab.setAttribute("aria-label", "Hide the weather and show places again");
     bar = document.createElement("div"); bar.className = "maperr maphint wxbar"; bar.setAttribute("role", "status");
     bar.innerHTML = '<span>Tap a town for its weather, or zoom in for more towns. Data: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a></span><button class="mx" type="button" aria-label="Hide the weather">×</button>';

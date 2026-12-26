@@ -35,11 +35,11 @@
 <link rel="stylesheet" href="maplibre-gl.css">
 <style>
 :root{
- --bg:#fffaf3;--ink:#16323a;--mute:#6b5a4a;--line:#eedfcb;--soft:#f6ead9;--glass:rgba(255,250,243,.9);--coral:#c8452a;--sun:#ff9f43;
+ --bg:#fffaf3;--ink:#16323a;--mute:#6b5a4a;--line:#eedfcb;--soft:#f6ead9;--glass:rgba(255,250,243,.9);--coral:#c8452a;--link:#0b6469;/* text links: teal, because coral reads as an error */--sun:#ff9f43;
  --brand:#16323a;--acc:#ff9f43;--maroon:#8d153a;--shadow:0 12px 36px rgba(120,70,30,.16),0 2px 8px rgba(120,70,30,.08);
  --r:20px;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px);
 }
-@media(prefers-color-scheme:dark){:root{--bg:#151d20;--ink:#f4ece1;--mute:#b5a898;--line:#2b363a;--soft:#1f2a2e;--glass:rgba(21,29,32,.9);--shadow:0 12px 40px rgba(0,0,0,.5)}}
+@media(prefers-color-scheme:dark){:root{--bg:#151d20;--ink:#f4ece1;--mute:#b5a898;--line:#2b363a;--soft:#1f2a2e;--link:#7fcfcd;--glass:rgba(21,29,32,.9);--shadow:0 12px 40px rgba(0,0,0,.5)}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -75,7 +75,7 @@ h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl str
 .drawer a:focus-visible,.drawer button:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .drawer i{display:grid;place-items:center;flex:none;font-style:normal}
 .drawer .dh{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:20px 4px 8px}
-.drawer .dh a{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--coral)}
+.drawer .dh a{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .drawer .dtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .drawer .dlogo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;line-height:1.15}
 .drawer .dlogo i{width:36px;height:36px;border-radius:12px;background:var(--coral);color:#fff}
@@ -308,9 +308,8 @@ a.card{text-decoration:none;color:inherit}
 /* First view of the places list: short groups instead of a mixed list */
 .hsec{padding:0 6px;margin:0 0 22px}.hsec .card{width:calc(100% + 16px);margin-inline:-8px}
 .hsec h2{margin:0;font-size:18px;line-height:1.2}.hsec .hh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hsec .hmore{flex:none;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--coral);text-decoration:none;cursor:pointer}
-@media(prefers-color-scheme:dark){.hsec .hmore{color:var(--acc)}}
-.hsec .hmore:hover{text-decoration:underline}.hsec .hsub{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.4}
+.hsec .hmore{flex:none;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:700;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.hsec .hmore:hover{text-decoration-thickness:2px}.hsec .hsub{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.4}
 .hsec .why{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--mute)}
 .hwide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:8px}
 .hwide:hover{background:var(--line)}.hsec .hmore:focus-visible,.hwide:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
@@ -364,7 +363,7 @@ a.card{text-decoration:none;color:inherit}
 /* Phones turned sideways: narrower panel so the map keeps room */
 @media(min-width:640px) and (max-width:999px) and (max-height:500px){.sheet{width:min(404px,50vw)}.top,.maperr{left:calc(min(404px,50vw) + 32px)}}@media(min-width:1000px){.maperr{right:280px}}
 .place h2:focus{outline:none}
-.maphint{font-weight:400;max-width:calc(100% - 24px)}.maphint[hidden]{display:none}@media(max-height:500px){.maphint{font-size:12px;padding:8px 10px;top:calc(130px + var(--safet))}}.maphint .ci{width:30px;height:30px;flex:none;border-radius:50%;background:#fff;border:3px solid #16323a;display:grid;place-items:center;font-size:11px;font-weight:700;color:#16323a}
+.maphint{font-weight:400;max-width:calc(100% - 24px)}.maphint[hidden]{display:none}@media(max-height:500px){.maphint{font-size:12px;padding:8px 10px;top:calc(130px + var(--safet))}}
 .maperr .mx{background:var(--soft);color:var(--ink);padding:0;width:44px;display:grid;place-items:center}
 @media(min-width:800px),(min-width:640px) and (max-height:500px){.toast{top:84px}}
 .maperr button{border:0;border-radius:999px;background:var(--brand);color:#fff;font:inherit;font-weight:700;padding:0 16px;min-height:44px;cursor:pointer;flex:none}
@@ -539,9 +538,9 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
 <script src="pwa.js?v=10" defer></script>
 <script src="supabase.js" defer></script>
 <script src="social.js" defer></script>
-<script src="services.js?v=3" defer></script>
+<script src="services.js?v=4" defer></script>
 <script src="assets/weather.js?v=0681c74d" defer></script>
-<script src="map-weather.js?v=986f81ca" defer></script>
+<script src="map-weather.js?v=0b53a30a" defer></script>
 <script src="trips.js" defer></script>
 <script src="assistant.js" defer></script>
 <script>
@@ -598,9 +597,6 @@ function phBottom(){try{return Math.round(Math.min(Math.max(sheetPx(snap),tbH())
 function pad(){/* Sideways phones: the places panel steps aside while Services is open, so the island moves to the left */
  const sv=document.body.classList.contains("svopen")&&desktop()&&innerWidth<1000&&document.querySelector(".svp");if(sv)return{top:16,bottom:30,left:16,right:innerWidth-Math.round(sv.getBoundingClientRect().left)+12};
  const sr=Math.round($("sheet").getBoundingClientRect().right)||420,short=innerHeight<=560;return desktop()?{top:innerWidth>=1000?90:short?104:110,bottom:short?16:40,left:sr+20,right:innerWidth>=1000?280:short?16:40}:{top:Math.round(($("chips").getBoundingClientRect().bottom||120)+6),bottom:phBottom(),left:24,right:24}}
-/* First-visit hint: explains the numbered circles until the visitor taps one, picks a category or closes it */
-function chipHint(){const h=$("maphint");if(h)h.remove();try{localStorage.setItem("lm_chint","1")}catch(_){}}
-function mapHint(){try{if(localStorage.getItem("lm_chint"))return}catch(_){return}if($("maphint")||$("maperr")||cur)return;const d=document.createElement("div");d.className="maperr maphint";d.id="maphint";d.setAttribute("role","status");d.innerHTML='<span class="ci" aria-hidden="true">12</span><span>Each number is how many places are in that area. Tap a circle to zoom in.</span><button type="button" class="mx" aria-label="Close tip">×</button>';d.querySelector(".mx").onclick=chipHint;document.body.appendChild(d)}
 function mapErr(){if(ready||$("maperr"))return;const d=document.createElement("div");d.className="maperr";d.id="maperr";d.setAttribute("role","alert");d.innerHTML='<span>The map couldn\'t load. The list of places still works.</span><button type="button">Retry</button><button type="button" class="mx" aria-label="Dismiss"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';d.querySelector("button").onclick=()=>location.reload();d.querySelector(".mx").onclick=()=>{d.remove();if(desktop())$("q").focus()};d.hidden=!desktop()&&snap==="full";document.body.appendChild(d)}
 map.on("error",e=>{if(!ready&&!map.isStyleLoaded())setTimeout(mapErr,4000)});setTimeout(mapErr,20000);
 const hover=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
@@ -617,11 +613,11 @@ map.on("load",()=>{
  map.addLayer({id:"pts",type:"circle",source:"places",filter:["!",["has","point_count"]],paint:{"circle-color":["get","c"],"circle-radius":["interpolate",["linear"],["zoom"],7,6,13,9],"circle-stroke-color":"#fff","circle-stroke-width":2.2}});
  map.addLayer({id:"sel-halo",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-opacity":.25,"circle-radius":22}});
  map.addLayer({id:"sel-pt",type:"circle",source:"sel",paint:{"circle-color":["get","c"],"circle-radius":11,"circle-stroke-color":"#fff","circle-stroke-width":3.5}});
- map.on("click","clusters",async e=>{if(LM.svcAt&&LM.svcAt(e.point))return;chipHint();const f=e.features[0];const z=await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+.3,padding:pad(),duration:RM?0:500})});
+ map.on("click","clusters",async e=>{if(LM.svcAt&&LM.svcAt(e.point))return;const f=e.features[0];const z=await map.getSource("places").getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+.3,padding:pad(),duration:RM?0:500})});
  map.on("click","pts",e=>LM.svcAt&&LM.svcAt(e.point)||openPlace(e.features[0].properties.id,false));
  for(const l of ["pts","clusters"]){map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");map.on("mouseleave",l,()=>{map.getCanvas().style.cursor="";hover.remove()})}
  map.on("mousemove","pts",e=>hover.setLngLat(e.features[0].geometry.coordinates).setText(e.features[0].properties.name).addTo(map));
- ready=true;render();if(cur)markSel(byId[cur]);else if(on.size)fitShown();mapHint();
+ ready=true;render();if(cur)markSel(byId[cur]);else if(on.size)fitShown();
 });
 
 /* ---------- Filtering & list ---------- */
@@ -709,7 +705,7 @@ function xpHTML(p){const L=XP.map(a=>[a,...a[5].map(s=>[s,km(p.lat,p.lon,s[0],s[
  return L.length?`<div class="block"><h3>Things to do nearby</h3><div class="xpn">${L.map(([a,s,d])=>`<a href="${SITEB}experiences/${a[0]}.html" data-xp="${a[0]}" style="--c:${a[2]}"><i>${svg(ICO[a[3]],18)}</i><span><b>${esc(a[1])}</b><small>${s[4]===p.id||d<.3?"Here":esc(s[2])+", "+fmtKm(d)} · ${esc(s[3])}</small></span></a>`).join("")}</div></div>`:""}
 function markSel(p){if(ready)map.getSource("sel").setData(fc(p?[p]:[]))}
 let lastFocus=null;
-function openPlace(id,fly=true,push=true){clearRoute();chipHint();
+function openPlace(id,fly=true,push=true){clearRoute();
  const p=byId[id];if(!p)return;id=p.id;if(!cur&&document.activeElement&&document.activeElement!==document.body)lastFocus=document.activeElement;cur=id;const c=COL[p.category];
  const d=me?km(me[0],me[1],p.lat,p.lon):null;
  const fee=FEES[p.id];const facts=[["Best time",p.best_time.split(".")[0]],...(fee?[["Entry, Sri Lankans",fee[0]],["Entry, foreign visitors",fee[1]],["Open",fee[2]]]:[["Entry",p.entry_fee]]),["Height",p.height_m?p.height_m+" m":""],["From you",d!=null?fmtKm(d)+" away":""],["Nearest town",p.nearest_town]].filter(f=>f[1]);
@@ -797,7 +793,7 @@ function lockMap(){try{const el=map.getContainer(),W=el.clientWidth,H=el.clientH
   dx=W/2*360/ws*k,dy=H/2*2*Math.PI/ws*k,yc=y(ctr.lat),
  ds=ph?H*.6*2*Math.PI/ws:0;
  map.setMaxBounds([[ctr.lng-dx,lat(yc-dy-ds)],[ctr.lng+dx,lat(yc+dy)]]);map.setMinZoom(z)}catch(_){}}
-function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";const mh=$("maphint");if(mh)mh.hidden=s==="full"||s==="tall";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
+function setSnap(s){snap=s;if(!desktop()){$("sheet").classList.toggle("gone",s==="none");if(s==="none")tab="map";else if(tab==="map"&&!$("sheet").classList.contains("detail"))tab=view==="explore"?"list":view;paintTabs()}const me_=$("maperr");if(me_)me_.hidden=s==="full";$("handle").setAttribute("aria-expanded",s==="full"||s==="tall");$("sheet").style.setProperty("--h",sheetPx(s)+"px");placeFabs();lockMap()}
 /* Never let the sheet cover the search bar (matters on short screens and phones turned sideways). */
 function tbH(){const t=$("tabbar");return t&&getComputedStyle(t).display!=="none"?innerHeight-t.getBoundingClientRect().top:0}
 function sheetPx(s){if(s==="none")return 0;const top=Math.max(...[".top .searchbar","#ptop"].map(q=>{const e=document.querySelector(q);return e?e.getBoundingClientRect().bottom:0}))+8;
@@ -825,7 +821,7 @@ $("sheet").addEventListener("scroll",e=>{if(desktop()||snap==="full"||snap==="ta
 
 /* ---------- Controls ---------- */
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2800)}
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;if(!c)on.clear();else{on.has(c)?on.delete(c):on.add(c);if(on.size===CATS.length)on.clear()}chipHint();chips();closePlace();render();if(!desktop()&&tab!=="map")setSnap("half");else if(!desktop())setTimeout(fitShown,50)});
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;if(!c)on.clear();else{on.has(c)?on.delete(c):on.add(c);if(on.size===CATS.length)on.clear()}chips();closePlace();render();if(!desktop()&&tab!=="map")setSnap("half");else if(!desktop())setTimeout(fitShown,50)});
 let qt;$("q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(()=>{closePlace();render()},120)});
 $("q").addEventListener("focus",()=>{if(!desktop())setSnap("full")});
 document.querySelector(".top .searchbar").addEventListener("click",e=>{if(!e.target.closest("button,a,input"))$("q").focus()});

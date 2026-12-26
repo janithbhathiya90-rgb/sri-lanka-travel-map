@@ -32,14 +32,14 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .svp{position:fixed;z-index:45;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;right:16px;bottom:40px;width:348px;max-height:min(620px,calc(100vh - 56px));border-radius:24px}
 .svp .svh{display:flex;align-items:center;gap:8px;padding:14px 12px 8px 18px;flex:none}.svp h2{margin:0;flex:1;font-size:20px;line-height:1.2}.svp h2:focus{outline:0}
 .svp .svx{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);font-size:22px;line-height:1;cursor:pointer;flex:none}
-.svp .svclr{border:0;background:none;color:var(--coral);font-weight:700;font-size:13.5px;min-height:44px;padding:0 8px;cursor:pointer}
+.svp .svclr{border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700;font-size:13.5px;min-height:44px;padding:0 8px;cursor:pointer}
 .svp .svt{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 14px 10px;flex:none}
 .svp .svt button{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;background:none;padding:5px 8px 5px 6px;min-height:44px;font-weight:700;font-size:13px;line-height:1.15;text-align:left;cursor:pointer}
 .svp .svt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .svi{width:28px;height:28px;border-radius:9px;background:var(--c);display:grid;place-items:center;flex:none;font-style:normal}
 .svp .svb{overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;padding:0 14px 14px;border-top:1px solid var(--line)}
 .svp .svfrom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);padding:4px 4px 0}
-.svp .svfrom button{border:0;background:none;color:var(--coral);font-weight:700;min-height:44px;padding:0;cursor:pointer;flex:none}
+.svp .svfrom button{border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:700;min-height:44px;padding:0;cursor:pointer;flex:none}
 .svp .svr{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 6px;border-radius:14px;cursor:pointer;min-height:52px}
 .svp .svr:hover{background:var(--soft)}
 .svp .svr span{flex:1;min-width:0}.svp .svr b{display:block;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere}.svp .svr small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
@@ -50,7 +50,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 /* Odd number of services: the last button fills the row */
 .svp .svt button:last-child:nth-child(odd){grid-column:1/-1}
 @media(prefers-color-scheme:dark){.svp .svclr,.svp .svfrom button{color:var(--acc)}}
-body.svopen #maphint{display:none}
 .svpop{font-weight:400;font-size:13px;line-height:1.4;max-width:230px}.svpop b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.svpop div{display:flex;gap:6px;margin-top:8px}
 .svpop a{flex:1;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#c8452a;color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}.svpop a+a{background:#f6ead9;color:#16323a}
 .svnear{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
@@ -112,7 +111,7 @@ function mapFrom() {
 }
 function show(o) {
   open = o; box.hidden = !o; document.body.classList.toggle("svopen", o);
-  const tip = document.querySelector("#maphint .mx"); if (o && tip) tip.click(); fab.setAttribute("aria-expanded", o);
+  fab.setAttribute("aria-expanded", o);
   $("fabs").toggleAttribute("inert", o && !LM.desktop());
   /* Sideways phones: the free part of the map changes sides, so keep the island (or the current area) in it */
   if (LM.desktop() && innerWidth < 1000) { if (map.getZoom() < 9.5) LM.fitIsland(); else LM.lockMap(); }
