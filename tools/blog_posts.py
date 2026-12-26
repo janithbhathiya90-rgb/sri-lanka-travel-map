@@ -83,7 +83,7 @@ def hikes(c):
 
 def first_photo(c):
     P = c["P"]
-    L = [p for p in P if not p.get("img") and not p["needs_check"] and p["category"] in ("Waterfalls", "Hikes & viewpoints", "Lakes, rivers & springs", "Camping")][:20]
+    L = [p for p in P if not p.get("img") and not p["needs_check"] and (p["category"] in ("Waterfalls", "Hikes & viewpoints", "Lakes, rivers & springs", "Camping") or p["subcategory"] == "Cave")][:20]
     items = [{"p": p} for p in L]
     intro = [f"{len([p for p in P if not p.get('img')])} of the {len(P)} places on Sri Lanka Travel Map are still waiting for their first traveller photo. Some are well known locally but barely documented online. Others need a long walk, a local guide or a lucky day with the weather.",
              "If you love finding places that haven't been photographed to death, this list is for you. Each one has a confirmed location and directions, but no picture yet.",
