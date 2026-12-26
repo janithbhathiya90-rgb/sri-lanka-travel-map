@@ -21,5 +21,4 @@
 #owho{font-size:14px;color:var(--mute);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;overflow-wrap:anywhere}
 .oor{text-align:center;font-size:14px;color:var(--mute);margin:10px 0 0!important}#oa-google{width:100%}
 @media(max-width:520px){.oprice{grid-template-columns:1fr 1fr}.oprice label:last-child{grid-column:1/-1;margin-top:0!important}}
-@media(prefers-color-scheme:dark){.oerr{color:#ffb4ab}}
 .ovis{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.ovis:focus-visible{opacity:1}

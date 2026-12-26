@@ -35,7 +35,6 @@
 .maplibregl-popup-content{color:#13233a;font:700 15px/1.35 Lato,sans-serif;border-radius:12px;padding:12px 30px 12px 14px}
 .maplibregl-popup-content a{display:block;color:#1a56a0;margin-top:4px;padding:4px 0}
 .maplibregl-popup-content small{display:block;color:#50627a;font-weight:400}
-@media(prefers-color-scheme:dark){.rbox{background:#1d3a50}.land{fill:#33465a;stroke:#59686d}}
 @media(max-width:600px){.rbox{height:min(64vh,460px)}.rcard{grid-template-columns:96px minmax(0,1fr) 48px;gap:10px}.rmini{width:48px;height:78px}}
 @media(max-width:600px){.route .facts{grid-template-columns:1fr 1fr}}
 .maplibregl-popup-close-button{color:#13233a;width:32px;height:32px;font-size:20px}
