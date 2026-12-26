@@ -951,9 +951,10 @@ def icard(m):
     href = f'place/{p["slug"]}.html' if p else "#"
     return f'<a class="icard" href="{href}" data-id="{pid}" tabindex="-1">{m.group(2)}</a>'
 ix2 = re.sub(r'<(?:button|a) class="icard" (?:type="button" |href="[^"]*" )?data-id="([A-Z]+-\d+)" tabindex="-1">(.*?)</(?:button|a)>', icard, ix2, flags=re.S)
-# welcome screen counts: attractions, services and places to stay
+# welcome screen counts: attractions, services and places to stay, rounded down to the hundred with a +
 for key, n in (("istatp", len(P)), ("istats", sum(len(v) for v in json.load(open("services.json", encoding="utf-8"))["s"].values())), ("istata", len(json.load(open("stays.json", encoding="utf-8"))["stays"]))):
-    ix2 = re.sub(rf'(<b data-n=")\d+(" id="{key}">)[\d,]+(</b>)', lambda m: f"{m.group(1)}{n}{m.group(2)}{n:,}{m.group(3)}", ix2)
+    n = n // 100 * 100
+    ix2 = re.sub(rf'(<b data-n=")\d+(" id="{key}">)[\d,]+\+?(</b>)', lambda m: f"{m.group(1)}{n}{m.group(2)}{n:,}+{m.group(3)}", ix2)
 if ix2 != ix: open("index.html", "w", encoding="utf-8").write(ix2)
 
 # ---------- llms.txt (a plain summary for AI assistants) ----------
