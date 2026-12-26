@@ -14,7 +14,7 @@
 .schip input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}.schip input:checked+span small{color:inherit}
 .schip input:focus-visible+span,#s-where:focus-visible,#s-km:focus-visible,.stays button:focus-visible,.sc a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin:0 0 6px}.shead p{margin:0;font-weight:700}
-#s-clear{border:0;background:none;color:var(--coral);font:700 15px "Lato",sans-serif;min-height:44px;cursor:pointer;flex:none}
+#s-clear{border:0;background:none;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;font:700 15px "Lato",sans-serif;min-height:44px;cursor:pointer;flex:none}
 .sview{display:none}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:0 0 18px}
 #s-list{display:grid;gap:10px}

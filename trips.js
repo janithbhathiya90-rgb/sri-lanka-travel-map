@@ -79,7 +79,7 @@ function clearMap(){fade(false);marks.forEach(m=>m.remove());marks=[];const m=LM
 function showOnMap(t){
  clearMap();const pts=t.days.flatMap((d,i)=>d.stops.map(id=>({p:LM.byId[id],n:i+1}))).filter(x=>x.p);if(!pts.length)return;
  if(LM.showMap)LM.showMap();
- const tip=$("maphint");if(tip)tip.remove();fade(true);
+ fade(true);
  const m=LM.map,co=pts.map(x=>[x.p.lon,x.p.lat]);
  pts.forEach(({p,n})=>{const e=document.createElement("button");e.type="button";e.className="tnum";e.textContent=n;e.setAttribute("aria-label",`Day ${n}: ${p.name}`);e.addEventListener("click",v=>{v.stopPropagation();LM.openPlace(p.id)});marks.push(new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(m))});
  try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#c8452a","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
