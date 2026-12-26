@@ -145,7 +145,7 @@ function paintPin() {
   say("o-pin", pin ? (cur.id === "new" ? "Pin placed. Drag it or tap the map to move it." : "Shown on our map already.") : "Tap the map where your place is.");
   $("o-move").hidden = !$("o-mapbox").hidden || cur.id === "new";
   if (!map) return; if (map.pin) map.pin.remove();
-  if (pin) { map.pin = new maplibregl.Marker({ color: "#c8452a", draggable: true }).setLngLat([pin[1], pin[0]]).addTo(map); map.pin.on("dragend", () => { const c = map.pin.getLngLat(); setPin(c.lat, c.lng); }); }
+  if (pin) { map.pin = new maplibregl.Marker({ color: "#1a56a0", draggable: true }).setLngLat([pin[1], pin[0]]).addTo(map); map.pin.on("dragend", () => { const c = map.pin.getLngLat(); setPin(c.lat, c.lng); }); }
 }
 function setPin(a, o) { if (!inLK(a, o)) return say("o-pin", "That is outside Sri Lanka. Tap the map where your place is."); pin = [+a.toFixed(5), +o.toFixed(5)]; paintPin(); }
 let lib = null;
@@ -154,7 +154,7 @@ function loadMap() {
     lib = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../maplibre-gl.js"; s.onload = ok; s.onerror = no; document.head.append(s); }); }
   return lib.then(() => {
     if (map) map.remove();
-    map = new maplibregl.Map({ container: "o-map", style: "https://tiles.openfreemap.org/styles/liberty", ...(pin ? { center: [pin[1], pin[0]], zoom: 16 } : { bounds: [[79.5, 5.85], [82, 9.9]] }), maxBounds: [[77.5, 4.4], [84, 11.4]], dragRotate: false, cooperativeGestures: matchMedia("(pointer:coarse)").matches, attributionControl: { compact: true } });
+    map = new maplibregl.Map({ container: "o-map", style: new URL("../map-style.json", location.href).href, ...(pin ? { center: [pin[1], pin[0]], zoom: 16 } : { bounds: [[79.5, 5.85], [82, 9.9]] }), maxBounds: [[77.5, 4.4], [84, 11.4]], dragRotate: false, cooperativeGestures: matchMedia("(pointer:coarse)").matches, attributionControl: { compact: true } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("click", e => { setPin(e.lngLat.lat, e.lngLat.lng); if (map.getZoom() < 14) map.easeTo({ center: e.lngLat, zoom: Math.min(17, map.getZoom() + 3) }); });
     paintPin();

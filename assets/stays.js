@@ -92,15 +92,15 @@ function loadMap() {
   if (loadMap.p) return loadMap.p;
   document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="../maplibre-gl.css">');
   return loadMap.p = new Promise((ok, no) => { const s = document.createElement("script"); s.src = "../maplibre-gl.js"; s.onload = ok; s.onerror = no; document.head.append(s); }).then(() => {
-    map = new maplibregl.Map({ container: "s-map", style: "https://tiles.openfreemap.org/styles/liberty", bounds: [[79.5, 5.85], [82, 9.9]], fitBoundsOptions: { padding: 20 }, maxBounds: [[77.5, 4.4], [84, 11.4]], dragRotate: false, pitchWithRotate: false, cooperativeGestures: !wide.matches, attributionControl: { compact: true } });
+    map = new maplibregl.Map({ container: "s-map", style: new URL("../map-style.json", location.href).href, bounds: [[79.5, 5.85], [82, 9.9]], fitBoundsOptions: { padding: 20 }, maxBounds: [[77.5, 4.4], [84, 11.4]], dragRotate: false, pitchWithRotate: false, cooperativeGestures: !wide.matches, attributionControl: { compact: true } });
     map.touchZoomRotate.disableRotation(); map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("load", () => {
       map.addSource("st", { type: "geojson", data: fc(), cluster: true, clusterRadius: 44, clusterMaxZoom: 14 });
       map.addSource("c", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({ id: "c", type: "circle", source: "c", paint: { "circle-radius": 9, "circle-color": "#16323a", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
-      map.addLayer({ id: "st-c", type: "circle", source: "st", filter: ["has", "point_count"], paint: { "circle-color": "#ff9f43", "circle-radius": ["step", ["get", "point_count"], 15, 10, 18, 100, 23], "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
-      map.addLayer({ id: "st-n", type: "symbol", source: "st", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#1b1300" } });
-      map.addLayer({ id: "st-p", type: "circle", source: "st", filter: ["!", ["has", "point_count"]], paint: { "circle-color": "#c8452a", "circle-radius": 8, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
+      map.addLayer({ id: "c", type: "circle", source: "c", paint: { "circle-radius": 9, "circle-color": "#13233a", "circle-stroke-color": "#fff", "circle-stroke-width": 3 } });
+      map.addLayer({ id: "st-c", type: "circle", source: "st", filter: ["has", "point_count"], paint: { "circle-color": "#fff", "circle-radius": ["step", ["get", "point_count"], 15, 10, 18, 100, 23], "circle-stroke-color": "#1a56a0", "circle-stroke-width": 1.5 } });
+      map.addLayer({ id: "st-n", type: "symbol", source: "st", filter: ["has", "point_count"], layout: { "text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 13, "text-allow-overlap": true }, paint: { "text-color": "#1a56a0" } });
+      map.addLayer({ id: "st-p", type: "circle", source: "st", filter: ["!", ["has", "point_count"]], paint: { "circle-color": "#1a56a0", "circle-radius": 8, "circle-stroke-color": "#fff", "circle-stroke-width": 2 } });
       map.on("click", "st-c", async e => { const f = e.features[0], z = await map.getSource("st").getClusterExpansionZoom(f.properties.cluster_id); map.easeTo({ center: f.geometry.coordinates, zoom: z + .3, duration: RM ? 0 : 500 }); });
       map.on("click", "st-p", e => pick(e.features[0].properties.i, false));
       for (const l of ["st-c", "st-p"]) { map.on("mouseenter", l, () => map.getCanvas().style.cursor = "pointer"); map.on("mouseleave", l, () => map.getCanvas().style.cursor = ""); }

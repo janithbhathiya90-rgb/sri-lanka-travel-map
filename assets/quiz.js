@@ -185,13 +185,13 @@ function draw(el, plan) {
   const pts = []; plan.days.forEach(d => { const l = pts[pts.length - 1]; if (l && l.base === d.b) l.to = d.day; else pts.push({ base: d.b, ll: [d.ll[1], d.ll[0]], a: d.day, to: d.day }); });
   const same = {}; pts.forEach(p => { (same[p.base] = same[p.base] || { ...p, lab: [] }).lab.push(p.a === p.to ? p.a : p.a + "-" + p.to); });
   const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend(p.ll));
-  map = new maplibregl.Map({ container: el, style: "https://tiles.openfreemap.org/styles/liberty", bounds: b, fitBoundsOptions: { padding: { top: 40, bottom: 70, left: 45, right: 55 }, maxZoom: 10 }, cooperativeGestures: true, dragRotate: false, attributionControl: { compact: true } });
+  map = new maplibregl.Map({ container: el, style: new URL("../map-style.json", location.href).href, bounds: b, fitBoundsOptions: { padding: { top: 40, bottom: 70, left: 45, right: 55 }, maxZoom: 10 }, cooperativeGestures: true, dragRotate: false, attributionControl: { compact: true } });
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   Object.values(same).forEach(p => { const m = document.createElement("div"); m.className = "qpin"; m.textContent = p.lab.join(", ");
     new maplibregl.Marker({ element: m }).setLngLat(p.ll).setPopup(new maplibregl.Popup({ offset: 16, closeButton: false }).setText(`${p.base}: day ${p.lab.join(", ")}`)).addTo(map); });
   const m = map; m.on("load", () => { if (pts.length < 2) return;
     m.addSource("r", { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: pts.map(p => p.ll) } } });
-    m.addLayer({ id: "r", type: "line", source: "r", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#c8452a", "line-width": 3, "line-dasharray": [1, 2] } }); });
+    m.addLayer({ id: "r", type: "line", source: "r", layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#1a56a0", "line-width": 3, "line-dasharray": [1, 2] } }); });
 }
 route();
 })(typeof window !== "undefined" ? window : globalThis);

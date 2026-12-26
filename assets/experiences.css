@@ -14,7 +14,7 @@
 .mbar{list-style:none;display:grid;grid-template-columns:repeat(12,20px);gap:3px;margin:0;padding:0}
 .mbar li{height:22px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--mute) 14%,transparent);color:var(--mute);font-size:12px;line-height:1}
 .mbar .y{background:#1d6b5a;color:#fff;font-weight:700}
-.mbar .cur{outline:2px solid var(--coral);outline-offset:1px}
+.mbar .cur{outline:2px solid var(--link);outline-offset:1px}
 .mt td{vertical-align:middle}
 .spots{list-style:none;margin:14px 0;padding:0;display:grid;gap:12px}
 .spot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:12px;border-radius:22px;background:var(--soft);scroll-margin-top:130px}
@@ -26,6 +26,6 @@
 .spot .links{display:flex;gap:18px;margin:2px 0 0}.spot .links a{display:inline-flex;align-items:center;min-height:44px}
 .xpage .quick ul{margin:8px 0;padding-left:20px}.xpage .quick li{margin:6px 0}.xpage .quick p.small{font-size:13px}
 @media(max-width:600px){.spot{grid-template-columns:minmax(0,1fr);gap:10px}.sph{width:100%;height:170px}.sph.np{height:76px}.mbar{grid-template-columns:repeat(12,minmax(0,20px))}.mt .mbar{grid-template-columns:repeat(12,minmax(14px,1fr));gap:2px}.xpage .facts{grid-template-columns:1fr 1fr}.plan li{grid-template-columns:1fr}}
-@media(prefers-color-scheme:dark){.mbar .y{background:#2f8f79}}
+@media(prefers-color-scheme:dark){.mbar .y{background:#267a66}}
 .aph{display:grid;place-items:center;aspect-ratio:3/2;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
 .acard.off .aph{filter:grayscale(1);opacity:.5}

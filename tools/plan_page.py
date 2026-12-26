@@ -9,7 +9,7 @@ ICONS = dict(re.findall(r"(?m)^\s*(\w+):'(.*?)',?$", _js))
 
 def tool(row, colour, up):
     path, title, ico, line = row
-    svg = f'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{ICONS[ico].replace("var(--coral)", "var(--c)")}</svg>'
+    svg = f'<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">{ICONS[ico].replace("var(--bg)", "var(--soft)")}</svg>'
     return f'<a class="tool" href="{up}{path.removeprefix("./")}" style="--c:{colour}"><i>{svg}</i><span><b>{e(title)}</b><small>{e(line)}</small></span></a>'
 
 def keep_planning(path, up):
@@ -38,5 +38,5 @@ def build(c):
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Plan your Sri Lanka trip", "url": BASE + "plan/", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE},
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": BASE + r[0].removeprefix("./"), "name": r[1]} for i, r in enumerate(PLAN)]}}
     write("plan/index.html", layout("Plan your Sri Lanka trip: free tools in one place", "Plan a Sri Lanka trip with free tools: itineraries, a trip quiz, weather, long weekends, places to stay, a budget calculator, ticket prices, trains and buses.", "plan/", body, 1, None, [ld, cr_ld],
-        card={"title": "Plan your Sri Lanka trip", "kicker": "Free trip tools", "sub": "Routes, dates, stays, costs and transport", "color": "#c8452a", "icon": ""}))
+        card={"title": "Plan your Sri Lanka trip", "kicker": "Free trip tools", "sub": "Routes, dates, stays, costs and transport", "color": "#1a56a0", "icon": ""}))
     c["pages"].append(("plan/", None))

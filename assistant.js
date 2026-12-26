@@ -13,25 +13,26 @@ const css=`
 .as .ah h2{margin:0;font-size:20px;line-height:1.2}.as .ah p{margin:2px 0 0;font-size:13px;color:var(--mute)}.as .ah div{flex:1}
 .as .ax{flex:none;border:0;background:var(--soft);color:var(--ink);width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer}
 .as .log{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.as .q{align-self:flex-end;max-width:85%;background:var(--ink);color:var(--bg);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.as .ah img{width:44px;height:44px;border-radius:50%;flex:none}
+.as .q{align-self:flex-end;max-width:85%;background:var(--sea);color:var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
 .as .a{font-size:15px;line-height:1.5}.as .a>p{margin:0 0 8px;overflow-wrap:anywhere}
 .as .chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .as .chips2 button,.as .chips2 a{border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;font:700 13.5px "Lato",sans-serif;cursor:pointer;text-align:left;text-decoration:none;display:inline-flex;align-items:center}
 .as .chips2 button:hover,.as .chips2 a:hover{background:var(--soft)}
 .as .pl{border:1px solid var(--line);border-radius:18px;padding:4px 14px 14px;margin-top:4px}
-.as .pl .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.as .pl .pb button{flex:1 1 130px;border:0;border-radius:16px;min-height:46px;font:700 15px "Lato",sans-serif;background:var(--soft);color:var(--ink);cursor:pointer}.as .pl .pb .go{background:var(--coral);color:#fff}
+.as .pl .pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.as .pl .pb button{flex:1 1 130px;border:0;border-radius:999px;min-height:46px;font:700 15px "Lato",sans-serif;background:var(--soft);color:var(--ink);cursor:pointer}.as .pl .pb .go{background:var(--btn);color:var(--on)}
 .as form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
-.as input{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:18px;padding:12px 14px;font:inherit;font-size:16px}
-.as form button{flex:none;border:0;border-radius:18px;background:var(--coral);color:#fff;font:700 15px "Lato",sans-serif;padding:0 18px;min-height:48px;cursor:pointer}.as form button:disabled{opacity:.55}
+.as input{flex:1;min-width:0;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:12px 18px;font:inherit;font-size:16px}
+.as form button{flex:none;border:0;border-radius:999px;background:var(--acc);color:#13233a;font:700 15px "Lato",sans-serif;padding:0 18px;min-height:48px;cursor:pointer}.as form button:disabled{opacity:.55}
 .as .fine{margin:0;padding:0 14px calc(10px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute);text-align:center}
-.as button:focus-visible,.as a:focus-visible,.as input:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.as button:focus-visible,.as a:focus-visible,.as input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .as .wait{color:var(--mute)}
-@media(min-width:800px){.as{inset:16px 16px 16px auto;width:min(420px,calc(100vw - 460px));min-width:340px;border-radius:26px}}`;
+@media(min-width:800px){.as{inset:16px 16px 16px auto;width:min(420px,calc(100vw - 460px));min-width:340px;border-radius:20px}}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
 
 let core=null,data=null,prev=null,busy=false,back=null;
 const el=document.createElement("section");el.className="as";el.id="assistant";el.setAttribute("role","dialog");el.setAttribute("aria-label","Travel assistant");
-el.innerHTML=`<div class="ah"><div><h2>Travel Assistant</h2><p>Answers from the places on our map</p></div><button class="ax" type="button" aria-label="Close the assistant">×</button></div>
+el.innerHTML=`<div class="ah"><img src="icons/assistant.svg" width="44" height="44" alt=""><div><h2>Travel Assistant</h2><p>Answers from the places on our map</p></div><button class="ax" type="button" aria-label="Close the assistant">×</button></div>
 <div class="log" role="log" aria-live="polite" tabindex="-1"></div>
 <form><input type="text" maxlength="${MAXQ}" autocomplete="off" enterkeyhint="send" aria-label="Your question" placeholder="Ask about a place or a trip" data-hj-suppress><button type="submit">Ask</button></form>
 <p class="fine">Check opening times, tickets and roads before you go.</p>`;

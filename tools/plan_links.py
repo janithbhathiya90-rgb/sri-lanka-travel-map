@@ -3,7 +3,7 @@ the page footer and the "Keep planning" links under each tool.
 Each group: (title, colour, rows). Each row: (path from the site root, title, icon name from ICON in index.html, short line under the title).
 Add a new tool to the group it belongs to; every menu picks it up when build_pages.py runs."""
 GROUPS = [
-    ("Start here", "#c8452a", [
+    ("Start here", "#1a56a0", [
         ("trip-quiz/", "Find your perfect trip", "quiz", "5 questions, a ready-made plan"),
         ("routes/", "Ready-made routes", "trips", "12 itineraries, 3 to 21 days"),
         ("./?ask", "Travel assistant", "chat", "Ask for places or a day-by-day plan"),

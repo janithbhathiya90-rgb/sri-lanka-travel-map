@@ -189,7 +189,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
-<link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#16323a">
+<link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#ffffff">
 {head}{ld}
 </head><body>
 <!-- Google Tag Manager (noscript) -->
@@ -938,7 +938,7 @@ ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, f
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
-        f'<div class="dgrid"><a href="plan/" data-act="plan" style="--c:var(--coral)"><i data-ico="cal"></i>Plan your trip</a><a href="explore/" style="--c:#16323a"><i data-ico="list"></i>All {len(P)} places</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a></div>'
+        f'<div class="dgrid"><a href="plan/" data-act="plan" style="--c:var(--link)"><i data-ico="cal"></i>Plan your trip</a><a href="explore/" style="--c:#13233a"><i data-ico="list"></i>All {len(P)} places</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a></div>'
         '<p class="dh">Trip tools</p>' + "".join(f'<details class="dsec" name="dsec" style="--c:{col}"{" open" if i == 0 else ""}><summary>{e(t)}</summary>' + "".join(f'<a class="dguide" href="{x[0]}"><i data-ico="{x[2]}"></i><span>{e(x[1])}<small>{e(x[3])}</small></span></a>' for x in rows) + '</details>' for i, (t, col, rows) in enumerate(GROUPS)) +
         '<p class="dh">Places by category</p><div class="dcats">' + "".join(f'<a href="explore/{CSLUG[c]}.html" style="--c:{col}"><i data-ico="{MICO[c]}"></i>{e(c)}</a>' for c,col in CATS) + '</div>'
         f'<p class="dh">Travel guides <a href="blog/">All {len(posts)} →</a></p>' + "".join(f'<a class="dguide" href="blog/{q["slug"]}.html"><i data-ico="book"></i>{e(q["title"])}</a>' for q,_,_ in posts[:3]) +
