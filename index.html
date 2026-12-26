@@ -312,13 +312,8 @@ a.card{text-decoration:none;color:inherit}
 @media(prefers-color-scheme:dark){.hsec .hmore{color:var(--acc)}}
 .hsec .hmore:hover{text-decoration:underline}.hsec .hsub{margin:0 0 6px;color:var(--mute);font-size:13.5px;line-height:1.4}
 .hsec .why{display:block;margin-top:3px;font-size:13px;line-height:1.35;color:var(--mute)}
-.hpop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px}
-.htile{display:block;align-self:start;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);border-radius:18px}
-.htile i{display:block;aspect-ratio:3/2;border-radius:18px;background:var(--c) center/cover}
-.htile b{display:block;margin:7px 2px 0;font-size:14.5px;line-height:1.25}.htile small{display:block;margin:1px 2px 0;font-size:12.5px;color:var(--mute)}
-.htile:hover b{text-decoration:underline}.htile:focus-visible,.hsec .hmore:focus-visible,.hwide:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .hwide{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;margin-top:8px}
-.hwide:hover{background:var(--line)}
+.hwide:hover{background:var(--line)}.hsec .hmore:focus-visible,.hwide:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 .card.potd:hover{background:color-mix(in srgb,var(--acc) 20%,transparent)}
 .potd .pbadge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--acc);color:#1b1300;border-radius:999px;padding:2px 8px;margin-bottom:4px}
 .quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.quick::-webkit-scrollbar{display:none}.quick .qbtn{flex:none}
@@ -679,10 +674,9 @@ function render(){
  if(!cache.length)$("list").innerHTML=`<p class="empty">No places match yet.<br>Try another word or clear the filters.</p>`;
 }
 /* First view: a few short groups. Searching, picking a category or filter, Nearest and A-Z all show the normal list. */
-const POPULAR=["HE-001","H-030","B-025","HE-013","HE-056","WL-001"];/* Sigiriya, Ella, Mirissa, Kandy, Galle, Yala */
 function homeHTML(){
  const m=new Date(Date.now()+330*6e4).getUTCMonth(),[mn,mtext,picks]=MPICKS[m];
- const now=picks.filter(([i])=>byId[i]&&byId[i].img&&!POPULAR.includes(i)).slice(0,3),pop=POPULAR.map(i=>byId[i]).filter(Boolean);
+ const now=picks.filter(([i])=>byId[i]&&byId[i].img).slice(0,3);
  const head=(t,more)=>`<div class="hh"><h2>${t}</h2>${more||""}</div>`;
  const link=(u,g,t,sub,img,badge)=>`<a class="card${badge?" potd":""}" href="${u}" data-h="${g}"><span class="thumb" style="background-image:url('${esc(img)}')"></span><span>${badge?`<span class="pbadge">${badge}</span>`:""}<span class="t">${esc(t)}</span><span class="meta">${esc(sub)}</span></span></a>`;
  let near=head("Near you")+`<p class="hsub">See the closest beaches, waterfalls and viewpoints.</p><button class="hwide" type="button" data-hnear>${svg("pin",17)}Show places near me</button>`;
@@ -691,7 +685,6 @@ function homeHTML(){
   else near=head("Near you")+'<p class="hsub">You seem to be outside Sri Lanka. Once you arrive, this shows the places closest to you.</p>'}
  const w=nextBreak();
  return `<section class="hsec">${head(`Good to visit in ${mn}`,`<a class="hmore" href="months/${mn.toLowerCase()}.html" data-h="month_guide">${mn} guide</a>`)}<p class="hsub">${esc(mtext)}</p><div data-hg="month">${now.map(([i,why])=>cardHTML(byId[i],why)).join("")}</div></section>
- <section class="hsec">${head("Popular places",'<a class="hmore" href="blog/places-to-visit-in-sri-lanka.html" data-h="popular_guide">25 best places</a>')}<div class="hpop" data-hg="popular">${pop.map(p=>`<button class="htile" type="button" data-id="${p.id}" style="--c:${COL[p.category]}"><i${p.img?` style="background-image:url('${esc(p.img)}')"`:""}></i><b>${esc(p.name)}</b><small>${esc(p.nearest_town||p.district)}</small></button>`).join("")}</div></section>
  <section class="hsec">${near}</section>
  <section class="hsec">${head("Plan your trip",'<button class="hmore" type="button" data-hplan>All trip tools</button>')}${link("trip-quiz/","quiz","Find your perfect trip","Get a day-by-day plan made for you","img/e5f184480de9.jpg","5-question quiz")}${link("routes/","routes","Ready-made routes","12 itineraries, 3 to 21 days","img/4624d6c6162a.jpg")}${w?link(`long-weekends/${w.slug}.html`,"weekend",w.title,w.sub,w.img):""}</section>
  <button class="hwide" type="button" data-hsort="az">Browse all ${P.length} places</button>`}
