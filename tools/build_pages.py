@@ -896,6 +896,13 @@ gj = json.dumps([[q["slug"], q["title"]] for q,_,_ in posts], ensure_ascii=False
 ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix, flags=re.S)
 ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps(GROUPS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps(WEEKENDS_JS, ensure_ascii=False)}/*END*/", ix2, flags=re.S)
+from months_data import MONTHS as MONTH_GUIDES
+def month_line(q):
+    """The first sentence of a month's summary, or two when the first is very short ("Go east.")."""
+    t = re.split(r"(?<=\.)\s+", q)
+    return t[0] if len(t[0]) > 25 else " ".join(t[:2])
+mj = json.dumps([[m["name"], month_line(m["quick"]), m["picks"]] for m in MONTH_GUIDES], ensure_ascii=False, separators=(",", ":"))
+ix2 = re.sub(r"/\*MPICKS\*/.*?/\*END\*/", lambda m: f"/*MPICKS*/{mj}/*END*/", ix2, flags=re.S)
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*XP\*/.*?/\*END\*/", lambda m: f"/*XP*/{xj}/*END*/", ix2, flags=re.S)
@@ -960,7 +967,7 @@ write("llms.txt", llms)
 write("assistant-data.json", json.dumps({"popular": sorted(k for k in NOTES if k in by)}, separators=(",", ":")) + "\n")
 
 # ---------- sitemap (with images) + robots ----------
-ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
+ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS|MPICKS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
 LM["index.html"] = [ixh, LM["index.html"][1] if LM.get("index.html", [None])[0] == ixh else TODAY]
 LMK[""] = "index.html"
 urls = [("", "icons/share.jpg")] + pages
