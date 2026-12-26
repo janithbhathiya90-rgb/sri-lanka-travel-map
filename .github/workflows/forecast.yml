@@ -3,7 +3,7 @@
 name: Save town forecasts
 on:
   schedule:
-    - cron: "23 1,5,9,13,17,21 * * *"   # UTC, off the full hour as MET asks; Sri Lanka time is 5.5 hours ahead
+    - cron: "17 3,7,11,15,19,23 * * *"   # UTC, off the full hour as MET asks; Sri Lanka time is 5.5 hours ahead
   workflow_dispatch:
 permissions:
   contents: write
