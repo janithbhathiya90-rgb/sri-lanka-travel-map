@@ -386,70 +386,82 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
 .inst li small{display:block;color:var(--mute);font-size:13px}.inst li svg{vertical-align:-4px;margin:0 2px}
 .inst .igo{width:100%;min-height:50px;border:0;border-radius:18px;background:var(--coral);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 .inst button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-/* Welcome intro */
+/* Welcome intro: the island draws itself, a route visits six places, and on closing the island lands on the real map */
 .skiplink{position:fixed;left:12px;top:-60px;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}.skiplink:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.intro{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:100%;overflow:hidden;color:#fff;background:radial-gradient(120% 90% at 0% 0%,#2b5560 0%,#16323a 48%,#0d1f24 100%);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.intro{--sea:#cfe9e5;--land:#f3e4c3;--hill:#b7cf9c;--coast:#0b6469;position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:100%;overflow:hidden;color:var(--ink);outline:none}
+@media(prefers-color-scheme:dark){.intro{--sea:#1d3f46;--land:#3a4a42;--hill:#52704f;--coast:#7fcfcd}}
 .intro[hidden]{display:none}
-.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
-.intro .glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.35;pointer-events:none}
-.intro .g1{background:#ff9f43;left:-20vmax;bottom:-30vmax;animation:drift 14s ease-in-out infinite alternate}
-.intro .g2{background:#f06a4a;right:-25vmax;top:-30vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
-@keyframes drift{to{transform:translate(8vmax,-6vmax) scale(1.15)}}
-.intro .copy{position:relative;z-index:2;align-self:center;padding:calc(32px + var(--safet)) clamp(24px,6vw,88px) calc(32px + var(--safeb));max-width:680px}
-.intro .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;opacity:0;animation:rise .7s .1s forwards}
-.intro .eyebrow i{width:8px;height:8px;border-radius:50%;background:#ff9f43;box-shadow:0 0 0 0 rgba(255,159,67,.7);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,159,67,0)}100%{box-shadow:0 0 0 0 rgba(255,159,67,0)}}
-.intro .ih{font-size:clamp(36px,5.6vw,68px);line-height:1.04;font-weight:700;margin:18px 0 0;opacity:0;animation:rise .8s .25s forwards}
-.intro .rot{display:inline-grid;vertical-align:bottom;height:1.08em;overflow:hidden}
-.intro .rot span{grid-area:1/1;color:#ff9f43;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.intro::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 95% at 76% 50%,var(--sea) 0%,var(--sea) 35%,var(--bg) 100%),var(--bg);transition:opacity .6s ease}
+.intro .copy{position:relative;z-index:2;grid-column:1;grid-row:1;align-self:center;padding:calc(24px + var(--safet)) 24px calc(24px + var(--safeb)) clamp(24px,6vw,88px);max-width:680px;transition:opacity .3s}
+.intro .ibrand{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;animation:rise .6s both}
+.intro .ibrand i{color:var(--coral);display:inline-flex}.intro .ibrand svg circle{fill:var(--bg)}
+.intro .ih{font-size:clamp(38px,5.4vw,68px);line-height:1.06;margin:16px 0 0;animation:rise .7s .1s both}
+.intro .rot{display:inline-grid;vertical-align:bottom;height:1.16em;overflow:hidden}
+.intro .rot span{grid-area:1/1;color:var(--link);transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .intro .rot span.on{transform:none;opacity:1}
 .intro .rot span.off{transform:translateY(-110%);opacity:0}
-.intro .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.55;color:rgba(255,255,255,.82);margin:18px 0 0;max-width:520px;opacity:0;animation:rise .8s .4s forwards}
-.intro .stats{display:flex;gap:clamp(18px,3vw,36px);margin:26px 0 0;opacity:0;animation:rise .8s .55s forwards}
-.intro .stats b{display:block;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.intro .stats span{font-size:13px;color:rgba(255,255,255,.66);font-weight:700}
-.intro .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 0;opacity:0;animation:rise .8s .7s forwards}
-.intro .go{border:0;cursor:pointer;font:700 16px "Lato",sans-serif;border-radius:16px;padding:16px 24px;display:inline-flex;align-items:center;gap:10px;min-height:52px}
-.intro .go.pri{background:#ff9f43;color:#1b1300;box-shadow:0 10px 30px rgba(255,159,67,.35)}
-.intro .go.pri:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(242,160,7,.45)}
+.intro .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.5;color:var(--mute);margin:16px 0 0;max-width:480px;animation:rise .7s .2s both}
+.intro .stats{display:flex;gap:clamp(18px,3vw,36px);margin:24px 0 0;animation:rise .7s .3s both}
+.intro .stats b{display:block;font-size:clamp(24px,2.6vw,32px);line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
+.intro .stats span{display:block;font-size:13px;line-height:1.3;color:var(--mute)}
+.intro .also{display:flex;flex-wrap:wrap;gap:6px 20px;margin:16px 0 0;font-size:15px;font-weight:700;animation:rise .7s .35s both}
+.intro .also span{display:inline-flex;align-items:center;gap:7px}.intro .also i{display:inline-flex;color:var(--link)}
+.intro .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;animation:rise .7s .4s both}
+.intro .go{border:0;cursor:pointer;font:700 16px "Lato",sans-serif;border-radius:18px;padding:14px 24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px}
+.intro .go.pri{background:var(--coral);color:#fff}
 .intro .go.pri svg{transition:transform .2s}.intro .go.pri:hover svg{transform:translateX(3px)}
-.intro .go.sec{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22)}
-.intro .go.sec:hover{background:rgba(255,255,255,.16)}
-.intro .more{margin:18px 0 0;font-size:14px;color:rgba(255,255,255,.7);opacity:0;animation:rise .8s .85s forwards}
-.intro .more a{color:#fff;font-weight:700}
-.intro .go:focus:not(:focus-visible){outline:none}
-.intro .skip{position:absolute;z-index:3;top:calc(14px + var(--safet));right:16px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.45);min-height:44px;color:#fff;font:700 14px "Lato",sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.intro .go.sec{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.intro .go.sec:hover{background:var(--soft)}
+.intro .more{display:flex;flex-wrap:wrap;gap:0 20px;margin:10px 0 0;font-size:14px;animation:rise .7s .5s both}
+.intro .more a{color:var(--link);font-weight:700;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.intro .go:focus-visible,.intro .more a:focus-visible,.intro .skip:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.intro .skip{position:absolute;z-index:3;top:calc(12px + var(--safet));right:14px;border:0;background:var(--glass);color:var(--ink);min-height:44px;font:700 14px "Lato",sans-serif;border-radius:999px;padding:10px 18px;cursor:pointer;transition:opacity .2s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.intro .wall{position:relative;z-index:1;min-height:0;height:100%;align-self:start;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 24px 0 0;transform:rotate(-8deg) scale(1.18);transform-origin:center;-webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
-.intro .col{display:flex;flex-direction:column;gap:16px;animation:up var(--d,40s) linear infinite}
-.intro .col:nth-child(2){--d:52s;animation-direction:reverse}.intro .col:nth-child(3){--d:46s}
-@keyframes up{to{transform:translateY(-50%)}}
-.intro .icard{position:relative;border:0;padding:0;cursor:pointer;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#0e2f3d;box-shadow:0 18px 40px rgba(0,0,0,.35);flex:none}
-.intro .icard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.intro a.icard{display:block;color:inherit;text-decoration:none}
-.intro .icard:hover img{transform:scale(1.06)}
-.intro .icard span{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;text-align:left;font:700 13px/1.25 "Lato",sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
-.intro .icard span small{display:block;font-weight:700;font-size:11px;color:rgba(255,255,255,.75)}
-.intro .wall:hover .col{animation-play-state:paused}
-@media(max-width:820px){
- .intro{grid-template-columns:1fr;grid-template-rows:38vh minmax(0,1fr)}
- .intro .wall{grid-row:1;grid-column:1;padding:0;transform:rotate(-8deg) scale(1.25) translateY(-6%);gap:10px;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
- .intro .col{gap:10px}.intro .icard{border-radius:14px}.intro .icard span{font-size:11px;padding:20px 8px 7px}.intro .icard span small{display:none}
- .intro .copy{grid-row:2;align-self:start;padding-top:8px}
- .intro .ih{margin-top:12px}.intro .stats{margin-top:18px}.intro .ctas{margin-top:22px}
- .intro .go{flex:1 1 auto;justify-content:center}
+.intro .scene{position:relative;z-index:1;grid-column:2;grid-row:1;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
+.intro .isle{--h:min(84cqh,104cqw);position:relative;height:var(--h);width:calc(var(--h)*0.5553);transform-origin:0 0;transition:transform .95s cubic-bezier(.6,0,.2,1),opacity .4s .85s}
+.intro .isle>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.intro .land{fill:url(#ild);stroke:var(--coast);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;animation:coast 1.5s ease-out both}
+@keyframes coast{0%{stroke-dashoffset:1;fill-opacity:0}55%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+.intro .leg{fill:none;stroke:var(--coast);stroke-width:4.5;stroke-linecap:round;stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .9s ease-in-out,opacity .25s}
+.intro .leg.on{stroke-dashoffset:0}
+.intro .ipin{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--c);color:#fff;border:2px solid #fff;box-shadow:0 3px 10px rgba(22,50,58,.3);display:grid;place-items:center;opacity:0;transform:translateY(-26px) scale(.5);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+.intro .stop.in .ipin{opacity:1;transform:scale(.86)}.intro .stop.now .ipin{transform:scale(1.2);z-index:2}
+.intro .icard{position:absolute;top:var(--t);width:clamp(104px,25cqw,180px);aspect-ratio:4/5;margin-top:calc(clamp(104px,25cqw,180px)*-.625);border-radius:20px;overflow:hidden;background:var(--soft);color:#fff;text-decoration:none;box-shadow:0 10px 28px rgba(22,50,58,.24);opacity:0;pointer-events:none;transform:scale(.7);transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .35s}
+.intro .l .icard{left:calc(50% - 50cqw + 12px);transform-origin:100% 50%}.intro .r .icard{right:calc(50% - 50cqw + 24px);transform-origin:0 50%}
+.intro .stop.in .icard{opacity:1;pointer-events:auto;transform:scale(.92)}.intro .stop.now .icard{transform:none;z-index:3}
+.intro .icard img{width:100%;height:100%;object-fit:cover;display:block}
+.intro .icard span{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 10px;font:700 14px/1.25 "Lato",sans-serif;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.intro .icard small{display:block;font-weight:400;font-size:12px}
+/* Leaving: text, photos and route fade, the island moves onto the real one, then the map takes over */
+.intro.out{pointer-events:none}
+.intro.out .copy,.intro.out .skip,.intro.out .stop,.intro.out .leg{opacity:0;transition:opacity .25s}
+.intro.out::before{opacity:0}
+.intro.land-on::before{transition-delay:.35s}.intro.land-on .isle{opacity:0}
+.intro.out:not(.land-on){opacity:0;transition:opacity .35s}
+@media(max-width:820px) and (orientation:portrait){
+ .intro{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+ .intro::before{background:linear-gradient(var(--sea) 0%,var(--sea) 34%,var(--bg) 58%)}
+ .intro .scene{grid-column:1;margin-top:calc(14px + var(--safet))}.intro .isle{--h:min(94cqh,110cqw)}
+ .intro .copy{grid-row:2;width:100%;max-width:560px;justify-self:center;padding:10px 20px calc(10px + var(--safeb))}
+ .intro .ih{font-size:clamp(32px,9.6vw,46px);margin-top:8px}.intro .lede{margin-top:10px}.intro .stats{margin-top:14px;gap:28px}.intro .also{margin-top:12px}.intro .ctas{margin-top:18px}.intro .go{flex:1 1 0;padding:14px 12px;white-space:nowrap}.intro .more{margin-top:4px;justify-content:space-between;gap:0 12px}
+ /* one photo at a time, beside its pin */
+ .intro .leg{stroke-width:6}.intro .land{stroke-width:4}
+ .intro .icard{top:clamp(70px,var(--y),calc(100% - 66px));width:112px;margin-top:-70px}
+ .intro .l .icard{left:max(50% - 50cqw + 12px,-124px)}.intro .r .icard{right:max(50% - 50cqw + 12px,-124px)}
+ .intro .stop.in:not(.now) .icard{opacity:0;pointer-events:none;transform:scale(.7)}
 }
-@media(max-width:820px) and (max-height:760px){.intro{grid-template-rows:24vh 1fr}.intro .ih{font-size:34px}.intro .lede{font-size:15px;margin-top:12px}.intro .stats b{font-size:24px}.intro .stats{margin-top:14px}.intro .ctas{margin-top:18px}.intro .more{margin-top:12px}}
-@media(max-width:820px) and (max-height:620px){.intro .lede{display:none}}
-/* Phones turned sideways: no photo wall, so both buttons fit on the first screen */
-@media(max-height:460px) and (orientation:landscape){.intro{grid-template-columns:1fr;grid-template-rows:1fr}.intro .wall,.intro .lede,.intro .more{display:none}.intro .copy{grid-row:1;align-self:center;padding-top:14px;padding-bottom:14px}.intro .ih{font-size:32px;margin-top:10px}.intro .stats{margin-top:12px}.intro .stats b{font-size:22px}.intro .ctas{margin-top:14px}}
+@media(max-width:379px),(max-height:560px) and (orientation:landscape){.intro .more [data-act=install]{display:none}}/* the map has its own Get app button */
+@media(max-width:820px) and (orientation:portrait) and (max-height:740px){.intro .lede{display:none}}
+@media(max-width:820px) and (orientation:portrait) and (max-height:600px){.intro .also{display:none}}
+/* Short, wide screens: phones turned sideways */
+@media(max-height:560px) and (orientation:landscape){.intro .lede,.intro .stats,.intro .also{display:none}.intro .copy{padding-top:10px;padding-bottom:10px}.intro .ih{font-size:clamp(28px,9vh,40px);margin-top:8px}.intro .ctas{margin-top:14px}.intro .ctas{flex-wrap:nowrap}.intro .go{padding:12px 16px;min-height:48px;white-space:nowrap}.intro .more{margin-top:2px;gap:0 16px}.intro .icard{width:104px;margin-top:-65px;top:clamp(66px,var(--y),calc(100% - 66px))}.intro .stop.in:not(.now) .icard{opacity:0;pointer-events:none}}
 @media(pointer:coarse){.filters select{font-size:16px}}
 @media(max-width:999px){.brand span{display:none}}
 @media(max-width:799px) and (min-height:501px),(max-width:639px){#exhead{touch-action:none;cursor:grab}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* Reduced motion (iPhone "Reduce Motion", Android "Remove animations"): keep the welcome text visible with a soft fade instead of sliding, and keep the photo wall still. */
-@media(prefers-reduced-motion:reduce){.intro .eyebrow,.intro .ih,.intro .lede,.intro .stats,.intro .ctas,.intro .more{transform:none!important;animation:fadein .6s .1s both!important}}
+/* Reduced motion (iPhone "Reduce Motion", Android "Remove animations"): the finished picture with a soft fade, nothing moves. */
+@media(prefers-reduced-motion:reduce){.intro .copy,.intro .scene{animation:fadein .6s .1s both!important}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 </style>
 </head>
@@ -458,21 +470,31 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 <a class="skiplink" href="#listscroll" onclick="event.preventDefault();document.getElementById('listscroll').focus()">Skip to the list of places</a>
-<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introh" hidden>
- <div class="glow g1"></div><div class="glow g2"></div>
- <button class="skip" type="button" data-go="map">Skip to map</button>
- <div class="copy">
-  <span class="eyebrow"><i></i>Sri Lanka travel map</span>
-  <p class="ih" id="introh">Find your next<br><span class="rot" aria-hidden="true"><span class="on">waterfall</span><span>beach</span><span>hike</span><span>temple</span><span>campsite</span><span>train ride</span></span><span class="sr">place to explore</span><br>in Sri Lanka</p>
-  <p class="lede">Every waterfall, beach, trail and temple on one free map, from Delft Island to Dondra Head. Save the places you love and share your photos with fellow travellers.</p>
-  <div class="stats"><div><b data-n="745" id="istatp">745</b><span>places</span></div><div><b data-n="25">25</b><span>districts</span></div><div><b data-n="10">10</b><span>categories</span></div></div>
-  <div class="ctas">
-   <button class="go pri" type="button" data-go="map">Start exploring <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-   <button class="go sec" type="button" data-go="near"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Places near me</button>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introh" tabindex="-1" hidden>
+ <button class="skip" type="button" data-go="map">Skip</button>
+ <div class="scene" aria-hidden="true">
+  <div class="isle" id="isle">
+   <svg viewBox="0 0 555 1000"><defs><radialGradient id="ild" cx=".47" cy=".74" r=".5"><stop offset="0" stop-color="var(--hill)"/><stop offset="1" stop-color="var(--land)"/></radialGradient></defs><path class="land" pathLength="1" d="M554 641L555 730L528 825L496 871L413 928L382 939L378 934L375 942L359 950L306 962L296 970L282 972L258 991L243 991L227 1000L214 995L195 996L190 988L163 988L129 974L101 946L85 913L68 860L71 858L69 844L42 774L38 753L42 722L30 679L31 672L38 694L42 682L33 671L21 571L24 571L27 557L0 444L0 413L21 379L12 397L21 402L12 416L8 441L14 455L9 466L29 472L35 468L24 450L33 434L28 408L45 331L56 321L62 304L64 279L58 263L56 228L89 206L104 163L107 135L94 127L90 112L127 91L118 79L90 59L136 75L146 83L144 92L150 96L185 84L233 98L196 77L171 76L153 61L124 46L122 52L128 58L124 62L106 49L101 47L111 57L66 36L54 15L70 3L108 2L110 13L133 19L163 51L190 64L158 39L140 18L112 7L117 1L140 0L181 54L266 120L280 137L264 133L278 148L284 151L281 143L286 143L301 175L290 172L289 176L298 180L299 186L304 182L309 197L320 208L317 212L299 202L314 222L309 227L318 230L325 218L343 243L354 251L360 264L369 270L376 290L381 288L390 302L382 313L388 311L394 329L388 330L385 322L384 339L371 332L365 341L374 336L385 348L402 349L406 347L403 341L415 337L424 346L429 376L420 365L421 376L432 382L444 436L440 443L433 420L431 434L441 445L448 439L463 469L466 466L468 473L473 469L473 480L482 490L477 498L480 506L485 512L492 511L512 543L506 545L490 531L482 539L498 540L511 559L511 566L512 560L521 566L527 580L523 596L529 604L526 608L532 606L536 620L540 604L548 620L554 641ZM518 556L515 536L535 572L540 594L536 603L530 598L530 573L518 556ZM26 200L0 189L4 186L37 193L56 207L40 202L54 219L26 200ZM9 84L5 88L-8 86L-10 70L6 78L9 84ZM51 54L37 33L42 18L47 17L50 36L71 52L51 54Z"/><path class="leg" pathLength="1" d="M194 995Q177 859 241 738"/><path class="leg" pathLength="1" d="M241 738Q51 413 84 39"/><path class="leg" pathLength="1" d="M84 39Q248 230 270 480"/><path class="leg" pathLength="1" d="M270 480Q352 606 346 757"/><path class="leg" pathLength="1" d="M346 757Q339 810 302 850"/><path class="leg" pathLength="1" d="M302 850Q271 940 194 995"/></svg>
+   <div class="stop l" style="--x:35.0%;--y:99.5%;--t:84%;--c:#e08a12"><i class="ipin" data-ico="sun"></i><a class="icard" href="place/mirissa-beach-b-025.html" data-id="B-025" tabindex="-1"><img src="img/a599d3e8a382.jpg" alt="Mirissa Beach, Matara" decoding="async" width="500" height="375"><span>Mirissa Beach<small>Matara</small></span></a></div>
+   <div class="stop l" style="--x:43.5%;--y:73.8%;--t:50%;--c:#1f7fd6"><i class="ipin" data-ico="drop"></i><a class="icard" href="place/st-clair-s-falls-w-008.html" data-id="W-008" tabindex="-1"><img src="img/f0d67b41109b.jpg" alt="St. Clair's Falls, Nuwara Eliya" decoding="async" width="500" height="574"><span>St. Clair's Falls<small>Nuwara Eliya</small></span></a></div>
+   <div class="stop l" style="--x:15.2%;--y:3.9%;--t:15%;--c:#8d153a"><i class="ipin" data-ico="stupa"></i><a class="icard" href="place/nallur-kandaswamy-kovil-he-043.html" data-id="HE-043" tabindex="-1"><img src="img/ae40ec9c19a5.jpg" alt="Nallur Kovil, Jaffna" decoding="async" width="500" height="375"><span>Nallur Kovil<small>Jaffna</small></span></a></div>
+   <div class="stop r" style="--x:48.6%;--y:48.0%;--t:20%;--c:#9a5b25"><i class="ipin" data-ico="peak"></i><a class="icard" href="place/sigiriya-rock-fortress-he-001.html" data-id="HE-001" tabindex="-1"><img src="img/4cffa47da516.jpg" alt="Sigiriya Rock, Matale" decoding="async" width="500" height="333"><span>Sigiriya Rock<small>Matale</small></span></a></div>
+   <div class="stop r" style="--x:62.4%;--y:75.7%;--t:53%;--c:#3f8f2f"><i class="ipin" data-ico="leaf"></i><a class="icard" href="place/nine-arches-bridge-h-030.html" data-id="H-030" tabindex="-1"><img src="img/e5bfd38b3b21.jpg" alt="Nine Arches Bridge, Badulla" decoding="async" width="500" height="667"><span>Nine Arches Bridge<small>Badulla</small></span></a></div>
+   <div class="stop r" style="--x:54.4%;--y:85.0%;--t:86%;--c:#2b8a4e"><i class="ipin" data-ico="paw"></i><a class="icard" href="place/udawalawe-national-park-wl-002.html" data-id="WL-002" tabindex="-1"><img src="img/a4918f2f6f16.jpg" alt="Udawalawe, Monaragala" decoding="async" width="500" height="375"><span>Udawalawe<small>Monaragala</small></span></a></div>
   </div>
-  <p class="more">New here? <a href="plan/" data-go="plan">Plan your trip</a> or <a href="#" data-go="surprise">surprise me</a>. <span data-act="install"><br>On your phone? <a href="#">Get the free app</a>.</span></p>
  </div>
- <div class="wall" aria-hidden="true"><div class="col"><a class="icard" href="place/sigiriya-rock-fortress-he-001.html" data-id="HE-001" tabindex="-1"><img src="img/4cffa47da516.jpg" alt="Sigiriya Rock Fortress, Matale" decoding="async" width="500" height="333"><span>Sigiriya Rock Fortress<small>Matale</small></span></a><a class="icard" href="place/mirissa-beach-b-025.html" data-id="B-025" tabindex="-1"><img src="img/a599d3e8a382.jpg" alt="Mirissa Beach, Matara" decoding="async" width="500" height="375"><span>Mirissa Beach<small>Matara</small></span></a><a class="icard" href="place/dunhinda-falls-w-010.html" data-id="W-010" tabindex="-1"><img src="img/2935aef0f0a5.jpg" alt="Dunhinda Falls, Badulla" loading="lazy" decoding="async" width="500" height="625"><span>Dunhinda Falls<small>Badulla</small></span></a><a class="icard" href="place/knuckles-peak-h-010.html" data-id="H-010" tabindex="-1"><img src="img/9d9233642e0c.jpg" alt="Knuckles Peak, Kandy" loading="lazy" decoding="async" width="500" height="347"><span>Knuckles Peak<small>Kandy</small></span></a><a class="icard" href="place/adam-s-peak-sri-pada-h-001.html" data-id="H-001" tabindex="-1"><img src="img/b3f088a88204.jpg" alt="Adam's Peak, Nuwara Eliya" loading="lazy" decoding="async" width="500" height="375"><span>Adam's Peak<small>Nuwara Eliya</small></span></a><a class="icard" href="place/sigiriya-rock-fortress-he-001.html" data-id="HE-001" tabindex="-1"><img src="img/4cffa47da516.jpg" alt="Sigiriya Rock Fortress, Matale" loading="lazy" decoding="async" width="500" height="333"><span>Sigiriya Rock Fortress<small>Matale</small></span></a><a class="icard" href="place/mirissa-beach-b-025.html" data-id="B-025" tabindex="-1"><img src="img/a599d3e8a382.jpg" alt="Mirissa Beach, Matara" loading="lazy" decoding="async" width="500" height="375"><span>Mirissa Beach<small>Matara</small></span></a><a class="icard" href="place/dunhinda-falls-w-010.html" data-id="W-010" tabindex="-1"><img src="img/2935aef0f0a5.jpg" alt="Dunhinda Falls, Badulla" loading="lazy" decoding="async" width="500" height="625"><span>Dunhinda Falls<small>Badulla</small></span></a><a class="icard" href="place/knuckles-peak-h-010.html" data-id="H-010" tabindex="-1"><img src="img/9d9233642e0c.jpg" alt="Knuckles Peak, Kandy" loading="lazy" decoding="async" width="500" height="347"><span>Knuckles Peak<small>Kandy</small></span></a><a class="icard" href="place/adam-s-peak-sri-pada-h-001.html" data-id="H-001" tabindex="-1"><img src="img/b3f088a88204.jpg" alt="Adam's Peak, Nuwara Eliya" loading="lazy" decoding="async" width="500" height="375"><span>Adam's Peak<small>Nuwara Eliya</small></span></a></div><div class="col"><a class="icard" href="place/demodara-loop-hc-002.html" data-id="HC-002" tabindex="-1"><img src="img/564bbf4bdad6.jpg" alt="Demodara Loop, Badulla" decoding="async" width="500" height="333"><span>Demodara Loop<small>Badulla</small></span></a><a class="icard" href="place/world-s-end-horton-plains-h-005.html" data-id="H-005" tabindex="-1"><img src="img/b86684021ebf.jpg" alt="World's End, Nuwara Eliya" decoding="async" width="500" height="312"><span>World's End<small>Nuwara Eliya</small></span></a><a class="icard" href="place/temple-of-the-sacred-tooth-relic-he-013.html" data-id="HE-013" tabindex="-1"><img src="img/eb8974ee0cd2.jpg" alt="Temple of the Tooth, Kandy" loading="lazy" decoding="async" width="500" height="250"><span>Temple of the Tooth<small>Kandy</small></span></a><a class="icard" href="place/pidurangala-rock-h-020.html" data-id="H-020" tabindex="-1"><img src="img/f38ba877a7a6.jpg" alt="Pidurangala Rock, Matale" loading="lazy" decoding="async" width="500" height="375"><span>Pidurangala Rock<small>Matale</small></span></a><a class="icard" href="place/galle-lighthouse-he-064.html" data-id="HE-064" tabindex="-1"><img src="img/54520a0aeaa2.jpg" alt="Galle Lighthouse, Galle" loading="lazy" decoding="async" width="500" height="400"><span>Galle Lighthouse<small>Galle</small></span></a><a class="icard" href="place/demodara-loop-hc-002.html" data-id="HC-002" tabindex="-1"><img src="img/564bbf4bdad6.jpg" alt="Demodara Loop, Badulla" loading="lazy" decoding="async" width="500" height="333"><span>Demodara Loop<small>Badulla</small></span></a><a class="icard" href="place/world-s-end-horton-plains-h-005.html" data-id="H-005" tabindex="-1"><img src="img/b86684021ebf.jpg" alt="World's End, Nuwara Eliya" loading="lazy" decoding="async" width="500" height="312"><span>World's End<small>Nuwara Eliya</small></span></a><a class="icard" href="place/temple-of-the-sacred-tooth-relic-he-013.html" data-id="HE-013" tabindex="-1"><img src="img/eb8974ee0cd2.jpg" alt="Temple of the Tooth, Kandy" loading="lazy" decoding="async" width="500" height="250"><span>Temple of the Tooth<small>Kandy</small></span></a><a class="icard" href="place/pidurangala-rock-h-020.html" data-id="H-020" tabindex="-1"><img src="img/f38ba877a7a6.jpg" alt="Pidurangala Rock, Matale" loading="lazy" decoding="async" width="500" height="375"><span>Pidurangala Rock<small>Matale</small></span></a><a class="icard" href="place/galle-lighthouse-he-064.html" data-id="HE-064" tabindex="-1"><img src="img/54520a0aeaa2.jpg" alt="Galle Lighthouse, Galle" loading="lazy" decoding="async" width="500" height="400"><span>Galle Lighthouse<small>Galle</small></span></a></div><div class="col"><a class="icard" href="place/diyaluma-falls-w-002.html" data-id="W-002" tabindex="-1"><img src="img/b699be3fa6a8.jpg" alt="Diyaluma Falls, Badulla" decoding="async" width="500" height="750"><span>Diyaluma Falls<small>Badulla</small></span></a><a class="icard" href="place/arugam-bay-b-040.html" data-id="B-040" tabindex="-1"><img src="img/0c7775c3848b.jpg" alt="Arugam Bay, Ampara" decoding="async" width="500" height="333"><span>Arugam Bay<small>Ampara</small></span></a><a class="icard" href="place/nilaveli-beach-b-052.html" data-id="B-052" tabindex="-1"><img src="img/394bd16b61ec.jpg" alt="Nilaveli Beach, Trincomalee" loading="lazy" decoding="async" width="500" height="333"><span>Nilaveli Beach<small>Trincomalee</small></span></a><a class="icard" href="place/nallur-kandaswamy-kovil-he-043.html" data-id="HE-043" tabindex="-1"><img src="img/ae40ec9c19a5.jpg" alt="Nallur Kovil, Jaffna" loading="lazy" decoding="async" width="500" height="375"><span>Nallur Kovil<small>Jaffna</small></span></a><a class="icard" href="place/ohiya-station-hc-005.html" data-id="HC-005" tabindex="-1"><img src="img/efd25bddf782.jpg" alt="Ohiya Station, Badulla" loading="lazy" decoding="async" width="500" height="202"><span>Ohiya Station<small>Badulla</small></span></a><a class="icard" href="place/diyaluma-falls-w-002.html" data-id="W-002" tabindex="-1"><img src="img/b699be3fa6a8.jpg" alt="Diyaluma Falls, Badulla" loading="lazy" decoding="async" width="500" height="750"><span>Diyaluma Falls<small>Badulla</small></span></a><a class="icard" href="place/arugam-bay-b-040.html" data-id="B-040" tabindex="-1"><img src="img/0c7775c3848b.jpg" alt="Arugam Bay, Ampara" loading="lazy" decoding="async" width="500" height="333"><span>Arugam Bay<small>Ampara</small></span></a><a class="icard" href="place/nilaveli-beach-b-052.html" data-id="B-052" tabindex="-1"><img src="img/394bd16b61ec.jpg" alt="Nilaveli Beach, Trincomalee" loading="lazy" decoding="async" width="500" height="333"><span>Nilaveli Beach<small>Trincomalee</small></span></a><a class="icard" href="place/nallur-kandaswamy-kovil-he-043.html" data-id="HE-043" tabindex="-1"><img src="img/ae40ec9c19a5.jpg" alt="Nallur Kovil, Jaffna" loading="lazy" decoding="async" width="500" height="375"><span>Nallur Kovil<small>Jaffna</small></span></a><a class="icard" href="place/ohiya-station-hc-005.html" data-id="HC-005" tabindex="-1"><img src="img/efd25bddf782.jpg" alt="Ohiya Station, Badulla" loading="lazy" decoding="async" width="500" height="202"><span>Ohiya Station<small>Badulla</small></span></a></div></div>
+ <div class="copy">
+  <span class="ibrand"><i data-ico="pin"></i>Sri Lanka Travel Map</span>
+  <p class="ih" id="introh">Find Your Next<br><span class="rot" aria-hidden="true"><span class="on">Beach</span><span>Waterfall</span><span>Temple</span><span>Climb</span><span>Train Ride</span><span>Safari</span></span><span class="sr">Place to Explore</span><br>in Sri Lanka</p>
+  <p class="lede">Pick a place on one free map, then plan the whole trip around it.</p>
+  <div class="stats"><div><b data-n="700" id="istatp">700+</b><span>Attractions</span></div><div><b data-n="7800" id="istats">7,800+</b><span>Services</span></div><div><b data-n="4700" id="istata">4,700+</b><span>Places to Stay</span></div></div>
+  <div class="also"><span><i data-ico="cloud"></i>Live Weather</span><span><i data-ico="trips"></i>Ready-Made Routes</span></div>
+  <div class="ctas">
+   <button class="go pri" type="button" data-go="map">Open the Map <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <button class="go sec" type="button" data-go="plan">Plan My Trip</button>
+  </div>
+  <p class="more"><a href="#" data-go="near">Places Near Me</a><a href="trip-quiz/" data-go="quiz">Take the Trip Quiz</a><a href="#" data-act="install">Get the Free App</a></p>
+ </div>
 </div>
 <script>(function(){try{var k="lm_intro",t=+localStorage.getItem(k)||0;var r="";try{r=new URL(document.referrer).host}catch(_){}if(/[?&]welcome\b/.test(location.search)||!location.hash&&!/[?&](install|ask)\b/.test(location.search)&&r!==location.host&&Date.now()-t>30*864e5)document.getElementById("intro").hidden=false}catch(e){document.getElementById("intro").hidden=false}})()</script>
 
@@ -1012,20 +1034,35 @@ if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
  place();mq.addEventListener("change",()=>{place();map.resize();lockMap()});})();
 /* Welcome intro */
 (function(){const el=$("intro");if(!el||el.hidden)return;
- const words=[...el.querySelectorAll(".rot span")];let wi=0;
- const rt=RM?0:setInterval(()=>{const a=words[wi];a.classList.remove("on");a.classList.add("off");wi=(wi+1)%words.length;const b=words[wi];b.classList.remove("off");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("off"),650)},2200);
- if(!RM)el.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now()+600;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1400));b.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)});
- const prev=document.activeElement;el.querySelector(".go.pri").focus({preventScroll:true});
- function close(then){if(el.classList.contains("out"))return;try{localStorage.setItem("lm_intro",String(Date.now()))}catch(_){}
-  clearInterval(rt);el.classList.add("out");document.removeEventListener("keydown",key);
-  setTimeout(()=>{el.hidden=true;el.remove()},RM?0:650);
-  if(!RM&&!then){map.jumpTo({center:[80.7,7.85],zoom:5.2});map.fitBounds(LK,{padding:pad(),duration:2200,essential:true})}
-  if(then)then();else if(desktop())setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:650);/* not on phones: focusing search opens the list full screen */}
- function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]:not([tabindex='-1'])")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
+ const words=[...el.querySelectorAll(".rot span")],stops=[...el.querySelectorAll(".stop")],legs=[...el.querySelectorAll(".leg")],isle=$("isle");let wi=0;
+ el.querySelectorAll("[data-ico]").forEach(e=>{e.innerHTML=svg(e.dataset.ico,e.classList.contains("ipin")?17:20)});
+ /* Each stop: its pin drops, its photo opens and the headline names it, while the route is drawn on to the next one */
+ function show(i){stops.forEach((s,j)=>s.classList.toggle("now",j===i));stops[i].classList.add("in")}
+ function next(){const a=words[wi];legs[wi].classList.add("on");wi=(wi+1)%words.length;const b=words[wi];
+  a.classList.remove("on");a.classList.add("off");b.classList.remove("off");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("off"),650);show(wi)}
+ let rt=0,st=0;
+ if(RM){stops.forEach(s=>s.classList.add("in"));legs.forEach(l=>l.classList.add("on"));show(0)}
+ else{st=setTimeout(()=>{show(0);rt=setInterval(next,2300)},900);
+  el.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now()+400;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1200));b.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("en-US")+(k<1?"":"+");if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)})}
+ el.focus({preventScroll:true});
+ /* Put the drawn island exactly over the island on the real map */
+ function land(){map.setPadding(0);const c=map.getContainer(),f=islandFit(pad(),c.clientWidth,c.clientHeight);if(!f)return false;map.jumpTo(f);
+  const m=c.getBoundingClientRect(),r=isle.getBoundingClientRect(),a=map.project([79.697,9.826]),b=map.project([81.885,5.924]);if(!r.width||!(b.x>a.x))return false;
+  isle.style.transform=`translate(${m.left+a.x-r.left}px,${m.top+a.y-r.top}px) scale(${(b.x-a.x)/r.width})`;return true}
+ function seen(){try{localStorage.setItem("lm_intro",String(Date.now()))}catch(_){}}
+ function close(then){if(el.classList.contains("out"))return;seen();
+  clearTimeout(st);clearInterval(rt);document.removeEventListener("keydown",key);
+  let fly=false;if(!then&&!RM)try{fly=land()}catch(_){}
+  if(fly)el.classList.add("land-on");el.classList.add("out");
+  setTimeout(()=>{el.hidden=true;el.remove()},RM?0:fly?1300:380);
+  if(then)then();else if(desktop())setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:1300);/* not on phones: focusing search opens the list full screen */}
+ function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]:not([tabindex='-1'])")].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
  document.addEventListener("keydown",key);
- el.addEventListener("click",e=>{const c=e.target.closest(".icard");if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}
-  const g=e.target.closest("[data-go]");if(!g)return;e.preventDefault();const v=g.dataset.go;
-  if(v==="near")close(()=>$("near").click());else if(v==="plan")close(()=>goTab("plan"));else if(v==="surprise")close(()=>{const b=$("surprise")||document.querySelector("[data-surprise]");b?b.click():0});else close();});
+ el.addEventListener("click",e=>{const c=e.target.closest(".icard"),g=e.target.closest("[data-go]");
+  if(c||g)(window.dataLayer=window.dataLayer||[]).push({event:"welcome_click",item:c?"photo":g.dataset.go});
+  if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}
+  if(!g)return;const v=g.dataset.go;if(v==="quiz"){seen();return}/* a normal link */
+  e.preventDefault();if(v==="near")close(()=>$("near").click());else if(v==="plan")close(()=>goTab("plan"));else close()});
 })();
 fetch("places.json").then(r=>r.json()).then(list=>{
  const dup=list.filter(p=>p.dup_of);P=list.filter(p=>!p.dup_of).map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category).toLowerCase(),p));
