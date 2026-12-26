@@ -182,7 +182,7 @@ def build(g):
         trip = {"@context": "https://schema.org", "@type": "TouristTrip", "name": r["h1"], "description": r["summary"], "url": BASE + path, "image": BASE + cv["img"], "touristType": [BASE_WHY[i] for i in r["interests"]],
                 "provider": g["ORG"], "itinerary": {"@type": "ItemList", "numberOfItems": len(places), "itemListElement": [{"@type": "ListItem", "position": i, "item": {"@type": "TouristAttraction", "name": by[s]["name"], "url": BASE + f"place/{by[s]['slug']}.html"}} for i, s in enumerate(places, 1)]}}
         write(path, layout(title, desc, path, body, 1, cv["img"], [trip, cr_ld, faq_ld(faq)], "article", None, r["title"],
-              card={"title": r["title"].split(":")[0], "kicker": f"{r['days']}-day route", "sub": join_and([b for b, *_ in ng][:4]) + (" and more" if len(ng) > 4 else ""), "color": "#c8452a", "icon": ""}, head=HEAD))
+              card={"title": r["title"].split(":")[0], "kicker": f"{r['days']}-day route", "sub": join_and([b for b, *_ in ng][:4]) + (" and more" if len(ng) > 4 else ""), "color": "#1a56a0", "icon": ""}, head=HEAD))
         pages.append((path, cv["img"]))
 
     # ---------- hub ----------
@@ -213,7 +213,7 @@ def build(g):
     img = by["H-030"]["img"]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Sri Lanka itineraries", "itemListElement": [{"@type": "ListItem", "position": i, "url": BASE + r["url"], "name": r["title"]} for i, r in enumerate(R, 1)]}
     write("routes/index.html", layout("Sri Lanka Itinerary: 12 Ready-Made Routes, 3 to 21 Days", "Sri Lanka itineraries for 3, 5, 7, 10, 14 and 21 days, plus culture, hill country, coast, north, wildlife and adventure routes, with maps.", "routes/", body, 1, img, [il, cr_ld, faq_ld(faq)],
-          card={"title": "Sri Lanka itineraries", "kicker": "Ready-made routes", "sub": "12 routes from 3 to 21 days, with maps", "color": "#c8452a", "icon": ""}, head=HEAD))
+          card={"title": "Sri Lanka itineraries", "kicker": "Ready-made routes", "sub": "12 routes from 3 to 21 days, with maps", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["routes/"] = "routes/index.html"; pages.append(("routes/", img))
     # The old combined guide for 7, 10 and 14 days now lives here.
     u = BASE + "routes/"

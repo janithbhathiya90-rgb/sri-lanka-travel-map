@@ -5,7 +5,7 @@
    - Map style, fonts and map tiles: cached as you browse (capped), so areas you viewed work offline.
    - Supabase (accounts, posts) and analytics are never cached. */
 /* When pwa.js changes, bump its ?v= here and in index.html: returning visitors otherwise run the old cached script on their first visit. */
-const VERSION = "v34";
+const VERSION = "v35";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [

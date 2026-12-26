@@ -44,7 +44,7 @@ def build(c):
     def add(path, title, desc, body, faq, trail, img=None, kicker="Travel facts", sub=""):
         cr, crld = crumbs(trail, 1)
         page = {"@context": "https://schema.org", "@type": "WebPage", "name": title, "url": BASE + path, "description": desc, "dateModified": "%%UPDATED%%", "isPartOf": {"@type": "WebSite", "name": SITE, "url": BASE}}
-        out.append(dict(path=path, title=title, desc=desc, img=img, body=f'<article class="wrap post">\n{cr}\n{body}\n</article>', ld=[page, crld, faq_ld(faq)], card={"title": title, "kicker": kicker, "sub": sub, "color": "#c8452a", "icon": ""}))
+        out.append(dict(path=path, title=title, desc=desc, img=img, body=f'<article class="wrap post">\n{cr}\n{body}\n</article>', ld=[page, crld, faq_ld(faq)], card={"title": title, "kicker": kicker, "sub": sub, "color": "#1a56a0", "icon": ""}))
 
     # ---------- ticket prices ----------
     groups = {}

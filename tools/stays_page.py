@@ -87,7 +87,7 @@ def build(g):
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Sri Lanka accommodation finder", "url": BASE + "stays/", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "publisher": {"@id": BASE + "#org"}}
     write("stays/index.html", layout("Places to stay in Sri Lanka: hotels, villas, homestays", f"Find {ROUND:,}+ hotels, villas, guesthouses, homestays, hostels and campsites in Sri Lanka near any beach, waterfall or town. Filter by type, budget and facilities.",
         "stays/", body, 1, None, [ld, cr_ld, faq_ld(faq)], head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n',
-        card={"title": "Find a place to stay in Sri Lanka", "kicker": "Accommodation finder", "sub": "Hotels, villas, guesthouses, homestays and campsites", "color": "#c8452a", "icon": ""}))
+        card={"title": "Find a place to stay in Sri Lanka", "kicker": "Accommodation finder", "sub": "Hotels, villas, guesthouses, homestays and campsites", "color": "#1a56a0", "icon": ""}))
     pages.append(("stays/", None))
     owner(g, chip)
 

@@ -105,7 +105,7 @@ def build(g):
                "author": {"@type": "Organization", "name": f"{SITE} team", "url": BASE + "about.html"}, "publisher": g["ORG"], "mainEntityOfPage": BASE + path, "image": BASE + img, "inLanguage": "en"}
         t = f"{when} {yr} long weekend in Sri Lanka: 4 trip ideas"
         write(path, layout(fit_title(f"{t} | {SITE}", t, f"{when} {yr} long weekend: 4 trip ideas"), trim(f"{w['name']}, {when} {yr}: {', '.join(titles[:2])} and more, with day-by-day plans, usual weather and what is on."), path, body, 1, img, [art, cr_ld, faq_ld(faq)], "article",
-            card={"title": f"{w['name']}: where to go", "kicker": "Long weekend", "sub": f"{when} {yr}", "color": "#c8452a", "icon": ""}, head=HEAD))
+            card={"title": f"{w['name']}: where to go", "kicker": "Long weekend", "sub": f"{when} {yr}", "color": "#1a56a0", "icon": ""}, head=HEAD))
         open(f"long-weekends/{w['slug']}.ics", "w", encoding="utf-8", newline="").write(ics([ev(w)], w["name"]))
         pages.append((path, img))
     open("long-weekends/sri-lanka-long-weekends-2027.ics", "w", encoding="utf-8", newline="").write(ics([ev(w) for w in WEEKENDS], "Sri Lanka long weekends 2027"))
@@ -151,7 +151,7 @@ def build(g):
     img = by["H-030"]["img"]
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Sri Lanka long weekends 2027", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": url(w), "name": f"{w['name']}, {span(D(w['start']), D(w['end']))} 2027"} for i, w in enumerate(WEEKENDS)]}
     write("long-weekends/index.html", layout("Sri Lanka Long Weekends 2027: Dates and Trip Ideas", trim(f"All {n} long weekends in Sri Lanka in 2027 with dates, trip ideas for each one, the best days to take leave and the full public holiday list."), "long-weekends/", body, 1, img, [il, cr_ld, faq_ld(faq)],
-        card={"title": "Sri Lanka long weekends 2027", "kicker": "Trip planner", "sub": f"{n} breaks, with ideas for each one", "color": "#c8452a", "icon": ""}, head=HEAD))
+        card={"title": "Sri Lanka long weekends 2027", "kicker": "Trip planner", "sub": f"{n} breaks, with ideas for each one", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["long-weekends/"] = "long-weekends/index.html"; pages.append(("long-weekends/", img))
 
     # ---------- festivals and events ----------
@@ -186,7 +186,7 @@ def build(g):
 </section>"""
     img = by["HE-013"]["img"]
     write("events/index.html", layout("Sri Lanka Festivals and Events 2027: Month by Month", trim("Sri Lanka festival calendar 2027: Kandy Esala Perahera, Vesak, Poson, Navam Perahera, Thai Pongal and wildlife seasons, with dates and places."), "events/", body, 1, img, [cr_ld, faq_ld(faq)],
-        card={"title": "Sri Lanka festivals and events 2027", "kicker": "Calendar", "sub": "Peraheras, poya days and seasons", "color": "#c8452a", "icon": ""}, head=HEAD))
+        card={"title": "Sri Lanka festivals and events 2027", "kicker": "Calendar", "sub": "Peraheras, poya days and seasons", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["events/"] = "events/index.html"; pages.append(("events/", img))
 
     # Short list for the "next long weekend" card in the map app: [slug, start, end, name, dates, photo]
