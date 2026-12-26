@@ -11,15 +11,12 @@ When citing, please refer to "Sri Lanka Travel Map" and link the relevant page o
 
 ## Categories
 - [134 waterfalls in Sri Lanka](https://srilankatravelmap.com/explore/waterfalls.html)
-- [69 beaches in Sri Lanka](https://srilankatravelmap.com/explore/beaches.html)
-- [152 hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/explore/hikes-and-viewpoints.html)
+- [77 beaches and surf spots in Sri Lanka](https://srilankatravelmap.com/explore/beaches.html)
+- [167 hikes and viewpoints in Sri Lanka](https://srilankatravelmap.com/explore/hikes-and-viewpoints.html)
 - [46 campsites and camping spots in Sri Lanka](https://srilankatravelmap.com/explore/camping.html)
-- [24 lakes, rivers and hot springs in Sri Lanka](https://srilankatravelmap.com/explore/lakes-rivers-and-springs.html)
-- [12 caves in Sri Lanka](https://srilankatravelmap.com/explore/caves.html)
-- [39 national parks and wildlife spots in Sri Lanka](https://srilankatravelmap.com/explore/wildlife.html)
-- [16 surf, dive and water sports spots in Sri Lanka](https://srilankatravelmap.com/explore/water-sports.html)
-- [232 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
-- [21 hill country places in Sri Lanka](https://srilankatravelmap.com/explore/hill-country.html)
+- [31 lakes, rivers and hot springs in Sri Lanka](https://srilankatravelmap.com/explore/lakes-rivers-and-springs.html)
+- [46 national parks, gardens and wildlife spots in Sri Lanka](https://srilankatravelmap.com/explore/wildlife.html)
+- [244 heritage sites, temples and ruins in Sri Lanka](https://srilankatravelmap.com/explore/heritage.html)
 
 ## Town guides
 - [Places to visit in Colombo](https://srilankatravelmap.com/explore/colombo-district.html): one-day plan, food, travel from Colombo and best time

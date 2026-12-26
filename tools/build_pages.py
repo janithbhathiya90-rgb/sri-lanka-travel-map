@@ -48,11 +48,12 @@ P = json.load(open("places.json", encoding="utf-8"))
 DUPS = [p for p in P if p.get("dup_of")]
 P = [p for p in P if not p.get("dup_of")]
 by = {p["id"]: p for p in P}
-CATS = [("Waterfalls","#1f7fd6"),("Beaches","#e08a12"),("Hikes & viewpoints","#9a5b25"),("Camping","#5f7d1f"),("Lakes, rivers & springs","#0f9c9c"),("Caves","#6e5a86"),("Wildlife","#2b8a4e"),("Water sports","#0a97c2"),("Heritage","#8d153a"),("Hill country","#3f8f2f")]
+CATS = [("Waterfalls","#1f7fd6"),("Beaches","#e08a12"),("Hikes & viewpoints","#9a5b25"),("Camping","#5f7d1f"),("Lakes, rivers & springs","#0f9c9c"),("Wildlife","#2b8a4e"),("Heritage","#8d153a")]
 COL = dict(CATS)
 ICON = {'drop': '<path d="M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z" fill="currentColor"/>', 'sun': '<circle cx="12" cy="10" r="4" fill="currentColor"/><path d="M3 19c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/>', 'peak': '<path d="M2 20 9 7l4 6 3-4 6 11z" fill="currentColor"/>', 'tent': '<path d="M12 4 3 20h18zM12 11l-3 9h6z" fill="currentColor" fill-rule="evenodd"/>', 'wave': '<path d="M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>', 'cave': '<path d="M2 20C3 10 7 5 12 5s9 5 10 15h-6c0-3-2-6-4-6s-4 3-4 6z" fill="currentColor"/>', 'paw': '<circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="12" cy="6.5" r="2.2" fill="currentColor"/><circle cx="17" cy="9" r="2.2" fill="currentColor"/><path d="M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z" fill="currentColor"/>', 'surf': '<path d="M17 3c3 3 1 10-6 17l-3-3C13 9 14 4 17 3z" fill="currentColor"/>', 'stupa': '<path d="M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linecap="round"/>', 'leaf': '<path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z" fill="currentColor"/>'}
-CICO = dict(zip([c for c,_ in CATS], ["drop","sun","peak","tent","wave","cave","paw","surf","stupa","leaf"]))
-def icon(cat, size=24): return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true">{ICON[CICO[cat]]}</svg>'
+CICO = dict(zip([c for c,_ in CATS], ["drop","sun","peak","tent","wave","paw","stupa"]))
+def icon(cat, size=24):  # a category, or the name of an icon
+    return f'<svg viewBox="0 0 24 24" width="{size}" height="{size}" aria-hidden="true">{ICON[CICO.get(cat, cat)]}</svg>'
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
 def slug(s):
@@ -239,7 +240,7 @@ BUILT = [(post,) + tuple(post["build"](ctx)) for post in POSTS]
 MENTION = {}
 for post, items, _, _ in BUILT:
     for it in items: MENTION.setdefault(it["p"]["id"], []).append(post)
-CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","waterfalls-near-ella"],"Beaches":["best-beaches-in-sri-lanka-by-season"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka"],"Hill country":["kandy-to-ella-train","things-to-do-in-ella"],"Water sports":["best-beaches-in-sri-lanka-by-season"],"Lakes, rivers & springs":["places-to-visit-in-sri-lanka"],"Caves":["places-to-visit-in-sri-lanka"]}
+CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","waterfalls-near-ella"],"Beaches":["best-beaches-in-sri-lanka-by-season"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka","kandy-to-ella-train"],"Lakes, rivers & springs":["places-to-visit-in-sri-lanka"]}
 PBY = {q["slug"]: q for q in POSTS}
 def guides_for(p):
     L = list(MENTION.get(p["id"], []))
@@ -436,21 +437,24 @@ for old, (oslug, new) in MERGED.items():
 
 # ---------- category hubs ----------
 BEST = {"Waterfalls": "Most waterfalls are fullest from October to January (north-east monsoon) and around May to July in the south-west hills. In the driest months, February to April and August, many shrink to a trickle.",
-        "Beaches": "South and west coast beaches are best from about November to April. East coast beaches such as Trincomalee, Pasikudah and Arugam Bay are best from about April to September.",
+        "Beaches": "South and west coast beaches are best from about November to April. East coast beaches such as Trincomalee, Pasikudah and Arugam Bay are best from about April to September. Surfing follows the same pattern: the south and west from November to April, Arugam Bay from about April to October.",
         "Hikes & viewpoints": "January to April usually has the clearest skies in the hill country. Start early: views are best before about 10 am, before clouds roll in. The Adam's Peak pilgrimage season runs from December to May.",
         "Camping": "December to April is the driest season in most of the hill country and the south. The east and north are driest from about May to September.",
         "Wildlife": "Yala and Udawalawe are good all year, with February to July often best for Yala. The elephant Gathering at Minneriya and Kaudulla runs from about July to October, peaking in August and September. Whale watching off Mirissa runs from about November to April, and off Trincomalee from about May to September.",
-        "Water sports": "Surf the south and west coasts from November to April and Arugam Bay from about April to October. Kitesurfing in Kalpitiya is best from May to September, with a second season from December to February.",
         "Heritage": "The Cultural Triangle is dry and hot most of the year, with heavier rain from October to January. Visit early in the morning or late afternoon to avoid the midday heat.",
-        "Hill country": "January to April is the driest, clearest time in the hill country. April is the busy holiday season in Nuwara Eliya. Nights are cool all year, so bring a warm layer.",
-        "Lakes, rivers & springs": "Dry zone tanks are fullest after the north-east monsoon, from about December to March. Hill country lakes are pleasant all year.",
-        "Caves": "Caves can be visited all year. Avoid heavy rain, when paths become slippery."}
+        "Lakes, rivers & springs": "Dry zone tanks are fullest after the north-east monsoon, from about December to March. Hill country lakes are pleasant all year. Kitesurfing on the Kalpitiya lagoon is best from May to September."}
 MAPBTN = {c: f'<a class="btn" href="../maps/{k}.html">Print this map</a>' for c, k in (("Waterfalls", "sri-lanka-waterfalls-map"), ("Beaches", "sri-lanka-beach-map"))}
 shutil.rmtree("explore", ignore_errors=True)
 hub = []
 def more_on_map(xs):
     if not xs: return ""
     return f'<p class="small">Also on the map, still waiting for details: ' + ' · '.join(maplink(x) for x in sorted(xs, key=lambda x: x["name"])) + '</p>'
+# Categories dropped on 2026-12-26: their old addresses lead to the closest page, so saved links and Google results still work.
+OLD_CATS = {"hill-country": ("routes/hill-country-route.html", "Hill Country Route"), "water-sports": ("experiences/", "Things to Do in Sri Lanka"), "caves": ("explore/heritage.html", "Heritage Places")}
+os.makedirs("explore", exist_ok=True)
+for old, (to, t) in OLD_CATS.items():
+    u = BASE + to
+    write(f"explore/{old}.html", f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(t)}</title><meta name="robots" content="noindex"><link rel="canonical" href="{u}"><meta http-equiv="refresh" content="0;url=../{to}"></head><body><p>This page has moved to <a href="../{to}">{e(t)}</a>.</p></body></html>')
 for c, col in CATS:
     L = sorted([p for p in P if p["category"] == c], key=lambda p: (thin(p), not p.get("img"), bool(p["needs_check"]), p["name"]))
     if not L: continue
@@ -861,7 +865,7 @@ about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
 <p class="lead">{SITE} (srilankatravelmap.com, also known as Lanka Map) is a free interactive map and travel guide to {len(P)} places to visit in Sri Lanka: waterfalls, beaches, hikes, campsites, national parks, surf spots and heritage sites, in all 25 districts. It is made in Sri Lanka, mainly for local travellers, and is free to use.</p>
 <h2>What you will find here</h2>
 <ul><li>An <a href="./">interactive map</a> of {len(P)} places, with directions, the best time to visit and nearby places for each one.</li>
-<li>Place pages, grouped into <a href="explore/">10 categories</a>.</li>
+<li>Place pages, grouped into <a href="explore/">{len(CATS)} categories</a>.</li>
 <li><a href="blog/">Travel guides</a>, such as the best time to visit Sri Lanka, the Ella train and the tallest waterfalls.</li>
 <li>A traveller community where you can share photos, mark places you have visited and help add missing places.</li></ul>
 <h2>Where our information comes from</h2>
@@ -935,7 +939,7 @@ sw = open("sw.js", encoding="utf-8").read()  # the offline copy must name the sa
 sw2 = re.sub(r'"assets/weather\.js[^"]*"', f'"assets/weather.js{WJS}"', re.sub(r'"map-weather\.js[^"]*"', f'"map-weather.js{MWJS}"', sw))
 if sw2 != sw: open("sw.js", "w", encoding="utf-8").write(sw2)
 ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
-MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Caves":"cave","Wildlife":"paw","Water sports":"surf","Heritage":"stupa","Hill country":"leaf"}
+MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Wildlife":"paw","Heritage":"stupa"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
         '<button class="dme" type="button" data-act="me"><i class="dav" data-ico="user"></i><span><b class="dmen">Join the community</b><small class="dmes">Save places, earn badges, share photos</small></span><i class="dgo" aria-hidden="true">›</i></button>'
         f'<div class="dgrid"><a href="plan/" data-act="plan" style="--c:var(--link)"><i data-ico="cal"></i>Plan your trip</a><a href="explore/" style="--c:#13233a"><i data-ico="list"></i>All {len(P)} places</a><a href="#" data-act="mine" style="--c:#0f9c9c"><i data-ico="trips"></i>My trips</a><a href="#" data-act="feed" style="--c:#e08a12"><i data-ico="feed"></i>Photo feed</a></div>'

@@ -10,7 +10,7 @@ SRC = {  # file: (filter fn, category, subcategory, prefix, template)
     "A viewpoint near {town} in {district} District, mapped by OpenStreetMap contributors. Go early for the clearest views before clouds build up in the afternoon."),
  "n_camp_site.json": (lambda x: x["type"] in ("camp_site","caravan_site"), "Camping", "Campsite", "CS",
     "A campsite near {town} in {district} District, listed in OpenStreetMap. Facilities and booking rules vary, so contact the site before you go."),
- "n_cave.json": (lambda x: x["type"]=="cave_entrance", "Caves", "Cave", "CV",
+ "n_cave.json": (lambda x: x["type"]=="cave_entrance", "Hikes & viewpoints", "Cave", "CV",
     "A cave near {town} in {district} District, mapped in OpenStreetMap. Caves can be slippery and dark: bring a torch, go with a local guide and respect any temple rules."),
  "n_archaeological_site.json": (lambda x: x["type"] in ("archaeological_site","ruins"), "Heritage", "Archaeological site", "AR",
     "An archaeological site near {town} in {district} District, recorded in OpenStreetMap. Many ancient sites are still places of worship, so dress modestly and remove shoes where asked."),

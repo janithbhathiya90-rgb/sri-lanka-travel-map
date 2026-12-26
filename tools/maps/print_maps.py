@@ -158,7 +158,7 @@ cnt = collections.defaultdict(collections.Counter)
 for p in P: cnt[p["district"]][p["province"]] += 1
 PROV = {d: c.most_common(1)[0][0] for d, c in cnt.items() if d}
 TINT = {"Northern": "#fbe2a4", "North Central": "#cfe0b0", "Eastern": "#bfdce6", "North Western": "#f3c3ab", "Central": "#d9cbe8", "Western": "#f6e08e", "Sabaragamuwa": "#bfe0cf", "Uva": "#f4cdd6", "Southern": "#c9d3ee"}
-CATCOL = {"Waterfalls": "#1f7fd6", "Beaches": "#c46f00", "Hikes & viewpoints": "#9a5b25", "Lakes, rivers & springs": "#0c8585", "Caves": "#6e5a86", "Wildlife": "#2b8a4e", "Water sports": "#0a83a8", "Heritage": "#8d153a", "Hill country": "#357a28", "Camping": "#5f7d1f"}
+CATCOL = {"Waterfalls": "#1f7fd6", "Beaches": "#c46f00", "Hikes & viewpoints": "#9a5b25", "Lakes, rivers & springs": "#0c8585", "Wildlife": "#2b8a4e", "Heritage": "#8d153a", "Camping": "#5f7d1f"}
 BASE = "https://srilankatravelmap.com/"
 
 def district_shapes(pg, stroke="#fff", sw=.5):
@@ -206,7 +206,7 @@ def tourist():
     pg.base(parks=True, borders=0); pg.path(G["trunk"], stroke="#c9d1d8", stroke_width=.4); pg.path(G["motorway"], stroke="#eab23a", stroke_width=.6)
     it = numbered(TOURIST); NUMBERS["sri-lanka-tourist-map"] = [p["id"] for *_, p in it]
     index_list(pg, [(n, c, short(p)) for _, _, n, c, p in it], 10.5, 31.5, 47, "Places to visit", 2.7)
-    pg.scale(152, 266); legend(pg, 163, 33, 36.5, [("dot", CATCOL["Heritage"], "Heritage"), ("dot", CATCOL["Wildlife"], "Wildlife"), ("dot", CATCOL["Beaches"], "Beach"), ("dot", CATCOL["Waterfalls"], "Waterfall"), ("dot", CATCOL["Hikes & viewpoints"], "Hike or view"), ("dot", CATCOL["Hill country"], "Hill country"), ("area", "#d6e8cb", "National park"), ("sq", INK, "City or town")])
+    pg.scale(152, 266); legend(pg, 163, 33, 36.5, [("dot", CATCOL["Heritage"], "Heritage"), ("dot", CATCOL["Wildlife"], "Wildlife"), ("dot", CATCOL["Beaches"], "Beach"), ("dot", CATCOL["Waterfalls"], "Waterfall"), ("dot", CATCOL["Hikes & viewpoints"], "Hike or view"), ("dot", CATCOL["Lakes, rivers & springs"], "Lake or lagoon"), ("area", "#d6e8cb", "National park"), ("sq", INK, "City or town")])
     pg.pins(it); pg.cities(["Colombo", "Kandy", "Galle", "Jaffna", "Trincomalee", "Batticaloa", "Kurunegala", "Vavuniya", "Mannar", "Puttalam", "Badulla", "Ratnapura", "Hambantota", "Matara", "Kilinochchi", "Mullaitivu", "Ampara", "Monaragala", "Matale", "Kalutara", "Chilaw"])
     pg.seas("Bay of Bengal", "Indian Ocean"); return pg
 
@@ -323,7 +323,7 @@ def waterfalls():
 
 BEACH = ["B-001", "B-003", "B-005", "B-008", "B-010", "B-014", "B-017", "B-018", "B-019", "B-024", "B-025", "B-026", "B-030", "B-031", "B-032", "B-034", "B-040", "B-045", "B-046", "B-048", "B-052", "B-053", "B-055", "B-056", "B-057", "B-059", "B-060", "B-063", "X-014", "B-006", "B-038"]
 def beaches():
-    allb = [p for p in P if p["category"] == "Beaches"]
+    allb = [p for p in P if p["category"] == "Beaches" and p["subcategory"] not in ("Surf spot", "Snorkelling", "Diving")]
     pg = Page("Sri Lanka beach map", f"{len(BEACH)} beaches by number, and when each coast is at its best", BASE + "#c=beaches", dx=24)
     pg.base(borders=0); pg.path(G["trunk"], stroke="#ced6dc", stroke_width=.4)
     west, east = "#c46f00", "#1a56a0"
