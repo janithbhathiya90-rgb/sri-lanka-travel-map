@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the printable maps (A4 PDF, large PNG and a small preview) into maps/files/.
 Run from the repo root, then rebuild the pages:
-    pip install pillow qrcode && python3 tools/maps/print_maps.py [map ids...] && python3 tools/build_pages.py
+    pip install pillow qrcode shapely && python3 tools/maps/print_maps.py [map ids...] && python3 tools/build_pages.py
 Shapes come from tools/maps/geo.json (OpenStreetMap, ODbL): keep the credit line on every map."""
 import base64, collections, html, json, math, os, re, subprocess, sys, tempfile, urllib.request
 from PIL import Image, ImageFont
@@ -21,7 +21,7 @@ CACHE = os.path.join(tempfile.gettempdir(), "slmap-fonts"); os.makedirs(CACHE, e
 def font_files():
     css = f"{CACHE}/fonts.css"
     if not os.path.exists(css):
-        url = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600"
+        url = "https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400"
         open(css, "wb").write(urllib.request.urlopen(url).read())
     faces = []
     for fam, sty, wt, src in re.findall(r"font-family: '([^']+)';\s*font-style: (\w+);\s*font-weight: (\d+);.*?url\((\S+?)\)", open(css).read(), re.S):
@@ -30,16 +30,16 @@ def font_files():
         faces.append((fam, sty, wt, f))
     return faces
 FACES = font_files()
-FONT = {k: ImageFont.truetype(next(f for a, s, w, f in FACES if (a, s, w) == v), 100) for k, v in {"r": ("Lato", "normal", "400"), "b": ("Lato", "normal", "700"), "i": ("Lato", "italic", "400"), "t": ("Playfair Display", "normal", "600")}.items()}
+FONT = {k: ImageFont.truetype(next(f for a, s, w, f in FACES if (a, s, w) == v), 100) for k, v in {"r": ("Lato", "normal", "400"), "b": ("Lato", "normal", "700"), "i": ("Lato", "italic", "400"), "t": ("Lato", "normal", "700")}.items()}
 def width(t, size, f="b"): return FONT[f].getlength(t) * size / 100
 CSS = "".join(f"@font-face{{font-family:'{a}';font-style:{s};font-weight:{w};src:url(data:font/ttf;base64,{base64.b64encode(open(f,'rb').read()).decode()})}}" for a, s, w, f in FACES)
 
 # ---------- drawing helpers (millimetres on an A4 page) ----------
 def text(x, y, t, size, f="b", fill=INK, anchor="start", halo=None, rot=None):
-    fam = "Playfair Display" if f == "t" else "Lato"
+    fam = "Lato"
     st = f' stroke="{halo}" stroke-width="{size*.28:.2f}" stroke-linejoin="round" paint-order="stroke"' if halo else ""
     r = f' transform="rotate({rot:.1f} {x:.2f} {y:.2f})"' if rot else ""
-    return f'<text x="{x:.2f}" y="{y:.2f}" font-family="{fam}" font-size="{size}" font-weight="{ {"b": 700, "t": 600}.get(f, 400) }"{" font-style=\"italic\"" if f == "i" else ""} fill="{fill}" text-anchor="{anchor}"{st}{r}>{e(t)}</text>'
+    return f'<text x="{x:.2f}" y="{y:.2f}" font-family="{fam}" font-size="{size}" font-weight="{ {"b": 700, "t": 700}.get(f, 400) }"{" font-style=\"italic\"" if f == "i" else ""} fill="{fill}" text-anchor="{anchor}"{st}{r}>{e(t)}</text>'
 
 def wrap(t, size, w, f="r"):
     out, cur = [], ""

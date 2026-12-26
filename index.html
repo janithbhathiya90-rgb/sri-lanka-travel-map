@@ -31,7 +31,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://srilankatravelmap.com/#org", "name": "Sri Lanka Travel Map", "alternateName": ["Lanka Map", "srilankatravelmap.com"], "url": "https://srilankatravelmap.com/", "logo": {"@type": "ImageObject", "url": "https://srilankatravelmap.com/icons/icon-512.png", "width": 512, "height": 512}, "email": "info@srilankatravelmap.com", "description": "A free interactive travel map and guide to places to visit in Sri Lanka, built for local and visiting travellers."}, {"@type": "WebSite", "@id": "https://srilankatravelmap.com/#website", "name": "Sri Lanka Travel Map", "alternateName": "Lanka Map", "url": "https://srilankatravelmap.com/", "description": "Free interactive travel map of Sri Lanka: waterfalls, beaches, hikes, campsites, wildlife and heritage sites, with directions and travel guides.", "inLanguage": "en", "publisher": {"@id": "https://srilankatravelmap.com/#org"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="maplibre-gl.css">
 <style>
 :root{
@@ -63,10 +63,10 @@ button{font:inherit;color:inherit}
 .searchbar input{flex:1;border:0;outline:0;background:none;font:400 16px "Lato",sans-serif;color:var(--ink);padding:8px 0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;letter-spacing:-.01em;white-space:nowrap;padding-right:6px;border-right:1px solid var(--line);margin-right:4px}
 .brand{border:0;border-right:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:inherit;font-weight:700;min-height:44px;min-width:44px}
-/* Two fonts only: Playfair Display 600 for titles and the site name, Lato 400/700 for everything else (the weights we load). */
+/* One font: Lato. 700 for titles, names and buttons, 400 for the rest (the only weights we load). */
 /* Browsers make <b> inside bold text extra bold (900), a weight we do not load. */
 b,strong{font-weight:700}
-h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl strong{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-variant-numeric:lining-nums;letter-spacing:0}
+h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl strong{font-family:"Lato",system-ui,sans-serif;font-weight:700;font-variant-numeric:lining-nums;letter-spacing:0}
 .drawer{position:fixed;inset:0;z-index:70;display:none}.drawer.open{display:block}
 .drawer .scrim{position:absolute;inset:0;background:rgba(5,15,22,.5)}
 .drawer nav{position:absolute;top:0;bottom:0;left:0;width:min(360px,88vw);background:var(--bg);color:var(--ink);box-shadow:var(--shadow);overflow:auto;padding:calc(14px + var(--safet)) 16px calc(20px + var(--safeb));transform:translateX(-100%);transition:transform .25s;border-radius:0 28px 28px 0;outline:0}
@@ -147,7 +147,7 @@ h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl str
 .handle{display:grid;place-items:center;cursor:grab;touch-action:none;border:0;background:none;width:100%;height:26px;padding:8px 0 4px;flex:none}.handle:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:12px}
 .handle i{width:40px;height:5px;border-radius:9px;background:var(--line)}
 .shead{padding:6px 18px 10px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
-.shead h1{margin:0;font-size:20px;line-height:1.15;font-weight:600}
+.shead h1{margin:0;font-size:20px;line-height:1.15;font-weight:700}
 .shead p{margin:2px 0 0;color:var(--mute);font-size:13px}
 .sort{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border-radius:12px;padding:3px}
 .sort button{border:0;background:none;border-radius:9px;padding:8px 10px;min-height:44px;font-weight:700;font-size:12px;cursor:pointer;color:var(--mute);white-space:nowrap}
@@ -188,7 +188,7 @@ h1,h2:not(.fh),h3,.intro .ih,.brand,.drawer .dlogo span,.hero.np strong,.lvl str
 .credit{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
 .pbody{flex:none;padding:16px 18px calc(20px + var(--safeb))}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mute);text-transform:none}.kind svg{color:var(--c);flex:none}
-.pbody h2{margin:4px 0 2px;font-size:26px;line-height:1.1;font-weight:600}
+.pbody h2{margin:4px 0 2px;font-size:26px;line-height:1.1;font-weight:700}
 .where{color:var(--mute);font-size:13.5px;margin:0}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
 .pbtn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:12px 10px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;background:var(--soft);color:var(--ink);min-height:48px}
@@ -400,7 +400,7 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
 .intro .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:6px 12px;border-radius:999px;opacity:0;animation:rise .7s .1s forwards}
 .intro .eyebrow i{width:8px;height:8px;border-radius:50%;background:#ff9f43;box-shadow:0 0 0 0 rgba(255,159,67,.7);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,159,67,0)}100%{box-shadow:0 0 0 0 rgba(255,159,67,0)}}
-.intro .ih{font-size:clamp(36px,5.6vw,68px);line-height:1.04;font-weight:600;margin:18px 0 0;opacity:0;animation:rise .8s .25s forwards}
+.intro .ih{font-size:clamp(36px,5.6vw,68px);line-height:1.04;font-weight:700;margin:18px 0 0;opacity:0;animation:rise .8s .25s forwards}
 .intro .rot{display:inline-grid;vertical-align:bottom;height:1.08em;overflow:hidden}
 .intro .rot span{grid-area:1/1;color:#ff9f43;transform:translateY(110%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
 .intro .rot span.on{transform:none;opacity:1}
