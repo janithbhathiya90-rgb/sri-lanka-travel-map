@@ -186,7 +186,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <meta property="og:url" content="{canon}"><meta property="og:image" content="{og}">{ogx}<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{og}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#16323a">
 {head}{ld}

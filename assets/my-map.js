@@ -59,23 +59,23 @@
   function draw() {
     var c = document.createElement("canvas"), x = c.getContext("2d"), n = count(mine), W = 1080, H = 1350;
     c.width = W; c.height = H;
-    var fonts = document.fonts ? Promise.all(['600 80px "Playfair Display"', "400 30px Lato", "700 30px Lato"].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
+    var fonts = document.fonts ? Promise.all(["400 30px Lato", "700 30px Lato"].map(function (f) { return document.fonts.load(f); })).catch(function () {}) : Promise.resolve();
     return fonts.then(function () {
       x.fillStyle = "#16323a"; x.fillRect(0, 0, W, H);
       x.fillStyle = "#fffaf3"; x.textBaseline = "alphabetic";
-      var t = title(), s = 88; do { x.font = '600 ' + s + 'px "Playfair Display", Georgia, serif'; s -= 4; } while (x.measureText(t).width > W - 128 && s > 40);
+      var t = title(), s = 88; do { x.font = '700 ' + s + 'px Lato, sans-serif'; s -= 4; } while (x.measureText(t).width > W - 128 && s > 40);
       x.fillText(t, 64, 142);
       /* map on the right */
       x.save(); x.translate(424, 196); x.scale(.62, .62); x.translate(-60, -60); x.lineJoin = "round";
       D.forEach(function (d) { var p = new Path2D(d[3]); x.fillStyle = mine[d[0]] ? "#ff9f43" : "#33545d"; x.fill(p); x.strokeStyle = "#16323a"; x.lineWidth = 4; x.stroke(p); });
       x.restore();
       /* score on the left */
-      x.fillStyle = "#ff9f43"; x.font = '600 210px "Playfair Display", Georgia, serif'; if ("fontVariantNumeric" in c.style) c.style.fontVariantNumeric = "lining-nums";
+      x.fillStyle = "#ff9f43"; x.font = '700 210px Lato, sans-serif';
       x.fillText(String(n), 56, 760);
       x.fillStyle = "#fffaf3"; x.font = "700 40px Lato, sans-serif"; x.fillText("of 25 districts", 64, 826);
       var provs = {}; D.forEach(function (d) { if (mine[d[0]]) provs[d[1]] = 1; });
       x.fillStyle = "#c9d6d8"; x.font = "400 34px Lato, sans-serif"; x.fillText(count(provs) + " of 9 provinces", 64, 878);
-      x.fillStyle = "#fffaf3"; x.font = '600 46px "Playfair Display", Georgia, serif'; x.fillText(level(n), 64, 962);
+      x.fillStyle = "#fffaf3"; x.font = '700 46px Lato, sans-serif'; x.fillText(level(n), 64, 962);
       x.fillStyle = "#c8452a"; x.fillRect(0, H - 118, W, 118);
       x.fillStyle = "#fff"; x.font = "700 36px Lato, sans-serif"; x.fillText("Make yours at srilankatravelmap.com", 64, H - 47);
       x.fillStyle = "#c9d6d8"; x.font = "400 20px Lato, sans-serif"; x.textAlign = "right"; x.fillText("Borders © OpenStreetMap contributors", W - 40, H - 136);
