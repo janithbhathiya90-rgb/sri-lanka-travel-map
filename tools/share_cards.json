@@ -7002,8 +7002,32 @@
 "icon": "",
 "img": "",
 "kicker": "Live weather",
-"sub": "Now and the next 5 days in 49 towns",
+"sub": "Now and the next 5 days in 82 towns",
 "title": "Sri Lanka weather by town"
+},
+"weather-ahangama": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Ahangama weather"
+},
+"weather-ambalangoda": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/5b7d1393fca8.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Ambalangoda weather"
+},
+"weather-ampara": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Ampara weather"
 },
 "weather-anuradhapura": {
 "color": "#1f7fd6",
@@ -7029,6 +7053,22 @@
 "sub": "Rain and temperature for every month",
 "title": "Badulla weather"
 },
+"weather-balangoda": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/32fd6734bf2f.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Balangoda weather"
+},
+"weather-bandarawela": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/4624d6c6162a.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Bandarawela weather"
+},
 "weather-batticaloa": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7036,6 +7076,30 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Batticaloa weather"
+},
+"weather-belihuloya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/32fd6734bf2f.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Belihuloya weather"
+},
+"weather-bentota": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/4164badba15d.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Bentota weather"
+},
+"weather-chilaw": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/5be0eaf99f7d.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Chilaw weather"
 },
 "weather-colombo": {
 "color": "#1f7fd6",
@@ -7045,6 +7109,30 @@
 "sub": "Rain and temperature for every month",
 "title": "Colombo weather"
 },
+"weather-dambulla": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/46308818e7b1.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Dambulla weather"
+},
+"weather-deniyaya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Deniyaya weather"
+},
+"weather-dickwella": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/dbf48507d547.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Dickwella weather"
+},
 "weather-ella": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7052,6 +7140,14 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Ella weather"
+},
+"weather-embilipitiya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/a4918f2f6f16.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Embilipitiya weather"
 },
 "weather-galle": {
 "color": "#1f7fd6",
@@ -7061,6 +7157,22 @@
 "sub": "Rain and temperature for every month",
 "title": "Galle weather"
 },
+"weather-gampola": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/7d3086c4910e.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Gampola weather"
+},
+"weather-habarana": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/ee267377557f.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Habarana weather"
+},
 "weather-hambantota": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7068,6 +7180,30 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Hambantota weather"
+},
+"weather-haputale": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/4624d6c6162a.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Haputale weather"
+},
+"weather-hatton": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/b3f088a88204.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Hatton weather"
+},
+"weather-hikkaduwa": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/6860d0484b9a.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Hikkaduwa weather"
 },
 "weather-jaffna": {
 "color": "#1f7fd6",
@@ -7077,6 +7213,22 @@
 "sub": "Rain and temperature for every month",
 "title": "Jaffna weather"
 },
+"weather-kalpitiya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/e473fbebbc63.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kalpitiya weather"
+},
+"weather-kalutara": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/3ae0d88485ae.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kalutara weather"
+},
 "weather-kandy": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7084,6 +7236,38 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Kandy weather"
+},
+"weather-kataragama": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/be828b0784a8.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kataragama weather"
+},
+"weather-kegalle": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/9adc872b39b7.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kegalle weather"
+},
+"weather-kilinochchi": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/cb29da4274aa.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kilinochchi weather"
+},
+"weather-kitulgala": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/22b7d0d754b9.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Kitulgala weather"
 },
 "weather-kurunegala": {
 "color": "#1f7fd6",
@@ -7093,6 +7277,62 @@
 "sub": "Rain and temperature for every month",
 "title": "Kurunegala weather"
 },
+"weather-mahiyanganaya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/fc20f0672f4f.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Mahiyanganaya weather"
+},
+"weather-mannar": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/e6b32e7d4bb2.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Mannar weather"
+},
+"weather-matale": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/3512e0f090a7.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Matale weather"
+},
+"weather-matara": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/d470cd079813.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Matara weather"
+},
+"weather-mirissa": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/a599d3e8a382.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Mirissa weather"
+},
+"weather-monaragala": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/6e1523689f3b.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Monaragala weather"
+},
+"weather-mullaitivu": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/cb29da4274aa.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Mullaitivu weather"
+},
 "weather-negombo": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7100,6 +7340,14 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Negombo weather"
+},
+"weather-nilaveli": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/394bd16b61ec.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Nilaveli weather"
 },
 "weather-nuwara-eliya": {
 "color": "#1f7fd6",
@@ -7109,6 +7357,30 @@
 "sub": "Rain and temperature for every month",
 "title": "Nuwara Eliya weather"
 },
+"weather-pasikudah": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/8b1b486968fb.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Pasikudah weather"
+},
+"weather-polonnaruwa": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/0a7263765444.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Polonnaruwa weather"
+},
+"weather-puttalam": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/fd1d19cf2568.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Puttalam weather"
+},
 "weather-ratnapura": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7117,6 +7389,38 @@
 "sub": "Rain and temperature for every month",
 "title": "Ratnapura weather"
 },
+"weather-sigiriya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/4cffa47da516.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Sigiriya weather"
+},
+"weather-talawakele": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/f0d67b41109b.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Talawakele weather"
+},
+"weather-tangalle": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/3404c5719f14.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Tangalle weather"
+},
+"weather-tissamaharama": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/5475b76f9b23.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Tissamaharama weather"
+},
 "weather-trincomalee": {
 "color": "#1f7fd6",
 "icon": "",
@@ -7124,5 +7428,53 @@
 "kicker": "5-day forecast",
 "sub": "Rain and temperature for every month",
 "title": "Trincomalee weather"
+},
+"weather-udawalawe": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/a4918f2f6f16.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Udawalawe weather"
+},
+"weather-unawatuna": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/7109dcd03828.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Unawatuna weather"
+},
+"weather-vavuniya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/48ae40143ce8.jpg",
+"kicker": "5-day forecast",
+"sub": "Rain and temperature for every month",
+"title": "Vavuniya weather"
+},
+"weather-weligama": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/da86a20099f1.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Weligama weather"
+},
+"weather-welimada": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/df8e844f001c.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Welimada weather"
+},
+"weather-wellawaya": {
+"color": "#1f7fd6",
+"icon": "",
+"img": "img/b699be3fa6a8.jpg",
+"kicker": "5-day forecast",
+"sub": "Live now, with the best months to visit",
+"title": "Wellawaya weather"
 }
 }
