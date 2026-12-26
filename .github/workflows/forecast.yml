@@ -1,0 +1,31 @@
+# Saves the town forecasts on the site every 4 hours (tools/fetch_forecast.py). Free: GitHub does not charge public repositories.
+# To stop it: Actions tab > Save town forecasts > "..." > Disable workflow. The pages then ask MET Norway directly again.
+name: Save town forecasts
+on:
+  schedule:
+    - cron: "23 1,5,9,13,17,21 * * *"   # UTC, off the full hour as MET asks; Sri Lanka time is 5.5 hours ahead
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: forecast
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fetch_forecast.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A forecast
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update town forecasts"
+          for i in 1 2 3 4; do git push -q && break; git pull -q --rebase; sleep 5; done
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin -h refs/heads/${GITHUB_REF_NAME} | cut -f1)"
+          # A push made with this token does not rebuild GitHub Pages by itself, so ask for a build.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
