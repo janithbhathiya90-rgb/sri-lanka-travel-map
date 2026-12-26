@@ -135,6 +135,19 @@ def share_card(path, og_img, card):
 NO_ADS = {"404.html", "privacy.html", "terms.html", "community.html", "stays/owner.html"}
 NO_HOTJAR = {"stays/owner.html"}  # a form with contact details, so visits are not recorded
 
+def has_ads(path, robots):
+    """Google ads only on pages with real writing of their own. AdSense does not allow ads on low-value pages or pages that only help people navigate."""
+    if path in NO_ADS or robots and "noindex" in robots: return False
+    if path in MENU_PAGES or path.endswith("/index.html") and path[:-10] in MENU_PAGES: return False
+    if path.startswith("explore/"): return path in GUIDE_PATHS
+    if path.startswith("maps/"): return False  # downloads and number lists
+    if path.startswith("place/"): return path in WRITTEN
+    return True
+# Lists and menus: useful to visitors, but not places for ads.
+MENU_PAGES = {"explore/", "blog/", "magazine/", "plan/", "trip-quiz/", "weather/", "maps/", "routes/", "months/", "experiences/"}
+WRITTEN = {f'place/{p["slug"]}.html' for p in P if p["id"] in NOTES}
+GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
+
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
@@ -151,9 +164,10 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     osz = img_size(og_img or "icons/share.jpg")
     ogx = (f'<meta property="og:image:width" content="{osz[0]}"><meta property="og:image:height" content="{osz[1]}">' if osz else "") + f'<meta property="og:image:alt" content="{e(og_alt or title)}">'
     rob = f'<meta name="robots" content="{robots}">' if robots else '<meta name="robots" content="max-image-preview:large">'
-    # Google AdSense (Janith, 2026-12-16): content pages only, never the map app, 404 or legal pages
-    ads = "" if path in NO_ADS else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
-    cookie = "" if path in NO_ADS else ' · <a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
+    # Google AdSense (Janith, 2026-12-16): content pages only, never the map app, 404 or legal pages. See has_ads().
+    show_ads = has_ads(path, robots)
+    ads = "" if not show_ads else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
+    cookie = "" if not show_ads else ' · <a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
     hotjar = "" if path in NO_HOTJAR else f'<script defer src="{up}assets/hotjar.js"></script>\n'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
@@ -191,6 +205,10 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 </body></html>"""
 
 SHARE = '<button class="btn" type="button" onclick="var t=this,c=document.querySelector(\'link[rel=canonical]\'),u=c?c.href:location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
+
+def maplink(p):
+    """Places without real details yet open on the map, not on their own near-empty page."""
+    return f'<a href="../#{p["id"]}">{e(p["name"])}</a>'
 
 def card(p, depth, extra=""):
     up = "../"*depth
@@ -348,7 +366,6 @@ for p in P:
     summary = f'{p["name"]} is {article(sub)} {"" if intown else "in "}{where_}.'
     if p.get("height_m"):
         summary += f' It is about {p["height_m"]} m {"high" if p["category"]=="Waterfalls" else "above sea level"}.'
-    if p["best_time"]: summary += f' Best time to visit: {lc(first_sentence(p["best_time"]).rstrip("."))}.'
     meta = trim(f'{lead2(desc).rstrip(".")}. {sub} in {p["district"]}, Sri Lanka: map, directions & best time.' if not TPL.search(desc) else f'{p["name"]}: {article(sub)} in {p["district"]} District, Sri Lanka, {ref}. Map, GPS location, directions and nearby places.')
     nm = p["name"]
     s2 = "" if sub.lower() in nm.lower() else f"{sub}, "
@@ -362,12 +379,10 @@ for p in P:
     cr_html, cr_ld = crumbs([("Places","explore/"),(p["category"],f"explore/{CSLUG[p['category']]}.html"),(p["name"],None)], 1)
     gl = guides_for(p)
     faq = [(f'Where is {nm}?', f'{nm} is {"" if intown else "in "}{where_}' + (f', near {p["nearest_town"]}' if p["nearest_town"] and p["nearest_town"] not in (p["district"], town) and p["nearest_town"] not in nm else '') + f'. GPS coordinates: {p["lat"]:.5f}, {p["lon"]:.5f}.')]
-    if p["access"]: faq.append((f'How do I get to {nm}?', p["access"].rstrip(".") + ". The \"Get directions\" button on this page opens Google Maps directions from where you are."))
-    if p["best_time"]: faq.append((f'When is the best time to visit {nm}?', p["best_time"].rstrip(".") + "."))
+    # How to get there, the best time and nearby places have their own sections above, so the questions don't repeat them.
     if fee: faq += fee_faq(p)
     elif p.get("entry_fee"): faq.append((f'Is there an entry fee for {nm}?', FEE.get(p["entry_fee"], p["entry_fee"].rstrip(".") + ".") + " Fees change, so check the current price on arrival."))
     if p.get("height_m") and p["category"] == "Waterfalls": faq.append((f'How tall is {nm}?', f'{nm} is about {p["height_m"]} m tall. Heights differ between sources, so treat this as a guide.'))
-    faq.append((f'What is there to see near {nm}?', "Good places to visit nearby on " + SITE + " are " + ", ".join(f'{x["name"]} ({fmt_km(d)})' for x,d in near[:3]) + f' and {near[3][0]["name"]} ({fmt_km(near[3][1])}).'))
     body = f"""<article class="wrap place">
 {cr_html}
 {hero}
@@ -382,12 +397,12 @@ for p in P:
 {f'<h2>How to get to {e(nm)}</h2><p>{linkify(p["access"], p["id"], limit=2)}</p>' if p['access'] else ''}
 {fee_section(p) if fee else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
-{f'<p class="note">The location and details of this place come from open map data and have not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
+{f'<p class="note">{"The way there and the best season have" if p["id"] in NOTES else "The location and details of this place come from open map data and have"} not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
 {experience_pages.place_block(globals(), p)}
 <h2>Nearby places</h2>
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
-{'<p class="small">Also close by, still waiting for details: '+', '.join(f'<a href="{x["slug"]}.html">{e(x["name"])}</a>' for x in close)+'.</p>' if close else ''}
+{'<p class="small">Also close by, still waiting for details: '+', '.join(maplink(x) for x in close)+'.</p>' if close else ''}
 <p><a href="../explore/{DSLUG[p['district']]}.html">All places to visit in {e(p['district'])} District</a></p>
 {stays_page.near(p, km)}
 <h2>Questions travellers ask about {e(nm)}</h2>
@@ -431,6 +446,9 @@ BEST = {"Waterfalls": "Most waterfalls are fullest from October to January (nort
 MAPBTN = {c: f'<a class="btn" href="../maps/{k}.html">Print this map</a>' for c, k in (("Waterfalls", "sri-lanka-waterfalls-map"), ("Beaches", "sri-lanka-beach-map"))}
 shutil.rmtree("explore", ignore_errors=True)
 hub = []
+def more_on_map(xs):
+    if not xs: return ""
+    return f'<p class="small">Also on the map, still waiting for details: ' + ' · '.join(maplink(x) for x in sorted(xs, key=lambda x: x["name"])) + '</p>'
 for c, col in CATS:
     L = sorted([p for p in P if p["category"] == c], key=lambda p: (thin(p), not p.get("img"), bool(p["needs_check"]), p["name"]))
     if not L: continue
@@ -455,7 +473,7 @@ for c, col in CATS:
 <p>Tap a place for photos, directions, the best time to visit and what's nearby, or <a href="../">see them all on the map</a>.</p>
 <div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a>{MAPBTN.get(c, "")}</div>
 <nav class="jump" aria-label="Jump to province">{''.join(f'<a href="#{slug(pv)}">{e(pv)} <small>{len(xs)}</small></a>' for pv,xs in provs)}</nav>
-{''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+'</div>' for pv,xs in provs)}
+{''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs if not thin(x))+'</div>'+more_on_map([x for x in xs if thin(x)]) for pv,xs in provs)}
 {experience_pages.category_block(globals(), c)}
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
@@ -559,7 +577,7 @@ for h in DHUB:
     tg = TOWN_GUIDES.get(d); dt = DISTRICT_TOWN.get(d, d)
     lists = f"""{experience_pages.district_block(globals(), d)}
 {''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
-{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(f'<a href="../place/{x["slug"]}.html">{e(x["name"])}</a>' for x in rest) + '</p>') if rest else ''}
+{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(maplink(x) for x in rest) + '</p>') if rest else ''}
 <h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
 <p>Been here? <a href="../maps/my-sri-lanka-map.html">Mark {e(d)} on your own Sri Lanka map</a>, or print the <a href="../maps/sri-lanka-district-map.html">district map of Sri Lanka</a>.</p>
@@ -767,7 +785,7 @@ for post, items, intro, outro in BUILT:
 {before}
 {table}
 {''.join(secs)}
-{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li><a href="../place/{it["p"]["slug"]}.html">{e(it["p"]["name"])}</a> · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
+{('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li>{maplink(it["p"])} · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
 {''.join(f'<p>{out_links(linkify(x, limit=lim, seen=seen), post["slug"]) if inmag else linkify(x, limit=lim, seen=seen)}</p>' for x in outro)}
 {('<h2>Frequently asked questions</h2>' + faq_html(pfaq)) if pfaq else ''}
 <div class="cta"><strong>Plan it on the map</strong><span>Save the places you like, mark the ones you've visited and unlock badges as you explore Sri Lanka.</span><a class="btn go" href="../">Open {SITE}</a></div>
@@ -841,13 +859,13 @@ about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
 <p class="lead">{SITE} (srilankatravelmap.com, also known as Lanka Map) is a free interactive map and travel guide to {len(P)} places to visit in Sri Lanka: waterfalls, beaches, hikes, campsites, national parks, surf spots and heritage sites, in all 25 districts. It is made in Sri Lanka, mainly for local travellers, and is free to use.</p>
 <h2>What you will find here</h2>
 <ul><li>An <a href="./">interactive map</a> of {len(P)} places, with directions, the best time to visit and nearby places for each one.</li>
-<li>A page for every place, grouped into <a href="explore/">10 categories</a>.</li>
+<li>Place pages, grouped into <a href="explore/">10 categories</a>.</li>
 <li><a href="blog/">Travel guides</a>, such as the best time to visit Sri Lanka, the Ella train and the tallest waterfalls.</li>
 <li>A traveller community where you can share photos, mark places you have visited and help add missing places.</li></ul>
 <h2>Where our information comes from</h2>
-<p>Place locations come from open data: <a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a>, <a href="https://www.wikidata.org" rel="noopener">Wikidata</a> and <a href="https://www.geonames.org" rel="noopener">GeoNames</a>. Descriptions, seasons and access notes for the best-known places are written and checked by our team. {nphoto} places have a photo from <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>, credited on each page; the rest are waiting for travellers to share the first one.</p>
+<p>Place locations come from open data: <a href="https://www.openstreetmap.org" rel="noopener">OpenStreetMap</a>, <a href="https://www.wikidata.org" rel="noopener">Wikidata</a> and <a href="https://www.geonames.org" rel="noopener">GeoNames</a>. Our team writes the descriptions, using published sources such as Wikipedia, and adds seasons and access notes. If something has not been confirmed by a traveller yet, the page says so. {nphoto} places have a photo from <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>, credited on each page; the rest are waiting for travellers to share the first one.</p>
 <h2>How we check places</h2>
-<p>Places marked "still being confirmed" have a location from open data but details we have not yet checked. Places with only basic open-data details are kept out of search engines until a traveller or our team adds real information. Entry fees, opening hours and train services in Sri Lanka change often, so always check locally before you go, especially after heavy rain or storms.</p>
+<p>Places marked "still being confirmed" have a location from open data but details we have not yet checked. Places with only basic open-data details are shown as pins on the map. Their pages are kept out of search engines and carry no ads until a traveller or our team adds real information. Entry fees, opening hours and train services in Sri Lanka change often, so always check locally before you go, especially after heavy rain or storms.</p>
 <h2>Contact and corrections</h2>
 <p>Found a mistake, a closed place or a missing one? Email <a href="mailto:{CONTACT}">{CONTACT}</a> or use "Add a missing place" in the map menu. We read every message.</p>
 <p class="small">Last updated %%UPDATED%%</p>
