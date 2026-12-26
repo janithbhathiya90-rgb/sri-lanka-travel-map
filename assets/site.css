@@ -1,7 +1,6 @@
-:root{color-scheme:light dark;--bg:#fff;--ink:#13233a;--mute:#50627a;--line:#dce6ef;--soft:#f0f6fc;--sea:#c5e6f7;--brand:#13233a;
+:root{color-scheme:only light;/* Light for everyone, also on phones in dark mode (Janith, 2026-12-26). "only" stops browsers darkening the page */--bg:#fff;--ink:#13233a;--mute:#50627a;--line:#dce6ef;--soft:#f0f6fc;--sea:#c5e6f7;--brand:#13233a;
  --btn:#5cbdf0;--on:#102f40;/* main buttons: sky blue with dark text. The same pair is in index.html */
  --link:#1a56a0;--acc:#f3bc44}/* golden yellow: the chosen option and the open tab */
-@media(prefers-color-scheme:dark){:root{--bg:#101a28;--ink:#eaf1f8;--mute:#a5b5c7;--line:#26364a;--soft:#192637;--link:#8fcdf5;--sea:#1d3a50}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Lato",system-ui,sans-serif;overflow-x:clip}

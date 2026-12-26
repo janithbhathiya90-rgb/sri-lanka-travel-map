@@ -22,7 +22,6 @@
 @media(hover:hover){#mm path:hover{fill:#e4f2fb}#mm path.on:hover{fill:#154784}}
 #mm .lab text{font-family:Lato,sans-serif;font-weight:700;fill:#13233a;text-anchor:middle;pointer-events:none}
 #mm .lab text.on{fill:#fff}
-@media(prefers-color-scheme:dark){.mmap{background:#1d3a50}}
 .score{display:flex;align-items:center;gap:16px}
 .score>b{font-size:76px;line-height:1;color:var(--link)}
 .score span{font-size:17px;color:var(--mute);line-height:1.35}.score strong{display:block;color:var(--ink);font-size:20px}

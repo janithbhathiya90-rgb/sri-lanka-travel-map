@@ -34,14 +34,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="maplibre-gl.css">
 <style>
-:root{
+:root{color-scheme:only light;/* light for everyone, also on phones in dark mode (Janith, 2026-12-26) */
  --bg:#fff;--ink:#13233a;--mute:#50627a;--line:#dce6ef;--soft:#f0f6fc;--glass:rgba(255,255,255,.94);--sea:#c5e6f7;
  --btn:#5cbdf0;--on:#102f40;/* main buttons: sky blue with dark text. The same pair is in assets/site.css */
  --link:#1a56a0;/* text links, icons and map numbers: never red, which reads as an error */
  --brand:#13233a;--acc:#f3bc44;/* golden yellow: the chosen category, the open tab and Ask */--shadow:0 6px 24px rgba(19,35,58,.12),0 1px 4px rgba(19,35,58,.08);
  --r:20px;--safeb:env(safe-area-inset-bottom,0px);--safet:env(safe-area-inset-top,0px);
 }
-@media(prefers-color-scheme:dark){:root{--bg:#101a28;--ink:#eaf1f8;--mute:#a5b5c7;--line:#26364a;--soft:#192637;--link:#8fcdf5;--sea:#1d3a50;--glass:rgba(16,26,40,.94);--shadow:0 12px 40px rgba(0,0,0,.5)}}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
@@ -380,7 +379,6 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
 .skiplink{position:fixed;left:12px;top:-60px;z-index:90;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;text-decoration:none}.skiplink:focus{top:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .intro{--land:#f7f3e6;--hill:#c5dcb4;--coast:#1a56a0;position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:100%;overflow:hidden;color:var(--ink);outline:none}
-@media(prefers-color-scheme:dark){.intro{--land:#33465a;--hill:#4c6d5c;--coast:#8fcdf5}}
 .intro[hidden]{display:none}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 95% at 76% 50%,var(--sea) 0%,var(--sea) 35%,var(--bg) 100%),var(--bg);transition:opacity .6s ease}
 .intro .copy{position:relative;z-index:2;grid-column:1;grid-row:1;align-self:center;padding:calc(24px + var(--safet)) 24px calc(24px + var(--safeb)) clamp(24px,6vw,88px);max-width:680px;transition:opacity .3s}

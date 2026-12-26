@@ -11,7 +11,7 @@ r('style:"map-style.json"', 'style:{version:8,glyphs:"lkg://{fontstack}/{range}"
 r('customAttribution:"Places:', 'customAttribution:"Map: © OpenStreetMap contributors, Protomaps · Places:')
 r(' map.addLayer({id:"cluster-n",type:"symbol",source:"places",filter:["has","point_count"],layout:{"text-field":["get","point_count_abbreviated"],"text-font":["Noto Sans Bold"],"text-size":13,"text-allow-overlap":true},paint:{"text-color":"#fff"}});\n', '')
 r(' ready=true;render();', ' map.on("render",counts);\n ready=true;render();')
-r('const RM=', 'const DARK=matchMedia("(prefers-color-scheme: dark)").matches;\nconst RM=')
+r('const RM=', 'const DARK=false;/* the site is always light */\nconst RM=')
 r('/* ---------- Map ---------- */', '''const ABS=location.href.split("#")[0].split("?")[0].replace(/[^/]*$/,"");
 const IDX=fetch("map/idx.json").then(r=>r.json()),CH={};
 const b64=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
