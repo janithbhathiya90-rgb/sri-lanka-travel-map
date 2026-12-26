@@ -76,5 +76,5 @@ def build(g):
            "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "LKR"}, "publisher": {"@id": BASE + "#org"}}
     img = by["H-006"]["img"]
     write("trip-quiz/index.html", layout("Sri Lanka Trip Quiz: Find Your Perfect Itinerary", "Take our free five-question quiz to find your perfect Sri Lanka trip. Get places to visit and a day-by-day itinerary for 3 to 21 days, on any budget.",
-        "trip-quiz/", body, 1, img, [app, cr_ld, g["faq_ld"](FAQ)], card={"title": "Find your perfect Sri Lanka trip", "kicker": "5-question quiz", "sub": "Places to visit and a ready-made itinerary", "color": "#c8452a", "icon": ""}, head=HEAD))
+        "trip-quiz/", body, 1, img, [app, cr_ld, g["faq_ld"](FAQ)], card={"title": "Find your perfect Sri Lanka trip", "kicker": "5-question quiz", "sub": "Places to visit and a ready-made itinerary", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["trip-quiz/"] = "trip-quiz/index.html"; g["pages"].append(("trip-quiz/", img))

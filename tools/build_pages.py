@@ -605,7 +605,7 @@ for h in DHUB:
             "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{p['slug']}.html","name":p["name"]} for i,p in enumerate(good[:30])]}}
     ph = h["photo"]["img"] if h["photo"] else None
     write(h["path"], layout(title, meta, h["path"], body, 1, ph, [coll, cr_ld] + extra_ld, robots="noindex,follow" if thin_hub else None,
-        card={"title": f"Places to visit in {tg['town']}" if tg else f"Places to visit in {d} District", "kicker": "Town guide" if tg else f"{h['n']} places on the map", "sub": f"{h['prov']} Province, Sri Lanka", "color": "#c8452a", "icon": ""}))
+        card={"title": f"Places to visit in {tg['town']}" if tg else f"Places to visit in {d} District", "kicker": "Town guide" if tg else f"{h['n']} places on the map", "sub": f"{h['prov']} Province, Sri Lanka", "color": "#1a56a0", "icon": ""}))
     if not thin_hub: pages.append((h["path"], ph))
 cr_html, cr_ld = crumbs([("Places",None)], 1)
 body = f"""<section class="wrap">
@@ -802,7 +802,7 @@ for post, items, intro, outro in BUILT:
     if items: ld.append({"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"place/{x['p']['slug']}.html","name":x['p']['name']} for i,x in enumerate(items)]})
     if pfaq: ld.append(faq_ld(pfaq))
     write(f"blog/{post['slug']}.html", layout(fit_title(post["title"] + f" | {SITE}", post["title"]), trim(post["desc"]), f"blog/{post['slug']}.html", body, 1, cover, ld, "article", None, cover_alt,
-        {"title": post["title"], "kicker": "Travel magazine" if inmag else "Travel guide", "sub": "", "color": "#c8452a", "icon": ""}))
+        {"title": post["title"], "kicker": "Travel magazine" if inmag else "Travel guide", "sub": "", "color": "#1a56a0", "icon": ""}))
     pages.append((f"blog/{post['slug']}.html", cover))
     posts.append((post, cover, len(items)))
 cr_html, cr_ld = crumbs([("Travel guides",None)], 1)
@@ -833,7 +833,7 @@ bbody = f"""<article class="wrap bud">{cr}{budget_page.body(by)}
 <p class="small">Last updated %%UPDATED%%</p></article>"""
 bapp = {"@context":"https://schema.org","@type":"WebApplication","name":"Sri Lanka travel budget calculator","url":BASE+"budget/","applicationCategory":"TravelApplication","operatingSystem":"Any","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"LKR"},"publisher":{"@id":BASE+"#org"}}
 write("budget/index.html", layout("Sri Lanka travel budget calculator: trip cost per person", "Free Sri Lanka trip cost calculator. Estimate accommodation, food, transport and activities per person, in rupees or dollars, for locals and foreigners.", "budget/", bbody, 1, None, [bapp, cr_ld, faq_ld(bfaq)],
-    head=budget_page.HEAD, card={"title": "What will your Sri Lanka trip cost?", "kicker": "Travel budget calculator", "sub": "Stay, food, transport and activities, per person", "color": "#c8452a", "icon": ""}))
+    head=budget_page.HEAD, card={"title": "What will your Sri Lanka trip cost?", "kicker": "Travel budget calculator", "sub": "Stay, food, transport and activities, per person", "color": "#1a56a0", "icon": ""}))
 pages.append(("budget/", None))
 # The same prices as plain data, for other tools on the site
 json.dump({"checked": budget_page.CHECKED, "currency": "LKR", **budget_page.DATA}, open("budget/prices.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -851,7 +851,7 @@ body = f"""<section class="wrap mag">
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lanka Travel Magazine","url":BASE+"magazine/","isPartOf":{"@type":"WebSite","name":SITE,"url":BASE},"publisher":ORG,
         "mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+x,"name":mag_entry(x)["title"]} for i,x in enumerate(MAGPATHS)]}}
 write("magazine/index.html", layout(fit_title(f"Sri Lanka Travel Magazine: where to go, eat and swim", "Sri Lanka Travel Magazine"), trim("Sri Lanka Travel Magazine: the best places to visit, restaurants in Colombo, swimming beaches, trips for couples, families and solo travellers, and tips."), "magazine/", body, 1, mag_entry(first)["img"], [coll, cr_ld],
-    card={"title": "Sri Lanka Travel Magazine", "kicker": f"{len(MAGPATHS)} articles", "sub": "Where to go, eat and swim", "color": "#c8452a", "icon": ""}))
+    card={"title": "Sri Lanka Travel Magazine", "kicker": f"{len(MAGPATHS)} articles", "sub": "Where to go, eat and swim", "color": "#1a56a0", "icon": ""}))
 pages.append(("magazine/", mag_entry(first)["img"]))
 
 # ---------- about ----------
@@ -880,7 +880,7 @@ pages.append(("about.html", None))
 for fn, t, d, body in legal_pages():
     write(fn, layout(fit_title(f"{t} | {SITE}", t), d, fn, f'<article class="wrap post">{crumbs([(t,None)],0)[0]}{body}</article>', 0))
     pages.append((fn, None))
-nf = f"""<section class="wrap" style="text-align:center;padding:40px 0">
+nf = f"""<section class="wrap" style="text-align:center;padding-block:40px">
 <h1>This page took a wrong turn</h1>
 <p class="lead">We couldn't find that page. It may have moved, or the link may be mistyped.</p>
 <div class="btns" style="justify-content:center"><a class="btn go" href="{BASE}">Open the map</a><a class="btn" href="{BASE}explore/">Browse all places</a><a class="btn" href="{BASE}blog/">Travel guides</a></div>

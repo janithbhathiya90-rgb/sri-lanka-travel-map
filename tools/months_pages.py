@@ -104,7 +104,7 @@ def build(g):
         art = {"@context": "https://schema.org", "@type": "Article", "headline": f"Where to go in Sri Lanka in {nm}", "description": trim(m["quick"]), "datePublished": "2026-12-25", "dateModified": "%%UPDATED%%",
                "author": {"@type": "Organization", "name": f"{SITE} team", "url": BASE + "about.html"}, "publisher": g["ORG"], "mainEntityOfPage": BASE + path, "image": BASE + cov["img"], "inLanguage": "en"}
         write(path, layout(fit_title(f"Sri Lanka in {nm}: Weather, Where to Go and Events"), trim(f"Sri Lanka in {nm}: weather by region, six places at their best, festivals and long weekends in 2027, and what to leave for another month."), path, body, 1, cov["img"], [art, cr_ld, faq_ld(faq)], "article",
-            card={"title": f"Where to go in Sri Lanka in {nm}", "kicker": "Month guide", "sub": "Weather, places in season and events", "color": "#c8452a", "icon": ""}, head=HEAD))
+            card={"title": f"Where to go in Sri Lanka in {nm}", "kicker": "Month guide", "sub": "Weather, places in season and events", "color": "#1a56a0", "icon": ""}, head=HEAD))
         pages.append((path, cov["img"]))
 
     # ---------- all months compared ----------
@@ -129,5 +129,5 @@ def build(g):
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Where to go in Sri Lanka by month", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{BASE}months/{m['name'].lower()}.html", "name": f"Sri Lanka in {m['name']}"} for i, m in enumerate(MONTHS)]}
     img = by["B-025"]["img"]
     write("months/index.html", layout("Where to Go in Sri Lanka by Month: 12 Month Guides", "Where to go in Sri Lanka each month: weather by region, places in season, festivals and long weekends for January to December 2027.", "months/", body, 1, img, [il, cr_ld, faq_ld(faq)],
-        card={"title": "Where to go in Sri Lanka, month by month", "kicker": "Month guides", "sub": "Weather, places in season and events", "color": "#c8452a", "icon": ""}, head=HEAD))
+        card={"title": "Where to go in Sri Lanka, month by month", "kicker": "Month guides", "sub": "Weather, places in season and events", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["months/"] = "months/index.html"; pages.append(("months/", img))

@@ -191,7 +191,7 @@ def build(g):
 {JS}"""
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Things to do in Sri Lanka", "itemListElement": [{"@type": "ListItem", "position": i, "name": a["name"], "url": f'{BASE}experiences/{a["slug"]}.html'} for i, a in enumerate(ACT, 1)]}
     write("experiences/index.html", layout("Things to Do in Sri Lanka: 10 Best Experiences by Month", "Things to do in Sri Lanka: surfing, diving, snorkelling, whale watching, safaris, cooking classes, village tours, tea factories, treks and dance shows.", "experiences/", body, 1, im, [il, cr_ld, faq_ld(faq)],
-          card={"title": "Things to do in Sri Lanka", "kicker": "Experiences", "sub": "Where to go, the best months and what to ask first", "color": "#c8452a", "icon": ""}, head=HEAD))
+          card={"title": "Things to do in Sri Lanka", "kicker": "Experiences", "sub": "Where to go, the best months and what to ask first", "color": "#1a56a0", "icon": ""}, head=HEAD))
     g["LMK"]["experiences/"] = "experiences/index.html"; pages.append(("experiences/", im))
 
 # Town names on the hub: areas travellers stay in.

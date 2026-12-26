@@ -110,7 +110,7 @@ def build(g):
 </article>{track}"""
         path = f"maps/{key}.html"; prev = f"maps/files/{key}-preview.jpg"
         write(path, layout(title, desc, path, body, 1, prev, [img_ld(key, f"Sri Lanka {short.lower()}", desc), cr_ld, faq_ld(faq)], og_alt=f"{short} of Sri Lanka", head=head,
-              card={"title": f"Sri Lanka {short[0].lower() + short[1:]}", "kicker": "Free to print", "sub": SUB[key], "color": "#c8452a", "icon": ""}))
+              card={"title": f"Sri Lanka {short[0].lower() + short[1:]}", "kicker": "Free to print", "sub": SUB[key], "color": "#1a56a0", "icon": ""}))
         pages.append((path, f"maps/files/{key}.png"))
 
     # ---------- hub ----------
@@ -134,7 +134,7 @@ def build(g):
 </section>{track}"""
     coll = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Sri Lanka maps to print and share", "url": BASE+"maps/", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i+1, "url": f"{BASE}maps/{k}.html", "name": f"Sri Lanka {names[k].lower()}"} for i, k in enumerate(order + ["sri-lanka-tourist-map"])]}}
     write("maps/index.html", layout("Sri Lanka Map: Free Printable Maps (PDF and Picture)", "Free Sri Lanka maps to print or share: districts, provinces, roads, rivers, waterfalls, beaches, tourist places and a blank outline. A4 PDF or picture.", "maps/", body, 1, "maps/files/sri-lanka-tourist-map-preview.jpg", [coll, cr_ld, faq_ld(faq)], head=head,
-          card={"title": "Free Sri Lanka maps to print", "kicker": "PDF and picture", "sub": "Districts, provinces, roads, rivers, waterfalls and more", "color": "#c8452a", "icon": ""}))
+          card={"title": "Free Sri Lanka maps to print", "kicker": "PDF and picture", "sub": "Districts, provinces, roads, rivers, waterfalls and more", "color": "#1a56a0", "icon": ""}))
     pages.append(("maps/", "maps/files/sri-lanka-tourist-map.png"))
 
     # ---------- My Sri Lanka map ----------
@@ -177,5 +177,5 @@ def build(g):
 <script src="../assets/my-map.js?v={ver('assets/my-map.js')}"></script>"""
     app = {"@context": "https://schema.org", "@type": "WebApplication", "name": "My Sri Lanka map", "url": BASE+"maps/my-sri-lanka-map.html", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "LKR"}}
     write("maps/my-sri-lanka-map.html", layout("My Sri Lanka Map: Districts I Have Visited (Free)", "Tap the districts of Sri Lanka you have visited, see your score out of 25 and share a picture of your own map. Free, no sign-in.", "maps/my-sri-lanka-map.html", body, 1, "maps/files/my-sri-lanka-map-example.jpg", [app, cr_ld, faq_ld(faq)], og_alt="A map of visited districts in Sri Lanka", head=head,
-          card={"title": "How much of Sri Lanka have you seen?", "kicker": "My Sri Lanka map", "sub": "Tap your districts and share your score", "color": "#c8452a", "icon": ""}))
+          card={"title": "How much of Sri Lanka have you seen?", "kicker": "My Sri Lanka map", "sub": "Tap your districts and share your score", "color": "#1a56a0", "icon": ""}))
     pages.append(("maps/my-sri-lanka-map.html", None))
