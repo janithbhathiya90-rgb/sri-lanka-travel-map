@@ -1,4 +1,5 @@
-/* Live weather: conditions this hour and a 5-day forecast, on weather/, the town guides and the district pages. Data: MET Norway Locationforecast 2.0 (CC BY 4.0), one plain request per town,
+/* Live weather: conditions this hour and a 5-day forecast, on weather/, the town guides and the district pages. Data: MET Norway Locationforecast 2.0 (CC BY 4.0), one plain request per town
+   when the copy on this site (forecast/) is missing or old,
    only for towns on screen, at most 4 at a time,
    kept in the browser until the Expires time MET sends (their terms ask for this). Low-traffic use only: if these pages
    grow to thousands of visits a day, move the request behind a small caching proxy. */
@@ -92,6 +93,20 @@
     var k = "lmw2:" + lat + "," + lon, saved = null, now = Date.now();
     try { saved = JSON.parse(localStorage.getItem(k)); } catch (_) {}
     if (saved && saved.exp > now) return Promise.resolve(saved);
+    return ours(lat, lon, now).then(function (o) { return o || direct(lat, lon, alt, k, saved, now); });
+  }
+  /* The copy saved on this site every few hours (tools/fetch_forecast.py); null when it is missing or old. */
+  var HOME = ((document.currentScript || {}).src || "").replace(/assets\/weather\.js.*$/, "") || "/";
+  function ours(lat, lon, now) {
+    return fetch(HOME + "forecast/" + lat + "_" + lon + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (f) {
+      if (!f || now - f.at * 1000 > 9 * H) return null;
+      return { exp: 0, at: f.at * 1000, up: f.up, j: { properties: { timeseries: f.rows.map(function (r) {
+        function b(s, mm, hi, lo) { return s || mm !== null ? { summary: { symbol_code: s }, details: { precipitation_amount: mm, air_temperature_max: hi, air_temperature_min: lo } } : undefined; }
+        return { time: new Date(r[0] * H).toISOString(), data: { instant: { details: { air_temperature: r[1], cloud_area_fraction: r[2], wind_speed: r[3], relative_humidity: r[4] } }, next_1_hours: b(r[5], r[6]), next_6_hours: b(r[7], r[8], r[9], r[10]) } };
+      }) } } };
+    }).catch(function () { return null; });
+  }
+  function direct(lat, lon, alt, k, saved, now) {
     return slot(function () { return fetch("https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=" + lat + "&lon=" + lon + (alt ? "&altitude=" + alt : ""), { credentials: "omit" }); }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       var exp = Date.parse(r.headers.get("Expires")) || 0;
