@@ -188,9 +188,9 @@ const empty = { type: "FeatureCollection", features: [] };
 function setSource() {
   const src = map.getSource && map.getSource("svc"); if (!src) return;
   src.setData(on.size && data ? { type: "FeatureCollection", features: [...on].flatMap(k => data[k]).map(s => ({ type: "Feature", properties: { id: s.id, k: s.k }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } })) } : empty);
-  /* While services are on, the numbered place circles step back so the two don't get mixed up */
+  /* While services are on, the numbered circles and place symbols step back so the two don't get mixed up */
   map.setPaintProperty("clusters", "circle-opacity", on.size ? .3 : .96); map.setPaintProperty("clusters", "circle-stroke-opacity", on.size ? .3 : 1);
-  map.setPaintProperty("cluster-n", "text-opacity", on.size ? .35 : 1);
+  map.setPaintProperty("cluster-n", "text-opacity", on.size ? .35 : 1); map.setPaintProperty("pts", "icon-opacity", on.size ? .45 : 1);
 }
 const img = k => new Promise(res => {
   const i = new Image(56, 56); i.onload = () => {

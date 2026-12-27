@@ -73,7 +73,7 @@ const stopHTML=id=>{const p=LM.byId[id];if(!p)return"";const c=LM.COL[p.category
 const daysHTML=t=>t.days.map((d,i)=>`<div class="tday"><h3>Day ${i+1}${d.title?`: ${esc(LM.tc(d.title))}`:""}</h3>${d.base&&!d.title.includes(d.base)?`<p>Stay in ${esc(d.base)}</p>`:""}${d.note?`<p>${esc(d.note)}</p>`:""}${d.stops.map(stopHTML).join("")}</div>`).join("");
 let marks=[],closeView=null,faded=[];
 /* While a trip is on the map the other places step back, so its numbers are easy to follow. */
-const FADE=[["clusters","circle-opacity"],["clusters","circle-stroke-opacity"],["cluster-n","text-opacity"],["pts","circle-opacity"],["pts","circle-stroke-opacity"]];
+const FADE=[["clusters","circle-opacity"],["clusters","circle-stroke-opacity"],["cluster-n","text-opacity"],["pts","icon-opacity"]];
 function fade(on){const m=LM.map;try{if(on&&!faded.length)FADE.forEach(([l,k])=>{if(m.getLayer(l)){faded.push([l,k,m.getPaintProperty(l,k)]);m.setPaintProperty(l,k,.22)}});else if(!on){faded.forEach(([l,k,v])=>m.setPaintProperty(l,k,v));faded=[]}}catch(_){}}
 function clearMap(){fade(false);marks.forEach(m=>m.remove());marks=[];const m=LM.map;try{if(m.getLayer("trip-line"))m.removeLayer("trip-line");if(m.getSource("trip-line"))m.removeSource("trip-line")}catch(_){}const b=$("tclear");if(b)b.remove()}
 function showOnMap(t){
