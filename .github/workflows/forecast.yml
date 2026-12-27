@@ -29,3 +29,4 @@ jobs:
           test "$(git rev-parse HEAD)" = "$(git ls-remote origin -h refs/heads/${GITHUB_REF_NAME} | cut -f1)"
           # A push made with this token does not rebuild GitHub Pages by itself, so ask for a build.
           gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+          
