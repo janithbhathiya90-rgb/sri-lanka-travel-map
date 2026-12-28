@@ -53,6 +53,14 @@ Static site, no build step. Served with GitHub Pages.
 - Any element with `data-ask` (or a link ending `?ask`) opens it. `data-ask="question"` or `/?ask=question` asks straight away.
 - `trips.js` keeps itineraries in My trips and syncs them to the `trips` table (`supabase/trips.sql`). Other pages can hand over an itinerary with `/#trip=<base64url JSON>`; the format is described at the top of the file.
 
+## Traveller photos
+
+- `social.js` asks for a photo after "I've Been Here" (`#askphoto` in the place panel) and lists visited places without your photo in My Trips (`#myphotos`).
+- First-photo credits, photo badges, the Top Photographers board and the Photo of the Month are all worked out in the browser from the `feed` and `likes` tables. Nothing is seeded: empty rows say "Open spot". Never add invented people, photos or numbers.
+- Photo of the Month: most liked photo posted that month, Sri Lanka time. Likes on your own photo don't count, and it needs at least one.
+- `loadShots()` reads every photo post (1,000 per request, at most 20,000). Past a few thousand photos, replace it with database views.
+- dataLayer events: `photo_picked`, `photo_posted`.
+
 ## Things to do (experiences)
 
 `experiences/` is built by `tools/experience_pages.py` from `tools/experiences_data.py` (ten activities, their places, good months, questions to ask and safety notes). The same data fills "Things to do nearby" on place pages, district pages and in the map's place panel (`XP` in `index.html`). `now` notes and `CHECKED` need a look every three weeks; pages warn readers by themselves after 21 days.

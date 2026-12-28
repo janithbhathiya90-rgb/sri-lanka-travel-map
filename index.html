@@ -749,6 +749,7 @@ function openPlace(id,fly=true,push=true){clearRoute();
   <div class="route" id="route" aria-live="polite" hidden></div>
   <a class="pwx" id="pwx" hidden></a>
   <div class="saverow"><button class="pbtn sv" type="button" id="save" aria-pressed="${SAVED.has(p.id)}">${HRT} ${SAVED.has(p.id)?"Saved":"Save"}</button><button class="pbtn bn" type="button" id="been" aria-pressed="${BEEN.has(p.id)}">${CHK} ${BEEN.has(p.id)?"Been Here":"I've Been Here"}</button></div>
+  <div id="askphoto"></div>
   ${facts.length?`<div class="facts">${facts.map(f=>`<div class="fact"><small>${esc(f[0])}</small><span>${esc(f[1])}</span></div>`).join("")}</div>`:""}
   <p class="desc">${esc(p.description)}</p>
   ${p.access?`<div class="block"><h3>Getting There</h3><p>${esc(p.access)}</p></div>`:""}
@@ -948,6 +949,7 @@ function renderMine(){
  const saved=P.filter(p=>SAVED.has(p.id)),bd=badges();
  const route=saved.slice(0,10),url=route.length?"https://www.google.com/maps/dir/?api=1&destination="+route[route.length-1].lat+","+route[route.length-1].lon+(route.length>1?"&waypoints="+route.slice(0,-1).map(p=>p.lat+","+p.lon).join("|"):""):"";
  $("mine").innerHTML=`<div class="lvl"><div class="ring" style="--p:${Math.max(pct,n?3:0)}"><i>${n}</i></div><div><strong>${esc(lv[1])}</strong><span>${n} of ${P.length} places visited${nx?` · ${nx[0]-n} more to reach ${esc(nx[1])}`:""}</span></div></div>
+ <div id="myphotos"></div>
  <div id="mytrips"></div>
  <h3>Badges · ${bd.filter(b=>b.ok).length} of ${bd.length}</h3><div class="badges">${bd.map(b=>`<div class="badge${b.ok?"":" lock"}" style="--c:${b.c}"><i>${svg(b.i,20)}</i>${esc(b.n)}<small>${esc(b.d)}</small></div>`).join("")}</div>
  <h3>Your Progress</h3>${CATS.map(([c,col])=>{const t=P.filter(p=>p.category===c).length,g=P.filter(p=>p.category===c&&BEEN.has(p.id)).length;return`<div class="bar" style="--c:${col}"><b>${esc(tc(c))}</b><em>${g} / ${t}</em><u><i style="width:${t?g/t*100:0}%"></i></u></div>`}).join("")}
