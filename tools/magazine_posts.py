@@ -270,6 +270,7 @@ def hidden_body(c):
             '<li><b>Fill up and bring cash.</b> Fuel, ATMs and phone signal get thin quickly.</li>'
             '<li><b>Allow double the time.</b> Thirty kilometres on a mountain road can take two hours.</li>'
             '<li><b>Do not walk in elephant country at dawn, dusk or night.</b> Around Ritigala, Wasgamuwa and Kumana, stay in a vehicle at those times.</li></ul>'
+            '<p>Looking in one area? See the <a href="hidden-places-in-kandy.html">hidden places in Kandy</a>, <a href="hidden-places-in-ella.html">hidden places in Ella</a>, <a href="hidden-waterfalls-in-sri-lanka.html">hidden waterfalls</a> and <a href="hidden-beaches-in-sri-lanka.html">hidden beaches</a>.</p>'
             "<h2>14 hidden places worth the detour</h2>")
 
 # ---------- mistakes ----------
@@ -371,9 +372,11 @@ MAG_POSTS = [
          faq=[("Is Sri Lanka safe for solo travellers?", "Sri Lanka is generally a comfortable place to travel alone. Take normal care with your things, agree fares first, arrive before dark and do not hike remote trails alone."),
               ("Is Sri Lanka safe for women travelling alone?", "Many women travel alone without serious trouble, but harassment does happen, mostly in crowded buses, stations and markets. Use booked cars at night and choose places to stay with recent reviews from women."),
               ("Where can solo travellers meet people in Sri Lanka?", "Ella, Weligama, Mirissa, Hiriketiya and Arugam Bay in season are the most social places, with hostels, surf lessons and shared trips.")]),
-    dict(slug="hidden-places-in-sri-lanka", date=DM, title="14 hidden places in Sri Lanka worth the detour", desc="Hidden places in Sri Lanka away from the crowds: Ritigala, Meemure, Yapahuwa, Medirigiriya, Wasgamuwa, Delft and more, with what to combine them with.", build=hidden, before=hidden_body, table_col="How to use it", cover=["H-015"],
+    dict(slug="hidden-places-in-sri-lanka", date=DM, title="14 hidden and unexplored places in Sri Lanka", desc="Hidden places and unexplored gems in Sri Lanka away from the crowds: Ritigala, Meemure, Yapahuwa, Medirigiriya, Wasgamuwa, Delft and more, with what to combine them with.", build=hidden, before=hidden_body, table_col="How to use it", cover=["H-015"],
          quick="Some of the best hidden places in Sri Lanka are the forest monastery at Ritigala, Meemure village in the Knuckles, Yapahuwa rock fortress, Medirigiriya near Polonnaruwa, Wasgamuwa National Park and Delft Island off Jaffna. Most are close to a famous sight, so you can add one to a normal route.",
-         faq=[("What is a less crowded alternative to Sigiriya?", "Yapahuwa Rock Fortress has a carved stairway, a view and far fewer visitors. Pidurangala, next to Sigiriya, is cheaper but is busy at sunrise."),
+         faq=[("What are the most unexplored places in Sri Lanka?", "The north and the far east see the fewest visitors. Manalkadu near Point Pedro, Delft Island, Kumana and the jungle ruins at Rajagala near Ampara are among the least explored places you can still reach by road or boat."),
+              ("Where are the hidden gems near Kandy and Ella?", "Near Kandy, try Degaldoruwa, the three old temples and Meemure. Near Ella, try the Bogoda Wooden Bridge and Buduruwagala. We have a separate guide to the hidden places in each town."),
+              ("What is a less crowded alternative to Sigiriya?", "Yapahuwa Rock Fortress has a carved stairway, a view and far fewer visitors. Pidurangala, next to Sigiriya, is cheaper but is busy at sunrise."),
               ("What is a quieter alternative to Yala?", "Wasgamuwa, Kumana and Wilpattu all have fewer jeeps than Yala. Wilpattu is also known for leopards."),
               ("Do I need a 4x4 to reach hidden places in Sri Lanka?", "Most places on this list can be reached by car or tuk-tuk. The road to Meemure is steep and rough, so a high vehicle or a local driver is a better choice there.")]),
     dict(slug="sri-lanka-travel-mistakes-to-avoid", date=DM, title="15 Sri Lanka travel mistakes to avoid", desc="Common Sri Lanka travel mistakes and what to do instead: the wrong coast, the Kandy to Ella train, ETA websites, tuk-tuk fares, temples and swimming.", build=mistakes, before=mistakes_body, table=False, cover=["HC-003"],
@@ -384,12 +387,12 @@ MAG_POSTS = [
 ]
 
 # Phrases in closing paragraphs that link to another article.
-OUT_LINKS = {"best places to visit in Sri Lanka": "places-to-visit-in-sri-lanka", "best restaurants in Colombo": "best-restaurants-in-colombo", "best beaches for swimming": "best-beaches-for-swimming-in-sri-lanka", "best time to visit": "best-time-to-visit-sri-lanka"}
+OUT_LINKS = {"things to do in Ella": "things-to-do-in-ella", "hiking places near Kandy": "hiking-places-near-kandy", "best hikes in Sri Lanka": "best-hikes-and-viewpoints-in-sri-lanka", "hidden beaches": "hidden-beaches-in-sri-lanka", "best places to visit in Sri Lanka": "places-to-visit-in-sri-lanka", "best restaurants in Colombo": "best-restaurants-in-colombo", "best beaches for swimming": "best-beaches-for-swimming-in-sri-lanka", "best time to visit": "best-time-to-visit-sri-lanka"}
 # Magazine pages that are not guides in POSTS: path -> (title, short text, place whose photo is used).
 MAG_EXTRA = {"explore/kandy-district.html": ("Things to do in Kandy", "A one-day plan for Kandy with the Temple of the Tooth, the lake and the Peradeniya gardens, plus every place on the map in the district.", "HE-013")}
 # Running order of the magazine front page. The first article is the big one at the top.
 MAGAZINE = [
-    ("Start here", ["blog/places-to-visit-in-sri-lanka.html", "blog/sri-lanka-travel-mistakes-to-avoid.html", "blog/hidden-places-in-sri-lanka.html"]),
+    ("Start here", ["blog/places-to-visit-in-sri-lanka.html", "blog/sri-lanka-travel-mistakes-to-avoid.html", "blog/hidden-places-in-sri-lanka.html", "blog/places-to-visit-near-colombo.html", "blog/sri-lanka-road-trip-itinerary.html"]),
     ("Who are you travelling with?", ["blog/best-places-for-couples-in-sri-lanka.html", "blog/best-places-for-families-in-sri-lanka.html", "blog/best-places-for-solo-travellers-in-sri-lanka.html"]),
     ("Food, beaches and towns", ["blog/best-restaurants-in-colombo.html", "blog/best-beaches-for-swimming-in-sri-lanka.html", "explore/kandy-district.html", "blog/things-to-do-in-ella.html"]),
 ]
