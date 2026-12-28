@@ -16,14 +16,13 @@ from seo_data import TOWNS
 from stay_towns import STAY_TOWNS
 e = html.escape
 OLDEST = 2019  # a map entry nobody has touched since then may be a closed stay
-BAR = 4         # see good()
+BAR = 5         # see good(). It was 4 until 28 December 2026. Batch 2: set it back to 4 once Google has listed most of the pages opened then
 X = json.load(open("tools/stays/extra.json", encoding="utf-8"))
+V = json.load(open("tools/stays/overture.json", encoding="utf-8"))["stays"]  # tools/stays/overture.py: contact details from a second open source
 SLUGS, OPEN = "tools/stay_slugs.json", "tools/stay_open.json"
 # Pages on other people's sites: the stay still has no website of its own
 SHARED = re.compile(r"//([\w-]+\.)*(booking|agoda|airbnb|abnb|hostelworld|expedia|tripadvisor|hotels|facebook|fb|instagram|planetofhotels)\.")
 SOCIAL = re.compile(r"//([\w-]+\.)*(facebook|fb|instagram)\.")
-# Chains and well-known hotels, which people find without us
-BIG = re.compile(r"jetwing|cinnamon|hilton|heritance|amaya|\buga\b|\baitken|shangri|marriott|anantara|hyatt|radisson", re.I)
 SERVICE = [("shop", "Supermarket or shop"), ("bank", "Bank or ATM"), ("pharmacy", "Pharmacy"), ("hospital", "Doctor or hospital"), ("fuel", "Petrol station")]
 SCHEMA = {"hotel": "Hotel", "hostel": "Hostel", "camp": "Campground"}
 ver = lambda f: hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
@@ -59,6 +58,7 @@ ENQUIRY = """<form id="enq" class="askbox" novalidate><h2>Ask about a room</h2>
 <div class="btns"><button class="btn go" type="submit">Send enquiry</button></div>
 <p class="small">We are a travel guide, not the hotel, and we can't promise a room or an answer from the stay. It is free. We use your details only to answer you. See our <a href="../privacy.html#enquiries">privacy policy</a>.</p></form>
 <div id="enq-ok" class="askbox" role="status" tabindex="-1" hidden><h2>We have your enquiry</h2><p>We will try to contact the stay and reply to your email. Nothing is booked yet, so don't travel until the stay has confirmed your room.</p></div>"""
+V_NOTE = ', and from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>'
 def ask_call(tel):
     return f'<div class="askbox"><h2>Ask about a room</h2><p>This stay has a landline, so the quickest way is to call <a href="tel:{e(tel)}" data-go="call"><span class="tel">{e(show(tel))}</span></a>. {FEE} take bookings or charge a fee.</p></div>'
 def prices(n, town): return f'<a class="btn" href="https://www.google.com/travel/search?q={quote(f"{n} {town} Sri Lanka")}" target="_blank" rel="noopener" data-go="prices">Check prices</a>'
@@ -69,7 +69,7 @@ def href(s, slugs):
 def score(s):
     """How much we know about the stay itself. The phone number and website count most, because they let a traveller check the rest."""
     x = X["stays"].get(s[10], {})
-    return 2 * bool(s[7]) + (0 if not s[8] else 1 if SHARED.search(s[8]) else 2) + bin(s[5]).count("1") + bool(s[6]) + sum(k in x for k in ("rooms", "street", "in", "floors")) + (s[9] >= 2023)
+    return 2 * bool(s[7]) + (0 if not s[8] else 1 if SHARED.search(s[8]) else 2) + bin(s[5]).count("1") + bool(s[6]) + sum(k in x for k in ("rooms", "in", "floors")) + ("street" in x or "addr" in V.get(s[10], {})) + (s[9] >= 2023)
 def around(s, km):
     """Named places to eat within 1.5 km, nearest station, nearest bus station."""
     la, lo = s[0], s[1]; box = lambda L, d: [(km(la, lo, x[0], x[1]), x) for x in L if abs(x[0] - la) < d and abs(x[1] - lo) < d]
@@ -79,8 +79,8 @@ def around(s, km):
         if d <= 1.5 and x[2].lower() not in seen and x[2].lower() != s[2].lower(): seen.add(x[2].lower()); food.append((d, x))
     return food, one(X["rail"], 25), one(X["bus"], 25)
 def good(s, km, sights):
-    """The quality bar for a page of its own: contact details, BAR points of facts, a recent map entry, and at least two of: sights, places to eat, a beach or station."""
-    if not (s[7] or s[8]) or s[9] < OLDEST or BIG.search(s[2]) or score(s) < BAR: return False
+    """The quality bar for a page of its own: contact details, BAR points of facts, a sign that it still exists (a recent map edit, or Overture is sure of it), and at least two of: sights, places to eat, a beach or station."""
+    if not (s[7] or s[8]) or s[9] < OLDEST and "sure" not in V.get(s[10], {}) or score(s) < BAR: return False
     food, rail, _ = around(s, km)
     return (sum(km(s[0], s[1], *p) <= 10 for p in sights) >= 3) + (len(food) >= 3) + ("beach" in X["stays"].get(s[10], {}) or bool(rail and rail[0] <= 5)) >= 2
 
@@ -118,7 +118,7 @@ def pick(S, mine, km, sights):
         if s[10] in place: t, i = place[s[10]]
         else:
             d, t = min((km(la, lo, s[0], s[1]), n) for n, la, lo in TOWNS); i = -1
-            if d > 10 and s[10] not in opened: continue
+            if (d > 10 and not town_of(s, km) or d > 40) and s[10] not in opened: continue
         if s[10] not in opened: has.append(s); opened.add(s[10])
         out.append((s, t, i))
     used = set(slugs.values())
@@ -143,16 +143,17 @@ def build(g, SP, picked, slugs):
     for s, town, area in picked:
         n, la, lo, tel = s[2], s[0], s[1], s[7]; k = kind(s); path = f"stay/{slugs[s[10]]}.html"
         a = guide[town]["areas"][area] if town in guide and area >= 0 else None
-        label = n if town.lower() in n.lower() else f"{n}, {town}"
+        far = km(la, lo, *next(t[1:] for t in TOWNS if t[0] == town)); vil = town_of(s, km) if far > 10 else ""; vil = "" if vil == town else vil  # Orenco Hotel: near Ambalangoda, 13 km from Hikkaduwa
+        label = n if (vil or town).lower() in n.lower() else f"{n}, {vil or town}"
         sights = sorted(((km(la, lo, p["lat"], p["lon"]), p) for p in g["INDEXED"] if abs(p["lat"] - la) < .3), key=lambda x: x[0])
         sights = [x for x in sights if x[0] <= 25][:6]
         known = [x for x in sights if x[1]["id"] in g["NOTES"]] or sights  # the well-known ones first
         fac = [SP.FAC[f] for i, f in enumerate(SP.D["facilities"]) if s[5] >> i & 1]
         tpage = f'../stays/{SP.tslug(town)}.html' if town in guide else f'../stays/#near={SP.tslug(town)}'
-        where = f"in {town}" if a or km(la, lo, *next(t[1:] for t in TOWNS if t[0] == town)) < 2 else f"near {town}"
+        where = f"near {vil}, {fmt_km(far)} from {town}" if vil else f"in {town}" if a or far < 2 else f"near {town}"
         lead = f"{n} is {an(SP.KIND[k][1])} {where}, Sri Lanka."
         if sights: lead += " It is " + " and ".join(f"{nice(d, fmt_km)} from {p['name'].split(' (')[0]}" for d, p in known[:2]) + "."
-        facts = [("Type", SP.KIND[k][1][0].upper() + SP.KIND[k][1][1:]), ("Area", a[0] if a else town), *([("Phone", show(tel))] if tel else [])]
+        facts = [("Type", SP.KIND[k][1][0].upper() + SP.KIND[k][1][1:]), ("Area", a[0] if a else vil or town), *([("Phone", show(tel))] if tel else [])]
         if "rooms" in X["stays"].get(s[10], {}): facts.append(("Rooms", str(X["stays"][s[10]]["rooms"])))
         if s[6]: facts.append(("Stars", str(s[6])))
         if fac: facts.append(("Facilities", ", ".join(fac)))
@@ -188,11 +189,11 @@ def build(g, SP, picked, slugs):
 {f'<h2>Other stays close by</h2><ul>' + "".join(f'<li>{olink(x)}, {SP.KIND[kind(x)][1]}, {nice(d, fmt_km)}</li>' for d, x in others) + '</ul>' if others else ""}
 <ul class="more"><li><a href="{tpage}">{f"Where to stay in {e(town)}" if town in guide else f"All stays near {e(town)}"}</a></li><li><a href="../stays/#near={e(slug_key(n))}">See {e(n)} on the map</a></li>{f'<li><a href="../weather/{w["slug"]}.html">{e(town)} weather and best months</a></li>' if w else ""}</ul>
 <div class="cta"><strong>Is this your place?</strong><span>Add your prices, facilities and photos to this page, or ask us to change or remove it. It is free.</span><a class="btn go" href="../stays/owner.html#stay={e(s[10])}">Add your details</a></div>
-<p class="small">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in {s[9]}. We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p>
+<p class="small">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in {s[9]}{V_NOTE if s[10] in V and (V[s[10]]["fill"] or "addr" in V[s[10]]) else ""}. We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p>
 <p class="small">Last updated %%UPDATED%%</p>
 <script defer src="../assets/stay.js?v={ver('assets/stay.js')}"></script></article>"""
         ld = {"@context": "https://schema.org", "@type": SCHEMA.get(k, "LodgingBusiness"), "@id": BASE + path + "#stay", "name": n, **({"telephone": tel} if tel else {}), "mainEntityOfPage": BASE + path,
-              "address": {"@type": "PostalAddress", "addressLocality": town, "addressCountry": "LK"}, "geo": {"@type": "GeoCoordinates", "latitude": la, "longitude": lo},
+              "address": {"@type": "PostalAddress", **({"streetAddress": V[s[10]]["addr"]} if "addr" in V.get(s[10], {}) else {}), "addressLocality": vil or town, "addressCountry": "LK"}, "geo": {"@type": "GeoCoordinates", "latitude": la, "longitude": lo},
               **({"amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in fac]} if fac else {}), **({"sameAs": [s[8]]} if s[8] else {})}
         what = SP.KIND[k][1].split(" or ")[0]
         title = g["fit_title"](*([f"{label}: phone, location & room enquiry", f"{label}: phone & location"] if tel else [f"{label}: location, website & nearby", f"{label}: location"]), label)
@@ -218,6 +219,7 @@ def about(g, SP, s, town, rows):
     if "floors" in x: size.append(f"{x['floors']} floors")
     if size: out.append(f"The map lists {and_(size)} for {n}.")
     if "street" in x: out.append(f"The address is on {x['street']}.")
+    elif "addr" in V.get(s[10], {}): out.append(f"The address is recorded as {V[s[10]]['addr']}.")
     if "in" in x: out.append(f"Check-in is from {x['in']}" + (f" and check-out is by {x['out']}." if "out" in x else "."))
     if x.get("freewifi"): out.append("Wi-Fi is recorded as free.")
     same = [r_ for r_ in rows if r_[3] == s[3]]
@@ -267,7 +269,7 @@ def details(g, SP, crumbs, layout, write, guide):
 <p class="small">Distances are straight lines, so the way by road is longer.</p>
 <ul class="more" id="d-more"></ul>
 <div class="cta"><strong>Is this your place?</strong><span>Add your prices, facilities and photos to this page, or ask us to change or remove it. It is free.</span><a class="btn go" id="d-own" href="../stays/owner.html">Add your details</a></div>
-<p class="small"><span id="d-src">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in <span id="d-y"></span>.</span> We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p></div>
+<p class="small"><span id="d-src">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in <span id="d-y"></span>. Some phone numbers and websites come from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>.</span> We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p></div>
 <script defer src="../assets/stay-details.js?v={ver('assets/stay-details.js')}"></script></article>"""
     write("stay/details.html", layout("Stay details: contact, directions and what is nearby", "Contact details, directions and sights near this place to stay in Sri Lanka.", "stay/details.html", body, 1, None, None, robots="noindex,follow",
         head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))
