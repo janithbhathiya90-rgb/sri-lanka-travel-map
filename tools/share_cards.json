@@ -21,7 +21,7 @@
 "img": "img/1ebe8fccfc2b.jpg",
 "kicker": "Travel Guide",
 "sub": "",
-"title": "Best Hikes and Viewpoints in Sri Lanka"
+"title": "Best Hiking Places in Sri Lanka: Trails and Peaks"
 },
 "blog-best-places-for-couples-in-sri-lanka": {
 "color": "#1a56a0",
@@ -69,7 +69,7 @@
 "img": "img/84404a43e40e.jpg",
 "kicker": "Travel Guide",
 "sub": "",
-"title": "Camping in Sri Lanka: Where to Camp, Permits and Seasons"
+"title": "Best Camping Places in Sri Lanka: Sites, Permits, Seasons"
 },
 "blog-cultural-triangle-sri-lanka-guide": {
 "color": "#1a56a0",
@@ -79,13 +79,37 @@
 "sub": "",
 "title": "Sri Lanka's Cultural Triangle: The Essential Sites"
 },
+"blog-hidden-beaches-in-sri-lanka": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/947e778e2cc6.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "13 Hidden Beaches in Sri Lanka Away From the Crowds"
+},
+"blog-hidden-places-in-ella": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/73ec64520f11.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "11 Hidden Places in Ella Away From the Crowds"
+},
+"blog-hidden-places-in-kandy": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/9a8638a7beeb.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "13 Hidden Places in Kandy Most Visitors Miss"
+},
 "blog-hidden-places-in-sri-lanka": {
 "color": "#1a56a0",
 "icon": "",
 "img": "img/562fcfbfe4d0.jpg",
 "kicker": "Travel Magazine",
 "sub": "",
-"title": "14 Hidden Places in Sri Lanka Worth the Detour"
+"title": "14 Hidden and Unexplored Places in Sri Lanka"
 },
 "blog-hidden-places-waiting-for-a-first-photo": {
 "color": "#1a56a0",
@@ -94,6 +118,22 @@
 "kicker": "Travel Guide",
 "sub": "",
 "title": "20 Places in Sri Lanka Waiting for Their First Photo"
+},
+"blog-hidden-waterfalls-in-sri-lanka": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/df8e844f001c.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "12 Hidden Waterfalls in Sri Lanka and How to Reach Them"
+},
+"blog-hiking-places-near-kandy": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/54e710278492.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "11 Hiking Places Near Kandy, From Easy to Hard"
 },
 "blog-horton-plains-worlds-end-guide": {
 "color": "#1a56a0",
@@ -119,13 +159,37 @@
 "sub": "",
 "title": "Kandy to Ella Train: Route, Stops and 2026 Status"
 },
+"blog-natural-pools-in-sri-lanka": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/b699be3fa6a8.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "15 Natural Swimming Pools in Sri Lanka"
+},
+"blog-places-to-visit-in-sigiriya-and-dambulla": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/4cffa47da516.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "13 Places to Visit in Sigiriya and Dambulla"
+},
 "blog-places-to-visit-in-sri-lanka": {
 "color": "#1a56a0",
 "icon": "",
 "img": "img/4cffa47da516.jpg",
 "kicker": "Travel Magazine",
 "sub": "",
-"title": "25 Best Places to Visit in Sri Lanka"
+"title": "25 Best Places to Visit in Sri Lanka: Top Attractions"
+},
+"blog-places-to-visit-near-colombo": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/4164badba15d.jpg",
+"kicker": "Travel Magazine",
+"sub": "",
+"title": "20 Places to Visit Near Colombo for a One-Day Trip"
 },
 "blog-sri-lanka-national-parks-and-wildlife": {
 "color": "#1a56a0",
@@ -134,6 +198,14 @@
 "kicker": "Travel Guide",
 "sub": "",
 "title": "Where to See Wildlife in Sri Lanka: National Parks and More"
+},
+"blog-sri-lanka-road-trip-itinerary": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/049add94b0f1.jpg",
+"kicker": "Travel Magazine",
+"sub": "",
+"title": "Sri Lanka Road Trip Itinerary: 10-Day Loop by Car"
 },
 "blog-sri-lanka-travel-mistakes-to-avoid": {
 "color": "#1a56a0",
@@ -157,7 +229,39 @@
 "img": "img/e5bfd38b3b21.jpg",
 "kicker": "Travel Magazine",
 "sub": "",
-"title": "14 Best Things to Do in Ella, Sri Lanka"
+"title": "14 Best Things to Do in Ella and Places to Visit"
+},
+"blog-things-to-do-in-mirissa": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/ed6ecb27bc57.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "14 Things to Do in Mirissa: Beaches, Whales and Trips"
+},
+"blog-viewpoints-in-sri-lanka": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/4624d6c6162a.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "17 Best Viewpoints in Sri Lanka, From Easy to Hard"
+},
+"blog-waterfalls-near-badulla": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/2935aef0f0a5.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "10 Waterfalls Near Badulla, Nearest First"
+},
+"blog-waterfalls-near-colombo": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/1d08aff1413a.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "8 Waterfalls Near Colombo for a Day Trip"
 },
 "blog-waterfalls-near-ella": {
 "color": "#1a56a0",
@@ -166,6 +270,14 @@
 "kicker": "Travel Guide",
 "sub": "",
 "title": "Waterfalls Near Ella: 15 Falls Within 25 km"
+},
+"blog-waterfalls-near-nuwara-eliya": {
+"color": "#1a56a0",
+"icon": "",
+"img": "img/f0d67b41109b.jpg",
+"kicker": "Travel Guide",
+"sub": "",
+"title": "13 Waterfalls Near Nuwara Eliya, With Distances"
 },
 "budget": {
 "color": "#1a56a0",
@@ -361,9 +473,9 @@
 "color": "#1a56a0",
 "icon": "",
 "img": "img/8a862a339dfa.jpg",
-"kicker": "43 Places on the Map",
+"kicker": "Town Guide",
 "sub": "Southern Province, Sri Lanka",
-"title": "Places to Visit in Hambantota District"
+"title": "Places to Visit in Hambantota"
 },
 "explore-heritage": {
 "color": "#8d153a",
@@ -393,9 +505,9 @@
 "color": "#1a56a0",
 "icon": "",
 "img": "img/3ae0d88485ae.jpg",
-"kicker": "14 Places on the Map",
+"kicker": "Town Guide",
 "sub": "Western Province, Sri Lanka",
-"title": "Places to Visit in Kalutara District"
+"title": "Places to Visit in Kalutara"
 },
 "explore-kandy-district": {
 "color": "#1a56a0",
@@ -424,10 +536,10 @@
 "explore-kurunegala-district": {
 "color": "#1a56a0",
 "icon": "",
-"img": "img/e286040ffac4.jpg",
-"kicker": "16 Places on the Map",
+"img": "img/659929491cef.jpg",
+"kicker": "Town Guide",
 "sub": "North Western Province, Sri Lanka",
-"title": "Places to Visit in Kurunegala District"
+"title": "Places to Visit in Kurunegala"
 },
 "explore-lakes-rivers-and-springs": {
 "color": "#0f9c9c",
@@ -449,9 +561,9 @@
 "color": "#1a56a0",
 "icon": "",
 "img": "img/8b2e9da4c382.jpg",
-"kicker": "37 Places on the Map",
+"kicker": "Town Guide",
 "sub": "Central Province, Sri Lanka",
-"title": "Places to Visit in Matale District"
+"title": "Places to Visit in Matale"
 },
 "explore-matara-district": {
 "color": "#1a56a0",
@@ -505,9 +617,9 @@
 "color": "#1a56a0",
 "icon": "",
 "img": "img/1d08aff1413a.jpg",
-"kicker": "50 Places on the Map",
+"kicker": "Town Guide",
 "sub": "Sabaragamuwa Province, Sri Lanka",
-"title": "Places to Visit in Ratnapura District"
+"title": "Places to Visit in Ratnapura"
 },
 "explore-trincomalee-district": {
 "color": "#1a56a0",
@@ -625,7 +737,7 @@
 "color": "#1a56a0",
 "icon": "",
 "img": "img/4cffa47da516.jpg",
-"kicker": "10 Articles",
+"kicker": "12 Articles",
 "sub": "Where to go, eat and swim",
 "title": "Sri Lanka Travel Magazine"
 },
@@ -812,6 +924,14 @@
 "kicker": "Month Guide",
 "sub": "Weather, places in season and events",
 "title": "Where to Go in Sri Lanka in September"
+},
+"near-me": {
+"color": "#1a56a0",
+"icon": "",
+"img": "",
+"kicker": "Nearest First",
+"sub": "Use your location or choose a town",
+"title": "Tourist Places Near Me in Sri Lanka"
 },
 "place-3rd-mile-post-archaeological-site-ar-043": {
 "color": "#8d153a",

@@ -16,6 +16,7 @@ GROUPS = [
     ]),
     ("Stay and do", "#0f7f7f", [
         ("stays/", "Places to stay", "bed", "Hotels, villas, homestays, camping"),
+        ("near-me/", "Places near me", "pin", "The closest places to where you are"),
         ("experiences/", "Things to do", "surf", "10 experiences and the best months"),
         ("./#s", "Nearby services", "shop", "ATMs, hospitals, fuel, toilets"),
     ]),

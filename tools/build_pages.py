@@ -2,6 +2,7 @@
 """Generate search-friendly static pages: one per place, category hubs, blog, sitemap.
 Run from the repo root:  python3 tools/build_pages.py"""
 import json, math, re, html, os, shutil, datetime, hashlib
+import collections
 from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
@@ -18,7 +19,7 @@ import planner_pages, months_pages, route_pages, map_pages, stays_page
 from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
-import experience_pages, plan_page
+import experience_pages, plan_page, near_page
 try:
     from PIL import Image
 except ImportError:
@@ -148,7 +149,7 @@ def has_ads(path, robots):
     if path.startswith("place/"): return path in WRITTEN
     return True
 # Lists and menus: useful to visitors, but not places for ads.
-MENU_PAGES = {"explore/", "blog/", "magazine/", "plan/", "trip-quiz/", "weather/", "maps/", "routes/", "months/", "experiences/"}
+MENU_PAGES = {"explore/", "blog/", "magazine/", "plan/", "trip-quiz/", "weather/", "maps/", "routes/", "months/", "experiences/", "near-me/"}
 WRITTEN = {f'place/{p["slug"]}.html' for p in P if p["id"] in NOTES}
 STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
@@ -243,7 +244,10 @@ BUILT = [(post,) + tuple(post["build"](ctx)) for post in POSTS]
 MENTION = {}
 for post, items, _, _ in BUILT:
     for it in items: MENTION.setdefault(it["p"]["id"], []).append(post)
-CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","waterfalls-near-ella"],"Beaches":["best-beaches-in-sri-lanka-by-season"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka","kandy-to-ella-train"],"Lakes, rivers & springs":["places-to-visit-in-sri-lanka"]}
+CATPOST = {"Waterfalls":["tallest-waterfalls-in-sri-lanka","hidden-waterfalls-in-sri-lanka","waterfalls-near-nuwara-eliya","waterfalls-near-ella","waterfalls-near-badulla","waterfalls-near-colombo"],"Beaches":["best-beaches-in-sri-lanka-by-season","hidden-beaches-in-sri-lanka","best-beaches-for-swimming-in-sri-lanka","things-to-do-in-mirissa"],"Heritage":["cultural-triangle-sri-lanka-guide"],"Wildlife":["sri-lanka-national-parks-and-wildlife"],"Camping":["camping-in-sri-lanka"],"Hikes & viewpoints":["best-hikes-and-viewpoints-in-sri-lanka","viewpoints-in-sri-lanka","hiking-places-near-kandy","kandy-to-ella-train"],"Lakes, rivers & springs":["natural-pools-in-sri-lanka","places-to-visit-in-sri-lanka"]}
+# Guides about one district or its towns: first in the list of guides on that district page.
+DISTPOST = {"Kandy":["hidden-places-in-kandy","hiking-places-near-kandy"],"Nuwara Eliya":["waterfalls-near-nuwara-eliya","horton-plains-worlds-end-guide"],"Badulla":["things-to-do-in-ella","waterfalls-near-badulla","hidden-places-in-ella"],"Matara":["things-to-do-in-mirissa"],"Galle":["things-to-do-in-mirissa"],
+  "Matale":["places-to-visit-in-sigiriya-and-dambulla","hiking-places-near-kandy"],"Polonnaruwa":["places-to-visit-in-sigiriya-and-dambulla"],"Colombo":["places-to-visit-near-colombo","waterfalls-near-colombo","best-restaurants-in-colombo"],"Gampaha":["places-to-visit-near-colombo"],"Kalutara":["places-to-visit-near-colombo","waterfalls-near-colombo"],"Ratnapura":["waterfalls-near-colombo","natural-pools-in-sri-lanka"],"Kegalle":["places-to-visit-near-colombo","waterfalls-near-colombo"],"Jaffna":["jaffna-delft-island-and-the-north"]}
 PBY = {q["slug"]: q for q in POSTS}
 def guides_for(p):
     L = list(MENTION.get(p["id"], []))
@@ -327,6 +331,7 @@ def place_weather(p):
     t, k = min(((n, km(p["lat"], p["lon"], v["lat"], v["lon"])) for n, v in LIVE.items()), key=lambda x: x[1])
     return live_line(t, wlink(t), f"{fmt_km(k)} away" if k >= 2 else "") + f'<script defer src="../assets/weather.js{WJS}"></script>'
 def dist(a, b): return km(a["lat"], a["lon"], b["lat"], b["lon"])
+NAMES = collections.Counter(p["name"] for p in P)
 DSLUG = {d: f"{slug(d)}-district" for d in {p["district"] for p in P if p["district"]}}
 # Nearby and same-category links point to pages with real content; thin pages get one short text line instead.
 NEAR, SAME, CLOSE = {}, {}, {}
@@ -375,7 +380,9 @@ for p in P:
     meta = trim(f'{lead2(desc).rstrip(".")}. {sub} in {p["district"]}, Sri Lanka: map, directions & best time.' if not TPL.search(desc) else f'{p["name"]}: {article(sub)} in {p["district"]} District, Sri Lanka, {ref}. Map, GPS location, directions and nearby places.')
     nm = p["name"]
     s2 = "" if sub.lower() in nm.lower() else f"{sub}, "
-    title = fit_title(f'{nm} – {sub} in {p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka | {SITE}', f'{nm} – {s2}{p["district"]}, Sri Lanka', f'{nm}, {p["district"]}, Sri Lanka', f'{nm}, Sri Lanka', nm)
+    # Google shows these pages for "<place> location" and "<place> location map", so the title says that they have both.
+    what = "Location, Map & Best Time" if p["best_time"] else "Location, Map & Directions"
+    title = fit_title(*([f'{nm}, Sri Lanka: {what}', f'{nm}: {what}', f'{nm}: Location & Map'] if NAMES[nm] == 1 else [f'{nm}, {p["district"]}: Location & Map']), f'{nm}, {p["district"]}, Sri Lanka', f'{nm}, Sri Lanka', nm)
     if fee and fee["group"]:  # people search for "<place> ticket price"
         what = "Ticket Price, Opening Hours" if fee["hours"] else "Ticket Price, Best Time"
         title = fit_title(f"{nm}: {what} & Map", f"{nm}: {what}", f"{nm}: Ticket Price & Map", f"{nm}: Ticket Price")
@@ -582,7 +589,8 @@ for h in DHUB:
     gcount = {}
     for p in good:
         for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
-    gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
+    own = DISTPOST.get(d, [])
+    gl = [PBY[s] for s in own + [s for s, _ in sorted(gcount.items(), key=lambda t: -t[1]) if s not in own][:4]] or [PBY["places-to-visit-in-sri-lanka"]]
     tg = TOWN_GUIDES.get(d); dt = DISTRICT_TOWN.get(d, d)
     stay_in = [t["town"] for t in STAY_TOWNS if WXT[t["town"]]["district"] == d]
     lists = f"""{experience_pages.district_block(globals(), d)}
@@ -619,8 +627,8 @@ for h in DHUB:
 cr_html, cr_ld = crumbs([("Places",None)], 1)
 body = f"""<section class="wrap">
 {cr_html}
-<h1>Places to visit in Sri Lanka: {len(P)} spots by category</h1>
-<p class="lead">{SITE} covers {len(P)} places to visit across all 25 districts of Sri Lanka: {", ".join(f"{n} {LABEL[c]}" for c,_,n,_ in hub[:-1])} and {hub[-1][2]} {LABEL[hub[-1][0]]}. Pick a category to browse, or <a href="../">open the map</a>.</p>
+<h1>Explore Sri Lanka: {len(P)} places by category and district</h1>
+<p class="lead">{SITE} covers {len(P)} places to visit across all 25 districts of Sri Lanka: {", ".join(f"{n} {LABEL[c]}" for c,_,n,_ in hub[:-1])} and {hub[-1][2]} {LABEL[hub[-1][0]]}. Pick a category, a town or a district to explore, or <a href="../">open the map</a>. Short of time? Start with the <a href="../blog/places-to-visit-in-sri-lanka.html">25 best places to visit</a>, or see the <a href="../near-me/">tourist places near you</a>.</p>
 <div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
 <h2>Town guides</h2>
 <nav class="jump" style="flex-wrap:wrap;position:static" aria-label="Town guides">{''.join(f'<a href="{DSLUG[d]}.html">{e(g["town"])}</a>' for d, g in TOWN_GUIDES.items())}</nav>
@@ -629,7 +637,7 @@ body = f"""<section class="wrap">
 <p>Prefer paper? Get the <a href="../maps/">free printable maps of Sri Lanka</a>, with districts, roads, beaches and waterfalls.</p>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Places to visit in Sri Lanka","url":BASE+"explore/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"explore/{CSLUG[c]}.html","name":c} for i,(c,_,_,_) in enumerate(hub)]}}
-write("explore/index.html", layout(fit_title(f"Places to visit in Sri Lanka: {len(P)} waterfalls, beaches & hikes", f"Sri Lanka places to visit: {len(P)} waterfalls, beaches & hikes"), trim(f"Browse {len(P)} places to visit in Sri Lanka by category: waterfalls, beaches, hikes, camping, national parks, surf spots and heritage sites, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
+write("explore/index.html", layout("Explore Sri Lanka: Places by Category, Town and District", trim(f"Explore {len(P)} places in Sri Lanka by category, town or district: waterfalls, beaches, hikes, parks and temples, with maps and directions."), "explore/", body, 1, None, [coll, cr_ld]))
 pages.append(("explore/", None))
 
 # ---------- magazine cards ----------
@@ -797,7 +805,7 @@ for post, items, intro, outro in BUILT:
 {table}
 {''.join(secs)}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li>{maplink(it["p"])} · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
-{''.join(f'<p>{out_links(linkify(x, limit=lim, seen=seen), post["slug"]) if inmag else linkify(x, limit=lim, seen=seen)}</p>' for x in outro)}
+{''.join(f'<p>{out_links(linkify(x, limit=lim, seen=seen), post["slug"])}</p>' for x in outro)}
 {('<h2>Frequently asked questions</h2>' + faq_html(pfaq)) if pfaq else ''}
 <div class="cta"><strong>Plan it on the map</strong><span>Save the places you like, mark the ones you've visited and unlock badges as you explore Sri Lanka.</span><a class="btn go" href="../">Open {SITE}</a></div>
 {mag_more(f"blog/{post['slug']}.html") if inmag else ''}
@@ -882,7 +890,7 @@ about = f"""<article class="wrap post">{crumbs([("About us",None)],0)[0]}
 <p class="small">Last updated %%UPDATED%%</p>
 </article>"""
 aboutld = {"@context":"https://schema.org","@type":"AboutPage","name":f"About {SITE}","url":BASE+"about.html","mainEntity":ORG}
-write("about.html", layout(fit_title(f"About {SITE}: who we are and how we check places", f"About {SITE}: how we check places"), f"{SITE} is a free interactive map and guide to {len(P)} places to visit in Sri Lanka. Learn where our information comes from and how to contact us.", "about.html", about, 0, None, [aboutld]))
+write("about.html", layout(fit_title(f"About {SITE}: who we are and how we check places", f"About {SITE}: how we check places"), f"{SITE} is a free interactive map and guide to {len(P)} places to visit in Sri Lanka. Learn where our information comes from and how to contact us.", "about.html", about, 0, None, [aboutld, crumbs([("About", None)], 0)[1]]))
 pages.append(("about.html", None))
 
 # ---------- legal pages + 404 ----------
@@ -918,6 +926,7 @@ map_pages.build(globals())
 # ---------- things to do (experiences/) ----------
 experience_pages.build(globals())
 # ---------- every trip-planning tool (plan/) ----------
+near_page.build(globals())
 plan_page.build(globals())
 # ---------- the map app (index.html): guides list, static menu, crawlable place cards ----------
 ix = open("index.html", encoding="utf-8").read()

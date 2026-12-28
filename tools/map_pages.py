@@ -1,6 +1,7 @@
 """The maps/ folder: free printable maps and the "My Sri Lanka" map of visited districts.
 Map files are drawn by tools/maps/print_maps.py; build_pages.py calls build(globals()) here."""
 import hashlib, json, os
+from distances import TOWNS as DTOWNS, matrix, pairs, NOTE
 
 G = json.load(open("tools/maps/geo.json", encoding="utf-8"))
 NUM = json.load(open("tools/maps/numbers.json"))
@@ -43,10 +44,13 @@ def build(g):
        province, [("How many provinces are there in Sri Lanka?", "Sri Lanka has 9 provinces: Central, Eastern, North Central, North Western, Northern, Sabaragamuwa, Southern, Uva and Western."),
                   ("What is the largest province in Sri Lanka?", "The North Central Province is the largest by area. It has two districts, Anuradhapura and Polonnaruwa."),
                   ("What is the capital of the Eastern Province?", "Trincomalee is the capital of the Eastern Province.")]),
-      ("sri-lanka-road-map", "Road map", "Sri Lanka Road Map: Expressways, A Roads and Railways (PDF)", "Free Sri Lanka road map with expressways, A roads, railway lines and towns. Download an A4 PDF or picture for your trip.",
+      ("sri-lanka-road-map", "Road map", "Sri Lanka Road Map With Distances (Free PDF)", "Free Sri Lanka road map with expressways, A roads and railways, plus a table of distances in km between 17 towns. Download an A4 PDF or picture.",
        "Expressways, numbered A roads and railway lines on one page, with about 40 towns and cities. Keep it in the car for places with no signal.",
-       table(["Road", "Route"], [[f"<b>{a}</b>", e(b)] for a, b in ROADS], "Main roads in Sri Lanka") + '<p>The railway lines show where the tracks run, not which trains are running. Parts of the hill country line have been closed by storm damage, so read our <a href="../blog/kandy-to-ella-train.html">Kandy to Ella train guide</a> before you plan a train trip.</p>',
-       [("Which expressways are open in Sri Lanka?", "In December 2026 you can drive on the Southern Expressway (E01), the Outer Circular Expressway around Colombo (E02), the Colombo to Katunayake airport expressway (E03) and the Mirigama to Kurunegala part of the Central Expressway (E04)."),
+       table(["Road", "Route"], [[f"<b>{a}</b>", e(b)] for a, b in ROADS], "Main roads in Sri Lanka") + "<h2>Sri Lanka distance chart</h2><p>Kilometres by road between the towns that travellers use most. On a phone, slide the table sideways.</p>" + matrix(DTOWNS) + "<h2>Driving times</h2>" + pairs() + NOTE + '<p>The railway lines show where the tracks run, not which trains are running. Parts of the hill country line have been closed by storm damage, so read our <a href="../blog/kandy-to-ella-train.html">Kandy to Ella train guide</a> before you plan a train trip.</p>',
+       [("How far is Sigiriya from Colombo?", "About 174 km by road, or around 3½ hours without stops."),
+        ("How far is Ella from Colombo?", "About 200 km by Ratnapura, but the road is slow. Allow five and a half to six and a half hours."),
+        ("How long does it take to drive around Sri Lanka?", "A loop from Colombo to Sigiriya, Kandy, Ella, the south coast and back is about 750 km. Take at least seven days, because many roads are slow."),
+        ("Which expressways are open in Sri Lanka?", "In December 2026 you can drive on the Southern Expressway (E01), the Outer Circular Expressway around Colombo (E02), the Colombo to Katunayake airport expressway (E03) and the Mirigama to Kurunegala part of the Central Expressway (E04)."),
         ("Which road goes from Colombo to Kandy?", "The A1 runs from Colombo to Kandy, about 116 km."),
         ("Which road goes to Jaffna?", "The A9 runs from Kandy to Jaffna through Matale, Dambulla, Vavuniya and Kilinochchi, about 321 km.")]),
       ("sri-lanka-river-map", "River map", "Sri Lanka River Map: Main Rivers and Lengths (Free PDF)", "Free Sri Lanka river map with the main rivers and reservoirs named, plus a table of the longest rivers. A4 PDF or picture.",
@@ -55,10 +59,12 @@ def build(g):
        [("What is the longest river in Sri Lanka?", "The Mahaweli Ganga is the longest river in Sri Lanka, at about 335 km. It starts in the hill country, passes Kandy and reaches the sea near Trincomalee."),
         ("Which river flows through Colombo?", "The Kelani Ganga. It is about 145 km long and reaches the sea just north of Colombo city."),
         ("Which river flows through Kandy?", "The Mahaweli Ganga flows around the city of Kandy.")]),
-      ("sri-lanka-tourist-map", "Tourist map", "Sri Lanka Tourist Map: 45 Places to Visit (Free PDF)", "Free Sri Lanka tourist map with 45 famous places, national parks, beaches and main roads. Download an A4 PDF or picture.",
+      ("sri-lanka-tourist-map", "Tourist map", "Sri Lanka Tourist Map: 45 Attractions and Places (PDF)", "Free map of tourist places in Sri Lanka: 45 attractions, parks, beaches and main roads, with a distance table. Download an A4 PDF or picture.",
        f"{len(NUM['sri-lanka-tourist-map'])} famous places on one page: ancient cities, national parks, beaches, waterfalls and hill country viewpoints, with the main roads between them.",
-       numbers("sri-lanka-tourist-map", "Type", lambda p: p["subcategory"]) + '<p><a href="../routes/">See how to fit these into 7, 10 or 14 days</a></p>',
-       [("What are the must-see places in Sri Lanka?", "Sigiriya, the Temple of the Tooth in Kandy, Ella and the Nine Arches Bridge, Galle Fort, Yala National Park, Anuradhapura, Polonnaruwa and the south coast beaches are on most first trips. All are on this map."),
+       numbers("sri-lanka-tourist-map", "Type", lambda p: p["subcategory"]) + "<h2>Distances between tourist places</h2><p>How far the main stops are from each other by road, so you can see what fits into one day.</p>" + pairs() + NOTE + '<p>For all 17 towns in one table, see the <a href="sri-lanka-road-map.html">Sri Lanka road map</a>. Not in Sri Lanka\'s main tourist areas? Find <a href="../near-me/">tourist places near you</a>.</p><p><a href="../routes/">See how to fit these into 7, 10 or 14 days</a></p>',
+       [("Where can I get a map of tourist places in Sri Lanka?", "On this page. Download the PDF to print it, or save the picture to your phone. For photos, directions and more than 700 attractions, open the live Sri Lanka travel map."),
+        ("Is this a good sightseeing map for one week?", "Yes. Use the distance table to choose stops that are close together, such as Sigiriya, Kandy, Nuwara Eliya and Ella. Four or five bases are enough for a week."),
+        ("What are the must-see places in Sri Lanka?", "Sigiriya, the Temple of the Tooth in Kandy, Ella and the Nine Arches Bridge, Galle Fort, Yala National Park, Anuradhapura, Polonnaruwa and the south coast beaches are on most first trips. All are on this map."),
         ("Can I use this map offline?", "Yes. Save the PDF or the picture to your phone and it opens without internet.")]),
       ("sri-lanka-waterfalls-map", "Waterfalls map", "Sri Lanka Waterfalls Map: Free PDF with Heights", f"Free map of Sri Lanka's waterfalls: {len(NUM['sri-lanka-waterfalls-map'])} numbered falls with names and heights, and {nfall - len(NUM['sri-lanka-waterfalls-map'])} more marked. A4 PDF or picture.",
        f"The hill country up close, with {len(NUM['sri-lanka-waterfalls-map'])} waterfalls by name and height and {nfall - len(NUM['sri-lanka-waterfalls-map'])} smaller falls marked with a dot.",
@@ -87,7 +93,7 @@ def build(g):
     tile = lambda k, t, sub, lazy=True: f'<a class="mapcard" href="{k}.html"><img src="files/{k}-preview.jpg" alt="" width="900" height="1272"{" loading=\"lazy\"" if lazy else ""}><b>{e(t)}</b><small>{e(sub)}</small></a>'
     SUB = {"sri-lanka-district-map": "All 25 districts", "sri-lanka-province-map": "9 provinces and capitals", "sri-lanka-road-map": "Expressways, A roads, railways", "sri-lanka-river-map": "Main rivers and reservoirs", "sri-lanka-tourist-map": "45 famous places", "sri-lanka-waterfalls-map": "Names and heights", "sri-lanka-beach-map": "Coloured by season", "sri-lanka-blank-map": "For school and colouring"}
     mine = '<div class="cta"><strong>How much of Sri Lanka have you seen?</strong><span>Tap the districts you have visited and get a picture of your own map to share. Free, no sign-in.</span><a class="btn go" href="my-sri-lanka-map.html">Make my map</a></div>'
-    def img_ld(key, name, desc): return {"@context": "https://schema.org", "@type": "ImageObject", "name": name, "description": desc, "contentUrl": f"{BASE}maps/files/{key}.png", "thumbnailUrl": f"{BASE}maps/files/{key}-preview.jpg", "creditText": f"{SITE}, map data © OpenStreetMap contributors", "creator": {"@id": BASE+"#org"}, "copyrightNotice": "Map data © OpenStreetMap contributors", "acquireLicensePage": f"{BASE}maps/#use", "license": "https://www.openstreetmap.org/copyright"}
+    def img_ld(key, name, desc): return {"@context": "https://schema.org", "@type": "ImageObject", "name": name, "description": desc, "contentUrl": f"{BASE}maps/files/{key}.png", "thumbnailUrl": f"{BASE}maps/files/{key}-preview.jpg", "creditText": f"{SITE}, map data © OpenStreetMap contributors", "creator": {"@type": "Organization", "@id": BASE+"#org", "name": SITE, "url": BASE}, "copyrightNotice": "Map data © OpenStreetMap contributors", "acquireLicensePage": f"{BASE}maps/#use", "license": "https://www.openstreetmap.org/copyright"}
 
     for key, short, title, desc, intro, extra, faq in M:
         cr_html, cr_ld = crumbs([("Printable maps", "maps/"), (short, None)], 1)

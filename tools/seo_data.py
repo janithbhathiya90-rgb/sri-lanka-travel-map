@@ -36,7 +36,7 @@ SCHEMA = {
 LABEL = {"Waterfalls": "waterfalls", "Beaches": "beaches and surf spots", "Hikes & viewpoints": "hikes and viewpoints", "Camping": "campsites and camping spots",
          "Lakes, rivers & springs": "lakes, rivers and hot springs", "Wildlife": "national parks, gardens and wildlife spots",
          "Heritage": "heritage sites, temples and ruins"}
-TITLE = {'Waterfalls': '{n} Waterfalls in Sri Lanka: Map, Heights & Best Time', 'Beaches': '{n} Beaches & Surf Spots in Sri Lanka: Map & Season', 'Hikes & viewpoints': '{n} Hikes & Viewpoints in Sri Lanka: Map & Trail Tips', 'Camping': '{n} Campsites in Sri Lanka: Camping Map & Tips', 'Lakes, rivers & springs': '{n} Lakes, Rivers & Hot Springs in Sri Lanka', 'Wildlife': '{n} National Parks & Wildlife Spots in Sri Lanka', 'Heritage': '{n} Heritage Sites, Temples & Ruins in Sri Lanka'}
+TITLE = {'Waterfalls': '{n} Waterfalls in Sri Lanka: Map, Heights & Best Time', 'Beaches': '{n} Beaches & Surf Spots in Sri Lanka: Map & Season', 'Hikes & viewpoints': '{n} Hikes & Viewpoints in Sri Lanka: Map & Trail Tips', 'Camping': 'Sri Lanka Campsite Map: {n} Camping Sites', 'Lakes, rivers & springs': '{n} Lakes, Rivers & Hot Springs in Sri Lanka', 'Wildlife': '{n} National Parks & Wildlife Spots in Sri Lanka', 'Heritage': '{n} Heritage Sites, Temples & Ruins in Sri Lanka'}
 
 # Hand-written category intros. {n} = places in category, {top} = most common province.
 INTRO = {

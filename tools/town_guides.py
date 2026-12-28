@@ -255,3 +255,6 @@ TOWN_GUIDES = {
   faq=[("Is Polonnaruwa or Anuradhapura better?", "Polonnaruwa is smaller, better preserved and easy to see by bicycle in half a day. Anuradhapura is older, larger and a major place of worship, and needs a full day. If you only have one day and also want a safari, choose Polonnaruwa."),
        ("How long do you need at the Polonnaruwa ruins?", "Three to four hours by bicycle is comfortable, including Gal Vihara. Shoes and hats come off at the sacred buildings, and shoulders and knees should be covered.")]),
 }
+
+from town_guides_more import MORE_GUIDES
+TOWN_GUIDES.update(MORE_GUIDES)
