@@ -1,11 +1,14 @@
-"""One page for each stay we know enough about (stay/<name>-<town>.html).
+"""One page for each stay (stay/<name>-<town>.html).
 
-Which stays: see good(). A page must have a way to contact the stay, enough facts about the stay itself, and enough around it to help somebody
-decide. Every other stay shares stay/details.html#<id>, which assets/stay-details.js fills in: Google sees one page there and is told not to
-list it, because it treats thousands of pages with nothing but a name and a pin as spam.
+Two kinds. A stay we know enough about, see good(), has a full page that Google may list: a way to contact the stay, enough facts about the
+stay itself, and enough around it to help somebody decide. Every other stay has a light page at the same kind of address: its name, type and
+town are in the page, and assets/stay-details.js fills in the rest. Those are noindexed and not in the sitemap, because Google treats
+thousands of pages with nothing but a name and a pin as spam.
+stay/details.html#<id> is the old address of the light pages. It sends people on, and still shows a stay that only its owner added.
 Everything on a page is worked out from stays.json, tools/stays/extra.json, places.json and services.json, so nothing here may praise or judge a stay.
-tools/stay_slugs.json keeps each address once it is used, also when the stay changes its name on the map. A page once opened stays open.
-The room enquiry goes from the visitor's phone straight to the stay (assets/stay.js). The site neither sends nor stores it."""
+tools/stay_slugs.json keeps the address of every stay for good, also when the stay changes its name on the map or its page becomes a full one.
+tools/stay_open.json lists the stays with a full page. A page once opened stays open.
+The room enquiry on a full page goes from the visitor's phone straight to the stay (assets/stay.js). The site neither sends nor stores it."""
 import experience_pages as XP
 import hashlib, html, json, os, re, shutil, unicodedata
 from urllib.parse import quote
@@ -15,7 +18,7 @@ e = html.escape
 OLDEST = 2019  # a map entry nobody has touched since then may be a closed stay
 BAR = 4         # see good()
 X = json.load(open("tools/stays/extra.json", encoding="utf-8"))
-SLUGS = "tools/stay_slugs.json"
+SLUGS, OPEN = "tools/stay_slugs.json", "tools/stay_open.json"
 # Pages on other people's sites: the stay still has no website of its own
 SHARED = re.compile(r"//([\w-]+\.)*(booking|agoda|airbnb|abnb|hostelworld|expedia|tripadvisor|hotels|facebook|fb|instagram|planetofhotels)\.")
 SOCIAL = re.compile(r"//([\w-]+\.)*(facebook|fb|instagram)\.")
@@ -43,7 +46,7 @@ def ask_form(tel, n):
 <div class="btns"><button class="btn go" type="submit" value="whatsapp">Ask on WhatsApp</button><button class="btn" type="submit" value="sms">Send as SMS</button></div>
 <p class="small">Not every number has WhatsApp. If yours can't find it, send an SMS or call. {FEE} see your message, take bookings or charge a fee. Agree the price and pay the stay directly.</p>
 <noscript><p class="note">The form needs JavaScript. You can still call {e(show(tel))}.</p></noscript></form>"""
-# On stay/details.html. It goes to us, not to the stay: supabase/functions/stay-enquiry emails it to info@srilankatravelmap.com.
+# On the light pages. It goes to us, not to the stay: supabase/functions/stay-enquiry emails it to info@srilankatravelmap.com.
 ENQUIRY = """<form id="enq" class="askbox" novalidate><h2>Ask about a room</h2>
 <p>Send your dates to Sri Lanka Travel Map. We will try to contact <span class="nm">the stay</span> for you and reply by email. This is not a booking.</p>
 <div class="askrow"><label>Check-in<input type="date" name="from"></label><label>Check-out<input type="date" name="to"></label><label>Guests<input type="number" name="guests" min="1" max="60" value="2" inputmode="numeric"></label></div>
@@ -60,8 +63,8 @@ def ask_call(tel):
     return f'<div class="askbox"><h2>Ask about a room</h2><p>This stay has a landline, so the quickest way is to call <a href="tel:{e(tel)}" data-go="call"><span class="tel">{e(show(tel))}</span></a>. {FEE} take bookings or charge a fee.</p></div>'
 def prices(n, town): return f'<a class="btn" href="https://www.google.com/travel/search?q={quote(f"{n} {town} Sri Lanka")}" target="_blank" rel="noopener" data-go="prices">Check prices</a>'
 def href(s, slugs):
-    """Where a stay's name leads, from stays/ or stay/: its own page, or else the shared details page."""
-    return f"../stay/{slugs[s[10]]}.html" if s[10] in slugs else f"../stay/details.html#{s[10]}"
+    """Where a stay's name leads, from stays/ or stay/."""
+    return f"../stay/{slugs[s[10]]}.html"
 
 def score(s):
     """How much we know about the stay itself. The phone number and website count most, because they let a traveller check the rest."""
@@ -81,31 +84,49 @@ def good(s, km, sights):
     food, rail, _ = around(s, km)
     return (sum(km(s[0], s[1], *p) <= 10 for p in sights) >= 3) + (len(food) >= 3) + ("beach" in X["stays"].get(s[10], {}) or bool(rail and rail[0] <= 5)) >= 2
 
+def word(x): return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", re.sub(r"['’]", "", x)).encode("ascii", "ignore").decode().lower()).strip("-")
+def town_of(s, km):
+    """The town in a stay's address: one of ours within 5 km, else the closest village or station we know, else the nearest of ours."""
+    d, t = min((km(la, lo, s[0], s[1]), n) for n, la, lo in TOWNS)
+    if d <= 5: return t
+    ours = {n for n, _, _ in TOWNS}  # a place in the wild may give a town far away as its nearest
+    c = min(((km(a, b, s[0], s[1]) + more, n) for L, more in ((VILLAGE, 0), (((x[0], x[1], x[2]) for x in X["rail"]), 1)) for a, b, n in L
+             if n and n not in ours and re.fullmatch(r"[A-Za-z][A-Za-z' -]+", n) and abs(a - s[0]) < .05 and abs(b - s[1]) < .05), default=(9, ""))
+    return re.sub(r"( (North|South|EPZ|Town|Jct|Junction))+$", "", c[1]) if c[0] <= 4 else t if d <= 15 else ""
+VILLAGE = [(p["lat"], p["lon"], p.get("nearest_town") or "") for p in json.load(open("places.json", encoding="utf-8"))]
+def address(s, town, used):
+    """orenco-hotel-ambalangoda. The number after a second stay with the same name and town is kept in SLUGS, so it never moves."""
+    a = word(re.sub(r"[ ,(]*\b(pvt|private)\b\W*(ltd|limited)\W*$", "", s[2], flags=re.I)) or "stay"; b = word(town or "Sri Lanka")
+    k = a if any(re.search(rf"(^|-){x}(-|$)", a) for x in [b, *(word(t[0]) for t in TOWNS)]) else f"{a}-{b}"; n = 2
+    if k in used or k == "details":
+        while f"{k}-{n}" in used: n += 1
+        k = f"{k}-{n}"
+    return k
+
 def pick(S, mine, km, sights):
-    """[(stay, town, area number or -1)] for the stays that get a page, and {stay id: slug}."""
+    """[(stay, town, area number or -1)] for the stays with a full page, and {stay id: slug} for every stay."""
     place = {s[10]: (t, i) for t, L in mine.items() for s, i in L}
-    slugs = json.load(open(SLUGS, encoding="utf-8")) if os.path.exists(SLUGS) else {}
-    used, out = set(slugs.values()), []
-    has = [s for s in S if s[10] in slugs]; norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
+    load = lambda f, d: json.load(open(f, encoding="utf-8")) if os.path.exists(f) else d
+    slugs, opened, out = load(SLUGS, {}), set(load(OPEN, [])), []
+    has = [s for s in S if s[10] in opened]; norm = lambda x: re.sub(r"[^a-z0-9]", "", x.lower())
     def twin(s):
         """The same stay under another entry, or one so close to a stay with a page that both pages would say almost the same."""
         return any(d < .1 or s[7] and s[7] == o[7] or d < 2 and norm(s[2]) == norm(o[2]) or s[8] and s[8] == o[8] for o in has for d in [km(s[0], s[1], o[0], o[1])])
-    for s in sorted(S, key=lambda s: (s[10] not in slugs, -score(s), s[10])):
-        if s[10] not in slugs:
-            if not good(s, km, sights) or twin(s): continue
+    order = sorted(S, key=lambda s: (s[10] not in opened, -score(s), s[10]))
+    for s in order:
+        if s[10] not in opened and (not good(s, km, sights) or twin(s)): continue
         if s[10] in place: t, i = place[s[10]]
         else:
             d, t = min((km(la, lo, s[0], s[1]), n) for n, la, lo in TOWNS); i = -1
-            if d > 10 and s[10] not in slugs: continue
-        if s[10] not in slugs: has.append(s)
-        if s[10] not in slugs:
-            w = lambda x: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", re.sub(r"['’]", "", x)).encode("ascii", "ignore").decode().lower()).strip("-")
-            a, b = w(s[2]), w(t); k = a if re.search(rf"(^|-){b}(-|$)", a) else f"{a}-{b}"
-            slugs[s[10]] = k if k not in used else f"{k}-{s[10]}"
-            used.add(slugs[s[10]])
+            if d > 10 and s[10] not in opened: continue
+        if s[10] not in opened: has.append(s); opened.add(s[10])
         out.append((s, t, i))
+    used = set(slugs.values())
+    for s in order:
+        if s[10] not in slugs: slugs[s[10]] = address(s, town_of(s, km), used); used.add(slugs[s[10]])
     json.dump(slugs, open(SLUGS, "w", encoding="utf-8"), indent=0, sort_keys=True)
-    return out, {s[10]: slugs[s[10]] for s, _, _ in out}
+    json.dump(sorted(opened), open(OPEN, "w", encoding="utf-8"), indent=0)
+    return out, {s[10]: slugs[s[10]] for s in S}
 
 def build(g, SP, picked, slugs):
     """SP = the stays_page module (list, kinds, facilities)."""
@@ -179,6 +200,7 @@ def build(g, SP, picked, slugs):
             head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))
         pages.append((path, None))
     details(g, SP, crumbs, layout, write, guide)
+    light(SP, {s[10] for s, _, _ in picked}, slugs, km)
 
 def eat_kind(x):
     c = x[4].replace("_", " ").strip().lower()
@@ -219,7 +241,7 @@ def there(s, x, rail, bus, town, dtown, fmt_km):
     return " ".join(out)
 
 def details(g, SP, crumbs, layout, write, guide):
-    """stay/details.html#<id>: one page that shows any stay without a page of its own. Not in the sitemap."""
+    """stay/details.html#<id>, the old address of every light page, and the pattern that light() fills in. Not in the sitemap."""
     near = {"towns": [[n, la, lo, SP.tslug(n) if n in guide else ""] for n, la, lo in TOWNS],
             "sights": [[p["name"], round(p["lat"], 5), round(p["lon"], 5), p["slug"], int(p["id"] in g["NOTES"])] for p in g["INDEXED"]]}
     near["acts"] = [[a[1], a[0], a[4], [x[:4] for x in a[5]]] for a in XP.app_data(g)]
@@ -228,7 +250,7 @@ def details(g, SP, crumbs, layout, write, guide):
     json.dump({"food": [[*x[:3], eat_kind(x)] for x in X["food"]], "beach": {k: v["beach"] for k, v in X["stays"].items() if "beach" in v}}, open("stay/local.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(near, open("stay/near.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     cr, _ = crumbs([("Places to stay", "stays/"), ("Stay details", None)], 1)
-    body = f"""<article class="wrap post staypage" data-js="../assets/stay.js?v={ver('assets/stay.js')}">{cr}
+    body = f"""<article class="wrap post staypage" data-stay="" data-js="../assets/stay.js?v={ver('assets/stay.js')}">{cr}
 <h1 id="d-h">Stay details</h1>
 <p class="lead" id="d-lead" role="status">Loading the details of this stay…</p>
 <noscript><p class="note">This page needs JavaScript. <a href="../stays/">See all places to stay</a>.</p></noscript>
@@ -249,5 +271,25 @@ def details(g, SP, crumbs, layout, write, guide):
 <script defer src="../assets/stay-details.js?v={ver('assets/stay-details.js')}"></script></article>"""
     write("stay/details.html", layout("Stay details: contact, directions and what is nearby", "Contact details, directions and sights near this place to stay in Sri Lanka.", "stay/details.html", body, 1, None, None, robots="noindex,follow",
         head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))
+
+def light(SP, full, slugs, km):
+    """The light pages: stay/details.html with the stay's name, type, town and phone number written in."""
+    T = open("stay/details.html", encoding="utf-8").read(); find = lambda p: re.search(p, T, re.S)[1]
+    title, desc, alt = find(r"<title>(.*?)</title>"), find(r'<meta name="description" content="(.*?)"'), find(r'og:image:alt" content="(.*?)"')
+    crumb = find(r'aria-current="page">(Stay [^<]*)<'); h1 = find(r'(<h1 id="d-h">.*?</h1>)'); lead = find(r'id="d-lead" role="status">(.*?)</p>'); nojs = find(r'(<noscript><p class="note">.*?</noscript>)')
+    cut = lambda t, n: t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0] + "…"
+    for s in SP.S:
+        if s[10] in full: continue
+        n, town, kind = s[2], town_of(s, km), SP.KIND[SP.D["types"][s[3]]][1]
+        label = n if not town or any(t.lower() in n.lower() for t in [town, *(t[0] for t in TOWNS)]) else f"{n}, {town}"
+        text = f"{n} is {an(kind)}{f' near {town}' if town else ''}, Sri Lanka." if town else f"{n} is {an(kind)} in Sri Lanka."
+        call = f'<a href="tel:{e(s[7])}">Call {e(show(s[7]) if s[7].startswith("+94") else s[7])}</a>, or ' if s[7] else ""
+        h = T
+        for a, b in ((f"<title>{title}<", f"<title>{e(cut(label, 45))}: Contact and Directions<"), (f'content="{title}"', f'content="{e(cut(label, 45))}: Contact and Directions"'), (f'content="{desc}"', f'content="{e(text)} Contact details, directions and what is nearby."'), (f'content="{alt}"', f'content="{e(label)}"'),
+                     ("stay/details.html", f"stay/{slugs[s[10]]}.html"), (f'aria-current="page">{crumb}<', f'aria-current="page">{e(n)}<'), (h1, f'<h1 id="d-h">{e(label)}</h1>'), (f'role="status">{lead}<', f'role="status">{e(text)}<'),
+                     (nojs, f'<noscript><p class="note">{call}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={s[0]},{s[1]}">get directions</a>. The rest of this page needs JavaScript.</p></noscript>'), ('data-stay=""', f'data-stay="{e(s[10])}" data-near="{e(town)}"')):
+            assert a in h, a
+            h = h.replace(a, b)
+        open(f"stay/{slugs[s[10]]}.html", "w", encoding="utf-8").write(h)
 
 def slug_key(n): return re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")

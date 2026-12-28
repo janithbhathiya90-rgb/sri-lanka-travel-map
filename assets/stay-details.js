@@ -1,8 +1,8 @@
-/* stay/details.html#<id>: the page of any stay that has no page of its own (built by tools/stay_pages.py).
-   Fills the page from ../stays.json and near.json, with the owner's approved details (table stay_public) on top, then loads stay.js for the enquiry form. */
+/* The light page of a stay (stay/<name>-<town>.html, built by tools/stay_pages.py), and stay/details.html#<id>, its old address.
+   Sends an old address to the new one. Fills the page from ../stays.json and near.json, with the owner's approved details (table stay_public) on top, then loads stay.js for the enquiry form. */
 (function () {
 "use strict";
-const $ = id => document.getElementById(id), root = document.querySelector(".staypage"), id = decodeURIComponent(location.hash.slice(1));
+const $ = id => document.getElementById(id), root = document.querySelector(".staypage"), mine = root.dataset.stay, id = mine || decodeURIComponent(location.hash.slice(1));
 const DB = "https://vcagxbtpwmefsvhkxzkl.supabase.co", KEY = "sb_publishable_pCMl0cyn6Mb0H2qpUKyn4A_V4xHitsm"; // public by design
 const TYPE = { hotel: "hotel", villa: "villa or bungalow", guest: "guesthouse", homestay: "homestay", hostel: "hostel", camp: "camping site", eco: "eco-lodge", boutique: "boutique hotel" };
 const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a beach", ac: "Air conditioning", food: "Restaurant", access: "Wheelchair access" };
@@ -14,7 +14,7 @@ const add = (p, tag, text, href) => { const x = document.createElement(tag); if 
 const btn = (text, href, go, main) => { const a = add($("d-btns"), "a", text, href); a.className = "btn" + (main ? " go" : ""); a.dataset.go = go; if (!href.startsWith("tel:")) { a.target = "_blank"; a.rel = "noopener nofollow"; } };
 const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 const say = (h, t) => { $("d-h").textContent = h; $("d-lead").textContent = t + " "; add($("d-lead"), "a", "See all places to stay", "../stays/"); };
-addEventListener("hashchange", () => location.reload());
+if (!mine) addEventListener("hashchange", () => location.reload());
 
 /* The enquiry goes to us by email (supabase/functions/stay-enquiry), not to the stay. */
 function enquiry(stay, name) {
@@ -42,25 +42,25 @@ function enquiry(stay, name) {
 if (!/^[\w-]{2,60}$/.test(id)) return say("Stay Not Found", "This link has no stay in it.");
 const own = fetch(`${DB}/rest/v1/stay_public?select=name,type,lat,lon,facilities,phone,website&stay_id=eq.${id}`, { headers: { apikey: KEY } }).then(r => r.ok ? r.json() : []).then(l => l[0]).catch(() => null);
 Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]).then(async ([D, N, PAGE]) => {
-  if (Object.hasOwn(PAGE, id)) return location.replace(PAGE[id] + ".html");
+  if (!mine && Object.hasOwn(PAGE, id)) return location.replace(PAGE[id] + ".html");
   const row = D.stays.find(r => r[10] === id);
   // Owners' details may be slow; the map's details are enough to start with. A stay that only its owner added has nothing else, so wait for it.
   const o = row ? await Promise.race([own, new Promise(ok => setTimeout(ok, 1500))]) : await own;
   if (!row && !o) return say("Stay Not Found", "This stay is no longer on our list, or the link is wrong.");
   const r = row || [], h = o ? { ...o, tel: o.phone, web: o.website } : { name: r[2], type: D.types[r[3]], lat: r[0], lon: r[1], facilities: D.facilities.filter((_, n) => r[5] >> n & 1), tel: r[7], web: r[8] };
   const by = (list, a, b) => list.map(x => [km(h.lat, h.lon, x[a], x[b]), x]).sort((x, y) => x[0] - y[0]);
-  const [td, t] = by(N.towns, 1, 2)[0], town = t[0], sights = by(N.sights, 1, 2).filter(x => x[0] <= 25).slice(0, 6), known = sights.filter(x => x[1][4]), kind = TYPE[h.type] || "place to stay";
+  const [td, t] = by(N.towns, 1, 2)[0], town = t[0], sights = by(N.sights, 1, 2).filter(x => x[0] <= 25).slice(0, 6), known = sights.filter(x => x[1][4]), kind = TYPE[h.type] || "place to stay", at = root.dataset.near;
   const label = td > 10 || h.name.toLowerCase().includes(town.toLowerCase()) ? h.name : `${h.name}, ${town}`;
-  document.title = `${label}: Contact and Directions`; $("d-h").textContent = label;
+  if (!mine) { document.title = `${label}: Contact and Directions`; $("d-h").textContent = label; }
   const crumb = root.querySelector(".crumbs [aria-current]"); if (crumb) crumb.textContent = h.name;
-  $("d-lead").textContent = `${h.name} is ${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind} ${td < 2 ? "in " : td <= 10 ? "near " : fmt(td) + " from "}${town}, Sri Lanka.` + (sights.length ? ` It is ${(known.length ? known : sights).slice(0, 2).map(([d, p]) => `${fmt(d)} from ${p[0].split(" (")[0]}`).join(" and ")}.` : "");
+  $("d-lead").textContent = `${h.name} is ${/^[aeiou]/.test(kind) ? "an" : "a"} ${kind} ${at && at !== town ? `near ${at}, ${fmt(td)} from ${town}` : (td < 2 ? "in " : td <= 10 ? "near " : fmt(td) + " from ") + town}, Sri Lanka.` + (sights.length ? ` It is ${(known.length ? known : sights).slice(0, 2).map(([d, p]) => `${fmt(d)} from ${p[0].split(" (")[0]}`).join(" and ")}.` : "");
   const n = h.tel && h.tel.startsWith("+94") ? "0" + h.tel.slice(3) : h.tel || "", tel = n.length === 10 ? `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}` : n;
   if (tel) btn("Call " + tel, "tel:" + h.tel, "call", true);
   btn("Get Directions", `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}`, "directions", !tel);
   btn("Check Prices", "https://www.google.com/travel/search?q=" + encodeURIComponent(`${h.name} ${town} Sri Lanka`), "prices");
   if (/^https?:\/\//.test(h.web || "")) btn(SOCIAL.test(h.web) ? "Facebook or Instagram" : SHARED.test(h.web) ? "Online Page" : "Website", h.web, "website");
   const fac = Object.keys(FAC).filter(k => h.facilities.includes(k)).map(k => FAC[k]).join(", ");
-  for (const [k, v] of [["Type", kind[0].toUpperCase() + kind.slice(1)], [td < 2 ? "Town" : "Nearest town", town], ["Phone", tel], ["Stars", r[6] ? String(r[6]) : ""], ["Facilities", fac]]) if (v) { const d = add($("d-facts"), "div"); add(d, "dt", k); add(d, "dd", v); }
+  for (const [k, v] of [["Type", kind[0].toUpperCase() + kind.slice(1)], [td < 2 ? "Town" : at && at !== town ? "Nearest main town" : "Nearest town", town], ["Phone", tel], ["Stars", r[6] ? String(r[6]) : ""], ["Facilities", fac]]) if (v) { const d = add($("d-facts"), "div"); add(d, "dt", k); add(d, "dd", v); }
   root.querySelectorAll(".nm").forEach(x => x.textContent = h.name);
   enquiry(id, h.name);
   const list = (box, rows, fill) => { if (!rows.length) return $(box).remove(); const ul = $(box).querySelector("ul"); rows.forEach(x => fill(add(ul, "li"), x)); };
@@ -78,7 +78,7 @@ Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]
     if (food.length) { list("d-food", food, (li, [d, x]) => li.append(`${x[2]}, ${x[3][0].toLowerCase() + x[3].slice(1)}, ${fmt(d)}`)); $("d-food").hidden = false; }
     if (b) { way.append(`The nearest named beach is ${b[0]}, ${b[1] < .05 ? "right next to it" : fmt(b[1]) + " away"}.`); $("d-there").hidden = false; }
   }).catch(() => {});
-  list("d-others", by(D.stays.filter(x => x[10] !== id), 0, 1).slice(0, 6).filter(x => x[0] <= 10), (li, [d, x]) => { add(li, "a", x[2], PAGE[x[10]] ? PAGE[x[10]] + ".html" : "#" + x[10]); li.append(`, ${TYPE[D.types[x[3]]]}, ${fmt(d)}`); });
+  list("d-others", by(D.stays.filter(x => x[10] !== id), 0, 1).slice(0, 6).filter(x => x[0] <= 10), (li, [d, x]) => { add(li, "a", x[2], PAGE[x[10]] ? PAGE[x[10]] + ".html" : "details.html#" + x[10]); li.append(`, ${TYPE[D.types[x[3]]]}, ${fmt(d)}`); });
   const more = (text, href) => add(add($("d-more"), "li"), "a", text, href);
   if (t[3] && td <= 10) more(`Where to Stay in ${town}`, `../stays/${t[3]}.html`); else more(`All Stays Near ${town}`, `../stays/#near=${slug(town)}`);
   if (slug(h.name).length > 2) more(`See ${h.name} on the Map`, `../stays/#near=${slug(h.name)}`);

@@ -1,4 +1,4 @@
-// "Ask about a room" on stay/details.html: emails a visitor's enquiry to info@srilankatravelmap.com, and to nobody else.
+// "Ask about a room" on the light stay pages: emails a visitor's enquiry to info@srilankatravelmap.com, and to nobody else.
 // Nothing is stored. The email's reply address is the visitor's. No copy goes to the visitor, so the form can't be used to email strangers.
 // Spam: only from our own pages, a hidden field people never see, a minimum time on the form, and daily limits (supabase/stay-enquiries.sql).
 // Secret MAIL_PASSWORD: see stay-alert.
@@ -32,17 +32,21 @@ Deno.serve(async (req) => {
   if (await ok.json() !== true) return say(429, "too many");
 
   // Contact details from our own list, so they can be trusted. The name in the request is only used when the list has no such stay.
-  let name = line(b.name, 80), contact = "This stay is not in stays.json. It may be one that its owner added.";
+  let page = `stay/details.html#${id}`, name = line(b.name, 80), contact = "This stay is not in stays.json. It may be one that its owner added.";
   try {
     const s = (await (await fetch(SITE + "/stays.json", { signal: AbortSignal.timeout(6000) })).json()).stays.find((r: unknown[]) => r[10] === id);
     if (s) { name = s[2]; contact = `Phone: ${s[7] || "not known"}\nWebsite: ${s[8] || "not known"}\nMap: https://www.google.com/maps/search/?api=1&query=${s[0]},${s[1]}`; }
   } catch { contact = "The contact details could not be looked up."; }
+  try {
+    const p = await (await fetch(SITE + "/stays/pages.json", { signal: AbortSignal.timeout(6000) })).json();
+    if (Object.hasOwn(p, id)) page = `stay/${p[id]}.html`;
+  } catch { /* the old address leads to the same page */ }
 
   try {
     await nodemailer.createTransport({ host: "mail.privateemail.com", port: 465, secure: true, auth: { user: BOX, pass }, connectionTimeout: 15000 }).sendMail({
       from: { name: "Sri Lanka Travel Map", address: BOX }, to: BOX, replyTo: { name: who, address: email },
       subject: `Room enquiry: ${line(name, 80)}, ${from} to ${to}`,
-      text: `A visitor asked about a room. Reply to this email to answer them.\n\nSTAY\n${name}\n${contact}\nPage: ${SITE}/stay/details.html#${id}\n\nENQUIRY\nCheck-in: ${nice(from)}\nCheck-out: ${nice(to)}\nGuests: ${guests}\nName: ${who}\nEmail: ${email}\nPhone: ${phone || "not given"}\nMessage: ${more || "none"}\n\nThe visitor was told that this is not a booking and that we are not the hotel.\n`,
+      text: `A visitor asked about a room. Reply to this email to answer them.\n\nSTAY\n${name}\n${contact}\nPage: ${SITE}/${page}\n\nENQUIRY\nCheck-in: ${nice(from)}\nCheck-out: ${nice(to)}\nGuests: ${guests}\nName: ${who}\nEmail: ${email}\nPhone: ${phone || "not given"}\nMessage: ${more || "none"}\n\nThe visitor was told that this is not a booking and that we are not the hotel.\n`,
     });
   } catch (e) {
     console.error("mail failed:", (e as { code?: string }).code, (e as { responseCode?: number }).responseCode);
