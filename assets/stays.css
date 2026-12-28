@@ -46,3 +46,4 @@
 .askbox input,.askbox textarea{display:block;width:100%;min-width:0;min-height:46px;margin:6px 0 0;border:1px solid color-mix(in srgb,var(--mute) 55%,transparent);border-radius:14px;background:var(--bg);color:var(--ink);font:400 16px "Lato",sans-serif;padding:10px 14px}
 .askrow{display:grid;grid-template-columns:1fr 1fr 110px;gap:0 12px}@media(max-width:560px){.askrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .askbox .btns{margin:0 0 10px}.askbox .oerr{color:#b3261e;font-weight:700;margin:0 0 8px}.askbox .oerr:empty{display:none}.sc h3 a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

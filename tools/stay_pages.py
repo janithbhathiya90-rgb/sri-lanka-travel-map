@@ -13,7 +13,7 @@ from seo_data import TOWNS
 from stay_towns import STAY_TOWNS
 e = html.escape
 OLDEST = 2019  # a map entry nobody has touched since then may be a closed stay
-BAR = 5         # see good()
+BAR = 4         # see good()
 X = json.load(open("tools/stays/extra.json", encoding="utf-8"))
 SLUGS = "tools/stay_slugs.json"
 # Pages on other people's sites: the stay still has no website of its own
@@ -43,6 +43,19 @@ def ask_form(tel, n):
 <div class="btns"><button class="btn go" type="submit" value="whatsapp">Ask on WhatsApp</button><button class="btn" type="submit" value="sms">Send as SMS</button></div>
 <p class="small">Not every number has WhatsApp. If yours can't find it, send an SMS or call. {FEE} see your message, take bookings or charge a fee. Agree the price and pay the stay directly.</p>
 <noscript><p class="note">The form needs JavaScript. You can still call {e(show(tel))}.</p></noscript></form>"""
+# On stay/details.html. It goes to us, not to the stay: supabase/functions/stay-enquiry emails it to info@srilankatravelmap.com.
+ENQUIRY = """<form id="enq" class="askbox" novalidate><h2>Ask about a room</h2>
+<p>Send your dates to Sri Lanka Travel Map. We will try to contact <span class="nm">the stay</span> for you and reply by email. This is not a booking.</p>
+<div class="askrow"><label>Check-in<input type="date" name="from"></label><label>Check-out<input type="date" name="to"></label><label>Guests<input type="number" name="guests" min="1" max="60" value="2" inputmode="numeric"></label></div>
+<label>Your name<input name="who" maxlength="60" autocomplete="name"></label>
+<label>Your email<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+<label>Your phone or WhatsApp number <small>If you like</small><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+<label>Anything else? <small>For example your budget, meals or a late arrival</small><textarea name="more" maxlength="600" rows="2"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="x2" tabindex="-1" autocomplete="off"></label></div>
+<p class="oerr" id="enq-err" role="alert"></p>
+<div class="btns"><button class="btn go" type="submit">Send enquiry</button></div>
+<p class="small">We are a travel guide, not the hotel, and we can't promise a room or an answer from the stay. It is free. We use your details only to answer you. See our <a href="../privacy.html#enquiries">privacy policy</a>.</p></form>
+<div id="enq-ok" class="askbox" role="status" tabindex="-1" hidden><h2>We have your enquiry</h2><p>We will try to contact the stay and reply to your email. Nothing is booked yet, so don't travel until the stay has confirmed your room.</p></div>"""
 def ask_call(tel):
     return f'<div class="askbox"><h2>Ask about a room</h2><p>This stay has a landline, so the quickest way is to call <a href="tel:{e(tel)}" data-go="call"><span class="tel">{e(show(tel))}</span></a>. {FEE} take bookings or charge a fee.</p></div>'
 def prices(n, town): return f'<a class="btn" href="https://www.google.com/travel/search?q={quote(f"{n} {town} Sri Lanka")}" target="_blank" rel="noopener" data-go="prices">Check prices</a>'
@@ -209,6 +222,10 @@ def details(g, SP, crumbs, layout, write, guide):
     """stay/details.html#<id>: one page that shows any stay without a page of its own. Not in the sitemap."""
     near = {"towns": [[n, la, lo, SP.tslug(n) if n in guide else ""] for n, la, lo in TOWNS],
             "sights": [[p["name"], round(p["lat"], 5), round(p["lon"], 5), p["slug"], int(p["id"] in g["NOTES"])] for p in g["INDEXED"]]}
+    near["acts"] = [[a[1], a[0], a[4], [x[:4] for x in a[5]]] for a in XP.app_data(g)]
+    near["rail"], near["bus"] = X["rail"], X["bus"]
+    near["when"] = {t[0]: g["WXT"][t[0]]["best"] for t in TOWNS if t[0] in g["WXT"]}
+    json.dump({"food": [[*x[:3], eat_kind(x)] for x in X["food"]], "beach": {k: v["beach"] for k, v in X["stays"].items() if "beach" in v}}, open("stay/local.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump(near, open("stay/near.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     cr, _ = crumbs([("Places to stay", "stays/"), ("Stay details", None)], 1)
     body = f"""<article class="wrap post staypage" data-js="../assets/stay.js?v={ver('assets/stay.js')}">{cr}
@@ -218,15 +235,17 @@ def details(g, SP, crumbs, layout, write, guide):
 <div id="d-all" hidden><div class="btns" id="d-btns"></div>
 <div id="own"></div>
 <dl class="facts" id="d-facts"></dl>
-<div id="d-ask"></div>
-<div id="d-sights"><h2>What is nearby</h2><ul></ul></div>
+{ENQUIRY}
+<div id="d-there"><h2>How to get there</h2><p></p></div>
+<div id="d-sights"><h2>What to see nearby</h2><ul></ul></div>
+<div id="d-acts"><h2>Things to do nearby</h2><ul></ul></div>
+<div id="d-food" hidden><h2>Places to eat close by</h2><p>The closest places on the map, not a recommendation.</p><ul></ul></div>
+<div id="d-when" hidden><h2>When to visit</h2><p></p></div>
 <div id="d-others"><h2>Other stays close by</h2><ul></ul></div>
 <p class="small">Distances are straight lines, so the way by road is longer.</p>
 <ul class="more" id="d-more"></ul>
 <div class="cta"><strong>Is this your place?</strong><span>Add your prices, facilities and photos to this page, or ask us to change or remove it. It is free.</span><a class="btn go" id="d-own" href="../stays/owner.html">Add your details</a></div>
 <p class="small"><span id="d-src">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in <span id="d-y"></span>.</span> We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p></div>
-<template id="t-form">{ask_form("", "")}</template><template id="t-call">{ask_call("+94000000000")}</template>
-<template id="t-none"><div class="askbox"><h2>Ask about a room</h2><p>We don't have a phone number for this stay yet. Tap Check Prices to see if Google has one. {FEE} take bookings or charge a fee.</p></div></template>
 <script defer src="../assets/stay-details.js?v={ver('assets/stay-details.js')}"></script></article>"""
     write("stay/details.html", layout("Stay details: contact, directions and what is nearby", "Contact details, directions and sights near this place to stay in Sri Lanka.", "stay/details.html", body, 1, None, None, robots="noindex,follow",
         head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))

@@ -33,8 +33,10 @@ def pages():
 <p>If you visit from the European Economic Area, the UK or Switzerland, Hotjar only runs if you accept analytics cookies in the consent message. You can change your choice with "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
 <h2>Links to hotels and booking sites</h2>
 <p>Our <a href="stays/">places to stay</a> list links to hotels' own websites and to Google. These are ordinary links and we don't earn a commission from them. Those sites have their own privacy policies.</p>
-<h2>When you ask a stay about a room</h2>
-<p>The "Ask about a room" form writes a message and opens it in WhatsApp or your SMS app. You send it yourself, straight to the stay. We don't receive or store your name, dates or message. We only count that the button was used.</p>
+<h2 id="enquiries">When you ask about a room</h2>
+<p>There are two kinds of "Ask about a room" form, and each one says where your message goes.</p>
+<p><b>Send enquiry.</b> This emails your name, email address, dates, number of guests, message and, if you add it, phone number to us at Sri Lanka Travel Map. We use them only to answer you, and we may pass your dates, name and message to the stay you asked about so that it can tell us if a room is free. The enquiry stays in our mailbox for up to 12 months and then we delete it. You can ask us to delete it sooner. To stop spam we also keep a scrambled form of your internet address for about a day.</p>
+<p><b>Ask on WhatsApp or SMS.</b> This writes a message and opens it in WhatsApp or your SMS app. You send it yourself, straight to the stay. We don't receive or store your name, dates or message. We only count that the button was used.</p>
 <h2 id="advertising">Advertising</h2>
 <p>Some pages show ads served by Google AdSense. Google and its partners use cookies to show ads based on your visits to this and other websites. You can turn off personalised ads in <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a>, and learn more in <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses information from sites that use its services</a>. The interactive map itself does not show ads.</p>
 <p>If you visit from the European Economic Area, the UK or Switzerland, Google asks for your consent before ad or analytics cookies are used, and until you choose, Google tags run without them. To change your choice later, tap "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>

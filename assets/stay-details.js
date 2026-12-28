@@ -16,6 +16,29 @@ const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 const say = (h, t) => { $("d-h").textContent = h; $("d-lead").textContent = t + " "; add($("d-lead"), "a", "See all places to stay", "../stays/"); };
 addEventListener("hashchange", () => location.reload());
 
+/* The enquiry goes to us by email (supabase/functions/stay-enquiry), not to the stay. */
+function enquiry(stay, name) {
+  const form = $("enq"), F = form.elements, err = $("enq-err"), t0 = Date.now(), send = form.querySelector("button");
+  const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), next = v => { const d = new Date(v + "T00:00"); d.setDate(d.getDate() + 1); return iso(d); };
+  F.from.min = iso(new Date()); F.to.min = next(F.from.min);
+  F.from.addEventListener("change", () => { if (!F.from.value) return; F.to.min = next(F.from.value); if (!F.to.value || F.to.value <= F.from.value) F.to.value = F.to.min; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    const no = (t, f) => { err.textContent = t; if (f) f.focus(); }, v = k => F[k].value.trim();
+    if (!v("from") || v("from") < F.from.min) return no("Choose your check-in date.", F.from);
+    if (!v("to") || v("to") <= v("from")) return no("Choose a check-out date after your check-in.", F.to);
+    if (!(+v("guests") >= 1 && +v("guests") <= 60)) return no("Enter how many guests, from 1 to 60.", F.guests);
+    if (!v("who")) return no("Enter your name.", F.who);
+    if (!/^[^\s@<>,;"']+@[^\s@<>,;"']+\.[a-z]{2,}$/i.test(v("email"))) return no("Check your email address, so that we can reply.", F.email);
+    send.disabled = true; send.textContent = "Sending…";
+    await new Promise(ok => setTimeout(ok, Math.max(0, 3500 - (Date.now() - t0)))); // the server treats anything faster as a robot
+    const r = await fetch(DB + "/functions/v1/stay-enquiry", { method: "POST", headers: { apikey: KEY, "content-type": "application/json" }, body: JSON.stringify({ stay, name, from: v("from"), to: v("to"), guests: +v("guests"), who: v("who"), email: v("email"), phone: v("phone"), more: v("more"), company: v("x2"), seconds: Math.round((Date.now() - t0) / 1000) }) }).catch(() => null);
+    send.disabled = false; send.textContent = "Send Enquiry";
+    if (r && r.ok) { form.hidden = true; $("enq-ok").hidden = false; $("enq-ok").focus(); (window.dataLayer = window.dataLayer || []).push({ event: "stay_enquiry", channel: "email" }); return; }
+    no(r && r.status === 429 ? "We have had too many enquiries today. Please email info@srilankatravelmap.com instead." : r && r.status === 400 ? "Something in the form isn't right. Check your dates and email address." : "Your enquiry was not sent. Check your connection and try again, or email info@srilankatravelmap.com.");
+  });
+}
+
 if (!/^[\w-]{2,60}$/.test(id)) return say("Stay Not Found", "This link has no stay in it.");
 const own = fetch(`${DB}/rest/v1/stay_public?select=name,type,lat,lon,facilities,phone,website&stay_id=eq.${id}`, { headers: { apikey: KEY } }).then(r => r.ok ? r.json() : []).then(l => l[0]).catch(() => null);
 Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]).then(async ([D, N, PAGE]) => {
@@ -38,12 +61,23 @@ Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]
   if (/^https?:\/\//.test(h.web || "")) btn(SOCIAL.test(h.web) ? "Facebook or Instagram" : SHARED.test(h.web) ? "Online Page" : "Website", h.web, "website");
   const fac = Object.keys(FAC).filter(k => h.facilities.includes(k)).map(k => FAC[k]).join(", ");
   for (const [k, v] of [["Type", kind[0].toUpperCase() + kind.slice(1)], [td < 2 ? "Town" : "Nearest town", town], ["Phone", tel], ["Stars", r[6] ? String(r[6]) : ""], ["Facilities", fac]]) if (v) { const d = add($("d-facts"), "div"); add(d, "dt", k); add(d, "dd", v); }
-  const landline = /^\+94(?!7)/.test(h.tel || "");
-  $("d-ask").append($(tel ? landline ? "t-call" : "t-form" : "t-none").content.cloneNode(true));
-  $("d-ask").querySelectorAll(".nm").forEach(x => x.textContent = h.name); $("d-ask").querySelectorAll(".tel").forEach(x => { x.textContent = tel; x.closest("a").href = "tel:" + h.tel; });
-  const form = $("ask"); if (form) { form.dataset.tel = h.tel; form.dataset.name = h.name; }
+  root.querySelectorAll(".nm").forEach(x => x.textContent = h.name);
+  enquiry(id, h.name);
   const list = (box, rows, fill) => { if (!rows.length) return $(box).remove(); const ul = $(box).querySelector("ul"); rows.forEach(x => fill(add(ul, "li"), x)); };
   list("d-sights", sights, (li, [d, p]) => { add(li, "a", p[0], `../place/${p[3]}.html`); li.append(": " + fmt(d)); });
+  const near = (L, m) => by(L, 0, 1).filter(x => x[0] <= m && x[1][2]), rail = near(N.rail, 25)[0], bus = near(N.bus, 25)[0], way = $("d-there").querySelector("p");
+  if (td >= 2) way.append(`${h.name} is ${fmt(td)} from the middle of ${town}. `);
+  if (rail) { way.append(`The nearest railway station is ${rail[1][2]}, ${fmt(rail[0])} away. Some lines are closed for repairs, so `); add(way, "a", "check which trains run", "../trains/"); way.append(" first. "); }
+  if (bus) way.append(`The closest bus stand on the map is ${bus[1][2]}, ${fmt(bus[0])} away. `);
+  if (!way.textContent) $("d-there").hidden = true;
+  const acts = N.acts.map(([name, sl, km_, spots]) => { const [d, x] = by(spots, 0, 1)[0]; return { name, sl, d, x, ok: d <= km_ }; }).filter(a => a.ok).sort((a, b) => a.d - b.d).slice(0, 5);
+  list("d-acts", acts, (li, a) => { add(li, "a", a.name, `../experiences/${a.sl}.html`); li.append(`: ${a.x[2]}, ${fmt(a.d)}, ${a.x[3].replace("Any month", "any month")}`); });
+  if (N.when[town] && td <= 15) { $("d-when").querySelector("h2").textContent = `When to Visit ${town}`; $("d-when").querySelector("p").textContent = N.when[town]; $("d-when").hidden = false; }
+  get("local.json").then(L => { // a larger file, so it comes after the rest
+    const seen = new Set([h.name.toLowerCase()]), food = by(L.food.filter(x => Math.abs(x[0] - h.lat) < .015), 0, 1).filter(([d, x]) => d <= 1.5 && !seen.has(x[2].toLowerCase()) && seen.add(x[2].toLowerCase())).slice(0, 6), b = L.beach[id];
+    if (food.length) { list("d-food", food, (li, [d, x]) => li.append(`${x[2]}, ${x[3][0].toLowerCase() + x[3].slice(1)}, ${fmt(d)}`)); $("d-food").hidden = false; }
+    if (b) { way.append(`The nearest named beach is ${b[0]}, ${b[1] < .05 ? "right next to it" : fmt(b[1]) + " away"}.`); $("d-there").hidden = false; }
+  }).catch(() => {});
   list("d-others", by(D.stays.filter(x => x[10] !== id), 0, 1).slice(0, 6).filter(x => x[0] <= 10), (li, [d, x]) => { add(li, "a", x[2], PAGE[x[10]] ? PAGE[x[10]] + ".html" : "#" + x[10]); li.append(`, ${TYPE[D.types[x[3]]]}, ${fmt(d)}`); });
   const more = (text, href) => add(add($("d-more"), "li"), "a", text, href);
   if (t[3] && td <= 10) more(`Where to Stay in ${town}`, `../stays/${t[3]}.html`); else more(`All Stays Near ${town}`, `../stays/#near=${slug(town)}`);
