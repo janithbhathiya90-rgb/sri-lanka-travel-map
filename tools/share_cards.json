@@ -1545,7 +1545,7 @@
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
 "img": "",
-"kicker": "Museum",
+"kicker": "Landmark",
 "sub": "Kalutara District, Western Province",
 "title": "Brief Garden"
 },
@@ -2457,7 +2457,7 @@
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
 "img": "img/f0483c3a7541.jpg",
-"kicker": "Museum",
+"kicker": "Landmark",
 "sub": "Colombo District, Western Province",
 "title": "Galle Face Green"
 },
@@ -3033,7 +3033,7 @@
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
 "img": "img/d702ac8ef229.jpg",
-"kicker": "Museum",
+"kicker": "Landmark",
 "sub": "Colombo District, Western Province",
 "title": "Independence Memorial Hall"
 },
@@ -4089,7 +4089,7 @@
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
 "img": "img/92ee8871c157.jpg",
-"kicker": "Museum",
+"kicker": "Landmark",
 "sub": "Galle District, Southern Province",
 "title": "Lunuganga"
 },
