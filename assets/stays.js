@@ -56,12 +56,10 @@ function card(h) {
   const o = h.own, rs = n => "Rs " + n.toLocaleString("en"), pics = o && o.photos.length ? `<div class="sp">${o.photos.map((n, i) => `<a href="${DB}/storage/v1/object/public/stays/${esc(n)}" target="_blank" rel="noopener"><img src="${DB}/storage/v1/object/public/stays/${esc(n.replace(/\.jpg$/, "-t.jpg"))}" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : "";
   const price = o && o.price_from ? `<p class="spr"><b>${o.price_to && o.price_to > o.price_from ? `${rs(o.price_from)} to ${o.price_to.toLocaleString("en")}` : "From " + rs(o.price_from)}</b> ${UNIT[o.price_unit]}</p>` : "";
   const src = o ? `Details from the owner, ${new Date(o.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}` : `Map details from ${h.y}`;
-  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3>${PAGE[h.id] ? `<a href="../stay/${PAGE[h.id]}.html">${esc(h.name)}</a>` : esc(h.name)}</h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa">${links(h)}<button type="button" data-map="${h.i}">Show on Map</button>${o ? "" : `<a class="sown" href="owner.html#stay=${h.id}" data-go="own">Own This Stay?</a>`}</div></article>`;
+  return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3><a href="${page(h)}" data-go="details">${esc(h.name)}</a></h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa"><a href="${page(h)}" data-go="details" aria-label="Find Out More About ${esc(h.name)}">Find Out More</a><button type="button" data-map="${h.i}">Show on Map</button></div></article>`;
 }
-function links(h) {
-  const q = encodeURIComponent(`${h.name} ${h.town[0]} Sri Lanka`);
-  return `<a href="https://www.google.com/travel/search?q=${q}" target="_blank" rel="noopener" data-go="prices">Check Prices</a>${h.tel ? `<a href="tel:${esc(h.tel)}" data-go="call">Call</a>` : ""}${h.web ? `<a href="${esc(h.web)}" target="_blank" rel="noopener nofollow" data-go="website">Website</a>` : ""}<a href="https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}" target="_blank" rel="noopener" data-go="directions">Directions</a>`;
-}
+// Every stay has a page: its own, or the shared one that assets/stay-details.js fills in. Call, website, directions and prices are there.
+const page = h => PAGE[h.id] ? `../stay/${PAGE[h.id]}.html` : `../stay/details.html#${encodeURIComponent(h.id)}`;
 function more() {
   const old = $("s-next"); if (old) old.remove();
   const next = rows.slice(shown, shown + 20); shown += next.length;
@@ -126,7 +124,7 @@ function view(v) {
 function mark(i) { sel = i; document.querySelectorAll(".sc").forEach(c => c.classList.toggle("on", +c.dataset.i === i)); }
 function pick(i, fly) {
   const h = S[i]; mark(i); if (!ready) return; if (pop) pop.remove();
-  pop = new maplibregl.Popup({ offset: 12, maxWidth: "260px", focusAfterOpen: false }).setLngLat([h.lon, h.lat]).setHTML(`<div class="spop"><b>${esc(h.name)}</b>${TYPE[h.type]} · ${BUD[h.b]}<div>${links(h)}</div></div>`).addTo(map);
+  pop = new maplibregl.Popup({ offset: 12, maxWidth: "260px", focusAfterOpen: false }).setLngLat([h.lon, h.lat]).setHTML(`<div class="spop"><b><a href="${page(h)}" data-go="details">${esc(h.name)}</a></b>${TYPE[h.type]} · ${BUD[h.b]}<div><a href="${page(h)}" data-go="details">Find Out More</a></div></div>`).addTo(map);
   if (fly) map.easeTo({ center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), 15.2), duration: RM ? 0 : 600 });
   else if (wide.matches) { const c = document.querySelector(`.sc[data-i="${i}"]`); if (c) c.scrollIntoView({ block: "center", behavior: RM ? "auto" : "smooth" }); }
 }

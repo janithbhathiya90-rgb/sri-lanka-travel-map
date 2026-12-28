@@ -70,8 +70,8 @@ def build(g):
     json.dump(slugs, open("stays/pages.json", "w", encoding="utf-8"), separators=(",", ":"))  # the finder links names to these pages
     town = "".join(f'<a class="wtown" href="{tslug(n)}.html"><b>Where to stay in {e(n)}</b><br><small>{len(mine[n])} stays: {words([s for s, _ in mine[n]], 2)}</small></a>' for n in (t["town"] for t in STAY_TOWNS))
     faq = [("How do I find a place to stay near a waterfall, beach or hike?", "Type the name of the place in the Where box, or tap \"See stays near\" on any place page. The list then shows the nearest stays first."),
-           ("Are the budget levels real prices?", "No. They show what that type of stay usually costs per room and night, based on the type and star rating, because room prices change every day. When an owner has given us a price, we show that instead, with the month they sent it. Tap \"Check prices\" or call the stay before you go."),
-           ("Can I book a room here?", "Not on this site. You can call the stay, open its own website, or check prices on Google. We don't earn a commission from any of the stays listed."),
+           ("Are the budget levels real prices?", "No. They show what that type of stay usually costs per room and night, based on the type and star rating, because room prices change every day. When an owner has given us a price, we show that instead, with the month they sent it. Open the page of the stay to check prices on Google or call before you go."),
+           ("Can I book a room here?", "Not on this site. Tap \"Find out more\" on a stay to call it, ask about a room, open its website or check prices on Google. We don't earn a commission from any of the stays listed."),
            ("Why is a facility missing from a stay?", "Facilities are only shown when somebody has recorded them, and many small stays have few details. If you need something, such as a pool or wheelchair access, ask the stay before you book."),
            ("I own a place to stay. How do I add or correct it?", "Use our free owner page to send your prices, facilities and photos. We check every listing before it shows here."),
            ("How do I correct a stay I don't own?", "The list comes from OpenStreetMap, which anyone can edit for free. Fix the stay there, or email us and we will look at it.")]
@@ -121,7 +121,7 @@ def towns(g, mine, slugs):
     centre = {t["town"]: t["areas"][0][1:3] for t in STAY_TOWNS}
     score = lambda s: 2 * bool(s[7]) + 2 * bool(s[8]) + bin(s[5]).count("1") + bool(s[6])
     fac = lambda s: [FAC[k] for i, k in enumerate(D["facilities"]) if s[5] >> i & 1]
-    link = lambda s: f'<a href="../stay/{slugs[s[10]]}.html">{e(s[2])}</a>' if s[10] in slugs else e(s[2])
+    link = lambda s: f'<a href="{stay_pages.href(s, slugs)}">{e(s[2])}</a>'
     web = lambda s: s[8] if s[8].startswith(("https://", "http://")) else ""
     for t in STAY_TOWNS:
         n = t["town"]; path = f"stays/{tslug(n)}.html"; L = mine[n]; rows = [s for s, _ in L]; la, lo = centre[n]
@@ -136,11 +136,11 @@ def towns(g, mine, slugs):
         P.sort(key=lambda x: (x[0]["id"] not in NOTES, not x[0].get("img"), x[1]))
         sights = ""; shown = []
         for p, _ in P:
-            N = sorted(((km(p["lat"], p["lon"], s[0], s[1]), s[2]) for s in S if abs(s[0] - p["lat"]) < .03), key=lambda x: x[0])
+            N = sorted(((km(p["lat"], p["lon"], s[0], s[1]), s[2], s) for s in S if abs(s[0] - p["lat"]) < .03), key=lambda x: x[0])
             N = [x for x in N if x[0] <= 2]
             if len(N) < 3: continue
             shown.append(p)
-            sights += f'<tr><td><a href="../place/{p["slug"]}.html">{e(p["name"])}</a></td><td>{sum(x[0] <= 1 for x in N)}</td><td>{", ".join(f"{e(m)} ({stay_pages.nice(d, fmt_km)})" for d, m in N[:3])}</td></tr>'
+            sights += f'<tr><td><a href="../place/{p["slug"]}.html">{e(p["name"])}</a></td><td>{sum(x[0] <= 1 for x in N)}</td><td>{", ".join(f"{link(x)} ({stay_pages.nice(d, fmt_km)})" for d, _, x in N[:3])}</td></tr>'
             if len(shown) == 8: break
         # The stays with the most details, by type
         lists, listed = "", []
@@ -152,8 +152,7 @@ def towns(g, mine, slugs):
                 listed.append((s, k)); f = fac(s)
                 star = f'{s[6]} star{"s" if s[6] > 1 else ""}' if s[6] else ""
                 line = " · ".join(x for x in (e(t["areas"][i][0]) if i >= 0 else "", star, ", ".join(f)) if x)
-                links = (f'<a href="tel:{e(s[7])}">Call</a>' if s[7] else "") + (f'<a href="{e(web(s))}" target="_blank" rel="noopener nofollow">Website</a>' if web(s) else "") + f'<a href="https://www.google.com/maps/dir/?api=1&amp;destination={s[0]},{s[1]}" target="_blank" rel="noopener">Directions</a>'
-                lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><span class="sta">{links}</span></li>'
+                lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><a class="btn" href="{stay_pages.href(s, slugs)}" aria-label="Find out more about {e(s[2])}">Find out more</a></li>'
             lists += "</ul>"
         rest = sorted((s for s in rows if s[10] in slugs and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
         if rest: lists += f'<h3>More small stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'

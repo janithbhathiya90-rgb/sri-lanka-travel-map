@@ -41,6 +41,7 @@ Static site, no build step. Served with GitHub Pages.
 - Each new or changed listing emails info@srilankatravelmap.com through the Edge Function `supabase/functions/stay-alert` (`supabase/stay-alerts.sql`). It needs the secret `MAIL_PASSWORD`, an app password of that mailbox, set in Supabase.
 - Link straight to a search with `stays/#near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/#place=W-001`. Always use `#`, not `?`: with `?` Google finds a copy of the page for every search (764 copies in December 2026). The same goes for `stays/owner.html#stay=n123`.
 - `stay/<name>-<town>.html` are pages for small stays with a phone number and no website of their own (`tools/stay_pages.py` says which). `tools/stay_slugs.json` keeps their addresses, so commit it. The room enquiry opens WhatsApp or SMS on the visitor's phone; nothing is sent to us.
+- Every other stay opens `stay/details.html#<id>`, one shared page that `assets/stay-details.js` fills in from `stays.json` and `stay/near.json`. It is noindexed and not in the sitemap. In lists, a stay shows only its linked name and "Find Out More"; call, website, directions and prices belong on the property page.
 - "Where to stay in Ella" and the other town pages (`stays/<town>.html`) take their text from `tools/stay_towns.py` and their numbers and names from `stays.json`.
 
 ## Travel assistant and saved itineraries
