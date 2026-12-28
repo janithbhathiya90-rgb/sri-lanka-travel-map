@@ -273,7 +273,7 @@ async function loadProfile(){if(!me){profile=null;return}const{data}=await sb.fr
 /* back from Google: show errors, reopen the place the visitor was on */
 (function(){const q=new URLSearchParams(location.search+"&"+location.hash.slice(1));const d=q.get("error_description");
  if(d){history.replaceState(null,"",location.pathname);try{sessionStorage.removeItem("lm_auth_back");sessionStorage.removeItem("lm_auth_next")}catch(_){}setTimeout(()=>LM.toast(/cancel|denied/i.test(d)?"Google sign-in was cancelled":"Google sign-in didn't work. Please try again."),300)}})();
-function backAfterAuth(){try{const n=sessionStorage.getItem("lm_auth_next");sessionStorage.removeItem("lm_auth_next");/* the owner page signs people in through the home page */if(n&&/^stays\/owner\.html(\?stay=([nwr]\d{1,12}|new))?$/.test(n)){location.replace(n);return}}catch(_){}
+function backAfterAuth(){try{const n=sessionStorage.getItem("lm_auth_next");sessionStorage.removeItem("lm_auth_next");/* the owner page signs people in through the home page */if(n&&/^stays\/owner\.html([?#]stay=([nwr]\d{1,12}|new))?$/.test(n)){location.replace(n);return}}catch(_){}
  let h="",v=null;try{h=sessionStorage.getItem("lm_auth_back");v=sessionStorage.getItem("lm_auth_view");sessionStorage.removeItem("lm_auth_view");if(h===null)return;sessionStorage.removeItem("lm_auth_back")}catch(_){return}
  if(v&&LM.setView)LM.setView(v);
  LM.toast("Signed in with Google");const id=(h||"").slice(1);if(id&&LM.byId&&LM.byId[id]){history.replaceState(null,"",location.pathname+h);LM.openPlace(id,true,false)}}

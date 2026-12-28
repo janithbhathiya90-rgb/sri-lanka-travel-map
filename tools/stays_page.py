@@ -1,7 +1,12 @@
 """Builds the accommodation finder (stays/). The list is stays.json (tools/stays/build.py); the page logic is assets/stays.js.
 stays/owner.html is where owners send their own prices, facilities and photos (assets/owner.js, supabase/stays.sql).
+stays/<town>.html ("Where to stay in Ella") are built by towns(); their text is in stay_towns.py.
+Links into the finder and the owner form carry their choice after a #, never a ?, so that Google sees one page instead of thousands of copies.
 Called from build_pages.py with its helpers in `g`. near(p) also writes the "Stays nearby" part of each place page."""
 import hashlib, html, json, os
+from seo_data import TOWNS
+from stay_towns import STAY_TOWNS
+import stay_pages, sys
 D = json.load(open("stays.json", encoding="utf-8"))
 S = D["stays"]
 e = html.escape
@@ -14,7 +19,6 @@ FAC = {"wifi": "Wi-Fi", "pool": "Pool", "beach": "By a beach", "ac": "Air condit
 BUDGET = [(1, "Budget", "Often under Rs 10,000"), (2, "Mid-range", "Often Rs 10,000 to 25,000"), (3, "High-end", "Often over Rs 25,000")]
 # Only owners can add these; the map data has none
 OWNER_FAC = {"parking": "Parking", "breakfast": "Breakfast", "hotwater": "Hot water", "kitchen": "Kitchen", "family": "Family rooms"}
-POPULAR = ["Ella", "Kandy", "Galle", "Nuwara Eliya", "Sigiriya", "Mirissa", "Unawatuna", "Hikkaduwa", "Weligama", "Arugam Bay", "Negombo", "Colombo", "Trincomalee", "Jaffna", "Anuradhapura", "Tissamaharama"]
 ver = lambda f: hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
 ROUND = len(S) // 100 * 100
 
@@ -29,25 +33,42 @@ def words(rows, n=3):
     return t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]
 def within(km, lat, lon, r): return [s for s in S if abs(s[0] - lat) < r / 110 and km(lat, lon, s[0], s[1]) <= r]
 
+tslug = lambda n: n.lower().replace(" ", "-")
+def by_town(km):
+    """{town: [(stay, number of its area or -1)]}. Each stay counts for one town only: the nearest area that reaches it, or else the nearest town within 5 km."""
+    A = [(t["town"], i, *a[1:4]) for t in STAY_TOWNS for i, a in enumerate(t["areas"])]
+    out = {t["town"]: [] for t in STAY_TOWNS}
+    for s in S:
+        c = [(d, t, i) for t, i, la, lo, r in A for d in [km(la, lo, s[0], s[1])] if d <= r]
+        if c: _, t, i = min(c)
+        else:
+            d, t = min((km(la, lo, s[0], s[1]), n) for n, la, lo in TOWNS); i = -1
+            if d > 5: continue
+        if t in out: out[t].append((s, i))
+    return out
+
 def near(p, km):
     for r in (5, 10, 25):
         L = within(km, p["lat"], p["lon"], r)
         if len(L) >= 3: break
     if not L: return ""
+    t, d = min(((t, min(km(p["lat"], p["lon"], a[1], a[2]) for a in t["areas"])) for t in STAY_TOWNS), key=lambda x: x[1])
+    guide = f'<a class="btn" href="../stays/{tslug(t["town"])}.html">Where to stay in {e(t["town"])}</a>' if d <= 10 else ""
     return (f'<h2>Stays nearby</h2><p>Our list has {len(L)} place{"s" if len(L) > 1 else ""} to stay within {r} km of {e(p["name"])}: {words(L)}.</p>'
-            f'<div class="btns"><a class="btn" href="../stays/?place={p["id"]}&amp;km={r}" rel="nofollow">See stays near {e(p["name"])}</a></div>')
+            f'<div class="btns"><a class="btn" href="../stays/#place={p["id"]}&amp;km={r}">See stays near {e(p["name"])}</a>{guide}</div>')
 
 def build(g):
-    P, km, crumbs, layout, write, pages, faq_html, faq_ld, BASE, TOWNS = (g[k] for k in ("P", "km", "crumbs", "layout", "write", "pages", "faq_html", "faq_ld", "BASE", "TOWNS"))
+    P, km, crumbs, layout, write, pages, faq_html, faq_ld, BASE = (g[k] for k in ("P", "km", "crumbs", "layout", "write", "pages", "faq_html", "faq_ld", "BASE"))
     os.makedirs("stays", exist_ok=True)
     # Towns and places the search box knows: [name, lat, lon, place id or ""]
     spots = [[t[0], t[1], t[2], ""] for t in sorted(TOWNS)] + [[p["name"], round(p["lat"], 4), round(p["lon"], 4), p["id"]] for p in sorted(P, key=lambda p: p["name"])]
     json.dump(spots, open("stays/spots.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     tot = dict(counts(S))
     chip = lambda name, k, t, sub="": f'<label class="schip"><input type="checkbox" name="{name}" value="{k}"><span>{t}{f"<small>{sub}</small>" if sub else ""}</span></label>'
-    T = {t[0]: t for t in TOWNS}
-    town = "".join(f'<a class="wtown" href="./?near={e(n.lower().replace(" ", "-"))}" rel="nofollow"><b>{e(n)}</b><br><small>{len(L)} stays within 5 km: {words(L, 2)}</small></a>'
-                   for n in POPULAR for L in [within(km, T[n][1], T[n][2], 5)] if L)
+    mine = by_town(km)
+    picked, slugs = stay_pages.pick(S, mine, km)
+    json.dump(slugs, open("stays/pages.json", "w", encoding="utf-8"), separators=(",", ":"))  # the finder links names to these pages
+    town = "".join(f'<a class="wtown" href="{tslug(n)}.html"><b>Where to stay in {e(n)}</b><br><small>{len(mine[n])} stays: {words([s for s, _ in mine[n]], 2)}</small></a>' for n in (t["town"] for t in STAY_TOWNS))
     faq = [("How do I find a place to stay near a waterfall, beach or hike?", "Type the name of the place in the Where box, or tap \"See stays near\" on any place page. The list then shows the nearest stays first."),
            ("Are the budget levels real prices?", "No. They show what that type of stay usually costs per room and night, based on the type and star rating, because room prices change every day. When an owner has given us a price, we show that instead, with the month they sent it. Tap \"Check prices\" or call the stay before you go."),
            ("Can I book a room here?", "Not on this site. You can call the stay, open its own website, or check prices on Google. We don't earn a commission from any of the stays listed."),
@@ -89,7 +110,87 @@ def build(g):
         "stays/", body, 1, None, [ld, cr_ld, faq_ld(faq)], head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n',
         card={"title": "Find a place to stay in Sri Lanka", "kicker": "Accommodation finder", "sub": "Hotels, villas, guesthouses, homestays and campsites", "color": "#1a56a0", "icon": ""}))
     pages.append(("stays/", None))
+    towns(g, mine, slugs)
+    stay_pages.build(g, sys.modules[__name__], picked, slugs)
     owner(g, chip)
+
+SCHEMA = {"hotel": "Hotel", "hostel": "Hostel", "camp": "Campground"}
+def towns(g, mine, slugs):
+    """One page per town in stay_towns.py: areas, stays close to each sight, and the stays we know most about."""
+    km, fmt_km, crumbs, layout, write, pages, faq_html, faq_ld, BASE, WXT, GUIDE_OF, NOTES = (g[k] for k in ("km", "fmt_km", "crumbs", "layout", "write", "pages", "faq_html", "faq_ld", "BASE", "WXT", "GUIDE_OF", "NOTES"))
+    centre = {t["town"]: t["areas"][0][1:3] for t in STAY_TOWNS}
+    score = lambda s: 2 * bool(s[7]) + 2 * bool(s[8]) + bin(s[5]).count("1") + bool(s[6])
+    fac = lambda s: [FAC[k] for i, k in enumerate(D["facilities"]) if s[5] >> i & 1]
+    link = lambda s: f'<a href="../stay/{slugs[s[10]]}.html">{e(s[2])}</a>' if s[10] in slugs else e(s[2])
+    web = lambda s: s[8] if s[8].startswith(("https://", "http://")) else ""
+    for t in STAY_TOWNS:
+        n = t["town"]; path = f"stays/{tslug(n)}.html"; L = mine[n]; rows = [s for s, _ in L]; la, lo = centre[n]
+        cr, cr_ld = crumbs([("Places to stay", "stays/"), (n, None)], 1)
+        finder = f'./#near={tslug(n)}&amp;km=5'
+        areas = ""
+        for i, a in enumerate(t["areas"]):
+            R = [s for s, j in L if j == i]
+            areas += f'<h3>{e(a[0])}</h3><p>{e(a[4])}</p><p class="small">{len(R)} stays on our list: {words(R)}.</p>'
+        # Sights with a page of their own and a stay in walking distance or a short ride
+        P = [(p, d) for p in g["INDEXED"] for d in [km(la, lo, p["lat"], p["lon"])] if d <= 8]
+        P.sort(key=lambda x: (x[0]["id"] not in NOTES, not x[0].get("img"), x[1]))
+        sights = ""; shown = []
+        for p, _ in P:
+            N = sorted(((km(p["lat"], p["lon"], s[0], s[1]), s[2]) for s in S if abs(s[0] - p["lat"]) < .03), key=lambda x: x[0])
+            N = [x for x in N if x[0] <= 2]
+            if len(N) < 3: continue
+            shown.append(p)
+            sights += f'<tr><td><a href="../place/{p["slug"]}.html">{e(p["name"])}</a></td><td>{sum(x[0] <= 1 for x in N)}</td><td>{", ".join(f"{e(m)} ({stay_pages.nice(d, fmt_km)})" for d, m in N[:3])}</td></tr>'
+            if len(shown) == 8: break
+        # The stays with the most details, by type
+        lists, listed = "", []
+        for k, c in counts(rows):
+            R = sorted((x for x in L if D["types"][x[0][3]] == k and score(x[0]) >= 2), key=lambda x: (-score(x[0]), x[0][2]))[:6]
+            if c < 3 or len(R) < 2: continue
+            lists += f'<h3>{KIND[k][2][0].upper() + KIND[k][2][1:]} in {e(n)} <small>({c})</small></h3><ul class="stl">'
+            for s, i in R:
+                listed.append((s, k)); f = fac(s)
+                star = f'{s[6]} star{"s" if s[6] > 1 else ""}' if s[6] else ""
+                line = " · ".join(x for x in (e(t["areas"][i][0]) if i >= 0 else "", star, ", ".join(f)) if x)
+                links = (f'<a href="tel:{e(s[7])}">Call</a>' if s[7] else "") + (f'<a href="{e(web(s))}" target="_blank" rel="noopener nofollow">Website</a>' if web(s) else "") + f'<a href="https://www.google.com/maps/dir/?api=1&amp;destination={s[0]},{s[1]}" target="_blank" rel="noopener">Directions</a>'
+                lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><span class="sta">{links}</span></li>'
+            lists += "</ul>"
+        rest = sorted((s for s in rows if s[10] in slugs and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
+        if rest: lists += f'<h3>More small stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'
+        have = [f"{v} list {w}" for w, v in (("Wi-Fi", sum(s[5] & 1 for s in rows)), ("a pool", sum(s[5] >> 1 & 1 for s in rows))) if v] + [f"{v} are by a beach" for v in [sum(s[5] >> 4 & 1 for s in rows)] if v]
+        have = (", ".join(have[:-1]) + " and " + have[-1] if len(have) > 1 else have[0]) if have else ""
+        guide = GUIDE_OF.get(n)
+        others = sorted((x for x in centre if x != n), key=lambda x: km(la, lo, *centre[x]))[:6]
+        w = WXT.get(n)
+        more = (f'<li><a href="{guide}">{"Things to do in Ella" if n == "Ella" else f"Places to visit in {e(n)}"}</a></li>' if guide else "") + (f'<li><a href="../weather/{w["slug"]}.html">{e(n)} weather and best months</a></li>' if w else "") + '<li><a href="../budget/">Travel budget calculator</a></li><li><a href="../long-weekends/">Long weekends, when rooms fill early</a></li>'
+        body = f"""<article class="wrap post staytown">{cr}
+<h1>Where to stay in {e(n)}</h1>
+<p class="lead">{e(t["intro"])}</p>
+<p>Our list has <b>{len(rows)} places to stay</b> in and around {e(n)}: {words(rows, 4)}.{f" Of these, {have}." if have else ""}</p>
+<div class="btns"><a class="btn go" href="{finder}">See stays in {e(n)} on the map</a></div>
+<h2>Which area of {e(n)} to stay in</h2>{areas}
+{f'<h2>Stays close to the sights</h2><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Sight</th><th scope="col">Stays within 1 km</th><th scope="col">Closest stays</th></tr></thead><tbody>{sights}</tbody></table></div><p class="small">Distances are straight lines, so the way by road is longer.</p>' if sights else ""}
+<h2>Hotels and other stays in {e(n)}</h2>
+<p>These are the stays we have the most details for, not a ranking. <a href="{finder}">The finder</a> shows all of them, with filters for type, budget level and facilities.</p>
+{lists}
+<h2>Good to know before you book</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in t["tips"])}</ul>
+<h2>Common questions</h2>{faq_html(t["faq"])}
+<h2>Plan your stay</h2><ul class="more">{more}</ul>
+<h2>Where to stay in other towns</h2><ul class="more">{"".join(f'<li><a href="{tslug(x)}.html">Where to stay in {e(x)}</a></li>' for x in others)}<li><a href="./">All places to stay in Sri Lanka</a></li></ul>
+<div class="cta"><strong>Do you own a place to stay in {e(n)}?</strong><span>Add your prices, facilities and photos to this list. It is free.</span><a class="btn go" href="owner.html">Add your place</a></div>
+<p class="small">Names, positions and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), downloaded on {g["nice_date"](D["updated"])}. We have not visited these stays and earn nothing from them. Some may have closed or changed their name, so call before you travel.</p>
+<p class="small">Last updated %%UPDATED%%</p></article>"""
+        item = lambda s, k: {"@type": SCHEMA.get(k, "LodgingBusiness"), "name": s[2], "address": {"@type": "PostalAddress", "addressLocality": n, "addressCountry": "LK"}, "geo": {"@type": "GeoCoordinates", "latitude": s[0], "longitude": s[1]}, **({"telephone": s[7]} if s[7] else {}), **({"url": web(s)} if web(s) else {})}
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Where to stay in {n}", "url": BASE + path, "dateModified": "%%UPDATED%%", "about": {"@type": "Place", "name": f"{n}, Sri Lanka"},
+              "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": item(s, k)} for i, (s, k) in enumerate(listed)]}}
+        kinds = [KIND[k][0] for k, _ in counts(rows)[:3]]
+        title = g["fit_title"](f"Where to stay in {n}: best areas, {kinds[0].lower()} & {kinds[1].lower()}", f"Where to stay in {n}: areas, {kinds[0].lower()} & {kinds[1].lower()}", f"Where to stay in {n}: best areas & hotels")
+        near_ = " and ".join(p["name"].split(" (")[0] for p in shown[:2])
+        meta = g["trim"](f"Where to stay in {n}, Sri Lanka: {len(t['areas'])} areas compared and {len(rows)} {kinds[0].lower()}, {kinds[1].lower()} and {kinds[2].lower()}" + (f", with the closest stays to {near_}." if near_ else "."))
+        ph = next((p["img"] for p in shown if p.get("img")), None)
+        write(path, layout(title, meta, path, body, 1, ph, [ld, cr_ld, faq_ld(t["faq"])], head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n',
+            card={"title": f"Where to stay in {n}", "kicker": "Places to stay", "sub": f"{len(rows)} stays and the best areas", "color": "#1a56a0", "icon": ""}))
+        pages.append((path, ph))
 
 def owner(g, chip):
     crumbs, layout, write, pages, faq_html, faq_ld = (g[k] for k in ("crumbs", "layout", "write", "pages", "faq_html", "faq_ld"))
