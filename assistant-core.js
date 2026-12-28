@@ -266,7 +266,7 @@ export function answer(q,P,opt={}){
   if(L.length)return out(`Here are ${L.length} places between ${a.name} and ${b.name}, in order from ${a.name}. They may need a short detour from the main road or railway.`,L,null,[`Plan 4 days from ${a.name} to ${b.name}`,`What can I visit near ${b.name}?`])}
  if(s.stay&&!s.days){const at=s.place?byId[s.place]:s.base,w=at?` near ${at.name}`:"",L=at?distinct(rank(P.filter(p=>p.id!==at.id),{...s,cats:[],subs:[]},pop,at,25),4,true):[];
   const T=[["boutique",/boutique/],["homestay",/home ?stay/],["hostel",/hostel/],["guest",/guest ?house/],["villa",/villa|bungalow/],["eco",/eco.?lodge/],["hotel",/hotel|resort/]].filter(x=>x[1].test(s.q)).map(x=>x[0]).filter((k,i,a)=>k!=="hotel"||!a.includes("boutique"));
-  const url="stays/?"+(s.place?"place="+s.place+"&":at?`near=${encodeURIComponent(at.name)}&at=${at.lat},${at.lon}&`:"")+(T.length?"t="+T.join("."):"");
+  const url="stays/#"+(s.place?"place="+s.place+"&":at?`near=${encodeURIComponent(at.name)}&at=${at.lat},${at.lon}&`:"")+(T.length?"t="+T.join("."):"");
   return{...out(`Our places to stay page lists hotels, villas, guesthouses and homestays${w}, and you can filter it by type, budget and facilities. I can't recommend one over another.${L.length?` Here is what you'd have close by if you stay near ${at.name}:`:" I can also help you choose which town to stay in: tell me what you'd like to see."}`,L,null,at?[`What can I visit near ${at.name}?`]:START),links:[["See stays"+w,url.replace(/[?&]$/,"")]]}}
  /* an itinerary */
  if(s.days>1||s.days===1&&(s.base||s.place||s.plan)||s.plan&&!s.place&&(s.base||s.region||s.cats.length||s.budget||/plan|itinerar/.test(s.q))){

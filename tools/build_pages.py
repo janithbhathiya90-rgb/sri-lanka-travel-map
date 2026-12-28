@@ -15,6 +15,7 @@ from plan_links import GROUPS, PLAN
 import budget_page
 from magazine_posts import MAGAZINE, MAG_EXTRA, OUT_LINKS
 import planner_pages, months_pages, route_pages, map_pages, stays_page
+from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
 import experience_pages, plan_page
@@ -115,7 +116,7 @@ def article(sub):
 
 PLAN_CRUMBS = {"Weather", "Things to do", "Printable maps", "Where to go by month", "Long weekends 2027", "Festivals and events 2027", "Routes", "Trip quiz",
                "Places to stay", "Travel budget calculator", "Ticket prices", "Trains", "Buses"}
-PLAN_SECS = {x[0].split("/")[0] for x in PLAN} - {".", "magazine"} | {"plan"}
+PLAN_SECS = {x[0].split("/")[0] for x in PLAN} - {".", "magazine"} | {"plan", "stay"}
 def crumbs(trail, depth):
     """trail: list of (name, path-from-root or None). Returns (html, jsonld)."""
     up = "../"*depth
@@ -143,11 +144,13 @@ def has_ads(path, robots):
     if path in MENU_PAGES or path.endswith("/index.html") and path[:-10] in MENU_PAGES: return False
     if path.startswith("explore/"): return path in GUIDE_PATHS
     if path.startswith("maps/"): return False  # downloads and number lists
+    if path in STAY_PATHS or path.startswith("stay/"): return False  # mostly lists and contact details
     if path.startswith("place/"): return path in WRITTEN
     return True
 # Lists and menus: useful to visitors, but not places for ads.
 MENU_PAGES = {"explore/", "blog/", "magazine/", "plan/", "trip-quiz/", "weather/", "maps/", "routes/", "months/", "experiences/"}
 WRITTEN = {f'place/{p["slug"]}.html' for p in P if p["id"] in NOTES}
+STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
 
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
@@ -170,7 +173,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     show_ads = has_ads(path, robots)
     ads = "" if not show_ads else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
     cookie = "" if not show_ads else ' · <a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
-    hotjar = "" if path in NO_HOTJAR else f'<script defer src="{up}assets/hotjar.js"></script>\n'
+    hotjar = "" if path in NO_HOTJAR or path.startswith("stay/") else f'<script defer src="{up}assets/hotjar.js"></script>\n'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -581,9 +584,11 @@ for h in DHUB:
         for q in MENTION.get(p["id"], []): gcount[q["slug"]] = gcount.get(q["slug"], 0) + 1
     gl = [PBY[s] for s, _ in sorted(gcount.items(), key=lambda t: -t[1])[:4]] or [PBY["places-to-visit-in-sri-lanka"]]
     tg = TOWN_GUIDES.get(d); dt = DISTRICT_TOWN.get(d, d)
+    stay_in = [t["town"] for t in STAY_TOWNS if WXT[t["town"]]["district"] == d]
     lists = f"""{experience_pages.district_block(globals(), d)}
 {''.join(f'<h2>{e(c)} in {e(d)} <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs)+f'</div><p class="small"><a href="{CSLUG[c]}.html">All {e(LABEL[c])} in Sri Lanka</a></p>' for c, xs in h["byc"])}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet.</p><p class="small">' + ' · '.join(maplink(x) for x in rest) + '</p>') if rest else ''}
+{('<h2>Where to stay</h2><ul class="more">' + ''.join(f'<li><a href="../stays/{slug(x)}.html">Where to stay in {e(x)}</a></li>' for x in stay_in) + '</ul>') if stay_in else ''}
 <h2>Travel guides</h2><ul class="more">{''.join(f'<li><a href="../blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in gl)}</ul>
 <h2>Nearby districts</h2><ul class="more">{''.join(f'<li><a href="{DSLUG[x["d"]]}.html">Places to visit in {e(x["d"])} District</a></li>' for x in others)}</ul>
 <p>Been here? <a href="../maps/my-sri-lanka-map.html">Mark {e(d)} on your own Sri Lanka map</a>, or print the <a href="../maps/sri-lanka-district-map.html">district map of Sri Lanka</a>.</p>
@@ -702,7 +707,7 @@ for w in ALL_WEATHER:
 <div class="cta"><strong>Planning a day in {e(t)}?</strong><span>{gt[2]}</span><a class="btn go" href="{gt[0]}">{e(gt[1])}</a></div>
 <h2>Questions about {e(t)} weather</h2>
 {faq_html(w["faq"])}
-<h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in near_w)}<li><a href="./">Live weather in all {len(LIVE)} towns</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
+<h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in near_w)}{f'<li><a href="../stays/{w["slug"]}.html">Where to stay in {e(t)}</a></li>' if f'stays/{w["slug"]}.html' in STAY_PATHS else ''}<li><a href="./">Live weather in all {len(LIVE)} towns</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
 <p class="small">Last updated %%UPDATED%%</p>
 <script>(function(){{var r=document.querySelector('[data-m="'+new Date(Date.now()+198e5).getUTCMonth()+'"]');if(!r)return;r.className="now";var c=[].map.call(r.cells,function(x){{return x.textContent}}),p=document.getElementById("wusual");{js_usual}p.hidden=false}})()</script>
 <script defer src="../assets/weather.js{WJS}"></script>
@@ -979,6 +984,8 @@ When citing, please refer to "{SITE}" and link the relevant page on https://sril
 """ + "".join(f"- [{CATCOUNT[c]} {LABEL[c]} in Sri Lanka]({BASE}explore/{CSLUG[c]}.html)\n" for c,_ in CATS) + """
 ## Town guides
 """ + "".join(f"- [Places to visit in {g['town']}]({BASE}explore/{DSLUG[d]}.html): one-day plan, food, travel from Colombo and best time\n" for d, g in TOWN_GUIDES.items()) + """
+## Where to stay
+""" + "".join(f"- [Where to stay in {t['town']}]({BASE}stays/{slug(t['town'])}.html): {t['intro']}\n" for t in STAY_TOWNS) + """
 ## Weather
 """ + "".join(f"- [{w['town']} weather]({BASE}weather/{w['slug']}.html): {w['lead']}\n" for w in ALL_WEATHER) + """
 ## Plan a trip

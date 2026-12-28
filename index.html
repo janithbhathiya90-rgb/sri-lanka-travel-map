@@ -758,7 +758,7 @@ function openPlace(id,fly=true,push=true){clearRoute();
   <div class="plinks">${fee?`<a href="${SITEB}place/${pslug(p)}.html#tickets">Ticket Details</a>`:""}<a href="${SITEB}explore/${cslug(p.category)}.html">All ${esc(tc(p.category))}</a></div>
   <div class="block"><h3>Places Nearby</h3><div class="nearby">${near.map(([x,dd])=>`<button class="mini" type="button" data-id="${esc(x.id)}" style="--c:${COL[x.category]}"><span class="thumb${x.img?"":" np"}"${x.img?` style="background-image:url('${esc(x.img)}')"`:""}>${x.img?"":svg(ICO[x.category],26)}</span><b>${esc(x.name)}</b><small>${fmtKm(dd)} · ${esc(tc(x.subcategory))}</small></button>`).join("")}</div></div>
   ${xpHTML(p)}
-  <div class="block"><h3>Stays Nearby</h3><div class="xpn"><a href="${SITEB}stays/?place=${p.id}" style="--c:#0f7f7f"><i>${svg("bed",18)}</i><span><b>Find a Place to Stay</b><small>Hotels, villas and homestays near here</small></span></a></div></div>
+  <div class="block"><h3>Stays Nearby</h3><div class="xpn"><a href="${SITEB}stays/#place=${p.id}" style="--c:#0f7f7f"><i>${svg("bed",18)}</i><span><b>Find a Place to Stay</b><small>Hotels, villas and homestays near here</small></span></a></div></div>
   <div class="block" id="svnear"></div>
   <div id="social"></div>
   <p class="where" style="font-size:12px;margin-top:8px">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>

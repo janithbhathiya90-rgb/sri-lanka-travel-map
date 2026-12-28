@@ -39,7 +39,9 @@ Static site, no build step. Served with GitHub Pages.
 - Budget levels are a guide from the property type and star rating, never a stay's own price. Keep the wording that says so.
 - Owners add their own prices, facilities and photos on `stays/owner.html` (`assets/owner.js`). Everything waits in `stay_submissions` until a moderator approves it in the Stays tab of `admin.html`; approved details go to `stay_public`, which the finder reads and shows in place of the map's details. Tables, limits and rules are in `supabase/stays.sql`. Listings point at a stay by its OpenStreetMap id, the last column of `stays.json`.
 - Each new or changed listing emails info@srilankatravelmap.com through the Edge Function `supabase/functions/stay-alert` (`supabase/stay-alerts.sql`). It needs the secret `MAIL_PASSWORD`, an app password of that mailbox, set in Supabase.
-- Link straight to a search with `stays/?near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/?place=W-001`.
+- Link straight to a search with `stays/#near=ella&t=homestay.guest&b=1&f=wifi&km=5` or `stays/#place=W-001`. Always use `#`, not `?`: with `?` Google finds a copy of the page for every search (764 copies in December 2026). The same goes for `stays/owner.html#stay=n123`.
+- `stay/<name>-<town>.html` are pages for small stays with a phone number and no website of their own (`tools/stay_pages.py` says which). `tools/stay_slugs.json` keeps their addresses, so commit it. The room enquiry opens WhatsApp or SMS on the visitor's phone; nothing is sent to us.
+- "Where to stay in Ella" and the other town pages (`stays/<town>.html`) take their text from `tools/stay_towns.py` and their numbers and names from `stays.json`.
 
 ## Travel assistant and saved itineraries
 

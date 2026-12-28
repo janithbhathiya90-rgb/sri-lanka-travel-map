@@ -84,7 +84,7 @@ $("onew").addEventListener("click", () => choose({ id: "new", name: $("oq").valu
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { show("find"); $("oq").focus(); }));
 
 function choose(s) {
-  cur = s; history.replaceState(null, "", location.pathname + (/^([nwr]\d+|new)$/.test(s.id) ? "?stay=" + s.id : ""));
+  cur = s; history.replaceState(null, "", location.pathname + (/^([nwr]\d+|new)$/.test(s.id) ? "#stay=" + s.id : ""));
   if (me) return fill();
   $("oauth-w").textContent = s.id === "new" ? "Sign in to add your place." : `Sign in to add details for ${s.name}.`;
   setMode(mode); show("auth"); auth.scrollIntoView({ block: "start" });
@@ -102,7 +102,7 @@ $("oa-sw").addEventListener("click", () => setMode(mode === "signup" ? "signin" 
 $("oa-google").addEventListener("click", async e => {
   const b = e.currentTarget; b.disabled = true; say("oa-err", "");
   // Google sends people back to the home page; social.js then brings them here
-  try { sessionStorage.setItem("lm_auth_next", "stays/owner.html" + location.search); } catch (_) {}
+  try { sessionStorage.setItem("lm_auth_next", "stays/owner.html" + location.hash); } catch (_) {}
   const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/", queryParams: { prompt: "select_account" } } });
   if (error) { try { sessionStorage.removeItem("lm_auth_next"); } catch (_) {} say("oa-err", nice(error)); b.disabled = false; }
 });
@@ -235,7 +235,7 @@ form.addEventListener("submit", async e => {
 });
 
 /* ---------- Start ---------- */
-const want = new URLSearchParams(location.search).get("stay"); // show("find") clears the address
+const want = new URLSearchParams(location.hash.slice(1) || location.search).get("stay"); // show("find") clears the address
 (async () => {
   try {
     const [, sp, s] = await Promise.all([loadPublic(), get("spots.json"), sb.auth.getSession()]);
