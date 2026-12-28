@@ -66,7 +66,7 @@ def build(g):
     tot = dict(counts(S))
     chip = lambda name, k, t, sub="": f'<label class="schip"><input type="checkbox" name="{name}" value="{k}"><span>{t}{f"<small>{sub}</small>" if sub else ""}</span></label>'
     mine = by_town(km)
-    picked, slugs = stay_pages.pick(S, mine, km)
+    picked, slugs = stay_pages.pick(S, mine, km, [(p["lat"], p["lon"]) for p in g["INDEXED"]])
     json.dump(slugs, open("stays/pages.json", "w", encoding="utf-8"), separators=(",", ":"))  # the finder links names to these pages
     town = "".join(f'<a class="wtown" href="{tslug(n)}.html"><b>Where to stay in {e(n)}</b><br><small>{len(mine[n])} stays: {words([s for s, _ in mine[n]], 2)}</small></a>' for n in (t["town"] for t in STAY_TOWNS))
     faq = [("How do I find a place to stay near a waterfall, beach or hike?", "Type the name of the place in the Where box, or tap \"See stays near\" on any place page. The list then shows the nearest stays first."),
@@ -155,7 +155,7 @@ def towns(g, mine, slugs):
                 lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><a class="btn" href="{stay_pages.href(s, slugs)}" aria-label="Find out more about {e(s[2])}">Find out more</a></li>'
             lists += "</ul>"
         rest = sorted((s for s in rows if s[10] in slugs and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
-        if rest: lists += f'<h3>More small stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'
+        if rest: lists += f'<h3>More stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'
         have = [f"{v} list {w}" for w, v in (("Wi-Fi", sum(s[5] & 1 for s in rows)), ("a pool", sum(s[5] >> 1 & 1 for s in rows))) if v] + [f"{v} are by a beach" for v in [sum(s[5] >> 4 & 1 for s in rows)] if v]
         have = (", ".join(have[:-1]) + " and " + have[-1] if len(have) > 1 else have[0]) if have else ""
         guide = GUIDE_OF.get(n)
