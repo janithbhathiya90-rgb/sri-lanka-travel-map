@@ -110,12 +110,12 @@ def build(g):
         "stays/", body, 1, None, [ld, cr_ld, faq_ld(faq)], head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n',
         card={"title": "Find a place to stay in Sri Lanka", "kicker": "Accommodation finder", "sub": "Hotels, villas, guesthouses, homestays and campsites", "color": "#1a56a0", "icon": ""}))
     pages.append(("stays/", None))
-    towns(g, mine, slugs)
+    towns(g, mine, slugs, {s[10] for s, _, _ in picked})
     stay_pages.build(g, sys.modules[__name__], picked, slugs)
     owner(g, chip)
 
 SCHEMA = {"hotel": "Hotel", "hostel": "Hostel", "camp": "Campground"}
-def towns(g, mine, slugs):
+def towns(g, mine, slugs, full):
     """One page per town in stay_towns.py: areas, stays close to each sight, and the stays we know most about."""
     km, fmt_km, crumbs, layout, write, pages, faq_html, faq_ld, BASE, WXT, GUIDE_OF, NOTES = (g[k] for k in ("km", "fmt_km", "crumbs", "layout", "write", "pages", "faq_html", "faq_ld", "BASE", "WXT", "GUIDE_OF", "NOTES"))
     centre = {t["town"]: t["areas"][0][1:3] for t in STAY_TOWNS}
@@ -154,7 +154,7 @@ def towns(g, mine, slugs):
                 line = " · ".join(x for x in (e(t["areas"][i][0]) if i >= 0 else "", star, ", ".join(f)) if x)
                 lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><a class="btn" href="{stay_pages.href(s, slugs)}" aria-label="Find out more about {e(s[2])}">Find out more</a></li>'
             lists += "</ul>"
-        rest = sorted((s for s in rows if s[10] in slugs and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
+        rest = sorted((s for s in rows if s[10] in full and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
         if rest: lists += f'<h3>More stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'
         have = [f"{v} list {w}" for w, v in (("Wi-Fi", sum(s[5] & 1 for s in rows)), ("a pool", sum(s[5] >> 1 & 1 for s in rows))) if v] + [f"{v} are by a beach" for v in [sum(s[5] >> 4 & 1 for s in rows)] if v]
         have = (", ".join(have[:-1]) + " and " + have[-1] if len(have) > 1 else have[0]) if have else ""

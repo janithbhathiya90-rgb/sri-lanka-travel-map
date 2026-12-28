@@ -1,4 +1,4 @@
-/* Page of one stay (stay/<name>.html, built by tools/stay_pages.py; stay/details.html once stay-details.js has filled it in).
+/* Page of one stay (stay/<name>.html, built by tools/stay_pages.py; a light page once stay-details.js has filled it in).
    The enquiry opens WhatsApp or the SMS app on the visitor's phone with the message written. Nothing they type is sent to us or stored.
    Details the owner sent and we approved (table stay_public) are shown on top; see supabase/stays.sql. */
 (function () {
