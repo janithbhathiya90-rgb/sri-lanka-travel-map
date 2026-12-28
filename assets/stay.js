@@ -1,4 +1,4 @@
-/* Page of one stay (stay/<name>.html, built by tools/stay_pages.py).
+/* Page of one stay (stay/<name>.html, built by tools/stay_pages.py; stay/details.html once stay-details.js has filled it in).
    The enquiry opens WhatsApp or the SMS app on the visitor's phone with the message written. Nothing they type is sent to us or stored.
    Details the owner sent and we approved (table stay_public) are shown on top; see supabase/stays.sql. */
 (function () {
@@ -30,12 +30,24 @@ if (form) {
 
 /* ---------- Details from the owner ---------- */
 const add = (p, tag, text, cls) => { const x = document.createElement(tag); if (text) x.textContent = text; if (cls) x.className = cls; p.append(x); return x; };
-fetch(`${DB}/rest/v1/stay_public?select=name,price_from,price_to,price_unit,about,photos,updated_at&stay_id=eq.${encodeURIComponent(root.dataset.stay)}`, { headers: { apikey: KEY } }).then(r => r.ok ? r.json() : []).then(([o]) => {
+const FAC = { wifi: "Wi-Fi", pool: "Pool", beach: "By a beach", ac: "Air conditioning", food: "Restaurant", access: "Wheelchair access", parking: "Parking", breakfast: "Breakfast", hotwater: "Hot water", kitchen: "Kitchen", family: "Family rooms" };
+function fact(name, text) {
+  const dl = root.querySelector(".facts"), dt = [...dl.querySelectorAll("dt")].find(x => x.textContent.trim().toLowerCase() === name.toLowerCase());
+  if (dt) dt.nextElementSibling.textContent = text; else { const d = add(dl, "div"); add(d, "dt", name); add(d, "dd", text); }
+}
+fetch(`${DB}/rest/v1/stay_public?select=name,price_from,price_to,price_unit,facilities,phone,website,about,photos,updated_at&stay_id=eq.${encodeURIComponent(root.dataset.stay)}`, { headers: { apikey: KEY } }).then(r => r.ok ? r.json() : []).then(([o]) => {
   if (!o) return;
   const box = document.getElementById("own"), rs = n => "Rs " + n.toLocaleString("en");
   if (o.photos.length) { const p = add(box, "div", "", "sp"); o.photos.forEach((n, i) => { const a = add(p, "a"), m = add(a, "img"); a.href = `${DB}/storage/v1/object/public/stays/${encodeURIComponent(n)}`; a.target = "_blank"; a.rel = "noopener"; m.alt = `Photo ${i + 1} of ${o.name}`; m.onerror = () => a.remove(); m.src = `${DB}/storage/v1/object/public/stays/${encodeURIComponent(n.replace(/\.jpg$/, "-t.jpg"))}`; }); }
   if (o.price_from) { const p = add(box, "p"); add(p, "b", o.price_to > o.price_from ? `${rs(o.price_from)} to ${o.price_to.toLocaleString("en")}` : "From " + rs(o.price_from)); p.append(" " + (UNIT[o.price_unit] || "")); }
   if (o.about) add(box, "p", o.about);
+  if (o.phone) {
+    const t = o.phone.startsWith("+94") ? "0" + o.phone.slice(3) : o.phone, nice = t.length === 10 ? `${t.slice(0, 3)} ${t.slice(3, 6)} ${t.slice(6)}` : t;
+    root.querySelectorAll('a[href^="tel:"]').forEach(a => a.href = "tel:" + o.phone); root.querySelectorAll(".tel").forEach(x => x.textContent = nice); fact("Phone", nice);
+    if (form) { form.dataset.tel = o.phone; form.hidden = o.phone.startsWith("+94") && !o.phone.startsWith("+947"); } // a landline can't get the message
+  }
+  if (/^https?:\/\//.test(o.website || "")) { let a = root.querySelector("[data-go=website]"); if (!a) { a = add(root.querySelector(".btns"), "a", "", "btn"); a.target = "_blank"; a.rel = "noopener nofollow"; a.dataset.go = "website"; } a.href = o.website; a.textContent = /\/\/([\w-]+\.)*(facebook|fb|instagram)\./.test(o.website) ? "Facebook or Instagram" : "Website"; }
+  if (o.facilities.length) fact("Facilities", Object.keys(FAC).filter(k => o.facilities.includes(k)).map(k => FAC[k]).join(", "));
   add(box, "p", `Details from the owner, ${new Date(o.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}`, "small");
 }).catch(() => {});
 })();
