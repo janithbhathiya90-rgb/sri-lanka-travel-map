@@ -2,6 +2,7 @@
 
     python3 tools/stays/build.py fetch   downloads into /tmp/stays from an Overpass server (busy at times: run it again)
     python3 tools/stays/build.py         cleans the download and writes stays.json
+    python3 tools/stays/build.py extra   writes tools/stays/extra.json: more facts for the stays' own pages (rooms, address, beach, places to eat, stations)
 
 Row: [lat, lon, name, type, budget, facilities, stars, phone, website, year of the last map edit, OpenStreetMap id such as n123 or w123]
 The id ties an owner's listing (table stay_public, supabase/stays.sql) to its stay, so keep it last and unchanged.
@@ -14,21 +15,37 @@ QUERIES = {
     "stays": f'[out:json][timeout:120]{BOX};(nwr["tourism"~"{OSM_KINDS}"];nwr["leisure"="resort"];);out center tags meta;',
     "size": f'[out:json][timeout:60]{BOX};way["tourism"~"{OSM_KINDS}"];out bb qt;',
     "pools": f'[out:json][timeout:60]{BOX};nwr["leisure"="swimming_pool"];out center qt;',
-    "beaches": f'[out:json][timeout:60]{BOX};way["natural"="beach"];out geom qt;'}
+    "beaches": f'[out:json][timeout:60]{BOX};way["natural"="beach"];out geom qt;',
+    "food": f'[out:json][timeout:60]{BOX};nwr["amenity"~"^(restaurant|cafe|fast_food)$"]["name"];out center tags;',
+    "rail": f'[out:json][timeout:60]{BOX};nwr["railway"~"^(station|halt)$"];out center tags;',
+    "bus": f'[out:json][timeout:60]{BOX};nwr["amenity"="bus_station"]["name"];out center tags;'}
+# Large queries often time out (504), so ask for one part of the island at a time
+PARTS = ["[bbox:5.8,79.5,6.6,82]", "[bbox:6.6,79.5,7.4,80.4]", "[bbox:6.6,80.4,7.4,82]", "[bbox:7.4,79.5,9.95,82]"]
 TYPES = ["hotel", "villa", "guest", "homestay", "hostel", "camp", "eco", "boutique"]
 FAC = ["wifi", "pool", "ac", "food", "beach", "access"]
 I = re.I
 
+def ask(q):
+    for n in range(14):
+        try:
+            url = ("https://overpass-api.de", "https://overpass.kumi.systems")[n % 2] + "/api/interpreter"
+            d = json.loads(urllib.request.urlopen(urllib.request.Request(url, urllib.parse.urlencode({"data": q}).encode(), {"User-Agent": "stays-build"}), timeout=75).read())
+            if d.get("remark"): raise Exception(d["remark"])
+            return d
+        except Exception as x: print("  ", x); time.sleep(8 + 3 * n)
+    sys.exit("Overpass is too busy, try again later. Finished parts are kept.")
+
 def fetch():
     os.makedirs(SRC, exist_ok=True)
     for k, q in QUERIES.items():
-        for n in range(6):
-            try:
-                url = ("https://overpass-api.de", "https://overpass.kumi.systems")[n % 2] + "/api/interpreter"
-                raw = urllib.request.urlopen(urllib.request.Request(url, urllib.parse.urlencode({"data": q}).encode(), {"User-Agent": "stays-build"}), timeout=130).read()
-                json.loads(raw); open(SRC + k + ".json", "wb").write(raw); print(k, "ok"); break
-            except Exception as x: print(k, x); time.sleep(10)
-        else: sys.exit(f"could not download {k}, try again later")
+        if os.path.exists(SRC + k + ".json"): print(k, "kept: delete", SRC + k + ".json", "to download it again"); continue
+        got = {}
+        for i, b in enumerate(PARTS):
+            f = f"{SRC}{k}-{i}.part"
+            if not os.path.exists(f): json.dump(ask(q.replace(BOX, b)), open(f, "w"))
+            d = json.load(open(f)); got.update({(x["type"], x["id"]): x for x in d["elements"]})
+        json.dump({**d, "elements": list(got.values())}, open(SRC + k + ".json", "w")); print(k, len(got))
+        for i in range(len(PARTS)): os.remove(f"{SRC}{k}-{i}.part")
 
 # Not places a traveller can book: student and staff housing, offices, test entries
 NOT_STAY = re.compile(r"quarters|quaters|\bstaff\b|college|universit|\bschool\b|\bboys\b|\bgirls\b|\bmen'?s\b|\bstudent|boarding|\barmy\b|\bnavy\b|air ?force|\bpolice\b|soldier|wedding|reception hall|head office|main office|convent\b|seminary|semi boy|retirement|training|traning|elders|welfare|temporar|^chinese$|\bschooling|tourist park|private house|\bwing\b|muslim hostel|hunder", I)
@@ -130,4 +147,40 @@ def main():
     print(len(rows), "stays; left out:", dict(drop))
     print({k: sum(h["k"] == k for h in out) for k in TYPES}, {f: sum(h["f"][f] for h in out) for f in FAC}, {b: sum(h["b"] == b for h in out) for b in (1, 2, 3)}, "phone", sum(bool(h["tel"]) for h in out), "site", sum(bool(h["web"]) for h in out))
 
-if __name__ == "__main__": fetch() if sys.argv[1:] == ["fetch"] else main()
+def extra():
+    """Facts for the pages of single stays. Joined to stays.json by id, so stays.json itself doesn't change."""
+    load = lambda k: json.load(open(SRC + k + ".json", encoding="utf-8"))["elements"]
+    ids = {r[10]: r for r in json.load(open("stays.json", encoding="utf-8"))["stays"]}
+    latin = lambda t: next((re.sub(r"\s+", " ", n).strip() for n in (t.get("name:en"), t.get("name")) if n and re.search("[A-Za-z]{2}", n) and not re.search(r"[^\x00-\u024f\u2010-\u2030]", n)), "")
+    pos = lambda x: (round(x.get("center", x)["lat"], 5), round(x.get("center", x)["lon"], 5))
+    out = {}
+    if not os.path.exists(SRC + "stays.json"): print("stays.json is not downloaded: rooms and addresses are left out")
+    for x in load("stays") if os.path.exists(SRC + "stays.json") else []:
+        i = x["type"][0] + str(x["id"]); t = x["tags"]
+        if i not in ids: continue
+        d = {}
+        n = t.get("rooms") or t.get("capacity:rooms") or ""
+        if re.fullmatch(r"\d{1,3}", n) and int(n): d["rooms"] = int(n)
+        st = t.get("addr:street") or t.get("addr:place") or ""
+        if re.search("[A-Za-z]{3}", st) and len(st) < 60: d["street"] = re.sub(r"\s+", " ", st).strip(" ,.")
+        for k, tag in (("in", "check_in"), ("out", "check_out")):
+            if re.fullmatch(r"\d{1,2}:\d\d", t.get(tag, "")): d[k] = t[tag]
+        if t.get("internet_access:fee") == "no": d["freewifi"] = 1
+        if re.fullmatch(r"\d{1,2}", t.get("building:levels", "")) and int(t["building:levels"]) > 1: d["floors"] = int(t["building:levels"])
+        if d: out[i] = d
+    sys.path.insert(0, "tools"); from seo_data import TOWNS
+    towns = {t[0].lower() for t in TOWNS}
+    def beach(n):  # "Dewata beach" -> "Dewata Beach", "Bentota" -> "Bentota Beach"; other names are often a bar or a hotel
+        return n[:1].upper() + re.sub(r"\bbeach\b", "Beach", n[1:]) if re.search(r"beach|\bbay\b", n, I) else n + " Beach" if n.lower() in towns else ""
+    lines = [(beach(latin(w.get("tags", {}))), [(q["lat"], q["lon"]) for q in w["geometry"]]) for w in load("beaches")]
+    lines = [(n, g, min(a for a, _ in g), max(a for a, _ in g), min(b for _, b in g), max(b for _, b in g)) for n, g in lines if n]
+    for i, r in ids.items():
+        best = min(((min(km(r[0], r[1], a, b) for a, b in g), n) for n, g, a0, a1, b0, b1 in lines if a0 - .03 < r[0] < a1 + .03 and b0 - .03 < r[1] < b1 + .03), default=None)
+        if best and best[0] <= 3: out.setdefault(i, {})["beach"] = [best[1], round(best[0], 2)]
+    food = sorted({(*pos(x), latin(x["tags"])[:50], x["tags"]["amenity"], x["tags"].get("cuisine", "").split(";")[0]) for x in load("food") if latin(x["tags"])})
+    rail = sorted({(*pos(x), re.sub(r"^railway station,? ?-?|( railway| train)? station$| railway$", "", latin(x["tags"]), flags=I).strip()) for x in load("rail") if latin(x["tags"]) and not re.search("shed|sub railway|halt no", latin(x["tags"]), I)})
+    bus = sorted({(*pos(x), latin(x["tags"])) for x in load("bus") if latin(x["tags"]) and not re.search("depot|hospital", latin(x["tags"]), I)})
+    json.dump({"stays": out, "food": food, "rail": rail, "bus": bus}, open("tools/stays/extra.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(len(out), "stays with more facts", collections.Counter(k for d in out.values() for k in d), len(food), "places to eat", len(rail), "stations", len(bus), "bus stations")
+
+if __name__ == "__main__": {"fetch": fetch, "extra": extra}.get("".join(sys.argv[1:]), main)()
