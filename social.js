@@ -49,6 +49,23 @@ const css=`
 .scta span{font-size:13px;color:var(--mute)} #fjoin{flex:none;white-space:nowrap}.scta b{display:block;color:var(--ink);font-size:14px}
 .sfirst{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 10px;border-radius:999px;font-weight:700}
 .slb{display:grid;gap:6px}.slb div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px}.slb div i{font-style:normal;font-weight:700;width:22px;color:var(--mute)}.slb div b{flex:1}.slb div em{font-style:normal;font-weight:700}
+.sask{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--soft);border-radius:18px;padding:14px;margin:-4px 0 16px}
+#askphoto{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.sask svg{color:var(--link)}.sask b{display:block;font-size:15px;line-height:1.3}.sask span{font-size:13px;color:var(--mute);line-height:1.4}
+.sask .srow{grid-column:1/-1;margin-top:8px}.sask .srow>*{flex:1;text-align:center}
+label.sbtn{display:inline-flex;align-items:center;justify-content:center}
+.spw{border:0;border-radius:999px;background:var(--btn);color:var(--on);font:700 13px "Lato",sans-serif;padding:0 14px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.smiss{display:flex;gap:10px;align-items:center;padding:6px 0}.smiss button.o{display:flex;gap:10px;align-items:center;flex:1;border:0;background:none;color:var(--ink);font:inherit;text-align:left;padding:0;min-height:52px;cursor:pointer}
+.smiss .im{flex:none;width:52px;height:52px;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,var(--bg)) center/cover;color:var(--c);display:grid;place-items:center}
+.smiss b{display:block;font-size:15px;line-height:1.3}.smiss small{color:var(--mute);font-size:13px}
+.sprog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 4px}.sprog i{display:block;height:100%;background:var(--link);border-radius:9px}
+.badge.goal i{background:var(--bg);color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.smonth{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:8px 0;background:var(--bg)}.smonth>button{display:block;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.smonth img{display:block;width:100%;height:190px;object-fit:cover;background:var(--soft)}.smonth .t{padding:12px 14px}.smonth .t small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.smonth .t b{display:block;font-size:16px;margin:2px 0}.smonth .t span{font-size:13px;color:var(--mute);line-height:1.4;display:block}
+.sh{font-size:17px;margin:18px 0 2px}.shp{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.slb div.open{background:none;border:1px dashed var(--line);color:var(--mute)}.slb div.open b{font-weight:400}.slb .q{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px dashed var(--mute);flex:none}
+.sfirstc{font-size:13px;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--acc) 28%,var(--bg));border-radius:999px;padding:6px 12px;display:inline-block;margin:0 0 8px}
 .sfeedtop{display:flex;gap:8px;margin:6px 0 4px}.sfeedtop button{flex:1}
 .sempty{text-align:center;color:var(--mute);padding:28px 10px;font-size:14px}
 .slight{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.92);display:grid;place-items:center;cursor:zoom-out}.slight img{max-width:96vw;max-height:92vh;border-radius:8px}
@@ -172,7 +189,7 @@ async function onPostClick(e){
   if(error&&!/duplicate/i.test(error.message)){b.setAttribute("aria-pressed",!on);n.textContent=+n.textContent+(on?-1:1)}else on?myLikes.add(id):myLikes.delete(id)}
  else if(b.hasAttribute("data-com")){const box=art.querySelector(".scom");box.hidden=!box.hidden;if(!box.hidden)loadComments(id,box)}
  else if(b.hasAttribute("data-del")){if(!confirmInline(b))return;const{data}=await sb.from("posts").select("photo_path").eq("id",id).single();
-  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(nice(error));if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path,thumbPath(data.photo_path)]);art.remove();LM.toast("Post deleted")}
+  const{error}=await sb.from("posts").delete().eq("id",id);if(error)return LM.toast(nice(error));if(data&&data.photo_path)await sb.storage.from("photos").remove([data.photo_path,thumbPath(data.photo_path)]);art.remove();LM.toast("Post deleted");await loadShots(true);if(LM.cur){renderPlace(LM.cur);renderAsk(LM.cur)}}
  else if(b.hasAttribute("data-rep")){if(!needAuth("Sign in to report a post."))return;if(!confirmInline(b,"Report?"))return;await sb.from("reports").insert({post_id:id,reason:"Reported from post"});b.textContent="Reported";b.disabled=true}
 }
 function confirmInline(b,label="Sure?"){if(b.dataset.armed){return true}b.dataset.armed=1;const t=b.textContent;b.textContent=label;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t}},3000);return false}
@@ -187,6 +204,96 @@ async function loadComments(id,box){
   const cnt=box.parentElement.querySelector("[data-com] span");cnt.textContent=+cnt.textContent+1;loadComments(id,box)});
 }
 
+/* ---------- photo activity: first photos, photo badges, leaderboard, photo of the month ----------
+   Everything here is counted from real posts. Nothing is seeded: empty places on a board are shown as open spots. */
+const track=(event,o)=>(window.dataLayer=window.dataLayer||[]).push({event,...o});
+const CAM='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>';
+let shots=null,shotsWait=null;/* photo posts, oldest first */
+function loadShots(fresh){
+ if(shots&&!fresh)return Promise.resolve(shots);if(shotsWait&&!fresh)return shotsWait;
+ const run=(async()=>{const all=[];
+  for(let i=0;i<20;i++){const{data,error}=await tmo(sb.from("feed").select("id,place_id,user_id,photo_path,created_at,username,display_name,avatar_url").not("photo_path","is",null).order("created_at").order("id").range(i*1000,i*1000+999));
+   if(error)return null;all.push(...data);if(data.length<1000)break}
+  return all.map(r=>({...r,place_id:LM.byId[r.place_id]?LM.byId[r.place_id].id:r.place_id}))})();
+ shotsWait=run;return run.then(a=>{if(shotsWait===run){shotsWait=null;if(a){shots=a;useAsPlacePhotos()}}return a});
+}
+const firsts=a=>{const m=new Map();a.forEach(r=>m.has(r.place_id)||m.set(r.place_id,r));return m};
+const mineIn=a=>new Set(me?a.filter(r=>r.user_id===me.id).map(r=>r.place_id):[]);
+/* A place with no photo of its own takes the first traveller photo everywhere: lists, filters, place page */
+function useAsPlacePhotos(){
+ const f=firsts(shots);let ch=false;
+ LM.P.forEach(p=>{if(p.img&&!p.trav)return;const r=f.get(p.id),u=r?photoUrl(thumbPath(r.photo_path)):"";if((p.img||"")!==u){p.img=u;p.trav=!!r;ch=true}});
+ if(ch)LM.afterChange();
+}
+function photoBadges(a){
+ const my=mineIn(a),ps=[...my].map(id=>LM.byId[id]).filter(Boolean),c=k=>ps.filter(p=>p.category===k).length;
+ const nf=me?[...firsts(a).values()].filter(r=>r.user_id===me.id).length:0;
+ return[["First Shot","A photo of any place",my.size,1,"#1a56a0","peak"],["Photo Pioneer","The first traveller photo of a place",nf,1,"#b07a00","sun"],["Falls Photographer","5 waterfalls",c("Waterfalls"),5,"#1f7fd6","drop"],
+  ["Beach Photographer","5 beaches",c("Beaches"),5,"#b86a00","sun"],["Heritage Lens","5 heritage sites",c("Heritage"),5,"#8d153a","stupa"],["Island Album","25 places",my.size,25,"#2b8a4e","leaf"]].map(([n,d,g,t,c,i])=>({n,d,g:Math.min(g,t),t,ok:g>=t,c,i}));
+}
+/* A button that opens the phone's photos at once, then the post form with the photo already in it */
+const pickHTML=(pid,text,cls)=>`<label class="${cls}">${text}<input type="file" accept="image/*" data-pick="${esc(pid)}" style="position:absolute;width:1px;height:1px;opacity:0"></label>`;
+document.addEventListener("change",e=>{const i=e.target;if(!i.dataset||!i.dataset.pick||!i.files[0])return;const f=i.files[0],pid=i.dataset.pick;i.value="";track("photo_picked",{place_id:pid});composer(pid,f)});
+document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("label"),i=l&&l.querySelector("[data-pick]");if(i&&!me){e.preventDefault();needAuth(`Sign in to add your photo of ${LM.byId[i.dataset.pick].name}.`,()=>composer(i.dataset.pick))}});
+const skipped=()=>{try{return JSON.parse(localStorage.getItem("lm_nophoto")||"[]")}catch(_){return[]}};
+/* Asked right after "I've Been Here", and again when a visited place without your photo is opened */
+async function renderAsk(pid,tapped){
+ const el=$("askphoto");if(!el)return;const p=LM.byId[pid];
+ if(!me||!p||!LM.BEEN.has(pid)||skipped().includes(pid)){el.innerHTML="";return}
+ const a=await loadShots();if(!a||LM.cur!==pid||!el.isConnected||!me||!LM.BEEN.has(pid))return;
+ if(mineIn(a).has(pid)){el.innerHTML="";return}
+ const none=!firsts(a).has(pid);
+ el.innerHTML=`<div class="sask">${CAM}<div><b>Got a Photo of ${esc(p.name)}?</b><span>${none?"Be the first traveller to add one, and your name stays with it here.":"Add yours to help the next traveller."}</span></div><div class="srow"><button class="sbtn ghost" type="button" id="asklater">Not Now</button>${pickHTML(pid,"Add Photo","sbtn")}</div></div>`;
+ $("asklater").onclick=()=>{try{localStorage.setItem("lm_nophoto",JSON.stringify([...skipped(),pid].slice(-500)))}catch(_){}el.innerHTML=""};
+ if(tapped)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+document.addEventListener("lm:been",e=>{const id=e.detail.id;if(e.detail.on)try{localStorage.setItem("lm_nophoto",JSON.stringify(skipped().filter(x=>x!==id)))}catch(_){}renderAsk(id,e.detail.on)});
+const missHTML=(p,sub,btn)=>`<div class="smiss" style="--c:${LM.COL[p.category]}"><button class="o" type="button" data-place="${esc(p.id)}"><span class="im"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(sub)}</small></span></button>${btn||""}</div>`;
+let allMissing=false;
+async function renderMyPhotos(){
+ const el=$("myphotos");if(!el||!me)return;const a=await loadShots();if(!el.isConnected)return;
+ if(!a){el.innerHTML=`<h3>Your Photos</h3>`+retryBox("Couldn't load your photos right now.","mpretry");$("mpretry").onclick=renderMyPhotos;return}
+ const my=mineIn(a),f=firsts(a),been=[...LM.BEEN].map(id=>LM.byId[id]).filter(Boolean),miss=been.filter(p=>!my.has(p.id)).sort((x,y)=>f.has(x.id)-f.has(y.id)),done=been.length-miss.length,show=allMissing?miss:miss.slice(0,5),bd=photoBadges(a);
+ el.innerHTML=`<h3>Your Photos</h3>${been.length?`<p class="shp">${done} of ${been.length} visited place${been.length===1?" has":"s have"} your photo</p><div class="sprog"><i style="width:${done/been.length*100}%"></i></div>
+ ${show.map(p=>missHTML(p,f.has(p.id)?"Waiting for your photo":"Be the first to add one",pickHTML(p.id,"Add Photo","spw"))).join("")}${miss.length>show.length?`<button class="sbtn ghost" type="button" id="mpall" style="width:100%;margin-top:6px">Show All ${miss.length}</button>`:""}`
+  :`<p class="shp">Tap “I've Been Here” on places you know. They will be listed here, ready for your photos.</p>`}
+ <h3>Photo Badges · ${bd.filter(b=>b.ok).length} of ${bd.length}</h3><div class="badges">${bd.map(b=>`<div class="badge${b.ok?"":" goal"}" style="--c:${b.c}"><i>${LM.svg(b.i,20)}</i>${esc(b.n)}<small>${esc(b.d)}</small><small><b>${b.ok?"Unlocked":`${b.g} of ${b.t}`}</b></small></div>`).join("")}</div>`;
+ const m=$("mpall");if(m)m.onclick=()=>{allMissing=true;renderMyPhotos()};
+}
+document.addEventListener("lm:mine",renderMyPhotos);
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".smiss [data-place],.smonth [data-place]");if(b){LM.setView("explore");LM.openPlace(b.dataset.place)}});
+/* Months run on Sri Lanka time (UTC+5:30). back=0 is this month, 1 is last month. */
+function month(back){const n=new Date(Date.now()+330*6e4),y=n.getUTCFullYear(),m=n.getUTCMonth()-back,at=k=>new Date(Date.UTC(y,k,1)-330*6e4),d=new Date(Date.UTC(y,m,1));
+ return{from:at(m).toISOString(),to:at(m+1).toISOString(),name:d.toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"}),last:new Date(Date.UTC(y,m+1,0)).getUTCDate()}}
+/* Most liked photo of a month. Likes on your own photo don't count, and a photo needs at least one like. */
+async function bestOf(m){
+ const{data,error}=await tmo(sb.from("feed").select("*").not("photo_path","is",null).gte("created_at",m.from).lt("created_at",m.to).gt("like_count",0).order("like_count",{ascending:false}).order("created_at").limit(20));
+ if(error)return{error};if(!data.length)return{};
+ const l=await tmo(sb.from("likes").select("post_id,user_id").in("post_id",data.map(r=>r.id)));if(l.error)return{error:l.error};
+ const n=r=>l.data.filter(x=>x.post_id===r.id&&x.user_id!==r.user_id).length;
+ const top=data.map(r=>({r,n:n(r)})).filter(x=>x.n).sort((a,b)=>b.n-a.n||new Date(a.r.created_at)-new Date(b.r.created_at))[0];
+ return top?{post:top.r,likes:top.n}:{};
+}
+async function renderMonth(el){
+ const now=month(0),old=month(1),[a,b]=await Promise.all([bestOf(now),bestOf(old)]);if(!el.isConnected||a.error||b.error)return;
+ const card=(x,label,note)=>{const p=LM.byId[x.post.place_id];return`<div class="smonth">${p?`<button type="button" data-place="${esc(p.id)}" aria-label="Open ${esc(p.name)}">`:"<div>"}<img loading="lazy" src="${esc(photoUrl(x.post.photo_path))}" alt="${esc((p?p.name:"Place")+" photo by "+nameOf(x.post))}">${p?"</button>":"</div>"}<div class="t"><small>${label}</small><b>${esc(p?p.name:"Sri Lanka")}</b><span>Photo by ${esc(nameOf(x.post))} · ${x.likes} like${x.likes===1?"":"s"}${note}</span></div></div>`};
+ el.innerHTML=(b.post?card(b,`${old.name} Photo of the Month`,""):"")+
+  (a.post?card(a,`Leading for ${now.name}`,`. The most liked photo on ${now.last} ${now.name} wins.`):`<div class="smonth"><div class="t"><small>${now.name} Photo of the Month</small><b>This Spot Is Open</b><span>The most liked photo posted in ${now.name} is featured here. Post yours, or like a favourite below.</span></div></div>`);
+}
+/* Places nobody has photographed yet, a different few each day */
+function wantedHTML(){
+ const none=LM.P.filter(p=>!p.img&&!p.needs_check),all=LM.P.filter(p=>!p.img).length;if(!none.length)return"";
+ const d=Math.floor(Date.now()/864e5),k=Math.min(3,none.length),pick=Array.from({length:k},(_,i)=>none[(d*37+i*Math.floor(none.length/k))%none.length]);
+ return`<h3 class="sh">First Photos Wanted</h3><p class="shp">${all} places have no photo at all. Add the first and your name stays with it.</p>${pick.map(p=>missHTML(p,LM.tc(p.subcategory)+" · "+p.district,pickHTML(p.id,"Add Photo","spw"))).join("")}`;
+}
+/* Top photographers: places photographed, then first photos, then who got there earlier */
+function photoBoard(a){
+ const f=firsts(a),m=new Map();a.forEach((r,i)=>{const u=m.get(r.user_id)||{r,at:i,places:new Set,first:0};u.r=r;if(!u.places.has(r.place_id))u.at=i;u.places.add(r.place_id);m.set(r.user_id,u)});
+ f.forEach(r=>m.get(r.user_id).first++);
+ return[...m.values()].sort((x,y)=>y.places.size-x.places.size||y.first-x.first||x.at-y.at).slice(0,20);
+}
+const openRows=(n,text)=>Array.from({length:Math.max(0,5-n)},(_,i)=>`<div class="open"><i>${n+i+1}</i><span class="q" aria-hidden="true">+</span><b>${text}</b></div>`).join("");
+
 /* ---------- place section ---------- */
 let placeSeq=0;
 async function renderPlace(pid){
@@ -197,54 +304,68 @@ async function renderPlace(pid){
  if(seq!==placeSeq)return;const list=$("splist");if(!list)return;
  if(error){list.innerHTML=retryBox("Couldn't load traveller photos right now.","sretry");$("sretry").onclick=()=>renderPlace(pid);return}
  await loadLikes(data.map(r=>r.id));if(seq!==placeSeq)return;
- list.innerHTML=data.length?data.map(r=>postHTML(r,false)).join(""):`<div class="sempty">No traveller photos yet. Be the first!</div>`;
+ list.innerHTML=data.length?data.map(r=>postHTML(r,false)).join(""):`<div class="sempty">No traveller photos yet. Add the first and your name stays with it here.</div>`;
  list.onclick=onPostClick;
- // first community photo becomes the hero for places with no photo
- const withPhoto=data.filter(r=>r.photo_path);
- if(p&&!p.img&&withPhoto.length){const first=withPhoto[withPhoto.length-1],hero=document.querySelector("#place .hero");
-  if(hero){hero.classList.remove("np");hero.style.backgroundImage=`url('${photoUrl(first.photo_path)}')`;hero.style.position=hero.style.position||"relative";
+ // the first traveller photo keeps its credit, and is the main photo of places that had none
+ const a=await loadShots();if(seq!==placeSeq||!a||!p||!list.isConnected)return;const first=firsts(a).get(p.id);
+ if(first)list.insertAdjacentHTML("beforebegin",`<div class="sfirstc">First Traveller Photo by ${esc(nameOf(first))}</div>`);
+ if(first&&(!p.img||p.trav)){const hero=document.querySelector("#place .hero");
+  if(hero&&!hero.querySelector(".sfirst")){hero.classList.remove("np");hero.style.backgroundImage=`url('${photoUrl(first.photo_path)}')`;hero.style.position=hero.style.position||"relative";
    hero.querySelectorAll(":scope>div").forEach(d=>d.style.display="none");const t=document.createElement("span");t.className="sfirst";t.textContent="First Photo by "+nameOf(first);hero.appendChild(t)}}
 }
-document.addEventListener("lm:place",e=>renderPlace(e.detail));
+document.addEventListener("lm:place",e=>{renderPlace(e.detail);renderAsk(e.detail)});
 document.addEventListener("lm:add",e=>composer(e.detail));
 
 /* ---------- composer ---------- */
 function resize(file,max=1600){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
  const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("Could not read that photo")),"image/jpeg",.84)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Could not read that photo"))};im.src=u})}
-function composer(pid){
- const p=LM.byId[pid];if(!p)return;if(!needAuth(`Sign in to share your photo of ${p.name}.`))return;
+function composer(pid,file){
+ const p=LM.byId[pid];if(!p)return;if(!needAuth(`Sign in to share your photo of ${p.name}.`,()=>composer(pid,file)))return;
  let blob=null,thumb=null;
  modal(`<h2>Share ${esc(p.name)}</h2><p class="sub">Your photo helps other travellers decide where to go.</p>
  <label class="spick" id="cpick" for="cfile">Tap to Choose a Photo</label><input id="cfile" type="file" accept="image/*" hidden>
  <label for="ccap">Caption and Tips</label><textarea id="ccap" maxlength="1000" placeholder="Road conditions, best time to visit, entry fee, parking…"></textarea>
  <label for="cwhen">When Did You Visit?</label><input id="cwhen" type="month" max="${new Date().toISOString().slice(0,7)}">
  <div class="serr" id="cerr"></div><button class="sbtn full" id="cgo" type="button">Post</button>`,(el,close)=>{
-  el.querySelector("#cfile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const pk=el.querySelector("#cpick");pk.textContent="Preparing photo…";
-   try{blob=await resize(f);thumb=await resize(f,720);pk.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pk.textContent=""}catch(x){pk.textContent=x.message;blob=null}});
+  const take=async f=>{if(!f)return;const pk=el.querySelector("#cpick");pk.textContent="Preparing photo…";
+   try{blob=await resize(f);thumb=await resize(f,720);pk.style.backgroundImage=`url('${URL.createObjectURL(blob)}')`;pk.textContent=""}catch(x){pk.textContent=x.message+". Tap to choose another.";blob=null}};
+  el.querySelector("#cfile").addEventListener("change",e=>take(e.target.files[0]));if(file)take(file);
   el.querySelector("#cgo").addEventListener("click",async()=>{const b=el.querySelector("#cgo"),er=el.querySelector("#cerr"),cap=el.querySelector("#ccap").value.trim(),when=el.querySelector("#cwhen").value;
    if(!blob&&!cap){er.textContent="Add a photo or a few words.";return}b.disabled=true;b.textContent="Posting…";er.textContent="";
    try{let path=null;if(blob){path=`${me.id}/${Date.now()}-${pid}.jpg`;const up=await sb.storage.from("photos").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});if(up.error)throw up.error;if(thumb)await sb.storage.from("photos").upload(thumbPath(path),thumb,{contentType:"image/jpeg",cacheControl:"31536000"})}
     const{error}=await sb.from("posts").insert({place_id:pid,caption:cap||null,photo_path:path,visited_on:when?when+"-01":null});if(error)throw error;
     if(!LM.BEEN.has(pid)){LM.BEEN.add(pid);persist();setRow("visits",pid,true);LM.afterChange()}
-    close();LM.toast("Posted! Thanks for sharing.");if(LM.cur===pid)renderPlace(pid)}
+    close();track("photo_posted",{place_id:pid,photo:!!path});if(LM.cur===pid)renderPlace(pid);LM.toast("Posted! Thanks for sharing.");if(path)afterPhoto(pid)}
    catch(x){er.textContent=nice(x);b.disabled=false;b.textContent="Post"}});
  });
 }
 
+async function afterPhoto(pid){
+ const old=shots?photoBadges(shots).filter(b=>b.ok).map(b=>b.n):null,a=await loadShots(true);if(!a)return;
+ const won=old?photoBadges(a).filter(b=>b.ok&&!old.includes(b.n)):[],f=firsts(a).get(pid);
+ if(won.length)LM.toast(`Photo badge unlocked: ${won.map(b=>b.n).join(", ")}!`);else if(f&&me&&f.user_id===me.id&&a.filter(r=>r.place_id===pid).length===1)LM.toast("Yours is the first traveller photo here!");
+ if(LM.cur===pid){renderAsk(pid);renderPlace(pid)}renderMyPhotos();if(!$("feed").hidden)renderFeed();
+}
+
 /* ---------- feed view ---------- */
-let feedMode="latest";
+let feedMode="latest",feedSeq=0;
 async function renderFeed(){
  const el=$("feed");if(!el)return;
  el.innerHTML=`<div class="scta"><div><b>${me?"Hi "+esc(nameOf(profile||{}).split(" ")[0])+"!":"The Sri Lanka Travel Map Community"}</b><span>${me?"Share a photo from any place page.":"Photos from travellers around Sri Lanka. Sign up free to post your own, like and comment."}</span></div>${me?"":'<button class="sbtn" type="button" id="fjoin">Join to Post</button>'}</div>
- <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest Photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top Travellers</button></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
+ <div class="sfeedtop"><button class="sbtn${feedMode==="latest"?"":" ghost"}" type="button" data-fm="latest">Latest Photos</button><button class="sbtn${feedMode==="top"?"":" ghost"}" type="button" data-fm="top">Top Travellers</button></div><div id="fextra"></div><div id="fbody" class="sposts"><small style="color:var(--mute)">Loading…</small></div>`;
  const j=$("fjoin");if(j)j.onclick=()=>authModal();
  el.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{feedMode=b.dataset.fm;renderFeed()});
  const body=$("fbody");
- if(feedMode==="top"){const{data,error}=await tmo(sb.from("leaderboard").select("*").limit(50));if(error){body.innerHTML=retryBox("Couldn't load the leaderboard. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
-  body.className="slb";body.innerHTML=data.length?data.map((r,i)=>`<div><i>${i+1}</i>${av(r,30)}<b>${esc(nameOf(r))}</b><em>${r.places_visited}</em></div>`).join(""):`<div class="sempty">No travellers on the board yet. Mark places as visited to climb it.</div>`;return}
+ const seq=++feedSeq,stale=()=>seq!==feedSeq||!body.isConnected;
+ if(feedMode==="top"){const[{data,error},a]=await Promise.all([tmo(sb.from("leaderboard").select("*").limit(50)),loadShots(true)]);if(stale())return;
+  if(error||!a){body.innerHTML=retryBox("Couldn't load the leaderboard. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
+  const pb=photoBoard(a);body.className="";
+  body.innerHTML=`<h3 class="sh">Top Photographers</h3><p class="shp">Ranked by how many places they have added a photo of.</p><div class="slb">${pb.map((u,i)=>`<div><i>${i+1}</i>${av(u.r,30)}<b>${esc(nameOf(u.r))}</b><em>${u.places.size} place${u.places.size===1?"":"s"}${u.first?` · ${u.first} first`:""}</em></div>`).join("")}${openRows(pb.length,"Open spot. Add a photo to take it.")}</div>
+  <h3 class="sh">Most Places Visited</h3><p class="shp">Tap “I've Been Here” on places you know to climb.</p><div class="slb">${data.map((r,i)=>`<div><i>${i+1}</i>${av(r,30)}<b>${esc(nameOf(r))}</b><em>${r.places_visited}</em></div>`).join("")}${openRows(data.length,"Open spot")}</div>`;return}
  const{data,error}=await tmo(sb.from("feed").select("*").order("created_at",{ascending:false}).limit(40));
- if(error){body.innerHTML=retryBox("Couldn't load traveller photos. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
- await loadLikes(data.map(r=>r.id));
+ if(stale())return;if(error){body.innerHTML=retryBox("Couldn't load traveller photos. Check your connection.","fretry");$("fretry").onclick=renderFeed;return}
+ await Promise.all([loadLikes(data.map(r=>r.id)),loadShots()]);if(stale())return;
+ $("fextra").innerHTML='<div id="fmonth"></div>'+wantedHTML()+'<h3 class="sh">Latest Photos</h3>';renderMonth($("fmonth"));
  body.innerHTML=data.length?data.map(r=>postHTML(r,true)).join(""):`<div class="sempty">No posts yet. Open any place and tap <b>Share</b> to post the very first photo.</div>`;
  body.onclick=onPostClick;
 }
@@ -278,7 +399,8 @@ function backAfterAuth(){try{const n=sessionStorage.getItem("lm_auth_next");sess
  if(v&&LM.setView)LM.setView(v);
  LM.toast("Signed in with Google");const id=(h||"").slice(1);if(id&&LM.byId&&LM.byId[id]){history.replaceState(null,"",location.pathname+h);LM.openPlace(id,true,false)}}
 sb.auth.onAuthStateChange((ev,session)=>{const was=me&&me.id;me=session?session.user:null;if(!me&&was&&LM.setView&&($("mine")&&!$("mine").hidden||$("feed")&&!$("feed").hidden))LM.setView("explore");if(ev==="SIGNED_IN"&&me)setTimeout(backAfterAuth,0);
- if((me&&me.id)!==was){myLikes=new Set();setTimeout(async()=>{await loadProfile();paintMe();await sync();if(LM.cur)renderPlace(LM.cur);if(!$("feed").hidden)renderFeed()},0)}});
+ if((me&&me.id)!==was){myLikes=new Set();setTimeout(async()=>{await loadProfile();paintMe();await sync();if(LM.cur){renderPlace(LM.cur);renderAsk(LM.cur)}if(!$("feed").hidden)renderFeed()},0)}});
 paintMe();
+if(LM.P.length)loadShots();else document.addEventListener("lm:ready",()=>loadShots(),{once:true});
 if(LM.cur)renderPlace(LM.cur);
 })();
