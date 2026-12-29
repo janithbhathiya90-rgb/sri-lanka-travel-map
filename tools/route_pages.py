@@ -3,6 +3,7 @@ Called from build_pages.py with its helpers in `g`.
 
 routes.json (repo root) is the source for the route text and is also read by other features, such as the trip quiz.
 After changing a day's stops or base, run tools/route_legs.py to refresh distances and the lines in routes/geo/."""
+import thumbs
 import base64, json, os
 
 # Places reached on foot, by boat or by jeep: directions go to the trailhead, jetty or park gate instead.
@@ -110,7 +111,7 @@ def build(g):
     def night(r, d): return f"Night in {d['base']}" if d["day"] < r["days"] else f"Finish in {d['base']}"
     def rcard(r, up=""):
         p = by[r["cover"]]
-        return (f'<a class="rcard" href="{up}{r["slug"]}.html"><span class="rph" style="background-image:url(../{e(p["img"])})"><em>{r["days"]} days</em></span>'
+        return (f'<a class="rcard" href="{up}{r["slug"]}.html"><span class="rph" style="background-image:url(../{e(thumbs.small(p["img"]))})"><em>{r["days"]} days</em></span>'
                 f'<span class="rtx"><b>{e(r["title"])}</b><small>{e(join_and([x[0] for x in nights(r)]))}</small><small>{r["km"]:,} km · {e(r["pace"])} pace</small></span>{svg(r, GEO[r["slug"]], "", False, "rmini").replace(chr(39), "&#39;").replace("role=" + chr(34) + "img" + chr(34) + " aria-label=" + chr(34) + chr(34), "aria-hidden=" + chr(34) + "true" + chr(34))}</a>')
 
     for r in R:

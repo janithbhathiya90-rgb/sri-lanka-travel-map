@@ -248,7 +248,7 @@ async function renderAsk(pid,tapped){
  if(tapped)el.scrollIntoView({block:"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
 }
 document.addEventListener("lm:been",e=>{const id=e.detail.id;if(e.detail.on)try{localStorage.setItem("lm_nophoto",JSON.stringify(skipped().filter(x=>x!==id)))}catch(_){}renderAsk(id,e.detail.on)});
-const missHTML=(p,sub,btn)=>`<div class="smiss" style="--c:${LM.COL[p.category]}"><button class="o" type="button" data-place="${esc(p.id)}"><span class="im"${p.img?` style="background-image:url('${esc(p.img)}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(sub)}</small></span></button>${btn||""}</div>`;
+const missHTML=(p,sub,btn)=>`<div class="smiss" style="--c:${LM.COL[p.category]}"><button class="o" type="button" data-place="${esc(p.id)}"><span class="im"${p.img?` style="background-image:url('${esc((LM.thumb||String)(p.img))}')"`:""}>${p.img?"":LM.svg(LM.ICO[p.category],24)}</span><span><b>${esc(p.name)}</b><small>${esc(sub)}</small></span></button>${btn||""}</div>`;
 let allMissing=false;
 async function renderMyPhotos(){
  const el=$("myphotos");if(!el||!me)return;const a=await loadShots();if(!el.isConnected)return;

@@ -25,7 +25,7 @@ h2{font-size:23px;line-height:1.2;letter-spacing:-.01em;margin:32px 0 10px}
 h2 small,h3 small{font-family:"Lato",system-ui,sans-serif;font-weight:400}h2 small{font-size:15px;color:var(--mute)}
 .lead{font-size:19px;line-height:1.6}
 .crumbs{font-size:14px;color:var(--mute);margin:0}
-.crumbs a{text-decoration:none;font-weight:700}
+.crumbs a{text-decoration:none;font-weight:700;display:inline-block;padding:10px 4px;margin:-10px -4px}/* finger-sized, same look */
 .small,.byline{font-size:13px;color:var(--mute)}
 .hero{margin:14px 0 18px;height:clamp(220px,45vw,420px);border-radius:16px;background:var(--sea) center/cover;position:relative}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}

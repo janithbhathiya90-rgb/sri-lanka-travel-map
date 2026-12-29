@@ -41,8 +41,14 @@ def pale(style):
     style["name"] = "Sri Lanka Travel Map (from OpenFreeMap liberty)"
     return style
 
+def app_copy():
+    """The map app's copy has no sprite (117 KB of icons that only show close up): index.html adds it on the first zoom in."""
+    s = json.load(open("map-style.json", encoding="utf-8")); s.pop("sprite")
+    json.dump(s, open("map-style-app.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+
 if __name__ == "__main__":
     req = urllib.request.Request("https://tiles.openfreemap.org/styles/liberty", headers={"User-Agent": "Mozilla/5.0"})
     out = pale(json.load(urllib.request.urlopen(req, timeout=60)))
     json.dump(out, open("map-style.json", "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    app_copy()
     print(len(out["layers"]), "layers")

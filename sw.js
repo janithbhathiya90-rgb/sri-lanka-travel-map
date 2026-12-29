@@ -1,24 +1,25 @@
 /* Sri Lanka Travel Map service worker.
    - App shell is precached so the map app opens offline and in store wrappers (TWA / Capacitor).
-   - Pages: network first, then the cached copy, then offline.html.
+   - Pages: network first; the cached copy if the network fails or takes over 2.5 seconds; then offline.html.
    - Same-origin files (places.json, scripts, css, icons, photos): serve cached, refresh in the background.
    - Map style, fonts and map tiles: cached as you browse (capped), so areas you viewed work offline.
    - Supabase (accounts, posts) and analytics are never cached. */
 /* When pwa.js changes, bump its ?v= here and in index.html: returning visitors otherwise run the old cached script on their first visit. */
-const VERSION = "v39";
+const VERSION = "v40";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [
   "./", "index.html", "offline.html", "manifest.webmanifest", "places.json",
-  "maplibre-gl.js", "maplibre-gl.css", "supabase.js", "social.js", "trips.js", "assistant.js", "assistant-core.js", "assistant-data.json", "services.js?v=7", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=11", "assets/site.css",
-  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg", "icons/assistant.svg", "map-style.json"
+  "maplibre-gl.js", "maplibre-gl.css", "supabase.js", "social.js", "trips.js", "assistant.js", "assistant-core.js", "assistant-data.json", "services.js?v=7", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=12", "assets/site.css",
+  "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg", "icons/assistant.svg", "map-style.json", "map-style-app.json"
 ];
 const LIMITS = { [PAGES]: 80, [TILES]: 2500, [MEDIA]: 300 };
 const TILE_HOSTS = ["tiles.openfreemap.org", "fonts.googleapis.com", "fonts.gstatic.com"];
 const MEDIA_HOSTS = ["upload.wikimedia.org"];
 
+/* no-cache: ask whether each file changed, instead of downloading again what the page has just loaded. */
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(PRECACHE.map(u => new Request(u, { cache: "no-cache" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -43,12 +44,20 @@ async function put(name, req, res) {
   trim(name);
 }
 
+const SLOW = 2500;   /* ms to wait for the network before showing a saved copy of a page */
+
 async function page(e) {
   const req = e.request;
-  try {
+  const net = (async () => {
     const res = (await e.preloadResponse) || await fetch(req);
     if (res.ok) e.waitUntil(put(PAGES, req, res.clone()));
     return res;
+  })();
+  e.waitUntil(net.catch(() => null));   /* a slow answer still updates the saved copy */
+  try {
+    const first = await Promise.race([net, new Promise(ok => setTimeout(ok, SLOW))]);
+    if (first) return first;
+    return (await (await caches.open(PAGES)).match(req, { ignoreSearch: true })) || await net;
   } catch (_) {
     return (await caches.match(req, { ignoreSearch: true })) ||
       (/^\/(index\.html)?$/.test(new URL(req.url).pathname) ? await caches.match("index.html") : null) ||
@@ -79,6 +88,7 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin) {
     if (url.pathname.endsWith("sw.js")) return;
     if (url.pathname.startsWith("/forecast/")) return;   /* weather must be fresh */
+    if (/^\/img\/(t\/)?\w+\.\w+$/.test(url.pathname)) return e.respondWith(cacheFirst(e, MEDIA));   /* a new photo gets a new name, so these never change */
     const name = /\.(jpe?g|png|webp|gif|avif)$/i.test(url.pathname) && !url.pathname.includes("/icons/") ? MEDIA : SHELL;
     return e.respondWith(staleWhileRevalidate(e, name));
   }

@@ -8,7 +8,8 @@
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      /* A few seconds later, so saving the app for offline use doesn't compete with the first map tiles */
+      setTimeout(function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }, 4000);
     });
   }
 

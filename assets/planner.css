@@ -41,3 +41,5 @@
 /* .item img in site.css is for full-width photos; keep card thumbnails small */
 .trip .card .th{width:84px;height:66px;border-radius:12px}
 @media(max-width:480px){.plan .facts{grid-template-columns:1fr 1fr}}
+/* Filled in by planner.js: keep their space from the start, so the page does not jump */
+#nextwk[hidden]{display:block;visibility:hidden;min-height:208px}#pick[hidden]{display:grid;visibility:hidden}
