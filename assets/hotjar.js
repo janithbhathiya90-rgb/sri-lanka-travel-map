@@ -9,7 +9,9 @@
     loaded = true;
     var s = document.createElement("script");
     s.defer = true; s.src = SRC;
-    document.head.appendChild(s);
+    /* After the page itself has loaded, so it never slows the first view */
+    if (document.readyState === "complete") document.head.appendChild(s);
+    else addEventListener("load", function () { document.head.appendChild(s); });
   }
 
   /* The site is static, so the device's time zone stands in for the country. Unknown counts as Europe. */

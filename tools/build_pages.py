@@ -3,6 +3,7 @@
 Run from the repo root:  python3 tools/build_pages.py"""
 import json, math, re, html, os, shutil, datetime, hashlib
 import collections
+import thumbs; thumbs.make()
 from blog_posts import POSTS
 from legal_pages import pages as legal_pages, CONTACT
 from seo_data import TOWNS, SCHEMA, LABEL, TITLE as CTITLE, INTRO as CINTRO
@@ -218,7 +219,7 @@ def maplink(p):
 
 def card(p, depth, extra=""):
     up = "../"*depth
-    th = f'<img class="th" src="{up}{e(p["img"])}" alt="" loading="lazy" decoding="async" width="84" height="66">' if p.get("img") else f'<span class="th np" style="--c:{COL[p["category"]]}">{icon(p["category"],26)}</span>'
+    th = f'<img class="th" src="{up}{e(thumbs.small(p["img"]))}" alt="" loading="lazy" decoding="async" width="84" height="66">' if p.get("img") else f'<span class="th np" style="--c:{COL[p["category"]]}">{icon(p["category"],26)}</span>'
     return f'<a class="card" href="{up}place/{p["slug"]}.html">{th}<span><b>{e(p["name"])}</b><small>{e(p["subcategory"])} · {e(p["district"])}{extra}</small></span></a>'
 
 pages = []  # (path, priority)
@@ -228,6 +229,7 @@ def write(path, content, hkey=None):
     m = re.search(r"<main>.*</main>", content, re.S)
     # The breadcrumb's Home link once pointed to index.html. Hash that old form, so the link change alone doesn't make every page look updated.
     body = re.sub(r'href="(\.\./|\./)">Home<', lambda k: f'href="{"" if k[1] == "./" else k[1]}index.html">Home<', m.group(0)) if m else content
+    body = re.sub(r"img/t/(\w+)\.webp", r"img/\1.jpg", body)  # small photo copies (Dec 2026) are not a content change either
     h = hashlib.sha1((hkey or body).encode()).hexdigest()[:16]
     old = LM.get(path)
     date = old[1] if old and old[0] == h else TODAY
@@ -629,7 +631,7 @@ body = f"""<section class="wrap">
 {cr_html}
 <h1>Explore Sri Lanka: {len(P)} places by category and district</h1>
 <p class="lead">{SITE} covers {len(P)} places to visit across all 25 districts of Sri Lanka: {", ".join(f"{n} {LABEL[c]}" for c,_,n,_ in hub[:-1])} and {hub[-1][2]} {LABEL[hub[-1][0]]}. Pick a category, a town or a district to explore, or <a href="../">open the map</a>. Short of time? Start with the <a href="../blog/places-to-visit-in-sri-lanka.html">25 best places to visit</a>, or see the <a href="../near-me/">tourist places near you</a>.</p>
-<div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(ph["img"])+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
+<div class="cats">{''.join(f'<a class="cat" href="{CSLUG[c]}.html" style="--c:{col}{";background-image:url(../"+e(thumbs.small(ph["img"]))+")" if ph else ""}"><span><b>{e(c)}</b><small>{n} places</small></span></a>' for c,col,n,ph in hub)}</div>
 <h2>Town guides</h2>
 <nav class="jump" style="flex-wrap:wrap;position:static" aria-label="Town guides">{''.join(f'<a href="{DSLUG[d]}.html">{e(g["town"])}</a>' for d, g in TOWN_GUIDES.items())}</nav>
 <h2>Places to visit by district</h2>
@@ -828,7 +830,7 @@ body = f"""<section class="wrap">
 <h1>Sri Lanka travel guides</h1>
 <p class="lead">Practical, free guides to Sri Lanka's waterfalls, beaches, hikes, trains, wildlife and ancient cities, written by the {SITE} team and built from the {len(P)} places on our map.</p>
 <div class="cta"><strong>Need a full plan?</strong><span>See {len(ROUTES)} ready-made routes, from 3 to 21 days, with a map and a plan for every day.</span><a class="btn go" href="../routes/">Choose a route</a></div>
-<div class="posts">{''.join(f'<a class="postcard" href="{q["slug"]}.html">{f"<span class=th style=\"background-image:url(../{e(c)})\"></span>" if c else "<span class=\"th np\"></span>"}<span><b>{e(q["title"])}</b><small>{e(q["desc"])}</small></span></a>' for q,c,n in posts)}</div>
+<div class="posts">{''.join(f'<a class="postcard" href="{q["slug"]}.html">{f"<img class=th src=\"../{e(c)}\" alt=\"\" loading=lazy decoding=async width=500 height=333>" if c else "<span class=\"th np\"></span>"}<span><b>{e(q["title"])}</b><small>{e(q["desc"])}</small></span></a>' for q,c,n in posts)}</div>
 </section>"""
 coll = {"@context":"https://schema.org","@type":"CollectionPage","name":"Sri Lanka travel guides","url":BASE+"blog/","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":BASE+f"blog/{q['slug']}.html","name":q["title"]} for i,(q,_,_) in enumerate(posts)]}}
 write("blog/index.html", layout(fit_title(f"Sri Lanka travel guides: where to go, when and how | {SITE}", "Sri Lanka travel guides: where to go, when and how"), "Free Sri Lanka travel guides: places to visit, best time to go, itineraries, the Ella train, waterfalls, beaches by season, national parks and hikes.", "blog/", body, 1, None, [coll, cr_ld]))

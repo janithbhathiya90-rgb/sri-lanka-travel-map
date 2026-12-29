@@ -1,5 +1,6 @@
 """Builds the long weekend planner (long-weekends/), its calendar files and the festival calendar (events/).
 Called from build_pages.py with its helpers in `g`. Content lives in planner_data.py."""
+import thumbs
 import datetime as dt, json, os, shutil
 from urllib.parse import quote
 from planner_data import *
@@ -114,7 +115,7 @@ def build(g):
     cr_html, cr_ld = crumbs([("Long weekends 2027", None)], 1)
     def tripcard(w, key):
         t = TRIPS[key]; p = by[t["ids"][0]]; ph = next((by[x] for x in t["ids"] if by[x].get("img")), p)
-        return (f'<a class="card tcard" href="{w["slug"]}.html#{key}" data-tag="{t["tag"]}" data-at="{p["lat"]:.4f},{p["lon"]:.4f}"><img class="th" src="../{e(ph["img"])}" alt="" loading="lazy" decoding="async" width="84" height="66">'
+        return (f'<a class="card tcard" href="{w["slug"]}.html#{key}" data-tag="{t["tag"]}" data-at="{p["lat"]:.4f},{p["lon"]:.4f}"><img class="th" src="../{e(thumbs.small(ph["img"]))}" alt="" loading="lazy" decoding="async" width="84" height="66">'
                 f'<span><b>{e(t["title"])}</b><small>{TAGS[t["tag"]]}<span class="far"></span></small></span></a>')
     wk = "".join(f"""<section class="wk" data-start="{w["start"]}" data-end="{w["end"]}">
 <div class="wkh"><p class="dt"><b>{D(w["start"]).day}–{D(w["end"]).day}</b>{D(w["end"]):%b}</p><div><h2><a href="{w["slug"]}.html">{e(w["name"])}</a></h2>

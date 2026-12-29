@@ -47,3 +47,5 @@
 .askrow{display:grid;grid-template-columns:1fr 1fr 110px;gap:0 12px}@media(max-width:560px){.askrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .askbox .btns{margin:0 0 10px}.askbox .oerr{color:#b3261e;font-weight:700;margin:0 0 8px}.askbox .oerr:empty{display:none}.sc h3 a{color:inherit}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* Keeps the space while the list loads, so the text below does not jump */
+#s-list:empty{min-height:80vh}
