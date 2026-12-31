@@ -15,6 +15,7 @@ Static site, no build step. Served with GitHub Pages.
 - Share https://srilankatravelmap.com/?install to open the install instructions directly.
 - `offline.html` is shown for pages that were never opened while online.
 - `store/` holds the App Store (1024 px) and Google Play (512 px) icons. Bump `VERSION` in `sw.js` when you change the precache list.
+- Links to our own css and js carry `?v=<hash of the file>`, written by `tools/build_pages.py` in every page and in `sw.js`. Run it after changing any css or js: without a new version, returning visitors get the old file first.
 
 ## Long weekend planner and festival calendar
 
