@@ -10,6 +10,7 @@ tools/stay_slugs.json keeps the address of every stay for good, also when the st
 tools/stay_open.json lists the stays with a full page. A page once opened stays open.
 The room enquiry on a full page goes from the visitor's phone straight to the stay (assets/stay.js). The site neither sends nor stores it."""
 import experience_pages as XP
+import thumbs
 import hashlib, html, json, os, re, shutil, unicodedata
 from urllib.parse import quote
 from seo_data import TOWNS
@@ -19,6 +20,7 @@ OLDEST = 2019  # a map entry nobody has touched since then may be a closed stay
 BAR = 5         # see good(). It was 4 until 28 December 2026. Batch 2: set it back to 4 once Google has listed most of the pages opened then
 X = json.load(open("tools/stays/extra.json", encoding="utf-8"))
 V = json.load(open("tools/stays/overture.json", encoding="utf-8"))["stays"]  # tools/stays/overture.py: contact details from a second open source
+PH = json.load(open("tools/stays/photos.json", encoding="utf-8"))  # {stay id: photos of the stay itself, best first}, all from Wikimedia Commons
 SLUGS, OPEN = "tools/stay_slugs.json", "tools/stay_open.json"
 # Pages on other people's sites: the stay still has no website of its own
 SHARED = re.compile(r"//([\w-]+\.)*(booking|agoda|airbnb|abnb|hostelworld|expedia|tripadvisor|hotels|facebook|fb|instagram|planetofhotels)\.")
@@ -65,6 +67,20 @@ def prices(n, town): return f'<a class="btn" href="https://www.google.com/travel
 def href(s, slugs):
     """Where a stay's name leads, from stays/ or stay/."""
     return f"../stay/{slugs[s[10]]}.html"
+
+def credit(p): return f'Photo: {p["credit"]} ({p["license"]}), Wikimedia Commons'
+def photos(g, s):
+    """The stay's own photos: the first one large, the others in a row, each with its author and licence."""
+    L = PH.get(s[10])
+    if not L: return ""
+    alt = lambda p: e(f"{p['what']} at {s[2]}" if p.get("what") else s[2]); w, h = g["img_size"](L[0]["img"]) or (500, 375)
+    big = f'<figure class="hero"><img src="../{e(L[0]["img"])}" alt="{alt(L[0])}" width="{w}" height="{h}" fetchpriority="high"><figcaption><a href="{e(L[0]["page"])}" rel="noopener">{e(credit(L[0]))}</a></figcaption></figure>'
+    row = "".join(f'<figure><a href="{e(p["page"])}" rel="noopener"><img src="../{e(p["img"])}" alt="{alt(p)}" width="210" height="150" loading="lazy" decoding="async"></a><figcaption>{e(credit(p).replace(", Wikimedia Commons", ""))}</figcaption></figure>' for p in L[1:])
+    return f'<div class="stph">{big}{f"""<div class="more-ph" tabindex="0" role="group" aria-label="More photos of {e(s[2])}">{row}</div>""" if row else ""}<p class="small">Photos from Wikimedia Commons, not from the stay. Rooms and buildings may look different today.</p></div>'
+def sight_photos(sights, fmt_km):
+    """Pictures of the places nearby, named as such, so nobody takes them for the stay. The credit is on each place's own page."""
+    L = [(d, p) for d, p in sights if p.get("img")][:4]
+    return '<div class="nph">' + "".join(f'<a href="../place/{p["slug"]}.html"><img src="../{e(thumbs.small(p["img"]))}" alt="{e(p["name"])}" width="210" height="150" loading="lazy" decoding="async"><b>{e(p["name"].split(" (")[0])}</b><small>{nice(d, fmt_km)} away</small></a>' for d, p in L) + '</div>' if L else ""
 
 def score(s):
     """How much we know about the stay itself. The phone number and website count most, because they let a traveller check the rest."""
@@ -146,7 +162,7 @@ def build(g, SP, picked, slugs):
         far = km(la, lo, *next(t[1:] for t in TOWNS if t[0] == town)); vil = town_of(s, km) if far > 10 else ""; vil = "" if vil == town else vil  # Orenco Hotel: near Ambalangoda, 13 km from Hikkaduwa
         label = n if (vil or town).lower() in n.lower() else f"{n}, {vil or town}"
         sights = sorted(((km(la, lo, p["lat"], p["lon"]), p) for p in g["INDEXED"] if abs(p["lat"] - la) < .3), key=lambda x: x[0])
-        sights = [x for x in sights if x[0] <= 25][:6]
+        near_ph = [x for x in sights if x[0] <= 25][:12]; sights = near_ph[:6]
         known = [x for x in sights if x[1]["id"] in g["NOTES"]] or sights  # the well-known ones first
         fac = [SP.FAC[f] for i, f in enumerate(SP.D["facilities"]) if s[5] >> i & 1]
         tpage = f'../stays/{SP.tslug(town)}.html' if town in guide else f'../stays/#near={SP.tslug(town)}'
@@ -174,13 +190,14 @@ def build(g, SP, picked, slugs):
         body = f"""<article class="wrap post staypage" data-stay="{e(s[10])}">{cr}
 <h1>{e(label)}</h1>
 <p class="lead">{e(lead)}</p>
+{photos(g, s)}
 <div class="btns">{call}{dirs}{prices(n, town)}{online}</div>
 <div id="own"></div>
 <dl class="facts">{"".join(f"<div><dt>{x}</dt><dd>{e(y)}</dd></div>" for x, y in facts)}</dl>
 {ask}
 <h2>About {e(n)}</h2><p>{e(about(g, SP, s, town, rows[town]))}</p>
 <h2>How to get there</h2><p>{there(s, x, rail, bus, town, dtown, fmt_km)}</p>
-{f'<h2>What to see near {e(n)}</h2><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Place</th><th scope="col">What it is</th><th scope="col">Distance</th></tr></thead><tbody>' + "".join(f'<tr><td><a href="../place/{p["slug"]}.html">{e(p["name"])}</a></td><td>{e(p["subcategory"])}</td><td>{nice(d, fmt_km)}</td></tr>' for d, p in sights) + '</tbody></table></div>' if sights else ""}
+{f'<h2>What to see near {e(n)}</h2>{sight_photos(near_ph, fmt_km)}<div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Place</th><th scope="col">What it is</th><th scope="col">Distance</th></tr></thead><tbody>' + "".join(f'<tr><td><a href="../place/{p["slug"]}.html">{e(p["name"])}</a></td><td>{e(p["subcategory"])}</td><td>{nice(d, fmt_km)}</td></tr>' for d, p in sights) + '</tbody></table></div>' if sights else ""}
 {'<h2>Things to do nearby</h2><div class="xps">' + "".join(XP.link(g, a, f'{XP.spot_name(sp, g["by"])}, {fmt_km(d)} · {XP.mtext(sp["m"])}', "../") for a, sp, d in acts) + '</div>' if acts else ""}
 {f'<h2>Places to eat close by</h2><p>The map shows {len(food)} place{"s" if len(food) > 1 else ""} to eat within 1.5 km' + (f", {sum(d <= .5 for d, _ in food)} of them within 500 m" if any(d <= .5 for d, _ in food) and len(food) > 1 else "") + '. These are the closest, not a recommendation.</p><div class="tblwrap"><table class="tbl"><tbody>' + "".join(f'<tr><th scope="row">{e(y[2])}</th><td>{e(eat_kind(y))}</td><td>{nice(d, fmt_km)}</td></tr>' for d, y in food[:6]) + '</tbody></table></div>' if food else ""}
 {f'<h2>Shops and services close by</h2><div class="tblwrap"><table class="tbl"><tbody>{"".join(near)}</tbody></table></div>' if near else ""}
@@ -192,16 +209,16 @@ def build(g, SP, picked, slugs):
 <p class="small">The name, position and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), last edited in {s[9]}{V_NOTE if s[10] in V and (V[s[10]]["fill"] or "addr" in V[s[10]]) else ""}. We have not visited this stay and are not connected to it. Something wrong? <a href="mailto:{g["CONTACT"]}">Tell us</a>.</p>
 <p class="small">Last updated %%UPDATED%%</p>
 <script defer src="../assets/stay.js?v={ver('assets/stay.js')}"></script></article>"""
-        ld = {"@context": "https://schema.org", "@type": SCHEMA.get(k, "LodgingBusiness"), "@id": BASE + path + "#stay", "name": n, **({"telephone": tel} if tel else {}), "mainEntityOfPage": BASE + path,
+        ld = {"@context": "https://schema.org", "@type": SCHEMA.get(k, "LodgingBusiness"), "@id": BASE + path + "#stay", "name": n, **({"telephone": tel} if tel else {}), "mainEntityOfPage": BASE + path, **({"image": [BASE + p["img"] for p in PH[s[10]]]} if s[10] in PH else {}),
               "address": {"@type": "PostalAddress", **({"streetAddress": V[s[10]]["addr"]} if "addr" in V.get(s[10], {}) else {}), "addressLocality": vil or town, "addressCountry": "LK"}, "geo": {"@type": "GeoCoordinates", "latitude": la, "longitude": lo},
               **({"amenityFeature": [{"@type": "LocationFeatureSpecification", "name": f, "value": True} for f in fac]} if fac else {}), **({"sameAs": [s[8]]} if s[8] else {})}
         what = SP.KIND[k][1].split(" or ")[0]
         title = g["fit_title"](*([f"{label}: phone, location & room enquiry", f"{label}: phone & location"] if tel else [f"{label}: location, website & nearby", f"{label}: location"]), label)
-        write(path, layout(title, g["trim"](f"{n}, {an(what)} {where}, Sri Lanka. {f"Phone {show(tel)}, directions" if tel else "Website, directions"}, places to eat, stations and sights nearby."), path, body, 1, None, [ld, cr_ld],
+        write(path, layout(title, g["trim"](f"{n}, {an(what)} {where}, Sri Lanka. {f"Phone {show(tel)}, directions" if tel else "Website, directions"}, places to eat, stations and sights nearby."), path, body, 1, PH[s[10]][0]["img"] if s[10] in PH else None, [ld, cr_ld],
             head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))
-        pages.append((path, None))
+        pages.append((path, PH[s[10]][0]["img"] if s[10] in PH else None))
     details(g, SP, crumbs, layout, write, guide)
-    light(SP, {s[10] for s, _, _ in picked}, slugs, km)
+    light(g, SP, {s[10] for s, _, _ in picked}, slugs, km)
 
 def eat_kind(x):
     c = x[4].replace("_", " ").strip().lower()
@@ -245,7 +262,7 @@ def there(s, x, rail, bus, town, dtown, fmt_km):
 def details(g, SP, crumbs, layout, write, guide):
     """stay/details.html#<id>, the old address of every light page, and the pattern that light() fills in. Not in the sitemap."""
     near = {"towns": [[n, la, lo, SP.tslug(n) if n in guide else ""] for n, la, lo in TOWNS],
-            "sights": [[p["name"], round(p["lat"], 5), round(p["lon"], 5), p["slug"], int(p["id"] in g["NOTES"])] for p in g["INDEXED"]]}
+            "sights": [[p["name"], round(p["lat"], 5), round(p["lon"], 5), p["slug"], int(p["id"] in g["NOTES"]), thumbs.small(p["img"]) if p.get("img") else ""] for p in g["INDEXED"]]}
     near["acts"] = [[a[1], a[0], a[4], [x[:4] for x in a[5]]] for a in XP.app_data(g)]
     near["rail"], near["bus"] = X["rail"], X["bus"]
     near["when"] = {t[0]: g["WXT"][t[0]]["best"] for t in TOWNS if t[0] in g["WXT"]}
@@ -256,12 +273,13 @@ def details(g, SP, crumbs, layout, write, guide):
 <h1 id="d-h">Stay details</h1>
 <p class="lead" id="d-lead" role="status">Loading the details of this stay…</p>
 <noscript><p class="note">This page needs JavaScript. <a href="../stays/">See all places to stay</a>.</p></noscript>
+<div id="d-ph"></div>
 <div id="d-all" hidden><div class="btns" id="d-btns"></div>
 <div id="own"></div>
 <dl class="facts" id="d-facts"></dl>
 {ENQUIRY}
 <div id="d-there"><h2>How to get there</h2><p></p></div>
-<div id="d-sights"><h2>What to see nearby</h2><ul></ul></div>
+<div id="d-sights"><h2>What to see nearby</h2><div class="nph"></div><ul></ul></div>
 <div id="d-acts"><h2>Things to do nearby</h2><ul></ul></div>
 <div id="d-food" hidden><h2>Places to eat close by</h2><p>The closest places on the map, not a recommendation.</p><ul></ul></div>
 <div id="d-when" hidden><h2>When to visit</h2><p></p></div>
@@ -274,7 +292,7 @@ def details(g, SP, crumbs, layout, write, guide):
     write("stay/details.html", layout("Stay details: contact, directions and what is nearby", "Contact details, directions and sights near this place to stay in Sri Lanka.", "stay/details.html", body, 1, None, None, robots="noindex,follow",
         head=f'<link rel="stylesheet" href="../assets/stays.css?v={ver("assets/stays.css")}">\n'))
 
-def light(SP, full, slugs, km):
+def light(g, SP, full, slugs, km):
     """The light pages: stay/details.html with the stay's name, type, town and phone number written in."""
     T = open("stay/details.html", encoding="utf-8").read(); find = lambda p: re.search(p, T, re.S)[1]
     title, desc, alt = find(r"<title>(.*?)</title>"), find(r'<meta name="description" content="(.*?)"'), find(r'og:image:alt" content="(.*?)"')
@@ -289,7 +307,7 @@ def light(SP, full, slugs, km):
         h = T
         for a, b in ((f"<title>{title}<", f"<title>{e(cut(label, 45))}: Contact and Directions<"), (f'content="{title}"', f'content="{e(cut(label, 45))}: Contact and Directions"'), (f'content="{desc}"', f'content="{e(text)} Contact details, directions and what is nearby."'), (f'content="{alt}"', f'content="{e(label)}"'),
                      ("stay/details.html", f"stay/{slugs[s[10]]}.html"), (f'aria-current="page">{crumb}<', f'aria-current="page">{e(n)}<'), (h1, f'<h1 id="d-h">{e(label)}</h1>'), (f'role="status">{lead}<', f'role="status">{e(text)}<'),
-                     (nojs, f'<noscript><p class="note">{call}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={s[0]},{s[1]}">get directions</a>. The rest of this page needs JavaScript.</p></noscript>'), ('data-stay=""', f'data-stay="{e(s[10])}" data-near="{e(town)}"')):
+                     ('<div id="d-ph"></div>', photos(g, s)), (nojs, f'<noscript><p class="note">{call}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={s[0]},{s[1]}">get directions</a>. The rest of this page needs JavaScript.</p></noscript>'), ('data-stay=""', f'data-stay="{e(s[10])}" data-near="{e(town)}"')):
             assert a in h, a
             h = h.replace(a, b)
         open(f"stay/{slugs[s[10]]}.html", "w", encoding="utf-8").write(h)

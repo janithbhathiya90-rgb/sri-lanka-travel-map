@@ -15,7 +15,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, 
 const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r; return Math.hypot(x, y) * 6371; };
 const fmt = d => d < 1 ? Math.max(50, Math.round(d * 20) * 50) + " m" : d < 10 ? d.toFixed(1) + " km" : Math.round(d) + " km";
 const track = (event, o) => { (window.dataLayer = window.dataLayer || []).push({ event, ...o }); };
-let PAGE = {}, S = [], spots = [], towns = [], from = null, word = "", rows = [], shown = 0, map = null, ready = false, pop = null, sel = -1;
+let PAGE = {}, PICS = {}, S = [], spots = [], towns = [], from = null, word = "", rows = [], shown = 0, map = null, ready = false, pop = null, sel = -1;
 
 const picked = n => [...form.querySelectorAll(`input[name=${n}]:checked`)].map(i => i.value);
 const nFilters = () => form.querySelectorAll("input:checked").length;
@@ -49,11 +49,11 @@ function filter() {
     if (from && h.d > r) continue;
     rows.push(h);
   }
-  if (from) rows.sort((x, y) => x.d - y.d); else rows.sort((x, y) => !!y.own - !!x.own); // stays with details from their owner first
+  if (from) rows.sort((x, y) => x.d - y.d); else rows.sort((x, y) => !!y.own - !!x.own || !!PICS[y.id] - !!PICS[x.id]); // stays with details from their owner first, then those with a photo
 }
 function card(h) {
   const t = h.town, where = from ? `${fmt(h.d)} from ${from.me ? "you" : esc(from.name)}` : t[1] < 1.5 ? "In " + esc(t[0]) : `${fmt(t[1])} from ${esc(t[0])}`;
-  const o = h.own, rs = n => "Rs " + n.toLocaleString("en"), pics = o && o.photos.length ? `<div class="sp">${o.photos.map((n, i) => `<a href="${DB}/storage/v1/object/public/stays/${esc(n)}" target="_blank" rel="noopener"><img src="${DB}/storage/v1/object/public/stays/${esc(n.replace(/\.jpg$/, "-t.jpg"))}" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : "";
+  const o = h.own, rs = n => "Rs " + n.toLocaleString("en"), pics = o && o.photos.length ? `<div class="sp">${o.photos.map((n, i) => `<a href="${DB}/storage/v1/object/public/stays/${esc(n)}" target="_blank" rel="noopener"><img src="${DB}/storage/v1/object/public/stays/${esc(n.replace(/\.jpg$/, "-t.jpg"))}" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : (PICS[h.id] || []).length ? `<div class="sp">${PICS[h.id].map((n, i) => `<a href="${page(h)}" data-go="details"><img src="../img/t/${esc(n)}.webp" alt="Photo ${i + 1} of ${esc(h.name)}" loading="lazy"></a>`).join("")}</div>` : "";
   const price = o && o.price_from ? `<p class="spr"><b>${o.price_to && o.price_to > o.price_from ? `${rs(o.price_from)} to ${o.price_to.toLocaleString("en")}` : "From " + rs(o.price_from)}</b> ${UNIT[o.price_unit]}</p>` : "";
   const src = o ? `Details from the owner, ${new Date(o.updated_at).toLocaleDateString("en-GB", { month: "long", year: "numeric" })}` : `Map details from ${h.y}`;
   return `<article class="sc${h.i === sel ? " on" : ""}" data-i="${h.i}">${pics}<h3><a href="${page(h)}" data-go="details">${esc(h.name)}</a></h3><p>${TYPE[h.type]}${h.s ? ` · ${h.s} star${h.s > 1 ? "s" : ""}` : ""} · ${where}</p>${price}<p>${price ? "" : `Usual level: ${BUD[h.b]} · `}${src}</p>${o && o.about ? `<p class="sab">${esc(o.about)}</p>` : ""}${h.f.size ? `<ul class="sf">${Object.keys(FAC).filter(k => h.f.has(k)).map(k => `<li>${FAC[k]}</li>`).join("")}</ul>` : ""}<div class="sa"><a href="${page(h)}" data-go="details" aria-label="Find Out More About ${esc(h.name)}">Find Out More</a><button type="button" data-map="${h.i}">Show on Map</button></div></article>`;
@@ -165,8 +165,8 @@ root.addEventListener("error", e => { if (e.target.tagName === "IMG" && e.target
 /* ---------- Start ---------- */
 function start() {
   const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
-  return Promise.all([get("../stays.json"), get("spots.json"), get("pages.json").catch(() => ({}))]).then(async ([d, p, pg]) => {
-    PAGE = pg;
+  return Promise.all([get("../stays.json"), get("spots.json"), get("pages.json").catch(() => ({})), get("photos.json").catch(() => ({}))]).then(async ([d, p, pg, ph]) => {
+    PAGE = pg; PICS = ph;
     spots = p.map(x => ({ name: x[0], lat: x[1], lon: x[2], id: x[3] })); towns = spots.filter(x => !x.id);
     S = d.stays.map((r, i) => ({ i, id: r[10], lat: r[0], lon: r[1], name: r[2], key: slug(r[2]), type: d.types[r[3]], b: r[4], f: new Set(d.facilities.filter((_, n) => r[5] >> n & 1)), s: r[6], tel: r[7], web: /^https?:\/\//.test(r[8]) ? r[8] : "", y: r[9], town: townOf(r[0], r[1]) }));
     // Wait a moment for the owners' details; if they are slow, show the list and add them when they arrive

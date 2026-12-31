@@ -49,3 +49,10 @@
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 /* Keeps the space while the list loads, so the text below does not jump */
 #s-list:empty{min-height:80vh}
+/* Photos: the stay itself (.stph), and the places near it (.nph) */
+.stph{margin:0 0 18px}.stph .hero{margin-bottom:10px}.stph .small{margin:8px 0 0}
+.more-ph{display:flex;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:0 0 4px}.more-ph figure{flex:none;width:210px;margin:0}.more-ph img,.nph img{display:block;width:100%;height:150px;object-fit:cover;border-radius:14px;background:var(--soft)}
+.more-ph figcaption{font-size:12px;line-height:1.35;color:var(--mute);margin:5px 2px 0;overflow-wrap:anywhere}
+.nph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}.nph a{display:block;color:inherit;text-decoration:none;min-width:0}.nph b{display:block;margin:7px 2px 0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}.nph small{display:block;margin:0 2px;color:var(--mute);font-size:13px}
+@media(max-width:640px){.nph{grid-template-columns:repeat(2,minmax(0,1fr))}.nph img{height:112px}}
+.stl .stp{margin:-4px -6px 10px}.stl .stp img{display:block;width:100%;height:150px;object-fit:cover;border-radius:13px}
