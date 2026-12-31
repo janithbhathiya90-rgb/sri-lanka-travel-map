@@ -40,7 +40,7 @@ document.body.appendChild(el);
 const log=el.querySelector(".log"),inp=el.querySelector("input"),btn=el.querySelector("form button");
 const json=(u,d)=>fetch(u).then(r=>r.ok?r.json():d).catch(()=>d);
 /* Loaded the first time the panel opens, so the map itself stays light. Routes and prices are optional extras. */
-const load=()=>data=data||Promise.all([import("./assistant-core.js"),json("assistant-data.json",{}),json("budget/prices.json",null),json("routes.json",null)]).then(([c,d,prices,routes])=>{core=c;return{pop:d.popular||[],prices,routes:Array.isArray(routes)?routes:routes&&routes.routes||null}}).catch(e=>{data=null;throw e});
+const load=()=>data=data||Promise.all([import("./assistant-core.js?v=25d1d76b"),json("assistant-data.json",{}),json("budget/prices.json",null),json("routes.json",null)]).then(([c,d,prices,routes])=>{core=c;return{pop:d.popular||[],prices,routes:Array.isArray(routes)?routes:routes&&routes.routes||null}}).catch(e=>{data=null;throw e});
 const isPhone=()=>!matchMedia("(min-width:800px)").matches;
 
 function bubble(cls,html){const d=document.createElement("div");d.className=cls;d.innerHTML=html;log.appendChild(d);return d}

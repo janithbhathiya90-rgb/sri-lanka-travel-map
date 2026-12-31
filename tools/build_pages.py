@@ -224,6 +224,20 @@ def card(p, depth, extra=""):
 
 pages = []  # (path, priority)
 
+def stamp(content):
+    """Adds ?v=<hash of the file> to every link to our own css and js. sw.js (and browsers) answer from the saved copy
+    of an address first, so without this a returning visitor gets a new page with the previous release's stylesheet."""
+    def one(m):
+        f = m[3]
+        if f.startswith("maplibre-gl.") or not os.path.exists(f): return m[0]  # the map library is also loaded by scripts, without a version
+        if f not in ASSETV: ASSETV[f] = hashlib.sha1(open(f, "rb").read()).hexdigest()[:8]
+        return f'{m[1]}{m[2] or ""}{f}?v={ASSETV[f]}"'
+    return re.sub(r'((?:href|src)=")((?:\.\./|\./)+|' + re.escape(BASE) + r')?([\w/-]+\.(?:css|js))(?:\?v=\w+)?"', one, content)
+ASSETV = {}
+# assistant.js loads assistant-core.js by itself; name its version there, before assistant.js gets its own
+_a = open("assistant.js", encoding="utf-8").read()
+_b = re.sub(r'(?<=import\("\./)assistant-core\.js(\?v=\w+)?', "assistant-core.js?v=" + hashlib.sha1(open("assistant-core.js", "rb").read()).hexdigest()[:8], _a)
+if _b != _a: open("assistant.js", "w", encoding="utf-8").write(_b)
 def write(path, content, hkey=None):
     """Writes a page. '%%UPDATED%%' in the content becomes the date the page content last changed."""
     m = re.search(r"<main>.*</main>", content, re.S)
@@ -235,7 +249,7 @@ def write(path, content, hkey=None):
     date = old[1] if old and old[0] == h else TODAY
     LM[path] = [h, date]
     content = content.replace("%%UPDATED%%", date)
-    if path.endswith(".html"): content = tpage(content)  # after the hash, so Capital Case alone doesn't make a page look updated
+    if path.endswith(".html"): content = stamp(tpage(content))  # after the hash, so Capital Case alone doesn't make a page look updated
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(content)
     return date
@@ -949,11 +963,6 @@ ix2 = re.sub(r"/\*XP\*/.*?/\*END\*/", lambda m: f"/*XP*/{xj}/*END*/", ix2, flags
 order = MAP_FIRST + [t for _, ts in LIVE_TOWNS for t in ts if t not in MAP_FIRST]
 wj = json.dumps([[t, LIVE[t]["lat"], LIVE[t]["lon"], LIVE[t].get("alt", 0), wlink(t, "")] for t in order], ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*WT\*/.*?/\*END\*/", lambda m: f"/*WT*/{wj}/*END*/", ix2, flags=re.S)
-MWJS = "?v=" + hashlib.sha1(open("map-weather.js", "rb").read()).hexdigest()[:8]
-ix2 = re.sub(r"assets/weather\.js\?v=\w+", "assets/weather.js" + WJS, re.sub(r"map-weather\.js\?v=\w+", "map-weather.js" + MWJS, ix2))
-sw = open("sw.js", encoding="utf-8").read()  # the offline copy must name the same versions
-sw2 = re.sub(r'"assets/weather\.js[^"]*"', f'"assets/weather.js{WJS}"', re.sub(r'"map-weather\.js[^"]*"', f'"map-weather.js{MWJS}"', sw))
-if sw2 != sw: open("sw.js", "w", encoding="utf-8").write(sw2)
 ix2 = re.sub(r"/\*FEES\*/.*?/\*END\*/", lambda m: f"/*FEES*/{fj}/*END*/", ix2, flags=re.S)
 MICO = {"Waterfalls":"drop","Beaches":"sun","Hikes & viewpoints":"peak","Camping":"tent","Lakes, rivers & springs":"wave","Wildlife":"paw","Heritage":"stupa"}
 menu = (f'<div class="dtop"><a class="dlogo" href="#" data-act="map"><i data-ico="pin"></i><span>{SITE}</span></a><button class="dx" type="button" data-close aria-label="Close menu">×</button></div>'
@@ -975,7 +984,16 @@ ix2 = re.sub(r'<(?:button|a) class="icard" (?:type="button" |href="[^"]*" )?data
 for key, n in (("istatp", len(P)), ("istats", sum(len(v) for v in json.load(open("services.json", encoding="utf-8"))["s"].values())), ("istata", len(json.load(open("stays.json", encoding="utf-8"))["stays"]))):
     n = n // 100 * 100
     ix2 = re.sub(rf'(<b data-n=")\d+(" id="{key}">)[\d,]+\+?(</b>)', lambda m: f"{m.group(1)}{n}{m.group(2)}{n:,}+{m.group(3)}", ix2)
+ix2 = stamp(ix2)
 if ix2 != ix: open("index.html", "w", encoding="utf-8").write(ix2)
+for f in ("admin.html", "community.html"):  # written by hand
+    a = open(f, encoding="utf-8").read(); b = stamp(a)
+    if a != b: open(f, "w", encoding="utf-8").write(b)
+# the offline copy in sw.js must name the same versions
+sw = open("sw.js", encoding="utf-8").read()
+def precache(m): return "const PRECACHE = [" + re.sub(r'"([\w/-]+\.(?:css|js)(?:\?v=\w+)?)"', lambda k: stamp(f'src="{k[1]}"')[4:], m[1]) + "];"
+sw2 = re.sub(r"const PRECACHE = \[(.*?)\];", precache, sw, count=1, flags=re.S)
+if sw2 != sw: open("sw.js", "w", encoding="utf-8").write(sw2)
 
 # ---------- llms.txt (a plain summary for AI assistants) ----------
 G = [q for q,_,_ in posts]
@@ -1012,7 +1030,7 @@ write("llms.txt", llms)
 write("assistant-data.json", json.dumps({"popular": sorted(k for k in NOTES if k in by)}, separators=(",", ":")) + "\n")
 
 # ---------- sitemap (with images) + robots ----------
-ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS|MPICKS)\*/.*?/\*END\*/", "", open("index.html", encoding="utf-8").read(), flags=re.S).encode()).hexdigest()[:16]
+ixh = hashlib.sha1(re.sub(r"/\*(GUIDES|PLAN|WEEKENDS|MPICKS)\*/.*?/\*END\*/", "", re.sub(r"\?v=\w+", "", open("index.html", encoding="utf-8").read()), flags=re.S).encode()).hexdigest()[:16]
 LM["index.html"] = [ixh, LM["index.html"][1] if LM.get("index.html", [None])[0] == ixh else TODAY]
 LMK[""] = "index.html"
 urls = [("", "icons/share.jpg")] + pages

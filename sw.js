@@ -4,13 +4,14 @@
    - Same-origin files (places.json, scripts, css, icons, photos): serve cached, refresh in the background.
    - Map style, fonts and map tiles: cached as you browse (capped), so areas you viewed work offline.
    - Supabase (accounts, posts) and analytics are never cached. */
-/* When pwa.js changes, bump its ?v= here and in index.html: returning visitors otherwise run the old cached script on their first visit. */
-const VERSION = "v40";
+/* Saved copies are matched by full address, so every css and js link carries ?v=<hash of the file>. tools/build_pages.py writes
+   the versions here and in every page: run it after changing any css or js, or returning visitors see the old one first. */
+const VERSION = "v41";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [
   "./", "index.html", "offline.html", "manifest.webmanifest", "places.json",
-  "maplibre-gl.js", "maplibre-gl.css", "supabase.js", "social.js", "trips.js", "assistant.js", "assistant-core.js", "assistant-data.json", "services.js?v=7", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=12", "assets/site.css",
+  "maplibre-gl.js", "maplibre-gl.css", "supabase.js?v=54aa9c3d", "social.js?v=f7ee9403", "trips.js?v=c8e776a8", "assistant.js?v=3684f2db", "assistant-core.js?v=25d1d76b", "assistant-data.json", "services.js?v=d78e1eb2", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=69b38805", "assets/site.css?v=e971074f",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg", "icons/assistant.svg", "map-style.json", "map-style-app.json"
 ];
 const LIMITS = { [PAGES]: 80, [TILES]: 2500, [MEDIA]: 300 };
@@ -70,7 +71,8 @@ async function staleWhileRevalidate(e, name) {
   const hit = await caches.match(req);
   const net = fetch(req).then(res => { e.waitUntil(put(name, req, res.clone())); return res; }).catch(() => null);
   if (hit) { e.waitUntil(net); return hit; }
-  return (await net) || new Response("", { status: 504, statusText: "Offline" });
+  /* offline: any saved version of the file beats none */
+  return (await net) || (await caches.match(req, { ignoreSearch: true })) || new Response("", { status: 504, statusText: "Offline" });
 }
 
 async function cacheFirst(e, name) {
