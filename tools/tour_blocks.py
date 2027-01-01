@@ -47,6 +47,10 @@ def for_place(p, km, campaign):
     L = [t for d, t in sorted(((d, t) for d, t in L if d <= 12), key=lambda x: x[0])]
     return box("Tours near here", vary(L, 2), campaign, "../")
 
+def app_data():
+    """For the place panel of the map app (VT in index.html), which picks tours the way for_place() does."""
+    return [[title(t["title"]), t["where"], t["time"], t["season"] or "", t["path"], t["code"], t["slug"], *t["ll"], sorted(t["places"])] for t in T if "course" not in t["title"]]
+
 def for_district(d, town, campaign):
     return box(f"Tours around {town}", vary([t for t in T if t["district"] == d], 4), campaign, "../")
 
