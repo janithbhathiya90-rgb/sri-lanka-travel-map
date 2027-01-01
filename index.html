@@ -557,7 +557,7 @@ if(!matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").mat
 <script src="pwa.js?v=69b38805" defer></script>
 <script src="supabase.js?v=54aa9c3d" defer fetchpriority="low"></script>
 <script src="social.js?v=f7ee9403" defer fetchpriority="low"></script>
-<script src="services.js?v=d78e1eb2" defer></script>
+<script src="services.js?v=def5c129" defer></script>
 <script src="assets/weather.js?v=5d7b116a" defer></script>
 <script src="map-weather.js?v=f10b4751" defer></script>
 <script src="trips.js?v=c8e776a8" defer fetchpriority="low"></script>
@@ -785,7 +785,6 @@ function openPlace(id,fly=true,push=true){clearRoute();
   ${xpHTML(p)}
   ${vtHTML(p)}
   <div class="block"><h3>Stays Nearby</h3><div class="xpn"><a href="${SITEB}stays/#place=${p.id}" style="--c:#0f7f7f"><i>${svg("bed",18)}</i><span><b>Find a Place to Stay</b><small>Hotels, villas and homestays near here</small></span></a>${hotelHTML(p)}</div>${AFF("hotels")}</div>
-  <div class="block" id="svnear"></div>
   <div id="social"></div>
   <p class="where" style="font-size:12px;margin-top:8px">${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</p>
  </div>`;

@@ -1,5 +1,5 @@
 /* Nearby services: ATMs, hospitals, pharmacies, supermarkets, fuel, police, tourist info, toilets and parking.
-   Adds the "Services" button on the map, its panel, the map pins, and "Services nearby" on each place.
+   Adds the "Services" button on the map, its panel and the map pins. Not in the place panel: Janith had it taken out (2027-01-01).
    services.json (built by tools/services/build.py from OpenStreetMap) is only downloaded when somebody uses this. */
 (function () {
 "use strict";
@@ -20,7 +20,7 @@ const T = {
   toilet: ["Public Toilets", "Public Toilet", "#4a5c66", `<circle cx='7.5' cy='4.8' r='2' fill='#fff'/><circle cx='16.5' cy='4.8' r='2' fill='#fff'/><path d='M7.5 9v11M5 9.500h5M16.5 8.5 13.5 15h6zM16.5 15v5M12 3v18' ${S}/>`],
   parking: ["Parking", "Car Park", "#33589c", `<path d='M8.5 20V4.500h4.800a4.4 4.4 0 0 1 0 8.800H8.5' stroke='#fff' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/>`]
 };
-const KEYS = Object.keys(T), CARD = new Set(["bank", "hospital", "pharmacy", "shop", "fuel", "toilet"]);
+const KEYS = Object.keys(T);
 const icon = (k, s = 16) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${T[k][3]}</svg>`;
 
 document.head.insertAdjacentHTML("beforeend", `<style>
@@ -28,7 +28,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .svfab{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 15px;border:0;border-radius:999px;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);font:700 14px "Lato",sans-serif;cursor:pointer}
 .svfab.on{background:var(--acc);color:#13233a}
 .svfab b{min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:#13233a;font-size:12px;line-height:20px;text-align:center}.svfab b:empty{display:none}
-.svfab:focus-visible,.svp button:focus-visible,.svp a:focus-visible,.svnear button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.svfab:focus-visible,.svp button:focus-visible,.svp a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 .svp{position:fixed;z-index:45;background:var(--bg);color:var(--ink);box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;right:16px;bottom:40px;width:348px;max-height:min(620px,calc(100vh - 56px));border-radius:20px}
 .svp .svh{display:flex;align-items:center;gap:8px;padding:14px 12px 8px 18px;flex:none}.svp h2{margin:0;flex:1;font-size:20px;line-height:1.2}.svp h2:focus{outline:0}
 .svp .svx{width:44px;height:44px;border:0;border-radius:50%;background:var(--soft);font-size:22px;line-height:1;cursor:pointer;flex:none}
@@ -51,10 +51,6 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .svp .svt button:last-child:nth-child(odd){grid-column:1/-1}
 .svpop{font-weight:400;font-size:13px;line-height:1.4;max-width:230px}.svpop b{display:block;font-size:15px;line-height:1.25;overflow-wrap:anywhere}.svpop div{display:flex;gap:6px;margin-top:8px}
 .svpop a{flex:1;display:grid;place-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--btn);color:var(--on);text-decoration:none;font-weight:700;white-space:nowrap}.svpop a+a{background:#f0f6fc;color:#13233a}
-.svnear{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.svnear button{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:14px;background:none;color:var(--ink);padding:8px;text-align:left;cursor:pointer;min-height:48px;font:inherit}
-.svnear b{display:block;font-size:13px;line-height:1.2}.svnear small{font-size:12.5px;color:var(--mute)}
-.block .svall{margin-top:8px;width:100%}
 @media(max-width:799px) and (min-height:501px),(max-width:639px){
  .svp{left:0;right:0;bottom:0;width:auto;max-height:62vh;border-radius:20px 20px 0 0;padding-bottom:var(--safeb)}
  .svp .svt{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 14px 10px}.svp .svt::-webkit-scrollbar{display:none}.svp .svt button{flex:none;padding-right:12px;white-space:nowrap}
@@ -80,7 +76,7 @@ const nearest = (keys, o, n) => keys.flatMap(k => data[k]).map(s => [s, LM.km(o.
 const track = (event, o) => { if (typeof dataLayer !== "undefined") dataLayer.push({ event, ...o }); };
 
 /* ---------- Button and panel ---------- */
-const on = new Set(); let from = null, open = false, pop = null;   /* from: {t:"me"|"map"|"place", lat, lon, name} */
+const on = new Set(); let from = null, open = false, pop = null;   /* from: {t:"me"|"map", lat, lon} */
 const fab = document.createElement("button");
 fab.type = "button"; fab.className = "svfab"; fab.id = "svfab"; fab.setAttribute("aria-expanded", "false"); fab.setAttribute("aria-controls", "svp");
 fab.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/></svg>Services<b></b>';
@@ -136,7 +132,7 @@ function paint() {
   if (from.t === "map" && from.far) {
     body.innerHTML = sos + '<p class="svm">Zoom in to a town, or use your location, to see what is nearest.</p><button class="pbtn go" type="button" data-me>Use My Location</button>'; return;
   }
-  const rows = nearest([...on], from, 25), label = from.t === "me" ? "Nearest to you" : from.t === "place" ? "Nearest to " + esc(from.name) : "Nearest to the middle of the map";
+  const rows = nearest([...on], from, 25), label = from.t === "me" ? "Nearest to you" : "Nearest to the middle of the map";
   body.innerHTML = sos + `<div class="svfrom"><span>${label}</span>${from.t === "map" ? '<button type="button" data-me>Use My Location</button>' : '<button type="button" data-area>Search Map Area</button>'}</div>` +
     rows.map(([s, d]) => `<button class="svr" type="button" data-id="${s.id}" style="--c:${T[s.k][2]}"><i class="svi">${icon(s.k)}</i><span><b>${esc(s.name)}</b><small>${esc([s.type !== s.name ? s.type : "", s.note].filter(Boolean).join(" · "))}</small></span><em>${fmtKm(d)}</em></button>`).join("") +
     '<p class="svn">Straight-line distances. Services come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, so some may be missing or closed. Check before a long trip.</p>';
@@ -170,7 +166,7 @@ box.addEventListener("click", e => {
   else if (b.dataset.id) pick(find(b.dataset.id), true);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && open) { e.stopImmediatePropagation(); show(false); } }, true);
-fab.addEventListener("click", () => { if (open) return show(false); const m = from && from.t === "place" ? null : meFrom(); from = m || mapFrom(); show(true); });
+fab.addEventListener("click", () => { if (open) return show(false); from = meFrom() || mapFrom(); show(true); });
 addEventListener("resize", () => { if (open) $("fabs").toggleAttribute("inert", !LM.desktop()); });
 const find = id => { for (const k of KEYS) if (id.startsWith(k)) { const s = data[k].find(x => x.id === id); if (s) return s; } };
 
@@ -215,24 +211,6 @@ async function addLayers() {
 /* A tap that lands on a service pin must not also open the place under it (checked by index.html) */
 LM.svcAt = pt => layersOn && !!map.getLayer("svc-p") && map.queryRenderedFeatures(pt, { layers: ["svc-p", "svc-c"] }).length > 0;
 if (LM.ready) addLayers(); else map.once("load", () => setTimeout(addLayers, 0));
-
-/* ---------- "Services nearby" on a place ---------- */
-function openFor(p, k) {
-  from = { t: "place", lat: p.lat, lon: p.lon, name: p.name }; if (k) { on.clear(); on.add(k); track("services", { service: k, place_id: p.id }); }
-  if (!LM.desktop()) LM.setSnap("low"); show(true); getData().then(() => { setTypes(); frame(); }, () => paint());
-}
-function placeBlock(id) {
-  const p = LM.byId[id], host = $("svnear"); if (!p || !host) return;
-  const io = new IntersectionObserver(es => { if (!es.some(x => x.isIntersecting)) return; io.disconnect();
-    getData().then(() => { if (!host.isConnected) return;
-      host.innerHTML = `<h3>Services Nearby</h3><div class="svnear">${KEYS.filter(k => CARD.has(k)).map(k => { const [s, d] = nearest([k], p, 1)[0]; return `<button type="button" data-k="${k}" style="--c:${T[k][2]}"><i class="svi">${icon(k)}</i><span><b>${esc(k === "bank" ? "ATM or Bank" : k === "hospital" ? "Hospital or Clinic" : T[k][1])}</b><small>${fmtKm(d)} away</small></span></button>`; }).join("")}</div><button class="pbtn svall" type="button">See All Services</button>`;
-      host.onclick = e => { const b = e.target.closest("button"); if (b) { e.stopPropagation(); openFor(p, b.dataset.k); } };
-    }, () => host.remove());
-  }, { root: $("place"), rootMargin: "300px" });
-  io.observe(host);
-}
-document.addEventListener("lm:place", e => placeBlock(e.detail));
-if (LM.cur) placeBlock(LM.cur);
 
 /* Shareable link: /#s=fuel or /#s=bank,fuel ("#s" alone opens the panel). The side menu uses it too. */
 function fromHash() {
