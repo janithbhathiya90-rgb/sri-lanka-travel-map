@@ -11,7 +11,7 @@ const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [
   "./", "index.html", "offline.html", "manifest.webmanifest", "places.json",
-  "maplibre-gl.js", "maplibre-gl.css", "assets/fonts/lato-400.woff2", "assets/fonts/lato-700.woff2", "supabase.js?v=54aa9c3d", "social.js?v=f7ee9403", "trips.js?v=c8e776a8", "assistant.js?v=3684f2db", "assistant-core.js?v=25d1d76b", "assistant-data.json", "services.js?v=def5c129", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=9ebefa8e", "assets/site.css?v=8363ca3b",
+  "maplibre-gl.js", "maplibre-gl.css", "assets/fonts/lato-400.woff2", "assets/fonts/lato-700.woff2", "supabase.js?v=54aa9c3d", "social.js?v=f7ee9403", "trips.js?v=7d9bfd51", "assistant.js?v=3684f2db", "assistant-core.js?v=25d1d76b", "assistant-data.json", "services.js?v=423e3eac", "assets/weather.js?v=5d7b116a", "map-weather.js?v=f10b4751", "pwa.js?v=9ebefa8e", "assets/site.css?v=88e3781b",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/icon.svg", "icons/assistant.svg", "map-style.json", "map-style-app.json"
 ];
 const LIMITS = { [PAGES]: 80, [TILES]: 2500, [MEDIA]: 300 };

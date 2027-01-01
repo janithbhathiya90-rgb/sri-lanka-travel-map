@@ -20,7 +20,7 @@ import planner_pages, months_pages, route_pages, map_pages, stays_page
 from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
-import experience_pages, plan_page, near_page, tour_blocks, hotel_blocks, book_blocks
+import experience_pages, plan_page, near_page, tour_blocks, hotel_blocks, book_blocks, next_steps
 try:
     from PIL import Image
 except ImportError:
@@ -386,6 +386,8 @@ for p in P:
     near = sorted(((x, dist(p, x)) for x in NEAR[p["id"]]), key=lambda t: t[1])
     same = [(x, dist(p, x)) for x in SAME[p["id"]]]
     close = CLOSE[p["id"]]
+    first = next_steps.top_near(p, near, INDEXED, dist); fids = {x["id"] for x, _ in first}
+    near = [t for t in near if t[0]["id"] not in fids]; same = [t for t in same if t[0]["id"] not in fids]
     ref, town, _ = town_ref(p)
     cmb = km(p["lat"], p["lon"], 6.9271, 79.8612)
     sub = p["subcategory"]
@@ -430,6 +432,7 @@ for p in P:
 <h1>{e(nm)}</h1>
 <p class="where"><a href="../explore/{DSLUG[p['district']]}.html">{e(p['district'])} District</a> · {e(p['province'])} Province</p>
 <div class="btns"><a class="btn go" href="https://www.google.com/maps/dir/?api=1&amp;destination={p['lat']},{p['lon']}" rel="noopener">Get directions</a><a class="btn" href="../#{p['id']}">Show on map</a>{SHARE}</div>
+{next_steps.near_cards(first, icon, COL, thumbs.small, fmt_km)}
 {place_weather(p)}
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
@@ -441,8 +444,7 @@ for p in P:
 {f'<p class="note">{"The way there and the best season have" if p["id"] in NOTES else "The location and details of this place come from open map data and have"} not been checked by a traveller yet. If you have been here, help other travellers by sharing a photo and tips.</p>' if p['needs_check'] else ''}
 <div class="cta"><strong>Been to {e(nm)}?</strong><span>Mark it as visited, save it for your next trip and collect badges on the map.</span><a class="btn go" href="../#{p['id']}">Open {e(nm)} on the map</a></div>
 {experience_pages.place_block(globals(), p)}
-<h2>Nearby places</h2>
-<div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
+{'<h2>More places nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)+'</div>' if near else ''}
 {'<p class="small">Also close by, still waiting for details: '+', '.join(maplink(x) for x in close)+'.</p>' if close else ''}
 <p><a href="../explore/{DSLUG[p['district']]}.html">All places to visit in {e(p['district'])} District</a></p>
 {stays_page.near(p, km, hotel_blocks.for_place(p, 'place-' + p['slug'][:50]) if p['id'] in NOTES and not thin(p) else '')}
@@ -800,7 +802,7 @@ for post, items, intro, outro in BUILT:
     csz = (img_size(cover) or (900, 480)) if cover else None
     quick = post.get("quick"); quick = quick(items, ctx) if callable(quick) else quick
     pfaq = post.get("faq") or []; pfaq = pfaq(items, ctx) if callable(pfaq) else pfaq
-    before = post["before"](ctx) if post.get("before") else ""
+    before = next_steps.link_tables(post["slug"], post["before"](ctx), LINKS, {g["town"]: f"explore/{DSLUG[d]}.html" for d, g in TOWN_GUIDES.items()}) if post.get("before") else ""
     secs = []
     num = post.get('numbered', True)
     more = [it for it in items if thin(it["p"])]
@@ -831,6 +833,7 @@ for post, items, intro, outro in BUILT:
 <p class="byline">By the <a href="../about.html">{SITE} team</a> · Published {post.get('date', TODAY)} · Updated %%UPDATED%%</p>
 {f'<img class="cover" src="../{e(cover)}" alt="{e(cover_alt)}" width="{csz[0]}" height="{csz[1]}" fetchpriority="high"><p class="small cred"><a href="{e(cp["photo_page"])}" rel="noopener">{e(cp["name"])}. {e(photo_caption(cp))}</a></p>' if cover else ''}
 {f'<div class="quick"><strong>Quick answer</strong><p>{e(quick)}</p></div>' if quick else ''}
+{next_steps.map_button(post["slug"], items, by)}
 {live_line("Ella", wlink("Ella")) + f'<script defer src="../assets/weather.js{WJS}"></script>' if post["slug"] == "things-to-do-in-ella" else ''}
 {''.join(f'<p class="lead">{linkify(x, limit=lim, seen=seen)}</p>' if i==0 else f'<p>{linkify(x, limit=lim, seen=seen)}</p>' for i,x in enumerate(intro))}
 {before}
