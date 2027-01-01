@@ -18,3 +18,4 @@
 .tours:not(.n1,.n2) img{width:100%;height:auto;aspect-ratio:3/2;border-radius:0}
 .tours:not(.n1,.n2) .tx{display:flex;flex-direction:column;padding:0 14px}.tours:not(.n1,.n2) .tgo{margin-top:auto}.tours:not(.n1,.n2) small{margin-bottom:12px}
 }
+@media(max-width:360px){.tour{gap:10px}.tour img{width:84px;height:84px}.tx .tgo{padding:0 14px}}

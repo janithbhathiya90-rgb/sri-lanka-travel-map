@@ -11,7 +11,7 @@ if __name__ == "__main__":
             code = path.rsplit("-", 1)[1]
             # The photo in use, asked for the way a visitor's browser does.
             if code in PHOTOS:
-                for size in ("200x200", "360x240", "720x480"):
+                for size in ("200x200", "360x240", "540x360"):
                     rq = urllib.request.Request(photo(code, size), headers={"Referer": "https://srilankatravelmap.com/", "User-Agent": "Mozilla/5.0"})
                     with urllib.request.urlopen(rq, timeout=30) as r: b = r.read(); print("IN USE", code, size, r.status, r.headers.get("content-type"), len(b), base64.b64encode(b).decode() if size == "360x240" else "")
             im = sorted(product(code, key).get("images") or [], key=lambda i: not i.get("isCover"))

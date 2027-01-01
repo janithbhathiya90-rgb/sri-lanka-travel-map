@@ -16,7 +16,7 @@ def attrs(path, code, campaign):
 
 def pic(code, few):
     """Square on phones and in boxes of one or two tours, wide above the text otherwise. A photo that fails to load is taken out."""
-    wide = "" if few else f'<source media="(min-width:761px)" srcset="{photo(code, "360x240")} 1x, {photo(code, "720x480")} 2x" width="360" height="240">'
+    wide = "" if few else f'<source media="(min-width:761px)" srcset="{photo(code, "360x240")} 1x, {photo(code, "540x360")} 2x" width="360" height="240">'
     return f'<picture>{wide}<img src="{photo(code, "200x200")}" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></picture>'
 
 def box(heading, tours, campaign, up, notes=None, all_link=False, tag="h2"):
