@@ -7,14 +7,14 @@ from tours_data import TOURS
 
 API = "https://api.viator.com/partner/products/"
 
-def status(code, key):
-    """'ACTIVE', another status from Viator, or 'NOT FOUND'. Raises when the check itself fails."""
+def product(code, key):
+    """What Viator says about a tour, or {"status": "NOT FOUND"}. Raises when the check itself fails."""
     rq = urllib.request.Request(API + code, headers={"exp-api-key": key, "Accept": "application/json;version=2.0", "Accept-Language": "en-US"})
     for wait in (5, 20, None):
         try:
-            with urllib.request.urlopen(rq, timeout=30) as r: return json.load(r).get("status") or "NO STATUS"
+            with urllib.request.urlopen(rq, timeout=30) as r: return json.load(r)
         except urllib.error.HTTPError as x:
-            if x.code == 404: return "NOT FOUND"
+            if x.code == 404: return {"status": "NOT FOUND"}
             if wait is None or x.code not in (429, 500, 502, 503, 504): raise RuntimeError(f"Viator answered {x.code}: {x.read(300).decode(errors='replace').replace(key, '(key)')}")
         except OSError as x:
             if wait is None: raise RuntimeError(f"no answer from Viator ({type(x).__name__})")
@@ -27,7 +27,7 @@ def main():
         try:
             for slug, L in TOURS.items():
                 for t, where, _, path in L:
-                    code = path.rsplit("-", 1)[1]; s = status(code, key); n += 1
+                    code = path.rsplit("-", 1)[1]; s = product(code, key).get("status") or "NO STATUS"; n += 1
                     print(s, code, slug, t)
                     if s != "ACTIVE": bad.append(f"- **{t}**, {where} (`{code}`, page `experiences/{slug}.html`): {s}")
                     time.sleep(.5)
