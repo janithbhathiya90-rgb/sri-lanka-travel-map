@@ -15,7 +15,7 @@ def status(code, key):
             with urllib.request.urlopen(rq, timeout=30) as r: return json.load(r).get("status") or "NO STATUS"
         except urllib.error.HTTPError as x:
             if x.code == 404: return "NOT FOUND"
-            if wait is None or x.code not in (429, 500, 502, 503, 504): raise RuntimeError(f"Viator answered {x.code}")
+            if wait is None or x.code not in (429, 500, 502, 503, 504): raise RuntimeError(f"Viator answered {x.code}: {x.read(300).decode(errors='replace').replace(key, '(key)')}")
         except OSError as x:
             if wait is None: raise RuntimeError(f"no answer from Viator ({type(x).__name__})")
         time.sleep(wait)
