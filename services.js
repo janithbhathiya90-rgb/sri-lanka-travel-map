@@ -181,10 +181,13 @@ function pick(s, fly) {
 
 /* ---------- Map pins ---------- */
 const empty = { type: "FeatureCollection", features: [] };
+let dim = false;
 function setSource() {
   const src = map.getSource && map.getSource("svc"); if (!src) return;
   src.setData(on.size && data ? { type: "FeatureCollection", features: [...on].flatMap(k => data[k]).map(s => ({ type: "Feature", properties: { id: s.id, k: s.k }, geometry: { type: "Point", coordinates: [s.lon, s.lat] } })) } : empty);
-  /* While services are on, the numbered circles and place symbols step back so the two don't get mixed up */
+  /* While services are on, the numbered circles and place symbols step back so the two don't get mixed up.
+     Only when that changes: a trip on the map (trips.js) fades them too. */
+  if (dim === !!on.size) return; dim = !!on.size;
   map.setPaintProperty("clusters", "circle-opacity", on.size ? .3 : .96); map.setPaintProperty("clusters", "circle-stroke-opacity", on.size ? .3 : 1);
   map.setPaintProperty("cluster-n", "text-opacity", on.size ? .35 : 1); map.setPaintProperty("pts", "icon-opacity", on.size ? .45 : 1);
 }

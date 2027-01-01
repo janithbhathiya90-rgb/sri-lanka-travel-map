@@ -2,6 +2,8 @@
    Shared by the travel assistant, the quiz and the ready-made routes.
      LMTrips.save({title, source, days:[{title, base, stops:["W-001"], note}]})   asks for sign-in, stores it, shows it in My Trips
      LMTrips.open(trip)                                                          shows a trip with a Save button
+     /#route=HE-012/HE-001.H-020                                                 a route on the map at once: days split by "/", places by "."
+     /#places=W-001.W-002                                                        places on the map at once, numbered, with no line (travel guides)
      LMTrips.link(trip)                                                          link any page can use: /#trip=<base64url of the UTF-8 JSON above>
    Kept in this browser (lm_trips) and synced to the trips table (supabase/trips.sql) when signed in. */
 (function(){
@@ -76,16 +78,18 @@ let marks=[],closeView=null,faded=[];
 const FADE=[["clusters","circle-opacity"],["clusters","circle-stroke-opacity"],["cluster-n","text-opacity"],["pts","icon-opacity"]];
 function fade(on){const m=LM.map;try{if(on&&!faded.length)FADE.forEach(([l,k])=>{if(m.getLayer(l)){faded.push([l,k,m.getPaintProperty(l,k)]);m.setPaintProperty(l,k,.22)}});else if(!on){faded.forEach(([l,k,v])=>m.setPaintProperty(l,k,v));faded=[]}}catch(_){}}
 function clearMap(){fade(false);marks.forEach(m=>m.remove());marks=[];const m=LM.map;try{if(m.getLayer("trip-line"))m.removeLayer("trip-line");if(m.getSource("trip-line"))m.removeSource("trip-line")}catch(_){}const b=$("tclear");if(b)b.remove()}
-function showOnMap(t){
+/* o.list: places of a guide, numbered as on its page, without a line between them */
+function showOnMap(t,o){
+ const list=!!(o&&o.list);
  clearMap();const pts=t.days.flatMap((d,i)=>d.stops.map(id=>({p:LM.byId[id],n:i+1}))).filter(x=>x.p);if(!pts.length)return;
  if(LM.showMap)LM.showMap();
  fade(true);
  const m=LM.map,co=pts.map(x=>[x.p.lon,x.p.lat]);
- pts.forEach(({p,n})=>{const e=document.createElement("button");e.type="button";e.className="tnum";e.textContent=n;e.setAttribute("aria-label",`Day ${n}: ${p.name}`);e.addEventListener("click",v=>{v.stopPropagation();LM.openPlace(p.id)});marks.push(new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(m))});
- try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#1a56a0","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
+ pts.forEach(({p,n})=>{const e=document.createElement("button");e.type="button";e.className="tnum";e.textContent=n;e.addEventListener("click",v=>{v.stopPropagation();LM.openPlace(p.id)});marks.push(new maplibregl.Marker({element:e}).setLngLat([p.lon,p.lat]).addTo(m));e.setAttribute("aria-label",(list?"":"Day ")+n+": "+p.name)});
+ if(!list)try{m.addSource("trip-line",{type:"geojson",data:{type:"Feature",properties:{},geometry:{type:"LineString",coordinates:co}}});m.addLayer({id:"trip-line",type:"line",source:"trip-line",paint:{"line-color":"#1a56a0","line-width":2.5,"line-dasharray":[2,2]}})}catch(_){}
  const b=co.reduce((a,c)=>a.extend(c),new maplibregl.LngLatBounds(co[0],co[0]));
  setTimeout(()=>{m.setPadding({top:0,bottom:0,left:0,right:0});const pd=LM.pad();if(document.body.classList.contains("asking"))pd.right=Math.max(pd.right,456);else if(innerWidth<640){pd.top+=60;pd.bottom+=84;pd.right=76}m.fitBounds(b,{padding:pd,maxZoom:12,duration:600})},60);
- const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent="Hide Trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);
+ const x=document.createElement("button");x.type="button";x.id="tclear";x.className="tclear";x.textContent=(o&&o.hide)||"Hide Trip";x.addEventListener("click",clearMap);if(matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").matches){x.style.left=LM.pad().left-4+"px";x.style.bottom="42px"}else{x.style.bottom="auto";x.style.top=LM.pad().top+2+"px"}document.body.appendChild(x);
 }
 /* saved: a trip from My Trips (can be deleted); otherwise one that can be saved */
 function open(trip,saved){
@@ -115,7 +119,13 @@ function paint(){
 $("mine").addEventListener("click",e=>{const r=e.target.closest("[data-trip]");if(r){const t=get(KEY).find(x=>x.id===r.dataset.trip);if(t)open(t,true)}});
 document.addEventListener("lm:mine",paint);
 /* /#trip=... links */
-function fromHash(){const h=location.hash;if(!h.startsWith("#trip="))return;const t=dec(h.slice(6));history.replaceState(null,"",location.pathname+location.search);if(t)open(t);else LM.toast("That trip link doesn't work any more")}
+/* /#route=... and /#places=... come from the travel guides and go straight to the map. The line needs the map's own style, so wait for it, but not for ever. */
+function direct(h){const m=/^#(route|places)=([\w./-]+)$/.exec(h);if(!m)return false;
+ history.replaceState(null,"",location.pathname+location.search);
+ const list=m[1]==="places",days=m[2].split(list?".":"/").slice(0,40).map(d=>({title:"",stops:list?[d]:d.split(".")}));
+ if(!days.some(d=>d.stops.some(x=>LM.byId[x]))){LM.toast("That map link doesn't work any more");return true}
+ const t0=Date.now();(function go(){if(!LM.ready&&Date.now()-t0<8000)return setTimeout(go,80);showOnMap({days},{list,hide:list?"Hide Places":"Hide Route"})})();return true}
+function fromHash(){const h=location.hash;if(direct(h))return;if(!h.startsWith("#trip="))return;const t=dec(h.slice(6));history.replaceState(null,"",location.pathname+location.search);if(t)open(t);else LM.toast("That trip link doesn't work any more")}
 /* Place ids can only be checked once the places are loaded. */
 const ready=f=>LM.P.length?f():document.addEventListener("lm:ready",f,{once:true});
 function resume(){let w=null;try{w=JSON.parse(sessionStorage.getItem(WAIT)||"null");sessionStorage.removeItem(WAIT)}catch(_){}

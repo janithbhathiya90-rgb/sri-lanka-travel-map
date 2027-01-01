@@ -55,6 +55,14 @@ h2 small,h3 small{font-family:"Lato",system-ui,sans-serif;font-weight:400}h2 sma
 .th.np{display:grid;place-items:center;color:var(--link)}
 .card b{display:block;font-size:15px;line-height:1.3}
 .card small{color:var(--mute);font-size:13px}
+/* Nearby places right under the buttons of a place page (tools/next_steps.py): a row to swipe on phones, four across on computers */
+.place>h2.nearh{margin:0 0 10px;font-size:20px}
+.nearrow{display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -18px 18px;padding:2px 18px 8px;scroll-padding:18px;scrollbar-width:none}
+.nearrow::-webkit-scrollbar{display:none}
+.nearrow a{scroll-snap-align:start;text-decoration:none;min-width:0}.nearrow a:hover b{color:var(--link)}
+.nearrow img,.nearrow .np{display:grid;place-items:center;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--sea);color:var(--link)}
+.nearrow b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:15px;line-height:1.3;margin-top:8px}.nearrow small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+@media(min-width:700px){.nearrow{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0 0 20px;padding:0}}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:20px}
 .cat{position:relative;height:170px;border-radius:16px;background:var(--c) center/cover;overflow:hidden;text-decoration:none;color:#fff}
 .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.7))}
@@ -111,7 +119,7 @@ h2[id]{scroll-margin-top:130px}
 .tbl th{background:var(--soft);font-weight:700}
 /* All caps is for small labels only: category line, fact names, table headings, tags. Titles and buttons use Capital Case (tools/title_case.py). */
 .tbl thead th{font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-.tbl a{text-decoration:none;font-weight:700}
+.tbl a{text-decoration:none;font-weight:700;color:var(--link)}
 @media(max-width:480px){.logo{font-size:15px;white-space:nowrap}.nav .wrap{padding:0 12px}.nav nav a{padding:8px 8px}}
 /* Phones up to 430px: logo on two lines so it never runs into the menu links. */
 @media(max-width:430px){.logo{white-space:normal;font-size:14px;line-height:1.1;gap:7px;max-width:112px}}
