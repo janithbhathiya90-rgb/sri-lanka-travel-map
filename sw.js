@@ -6,7 +6,7 @@
    - Supabase (accounts, posts) and analytics are never cached. */
 /* Saved copies are matched by full address, so every css and js link carries ?v=<hash of the file>. tools/build_pages.py writes
    the versions here and in every page: run it after changing any css or js, or returning visitors see the old one first. */
-const VERSION = "v42";
+const VERSION = "v43";
 const SHELL = "lm-shell-" + VERSION, PAGES = "lm-pages-" + VERSION, TILES = "lm-tiles-" + VERSION, MEDIA = "lm-media-" + VERSION;
 const KEEP = [SHELL, PAGES, TILES, MEDIA];
 const PRECACHE = [

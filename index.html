@@ -589,7 +589,6 @@ if(!matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").mat
 <script src="map-weather.js?v=f10b4751"></script>
 <script src="trips.js?v=c8e776a8"></script>
 <script src="assistant.js?v=3684f2db"></script>
-<script src="assets/hotjar.js?v=66ad4554"></script>
 </template>
 <script>
 function lmApp(){
@@ -1126,9 +1125,9 @@ fetch("places.json").then(r=>r.json()).then(list=>{
  window.lmStart=function(){if(begun)return;begun=true;lmFetch();
   const files=[...document.getElementById("lmjs").content.querySelectorAll("script")].map(s=>s.getAttribute("src"));
   Promise.all([add("maplibre-gl.js"),css()]).then(()=>{lmApp();
-   return Promise.all(files.filter(f=>!/hotjar/.test(f)).map(f=>add(f).catch(()=>{})))}).then(()=>{document.dispatchEvent(new CustomEvent("lm:app"));return loaded}).then(()=>{
-   /* Ads, Google's consent message and heatmaps come last */
-   add("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855",{async:true,crossOrigin:"anonymous"}).catch(()=>{});files.filter(f=>/hotjar/.test(f)).forEach(f=>add(f).catch(()=>{}))})
+   return Promise.all(files.map(f=>add(f).catch(()=>{})))}).then(()=>{document.dispatchEvent(new CustomEvent("lm:app"));return loaded}).then(()=>{
+   /* Ads and Google's consent message come last */
+   add("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855",{async:true,crossOrigin:"anonymous"}).catch(()=>{})})
   .catch(e=>{if(window.LM)throw e;/* no connection: let the visitor tap again */begun=false;const w=document.querySelector(".intro .wait");if(w)w.classList.remove("wait");window.lmTap=null})};
  if(!window.lmWelcome||window.lmTap)return lmStart();
  const el=lmWelcome.el;loaded.then(()=>setTimeout(lmFetch,300));

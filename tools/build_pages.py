@@ -138,7 +138,7 @@ def share_card(path, og_img, card):
     f = f"img/share/{key}.jpg"
     return f if os.path.exists(f) else og_img
 NO_ADS = {"404.html", "privacy.html", "terms.html", "community.html", "stays/owner.html"}
-NO_HOTJAR = {"stays/owner.html"}  # a form with contact details, so visits are not recorded
+NO_KEEP = {"stays/owner.html"}  # a form, so no "Keep planning" strip under it
 
 def has_ads(path, robots):
     """Google ads only on pages with real writing of their own. AdSense does not allow ads on low-value pages or pages that only help people navigate."""
@@ -177,7 +177,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     cur = lambda k: ' aria-current="page"' if sec == k else ''
     fcol = lambda t, links: f'<div><h2 class="fh">{e(t)}</h2><ul>' + "".join(f'<li><a href="{up}{h}">{e(n)}</a></li>' for h, n in links) + '</ul></div>'
     foot_cols = "".join(fcol(t, links) for t, links in FOOT)
-    keep = "" if path in NO_HOTJAR else plan_page.keep_planning(path, up)
+    keep = "" if path in NO_KEEP else plan_page.keep_planning(path, up)
     canon = BASE + path
     og = BASE + og_img if og_img else BASE + "icons/share.jpg"
     osz = img_size(og_img or "icons/share.jpg")
@@ -187,7 +187,6 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     show_ads = has_ads(path, robots)
     ads = "" if not show_ads else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
     cookie = "" if not show_ads else '<a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
-    hotjar = "" if path in NO_HOTJAR or path.startswith("stay/") else f'<script defer src="{up}assets/hotjar.js"></script>\n'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
@@ -196,7 +195,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
 <!-- End Google Tag Manager -->
-{hotjar}{s22}{ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{s22}{ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {rob}<link rel="canonical" href="{canon}">

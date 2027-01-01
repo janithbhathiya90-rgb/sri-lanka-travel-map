@@ -50,7 +50,7 @@ def for_place(p, campaign):
 
 OFF = {"404.html", "privacy.html", "terms.html", "community.html", "stays/owner.html"}
 def use_script(path):
-    """Every page but the home page (its own file, Janith's choice) and the legal pages. Also not on stay/ and the owner form, like Hotjar:
+    """Every page but the home page (its own file, Janith's choice) and the legal pages. Also not on stay/ and the owner form:
     people type their name and email address there. Pages in stay/ still load stay22.js for the map, without the script ID."""
     return path not in OFF and not path.startswith("stay/")
 
