@@ -20,7 +20,7 @@ import planner_pages, months_pages, route_pages, map_pages, stays_page
 from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
-import experience_pages, plan_page, near_page, tour_blocks
+import experience_pages, plan_page, near_page, tour_blocks, hotel_blocks
 try:
     from PIL import Image
 except ImportError:
@@ -156,7 +156,8 @@ STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
 
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
-    tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n' if 'class="tourbox"' in body else ""
+    tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n' if 'class="tourbox' in body or 'hprice' in body or path.startswith("stay/") else ""
+    s22 = f'<script defer src="{"../"*depth}assets/stay22.js" {" data-lma=" + chr(34) + hotel_blocks.LMA + chr(34) if hotel_blocks.use_script(path) else ""}></script>\n' if hotel_blocks.use_script(path) or path.startswith("stay/") else ""
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
     home = up or "./"
@@ -185,7 +186,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-WWQ9JD6Z');</script>
 <!-- End Google Tag Manager -->
-{hotjar}{ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+{hotjar}{s22}{ads}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {rob}<link rel="canonical" href="{canon}">
@@ -209,7 +210,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><h2 class="fh"><a href="{up}plan/">Plan your trip</a></h2>{foot_plan}</div>
 <div><h2 class="fh">Travel guides</h2>{foot_posts}</div></div>
 <p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
-<p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p></div></footer>
+<p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p>{'<p class="small">Some hotel and tour links are affiliate links. If you book through one, we may earn a commission, at no extra cost to you. <a href="' + up + 'terms.html#hotels">How this works</a></p>' if s22 else ''}</div></footer>
 </body></html>"""
 
 SHARE = '<button class="btn" type="button" onclick="var t=this,c=document.querySelector(\'link[rel=canonical]\'),u=c?c.href:location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
@@ -435,7 +436,7 @@ for p in P:
 <div class="grid">{''.join(card(x,1,f' · {fmt_km(d)}') for x,d in near)}</div>
 {'<p class="small">Also close by, still waiting for details: '+', '.join(maplink(x) for x in close)+'.</p>' if close else ''}
 <p><a href="../explore/{DSLUG[p['district']]}.html">All places to visit in {e(p['district'])} District</a></p>
-{stays_page.near(p, km)}
+{stays_page.near(p, km, hotel_blocks.for_place(p, 'place-' + p['slug'][:50]) if p['id'] in NOTES and not thin(p) else '')}
 <h2>Questions travellers ask about {e(nm)}</h2>
 {faq_html(faq)}
 {f'<h2>More {e(p["category"].lower())} nearby</h2><div class="grid">'+''.join(card(x,1,f' · {fmt_km(d)}') for x,d in same)+'</div>' if same else ''}
@@ -574,6 +575,7 @@ def town_guide(d, h, g, cr_html, lead, lists):
 <p><b>How long to stay:</b> {e(g["days"])}</p>
 {''.join(f'<h2>{e(a)}</h2>' + ''.join(f'<p>{link(x)}</p>' for x in b) for a, b in g.get("extra", []))}
 {tour_blocks.for_district(d, t, f"town-{slug(t)}")}
+{hotel_blocks.map_box(t, *next(x[1:3] for x in TOWNS if x[0] == t), f'town-{slug(t)}')}
 <h2 id="places">Best places in and around {e(t)}</h2>
 <ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a> <small>({e(away(p))})</small>: {e(lead2(p["description"]))}</li>' for p in picks)}</ul>
 <p class="small">Distances are straight lines from {e(g["centre"])}, so the road is longer.</p>

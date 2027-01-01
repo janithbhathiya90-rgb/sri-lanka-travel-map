@@ -6,7 +6,7 @@ Called from build_pages.py with its helpers in `g`. near(p) also writes the "Sta
 import hashlib, html, json, os
 from seo_data import TOWNS
 from stay_towns import STAY_TOWNS
-import stay_pages, sys
+import stay_pages, hotel_blocks, sys
 D = json.load(open("stays.json", encoding="utf-8"))
 S = D["stays"]
 e = html.escape
@@ -47,7 +47,8 @@ def by_town(km):
         if t in out: out[t].append((s, i))
     return out
 
-def near(p, km):
+def near(p, km, prices=""):
+    """prices = the affiliate button to hotel prices, on pages that may have one."""
     for r in (5, 10, 25):
         L = within(km, p["lat"], p["lon"], r)
         if len(L) >= 3: break
@@ -55,7 +56,8 @@ def near(p, km):
     t, d = min(((t, min(km(p["lat"], p["lon"], a[1], a[2]) for a in t["areas"])) for t in STAY_TOWNS), key=lambda x: x[1])
     guide = f'<a class="btn" href="../stays/{tslug(t["town"])}.html">Where to stay in {e(t["town"])}</a>' if d <= 10 else ""
     return (f'<h2>Stays nearby</h2><p>Our list has {len(L)} place{"s" if len(L) > 1 else ""} to stay within {r} km of {e(p["name"])}: {words(L)}.</p>'
-            f'<div class="btns"><a class="btn" href="../stays/#place={p["id"]}&amp;km={r}">See stays near {e(p["name"])}</a>{guide}</div>')
+            f'<div class="btns"><a class="btn" href="../stays/#place={p["id"]}&amp;km={r}">See stays near {e(p["name"])}</a>{prices}{guide}</div>'
+            + ('<p class="small">Check hotel prices is an affiliate link through Stay22: if you book, we may earn a commission, at no extra cost to you.</p>' if prices else ""))
 
 def build(g):
     P, km, crumbs, layout, write, pages, faq_html, faq_ld, BASE = (g[k] for k in ("P", "km", "crumbs", "layout", "write", "pages", "faq_html", "faq_ld", "BASE"))
@@ -71,8 +73,8 @@ def build(g):
     json.dump(slugs, open("stays/pages.json", "w", encoding="utf-8"), separators=(",", ":"))  # the finder links names to these pages
     town = "".join(f'<a class="wtown" href="{tslug(n)}.html"><b>Where to stay in {e(n)}</b><br><small>{len(mine[n])} stays: {words([s for s, _ in mine[n]], 2)}</small></a>' for n in (t["town"] for t in STAY_TOWNS))
     faq = [("How do I find a place to stay near a waterfall, beach or hike?", "Type the name of the place in the Where box, or tap \"See stays near\" on any place page. The list then shows the nearest stays first."),
-           ("Are the budget levels real prices?", "No. They show what that type of stay usually costs per room and night, based on the type and star rating, because room prices change every day. When an owner has given us a price, we show that instead, with the month they sent it. Open the page of the stay to check prices on Google or call before you go."),
-           ("Can I book a room here?", "Not on this site. Tap \"Find out more\" on a stay to call it, ask about a room, open its website or check prices on Google. We don't earn a commission from any of the stays listed."),
+           ("Are the budget levels real prices?", "No. They show what that type of stay usually costs per room and night, based on the type and star rating, because room prices change every day. When an owner has given us a price, we show that instead, with the month they sent it. Open the page of the stay to check prices on booking sites or call before you go."),
+           ("Can I book a room here?", "Not on this site. Tap \"Find out more\" on a stay to call it, ask about a room, open its website or check its price on booking sites. If you book through a Check Prices link or a hotel price map, we may earn a commission, at no extra cost to you. Nobody pays us to be on the list."),
            ("Why is a facility missing from a stay?", "Facilities are only shown when somebody has recorded them, and many small stays have few details. If you need something, such as a pool or wheelchair access, ask the stay before you book."),
            ("I own a place to stay. How do I add or correct it?", "Use our free owner page to send your prices, facilities and photos. We check every listing before it shows here."),
            ("How do I correct a stay I don't own?", "The list comes from OpenStreetMap, which anyone can edit for free. Fix the stay there, or email us and we will look at it.")]
@@ -169,6 +171,7 @@ def towns(g, mine, slugs, full):
 <p class="lead">{e(t["intro"])}</p>
 <p>Our list has <b>{len(rows)} places to stay</b> in and around {e(n)}: {words(rows, 4)}.{f" Of these, {have}." if have else ""}</p>
 <div class="btns"><a class="btn go" href="{finder}">See stays in {e(n)} on the map</a></div>
+{hotel_blocks.map_box(n, la, lo, f'stays-{tslug(n)}')}
 <h2>Which area of {e(n)} to stay in</h2>{areas}
 {f'<h2>Stays close to the sights</h2><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Sight</th><th scope="col">Stays within 1 km</th><th scope="col">Closest stays</th></tr></thead><tbody>{sights}</tbody></table></div><p class="small">Distances are straight lines, so the way by road is longer.</p>' if sights else ""}
 <h2>Hotels and other stays in {e(n)}</h2>
@@ -179,7 +182,7 @@ def towns(g, mine, slugs, full):
 <h2>Plan your stay</h2><ul class="more">{more}</ul>
 <h2>Where to stay in other towns</h2><ul class="more">{"".join(f'<li><a href="{tslug(x)}.html">Where to stay in {e(x)}</a></li>' for x in others)}<li><a href="./">All places to stay in Sri Lanka</a></li></ul>
 <div class="cta"><strong>Do you own a place to stay in {e(n)}?</strong><span>Add your prices, facilities and photos to this list. It is free.</span><a class="btn go" href="owner.html">Add your place</a></div>
-<p class="small">Names, positions and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), downloaded on {g["nice_date"](D["updated"])}, and some phone numbers and websites from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>. We have not visited these stays and earn nothing from them. Some may have closed or changed their name, so call before you travel.</p>
+<p class="small">Names, positions and contact details come from <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a> (ODbL), downloaded on {g["nice_date"](D["updated"])}, and some phone numbers and websites from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>. We have not visited these stays and don't get paid to list them. We may earn a commission when you book through a hotel price map or a Check Prices link. Some may have closed or changed their name, so call before you travel.</p>
 <p class="small">Last updated %%UPDATED%%</p></article>"""
         item = lambda s, k: {"@type": SCHEMA.get(k, "LodgingBusiness"), "name": s[2], "address": {"@type": "PostalAddress", "addressLocality": n, "addressCountry": "LK"}, "geo": {"@type": "GeoCoordinates", "latitude": s[0], "longitude": s[1]}, **({"telephone": s[7]} if s[7] else {}), **({"url": web(s)} if web(s) else {})}
         ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Where to stay in {n}", "url": BASE + path, "dateModified": "%%UPDATED%%", "about": {"@type": "Place", "name": f"{n}, Sri Lanka"},

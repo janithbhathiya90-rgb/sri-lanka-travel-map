@@ -10,7 +10,7 @@ tools/stay_slugs.json keeps the address of every stay for good, also when the st
 tools/stay_open.json lists the stays with a full page. A page once opened stays open.
 The room enquiry on a full page goes from the visitor's phone straight to the stay (assets/stay.js). The site neither sends nor stores it."""
 import experience_pages as XP
-import thumbs
+import hotel_blocks, thumbs
 import hashlib, html, json, os, re, shutil, unicodedata
 from urllib.parse import quote
 from seo_data import TOWNS
@@ -63,7 +63,6 @@ ENQUIRY = """<form id="enq" class="askbox" novalidate><h2>Ask about a room</h2>
 V_NOTE = ', and from <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a>'
 def ask_call(tel):
     return f'<div class="askbox"><h2>Ask about a room</h2><p>This stay has a landline, so the quickest way is to call <a href="tel:{e(tel)}" data-go="call"><span class="tel">{e(show(tel))}</span></a>. {FEE} take bookings or charge a fee.</p></div>'
-def prices(n, town): return f'<a class="btn" href="https://www.google.com/travel/search?q={quote(f"{n} {town} Sri Lanka")}" target="_blank" rel="noopener" data-go="prices">Check prices</a>'
 def href(s, slugs):
     """Where a stay's name leads, from stays/ or stay/."""
     return f"../stay/{slugs[s[10]]}.html"
@@ -192,7 +191,8 @@ def build(g, SP, picked, slugs):
 <h1>{e(label)}</h1>
 <p class="lead">{e(lead)}</p>
 {photos(g, s)}
-<div class="btns">{call}{dirs}{prices(n, town)}{online}</div>
+<div class="btns">{call}{dirs}{hotel_blocks.for_stay(n, vil or town, slugs[s[10]])}{online}</div>
+{hotel_blocks.STAY_NOTE}
 <div id="own"></div>
 <dl class="facts">{"".join(f"<div><dt>{x}</dt><dd>{e(y)}</dd></div>" for x, y in facts)}</dl>
 {ask}
@@ -204,6 +204,7 @@ def build(g, SP, picked, slugs):
 {f'<h2>Shops and services close by</h2><div class="tblwrap"><table class="tbl"><tbody>{"".join(near)}</tbody></table></div>' if near else ""}
 <p class="small">Distances are straight lines, so the way by road is longer.</p>
 {f'<h2>When to visit {e(town)}</h2><p>{e(w["best"])}</p>' if w and dtown <= 15 else ""}
+{hotel_blocks.map_box('', la, lo, f'stay-{slugs[s[10]]}'[:60], heading=f'Hotel prices near {n}', address=f'{vil or town}, Sri Lanka')}
 {f'<h2>Other stays close by</h2><ul>' + "".join(f'<li>{olink(x)}, {SP.KIND[kind(x)][1]}, {nice(d, fmt_km)}</li>' for d, x in others) + '</ul>' if others else ""}
 <ul class="more"><li><a href="{tpage}">{f"Where to stay in {e(town)}" if town in guide else f"All stays near {e(town)}"}</a></li><li><a href="../stays/#near={e(slug_key(n))}">See {e(n)} on the map</a></li>{f'<li><a href="../weather/{w["slug"]}.html">{e(town)} weather and best months</a></li>' if w else ""}</ul>
 <div class="cta"><strong>Is this your place?</strong><span>Add your prices, facilities and photos to this page, or ask us to change or remove it. It is free.</span><a class="btn go" href="../stays/owner.html#stay={e(s[10])}">Add your details</a></div>
@@ -276,6 +277,7 @@ def details(g, SP, crumbs, layout, write, guide):
 <noscript><p class="note">This page needs JavaScript. <a href="../stays/">See all places to stay</a>.</p></noscript>
 <div id="d-ph"></div>
 <div id="d-all" hidden><div class="btns" id="d-btns"></div>
+{hotel_blocks.STAY_NOTE}
 <div id="own"></div>
 <dl class="facts" id="d-facts"></dl>
 {ENQUIRY}
