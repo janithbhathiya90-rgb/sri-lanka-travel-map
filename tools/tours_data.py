@@ -15,7 +15,8 @@ TOURS = {
  "surfing-lessons": [
   ("Private surf lesson with an instructor", "Weligama", "2 hours", "/tours/Galle/Surf-and-Stay-Private-surf-Lessons-in-weligama-Sri-Lanka/d22288-345879P4"),
   ("Surf school lesson on the bay", "Weligama", "1.5 hours", "/tours/Galle/Ride-a-Wave-Surf-School/d22288-411209P1"),
-  ("Private lesson or surf guiding", "Weligama", "1.5 hours", "/tours/Galle/Surf-with-Apple/d22288-5508206P1")],
+  ("Private lesson or surf guiding", "Weligama", "1.5 hours", "/tours/Galle/Surf-with-Apple/d22288-5508206P1"),
+  ("Beginner surf lesson", "Arugam Bay", "1.5 hours", "/tours/Sri-Lanka/Arugambay-Surf-Tours-5-Days/d19-143576P2")],
  "scuba-diving": [
   ("First scuba dive for beginners", "Unawatuna", "3 hours", "/tours/Galle/Discover-SCUBA-Diving-in-Beautiful-Unawatuna-Bay/d22288-180321P3"),
   ("Dive trip from Unawatuna", "Unawatuna", "4 hours", "/tours/Galle/Scuba-Diving-at-Unawatuna/d22288-139033P1"),
@@ -30,7 +31,8 @@ TOURS = {
   ("Private jeep safari", "Udawalawe", "4 to 5 hours", "/tours/Udawalawa/Udawalawe-National-Park/d50718-337947P1"),
   ("Jeep safari, half or full day", "Yala", "4 to 14 hours", "/tours/Yala-National-Park/Private-Tour-Yala-National-Park-Safari/d24382-86951P2"),
   ("Jeep safari with park tickets", "Wilpattu", "4 to 12 hours", "/tours/Wilpattu-National-Park/Wilpattu-National-Park-Safari-Jeep-with-Tickets/d52062-227066P136"),
-  ("Elephant safari in the park that is open", "Minneriya or Kaudulla", "3 to 4 hours", "/tours/Sigiriya/Elephant-Safari-In-Minneriya-National-Park/d25903-323105P2")],
+  ("Elephant safari in the park that is open", "Minneriya or Kaudulla", "3 to 4 hours", "/tours/Sigiriya/Elephant-Safari-In-Minneriya-National-Park/d25903-323105P2"),
+  ("Half-day jeep safari", "Kumana", "4 to 6 hours", "/tours/Sri-Lanka/Kumana-National-Park-Night-Camping-2-days-1-Night/d19-143576P3")],
  "cooking-classes": [
   ("Cooking class in town", "Ella", "2 hours", "/tours/Ella/Ella-Sri-Lanka-Cooking-Class/d60470-5527354P1"),
   ("Cooking class in a family restaurant", "Unawatuna", "3 hours", "/tours/Galle/cooking-class/d22288-139611P1"),
@@ -47,10 +49,21 @@ TOURS = {
   ("Lagoon and village bike ride", "Galle", "2 to 3 hours", "/tours/Galle/Lagoon-and-Village-Cycling-Tour/d22288-8037P1"),
   ("Ancient city by bicycle with a guide", "Anuradhapura", "4.5 hours", "/tours/Anuradhapura/Anuradhapura-heritage-cycle-guide-tour/d27018-5597366P4"),
   ("Knuckles five peaks hike", "Knuckles", "8.5 hours", "/tours/Central-Sri-Lanka/Knuckles-5-peak-Hiking/d28132-5570430P1"),
-  ("Knuckles spice trail trek", "From Kandy", "7 to 9 hours", "/tours/Kandy/Knuckles-Spice-Trail/d22283-232261P2")],
+  ("Knuckles spice trail trek", "From Kandy", "7 to 9 hours", "/tours/Kandy/Knuckles-Spice-Trail/d22283-232261P2"),
+  ("Horton Plains and World's End walk", "Horton Plains", "4 to 6 hours", "/tours/Nuwara-Eliya/Horton-Plains-Worlds-End-Tour-From-Nuwaraeliya/d33889-72105P1")],
  "cultural-shows": [
   ("Dance and fire show with tuk-tuk ride", "Kandy", "1 hour", "/tours/Kandy/Exciting-evening-with-Fire-Dancing-cultural-show/d22283-108917P220"),
   ("Lake Club dance show", "Kandy", "2 hours", "/tours/Kandy/Kandy-Lake-Club-Cultural-Dance-Show-Experience/d22283-420105P19")],
+ # These have no /experiences/ page of their own. They show on town, district, month, train and weather pages.
+ "city-tours": [
+  ("Tuk-tuk city tour with entry fees and snacks", "Colombo", "4 hours", "/tours/Colombo/Morning-City-Tour/d4619-180602P2"),
+  ("Private Jaffna city tour", "Jaffna", "5 hours", "/tours/Jaffna/Explore-Jaffna-by-motorcycle/d28058-465801P1"),
+  ("Tuk-tuk tour of Negombo", "Negombo", "3 to 5 hours", "/tours/Negombo/Negombo-City-Tour-with-Expert-Local-Guide-Travel-Asia-Ceylon/d33888-5589405P6"),
+  ("Polonnaruwa day tour from Sigiriya", "Polonnaruwa", "3 to 6 hours", "/tours/Sigiriya/Sigiriya-Village-Tour-with-Traditional-Sri-Lankan-Lunch/d25903-323105P4")],
+ "food-tours": [("Local food tour by tuk-tuk", "Colombo", "3 hours", "/tours/Colombo/Colombo-City-Local-Food-Tour/d4619-479548P3")],
+ "river-trips": [
+  ("Madu River boat safari", "Balapitiya", "2 hours", "/tours/Bentota/Madu-River-Boat-Safari-Balapitiya/d24419-92122P70"),
+  ("White water rafting", "Kitulgala", "2 hours", "/tours/Kandy/White-Water-Rafting-Kitulgala/d22283-135461P7")],
 }
 
 # Where each tour happens: (lat, lon, district, place ids it visits). Used to show a tour on pages about places close to it.
@@ -63,9 +76,12 @@ WHERE = {
  "Ella": (6.8745, 81.0465, "Badulla", set()), "Nuwara Eliya": (6.970, 80.770, "Nuwara Eliya", set()), "Hatton": (6.840, 80.620, "Nuwara Eliya", set()),
  "Kandy": (7.2936, 80.6413, "Kandy", {"HE-013"}), "From Kandy": (7.450, 80.800, "Kandy", set()), "Knuckles": (7.450, 80.800, "Kandy", set()),
  "Sigiriya": (7.957, 80.760, "Matale", {"HE-001"}), "Anuradhapura": (8.350, 80.396, "Anuradhapura", {"HE-003", "HE-004"}),
+ "Colombo": (6.934, 79.843, "Colombo", set()), "Negombo": (7.209, 79.838, "Gampaha", set()), "Balapitiya": (6.275, 80.040, "Galle", set()), "Jaffna": (9.669, 80.014, "Jaffna", set()),
+ "Arugam Bay": (6.840, 81.836, "Ampara", {"B-040"}), "Kumana": (6.620, 81.770, "Ampara", {"WL-008"}), "Polonnaruwa": (7.940, 81.001, "Polonnaruwa", {"HE-010"}),
+ "Horton Plains": (6.802, 80.800, "Nuwara Eliya", {"WL-014", "H-005"}), "Kitulgala": (6.990, 80.418, "Kegalle", set()),
 }
 # Tours at sea only run well in season.
-SEASON = {"Weligama": "November to April", "Mirissa": "November to April", "Unawatuna": "November to April", "Nilaveli": "May to September", "Trincomalee": "May to September"}
+SEASON = {"Weligama": "November to April", "Mirissa": "November to April", "Unawatuna": "November to April", "Nilaveli": "May to September", "Trincomalee": "May to September", "Arugam Bay": "April to October"}
 SEA = {"surfing-lessons", "scuba-diving", "snorkelling", "whale-watching"}
 # Travel guides (blog/) that show tours: slug -> (heading, product codes).
 GUIDES = {
