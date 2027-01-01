@@ -2,8 +2,8 @@
 Set CONTACT to the site's contact email once it exists."""
 CONTACT = "info@srilankatravelmap.com"
 UPDATED = "15 December 2026"
-TERMS_UPDATED = "25 December 2026"
-PRIVACY_UPDATED = "28 December 2026"
+TERMS_UPDATED = "1 January 2027"
+PRIVACY_UPDATED = "1 January 2027"
 
 def _contact():
     return (f'email <a href="mailto:{CONTACT}">{CONTACT}</a>' if CONTACT else
@@ -33,6 +33,8 @@ def pages():
 <p>If you visit from the European Economic Area, the UK or Switzerland, Hotjar only runs if you accept analytics cookies in the consent message. You can change your choice with "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
 <h2>Links to hotels and booking sites</h2>
 <p>Our <a href="stays/">places to stay</a> list links to hotels' own websites and to Google. These are ordinary links and we don't earn a commission from them. Those sites have their own privacy policies.</p>
+<h2 id="tours">Links to tours on Viator</h2>
+<p>Our <a href="experiences/">things to do</a> pages link to tours on Viator, a booking site owned by Tripadvisor. These are affiliate links: if you book after using one, we may earn a commission. The link tells Viator that you came from our site and from which page, and Viator may use cookies to connect a booking to us. We don't send Viator your name or email address, and we only see reports about clicks, bookings and commission. What you enter on Viator is covered by <a href="https://www.viator.com/support/privacyPolicy" rel="noopener">Viator's privacy policy</a>. We also count which tour links are used on our site.</p>
 <h2 id="enquiries">When you ask about a room</h2>
 <p>There are two kinds of "Ask about a room" form, and each one says where your message goes.</p>
 <p><b>Send enquiry.</b> This emails your name, email address, dates, number of guests, message and, if you add it, phone number to us at Sri Lanka Travel Map. We use them only to answer you, and we may pass your dates, name and message to the stay you asked about so that it can tell us if a room is free. The enquiry stays in our mailbox for up to 12 months and then we delete it. You can ask us to delete it sooner. To stop spam we also keep a scrambled form of your internet address for about a day.</p>
@@ -65,7 +67,9 @@ def pages():
 <h2>Third-party content</h2>
 <p>Some photos come from Wikimedia Commons under their own licences and are credited on each page. Map data is © OpenStreetMap contributors. Some contact details of places to stay come from the Overture Maps Foundation (overturemaps.org), including data © 2024 Foursquare Labs, Inc. (Apache 2.0). Directions are provided by Google Maps.</p>
 <h2>Places to stay and bookings</h2>
-<p>Sri Lanka Travel Map is free to use and is supported by advertising. We list places to stay for information only, from open map data and from owners. We don't take bookings or earn a commission from them. Prices, availability, payments, changes and refunds are between you and the stay or the booking site you choose.</p>
+<p>Sri Lanka Travel Map is free to use and is supported by advertising and by commission on tours. We list places to stay for information only, from open map data and from owners. We don't take bookings or earn a commission from them. Prices, availability, payments, changes and refunds are between you and the stay or the booking site you choose.</p>
+<h2 id="tours">Tours and activities</h2>
+<p>Some pages link to tours sold on Viator. These are affiliate links: if you book through one, we may earn a commission from Viator, at no extra cost to you. We don't run, sell or check these tours. Your booking, payment, changes and refunds are between you, Viator and the tour operator, under Viator's own terms. Commission does not change the places or the advice on our pages.</p>
 <h2>If you list a place to stay</h2>
 <p>Listing is free. Only list a place you own or manage, keep its prices and details true and up to date, and only send photos you may use. We check listings before they show, but that check is not a guarantee or a recommendation. We may refuse, change the owner of, or take down a listing that is wrong, misleading or disputed.</p>
 <h2>No warranty</h2>

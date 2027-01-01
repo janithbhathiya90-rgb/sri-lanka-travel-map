@@ -2,7 +2,7 @@
 
 One entry per activity. `spots` say where to do it: `p` = place id in places.json, or `name` + `ll` for a town (`img` = place id or key in PHOTOS, `href` = our page about it); `near` = town used in lists; `m` = good months (1-12);
 `t` = what to know; `radius` (km) = how far away a place can be and still show this activity under "Things to do nearby".
-We name no operators and give no operator prices: we have not checked any. Never add one without a source.
+We name no operators and give no operator prices here: we have not checked any. Bookable tours (Viator affiliate links) are in tours_data.py.
 `now` lists what is true today and will change; move CHECKED when you re-check it."""
 CHECKED = "2026-12-25"
 SOUTH = (11, 12, 1, 2, 3, 4)          # south and west coast season

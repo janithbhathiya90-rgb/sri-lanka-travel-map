@@ -30,6 +30,12 @@ Static site, no build step. Served with GitHub Pages.
 - `tools/maps/geo.json` holds the district borders, coast, roads and rivers. It is derived from OpenStreetMap and is available under the [ODbL](https://opendatacommons.org/licenses/odbl/). `tools/maps/prepare_geo.py` refreshes it.
 - `assets/my-map.js` runs the visited districts map. Choices stay in the visitor's browser.
 
+## Viator tours (affiliate links)
+
+- `tools/tours_data.py` lists the bookable tours on the `experiences/` pages. Links carry our partner codes; never remove `pid`, `mcid` or `medium`. Every block shows the commission note, and links use `rel="sponsored"`.
+- The click event is `tour_click` in the data layer.
+- `.github/workflows/tours.yml` runs `tools/check_tours.py` every Monday. It asks the Viator API (secret `VIATOR_API_KEY`) whether each tour can still be booked, and opens an issue only if one cannot.
+
 ## Trip quiz
 
 `trip-quiz/` is built by `tools/quiz.py`. `tools/quiz_plans.py` maps every answer (interest, style, days) to a list of days taken from `routes.json`, plus linking days of its own; the build stops if two days no longer join up or a place has gone. The page logic is in `assets/quiz.js`. Link straight to a result with `trip-quiz/#beach.relax.budget.family.7`.
