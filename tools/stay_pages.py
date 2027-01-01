@@ -74,8 +74,9 @@ def photos(g, s):
     L = PH.get(s[10])
     if not L: return ""
     alt = lambda p: e(f"{p['what']} at {s[2]}" if p.get("what") else s[2]); w, h = g["img_size"](L[0]["img"]) or (500, 375)
-    big = f'<figure class="hero"><img src="../{e(L[0]["img"])}" alt="{alt(L[0])}" width="{w}" height="{h}" fetchpriority="high"><figcaption><a href="{e(L[0]["page"])}" rel="noopener">{e(credit(L[0]))}</a></figcaption></figure>'
-    row = "".join(f'<figure><a href="{e(p["page"])}" rel="noopener"><img src="../{e(p["img"])}" alt="{alt(p)}" width="210" height="150" loading="lazy" decoding="async"></a><figcaption>{e(credit(p).replace(", Wikimedia Commons", ""))}</figcaption></figure>' for p in L[1:])
+    lab = lambda p: {"": "", "View": "View From the Hotel. "}.get(p.get("what") or "", f"{p.get('what')}. ")
+    big = f'<figure class="hero"><img src="../{e(L[0]["img"])}" alt="{alt(L[0])}" width="{w}" height="{h}" fetchpriority="high"><figcaption><a href="{e(L[0]["page"])}" rel="noopener">{e(lab(L[0]) + credit(L[0]))}</a></figcaption></figure>'
+    row = "".join(f'<figure><a href="{e(p["page"])}" rel="noopener"><img src="../{e(p["img"])}" alt="{alt(p)}" width="210" height="150" loading="lazy" decoding="async"></a><figcaption>{e(lab(p) + credit(p).replace(", Wikimedia Commons", ""))}</figcaption></figure>' for p in L[1:])
     return f'<div class="stph">{big}{f"""<div class="more-ph" tabindex="0" role="group" aria-label="More photos of {e(s[2])}">{row}</div>""" if row else ""}<p class="small">Photos from Wikimedia Commons, not from the stay. Rooms and buildings may look different today.</p></div>'
 def sight_photos(sights, fmt_km):
     """Pictures of the places nearby, named as such, so nobody takes them for the stay. The credit is on each place's own page."""

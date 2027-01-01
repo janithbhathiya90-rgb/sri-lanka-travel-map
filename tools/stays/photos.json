@@ -1,20 +1,4 @@
 {
- "w136845382": [
-  {
-   "img": "img/532c7efe23b1.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Amangalla_facade.jpg",
-   "credit": "Dan arndt",
-   "license": "CC BY-SA 4.0",
-   "what": ""
-  },
-  {
-   "img": "img/2dc963cb89cc.jpg",
-   "page": "https://commons.wikimedia.org/wiki/File:Interior_View_of_Amangalla_Hotel.jpg",
-   "credit": "richardmichaelshaw",
-   "license": "CC BY 2.0",
-   "what": "Interior"
-  }
- ],
  "w483145884": [
   {
    "img": "img/5c11a1778823.jpg",
@@ -29,6 +13,778 @@
    "credit": "Konradr",
    "license": "CC BY-SA 4.0",
    "what": ""
+  }
+ ],
+ "w136845382": [
+  {
+   "img": "img/532c7efe23b1.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amangalla_facade.jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/5e4ca2c6f7b5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pool_side_view_in_Amangalla_Hotel,_Fort_Galle,_Sri_Lanka.jpg",
+   "credit": "richardmichaelshaw",
+   "license": "CC BY 2.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/2dc963cb89cc.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Interior_View_of_Amangalla_Hotel.jpg",
+   "credit": "richardmichaelshaw",
+   "license": "CC BY 2.0",
+   "what": "Interior"
+  }
+ ],
+ "n2825939941": [
+  {
+   "img": "img/53533f2da313.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amaya_Hills.jpg",
+   "credit": "vasse nicolas,antoine",
+   "license": "CC BY 2.0",
+   "what": "Pool"
+  }
+ ],
+ "n2423952787": [
+  {
+   "img": "img/8eb3c1040e02.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galle_Closenberg_Hotel_(1).JPG",
+   "credit": "PIERRE ANDRE LECLERCQ",
+   "license": "CC BY-SA 4.0",
+   "what": "Garden"
+  },
+  {
+   "img": "img/50db36b98417.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galle-H%C3%B4tel_Closenberg.jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  }
+ ],
+ "w300950810": [
+  {
+   "img": "img/c9f5258d578b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_Grand_Hotel_pool.jpg",
+   "credit": "Uhooep",
+   "license": "CC BY-SA 4.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/feb50d63f768.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_Grand_Hotel_interior.jpg",
+   "credit": "Uhooep",
+   "license": "CC BY-SA 4.0",
+   "what": "Atrium"
+  },
+  {
+   "img": "img/836f5c214f7f.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_Grand,_Colombo,_Reception.jpg",
+   "credit": "AndyDearden",
+   "license": "CC BY-SA 4.0",
+   "what": "Lobby"
+  }
+ ],
+ "n896753439": [
+  {
+   "img": "img/b87aad164aa2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cinnamon_Lodge_Habarana.jpg",
+   "credit": "Alan Raine",
+   "license": "CC BY 2.0",
+   "what": "Garden"
+  }
+ ],
+ "n13093013501": [
+  {
+   "img": "img/fd833003026e.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ColomboCourtyardPic.jpg",
+   "credit": "Bernadiene",
+   "license": "CC BY-SA 4.0",
+   "what": "Entrance"
+  }
+ ],
+ "w137309217": [
+  {
+   "img": "img/4900cecc6114.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fort_Printers_at_Night.jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "n6598047282": [
+  {
+   "img": "img/e59e71bb3d50.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Forest_Rock_Garden_Hotel,_Anuradhapura,_Sri_Lanka.jpg",
+   "credit": "Anuradha Dullewe Wijeyeratne",
+   "license": "Public domain",
+   "what": "Pool"
+  }
+ ],
+ "w263768173": [
+  {
+   "img": "img/86029ee73b4e.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galadari_Hotel.JPG",
+   "credit": "AKS.9955",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "w1430312630": [
+  {
+   "img": "img/8b6b10b3630a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galle_Face_Hotel_02.jpg",
+   "credit": "Bernard Gagnon",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/2b2ee503f649.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galleface_Hotel_Front_View.jpg",
+   "credit": "Shamli071",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/4b86828bcf46.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GFH_(1).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/6dcd8b4253c4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:GFH_(5).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": "Sitting Room"
+  }
+ ],
+ "w137626644": [
+  {
+   "img": "img/2d189f235a6a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Galle_Fort_Hotel_(entrance).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": "Entrance"
+  }
+ ],
+ "w258337380": [
+  {
+   "img": "img/ec8ee560a880.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grand_Hotel,_Nuwara_Eliya_(1).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/7523a30cd22a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_a_Nuwara_Eliya_-_Piscina.jpg",
+   "credit": "Josep Renalias Lohen11",
+   "license": "CC BY 4.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/78984ca0eb2b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Grand_Hotel_a_Nuwara_Eliya.jpg",
+   "credit": "Josep Renalias Lohen11",
+   "license": "CC BY 4.0",
+   "what": "Garden"
+  }
+ ],
+ "w262528224": [
+  {
+   "img": "img/c1d644d24f34.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SL_Colombo_asv2020-01_img24_Grand_Oriental.jpg",
+   "credit": "A.Savin",
+   "license": "Free Art License",
+   "what": ""
+  },
+  {
+   "img": "img/97a9d9247369.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SL_Colombo_asv2020-01_img07_GOH_Chekhov_suite.jpg",
+   "credit": "A.Savin",
+   "license": "Free Art License",
+   "what": "Suite"
+  },
+  {
+   "img": "img/f052fcc6b364.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SL_Colombo_asv2020-01_img06_Sea_port.jpg",
+   "credit": "A.Savin",
+   "license": "Free Art License",
+   "what": "View"
+  }
+ ],
+ "w449310378": [
+  {
+   "img": "img/24c279d2012a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,Heritance_Ahungalla.jpg",
+   "credit": "uemura",
+   "license": "CC BY 2.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/5c6383b421b2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,Heritance_Ahungalla_-_26693135131.jpg",
+   "credit": "uemura",
+   "license": "CC BY 2.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/6d4083a75fbb.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sri_Lanka,Heritance_Ahungalla_-_26666410702.jpg",
+   "credit": "uemura",
+   "license": "CC BY 2.0",
+   "what": "Garden"
+  }
+ ],
+ "n258031094": [
+  {
+   "img": "img/546453f6ad53.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:View_from_Heritance_Kandalama_-_5829408332.jpg",
+   "credit": "David Leo Veksler",
+   "license": "CC BY 2.0",
+   "what": ""
+  },
+  {
+   "img": "img/58e139122cc2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:KandalamaHotel.JPG",
+   "credit": "බිඟුවා",
+   "license": "Public domain",
+   "what": ""
+  },
+  {
+   "img": "img/ca7265d790ee.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heritance_Kandalama_Exterior_View.JPG",
+   "credit": "Adheesha88",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  }
+ ],
+ "w232465349": [
+  {
+   "img": "img/aa3150f3948b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Heritance_Tea_Factory_Hotel.jpg",
+   "credit": "rhythmicdiaspora",
+   "license": "CC BY 2.0",
+   "what": ""
+  }
+ ],
+ "n3745326261": [
+  {
+   "img": "img/a0092817c477.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kandy_-_Helga%27s_Folly.jpg",
+   "credit": "snowflakegirl",
+   "license": "CC BY 2.0",
+   "what": "Interior"
+  },
+  {
+   "img": "img/684d87c09284.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kandy_-_Helga%27s_Folly_-_14073794036.jpg",
+   "credit": "snowflakegirl",
+   "license": "CC BY 2.0",
+   "what": "Interior"
+  },
+  {
+   "img": "img/13a536fce60e.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kandy_-_Helga%27s_Folly_-_13910291070.jpg",
+   "credit": "snowflakegirl",
+   "license": "CC BY 2.0",
+   "what": "Interior"
+  }
+ ],
+ "w1047391471": [
+  {
+   "img": "img/5de48b1e2e61.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hikka_Tranz.jpg",
+   "credit": "Rovin Shanila",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "n873847220": [
+  {
+   "img": "img/823e93e15e2c.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hill_Club,_NE_(1).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/6b94e2c1cea0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hill_Club,_Nuwara_Eliya_(Dining).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": "Dining Room"
+  },
+  {
+   "img": "img/7ea17e82aa93.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hill_Club,_Nuwara_Eliya_(Library).jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": "Library"
+  }
+ ],
+ "w196803230": [
+  {
+   "img": "img/61232dceb803.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hilton_Colombo_Skyline.jpg",
+   "credit": "Gehannes",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "n8588656122": [
+  {
+   "img": "img/5c723aa4de24.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:ITC_Ratnadipa.jpg",
+   "credit": "Dennis Sylvester Hurd",
+   "license": "CC0",
+   "what": ""
+  }
+ ],
+ "w221473606": [
+  {
+   "img": "img/5da55f60eed4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jetwing_Lighthouse_-_panoramio.jpg",
+   "credit": "amiladiman",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/650d0fc995fd.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ocean_view_from_Galle_Light_House_Hotel,_Sri_Lanka.jpg",
+   "credit": "Hash Milhan from Maidstone, Kent, United Kingdom",
+   "license": "CC BY 2.0",
+   "what": "View"
+  }
+ ],
+ "w1021604760": [
+  {
+   "img": "img/438ff8a8e769.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sunset_from_Kingsbury_Hotel,_Colombo.jpg",
+   "credit": "Phil Whitehouse",
+   "license": "CC BY 2.0",
+   "what": "View"
+  },
+  {
+   "img": "img/d2728d26fa8b.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Colombo_city_view_from_Kingsbury_Sky_bar.jpg",
+   "credit": "Canwave",
+   "license": "CC BY-SA 4.0",
+   "what": "View"
+  }
+ ],
+ "w394241365": [
+  {
+   "img": "img/626c807b97b9.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Koggala_Village_Club_009.jpg",
+   "credit": "Pawan Gunawardhana",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "w277628112": [
+  {
+   "img": "img/34217efd3b94.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Negombo-Camelot_Beach_Hotel_(1).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/382f25306735.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Negombo-Camelot_Beach_Hotel_(2).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  }
+ ],
+ "w221342994": [
+  {
+   "img": "img/bb171e0b6b39.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mount_Lavinia_Hotel_Sri_Lanka_(30039549556).jpg",
+   "credit": "dronepicr",
+   "license": "CC BY 2.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/181ee92a48f3.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mount_Lavinia_Hotel_Beach.jpg",
+   "credit": "Kalaiarasy",
+   "license": "CC BY-SA 3.0",
+   "what": "Beach"
+  },
+  {
+   "img": "img/e3255ebe5818.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2005-02-10_Mount_Lavinia_Hotel_01.jpg",
+   "credit": "Hansueli Krapf",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  }
+ ],
+ "w359993780": [
+  {
+   "img": "img/20afb17702b6.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:M%C3%B6venpick_Hotel_Colombo.jpg",
+   "credit": "Syced",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "w966305223": [
+  {
+   "img": "img/74953d3f0e87.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img05_Queens_Hotel.jpg",
+   "credit": "A.Savin",
+   "license": "Free Art License",
+   "what": ""
+  },
+  {
+   "img": "img/09b5e80667a7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:QUEENS_HOTEL_KANDY_LAKE_SRI_LANKA_JAN_2013_(8492713344).jpg",
+   "credit": "calflier001",
+   "license": "CC BY-SA 2.0",
+   "what": ""
+  },
+  {
+   "img": "img/52623fdc6de9.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:RESTAURANT_AND_DINING_ROOMS_AT_THE_QUEENS_HOTEL_KANDY_LAKE_SRI_LANKA_JAN_2013_(8584331260).jpg",
+   "credit": "calflier001",
+   "license": "CC BY-SA 2.0",
+   "what": "Restaurant"
+  }
+ ],
+ "n3658420112": [
+  {
+   "img": "img/0568cb64721d.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hotel_Ranweli_Holiday_Village,_Sri_Lanka,_1990_-_panoramio.jpg",
+   "credit": "qwesy qwesy",
+   "license": "CC BY 3.0",
+   "what": "Pool"
+  }
+ ],
+ "w1151957651": [
+  {
+   "img": "img/6d8f036e94b7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiranagama_Sri_Lanka_Riff_Hotel_5-star_resort_Presidential_Suite_view.jpg",
+   "credit": "Xandrium",
+   "license": "CC0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/1511e273083c.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiranagama_Sri_Lanka_Riff_Hotel_5-star_resort_Suite_bedroom.jpg",
+   "credit": "Xandrium",
+   "license": "CC0",
+   "what": "Room"
+  },
+  {
+   "img": "img/02caf766aca5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Thiranagama_Sri_Lanka_long_beach_view_from_Riff_Hotel_Rooftop.jpg",
+   "credit": "Xandrium",
+   "license": "CC0",
+   "what": "Terrace"
+  }
+ ],
+ "w152194293": [
+  {
+   "img": "img/0401f34aa4b2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ocean_view_from_Saman_Villas_at_Bentota_,_Sri_Lanka.jpg",
+   "credit": "Jithra Adikari from Calgary, Canada",
+   "license": "CC BY-SA 2.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/aa2e6466192a.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:View_of_the_ocean_from_Saman_Villas,_Benota,_Sri_Lanka.jpg",
+   "credit": "Jithra Adikari from Calgary, Canada",
+   "license": "CC BY-SA 2.0",
+   "what": "Pool"
+  }
+ ],
+ "n4035896880": [
+  {
+   "img": "img/7b69f1e4679d.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Serene_Garden_Hotel_%5E_189,_Rajapihilla_Mawatha,_Kandy,_Sri_Lanka_-_panoramio_(1).jpg",
+   "credit": "Николай Максимович",
+   "license": "CC BY 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/da68f18873a0.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Serene_Garden_Hotel_%5E_189,_Rajapihilla_Mawatha,_Kandy,_Sri_Lanka_-_panoramio.jpg",
+   "credit": "Николай Максимович",
+   "license": "CC BY 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/7fda3c0e7a9f.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Serene_Garden_Hotel_%5E_189,_Rajapihilla_Mawatha,_Kandy,_Sri_Lanka_-_panoramio_(2).jpg",
+   "credit": "Николай Максимович",
+   "license": "CC BY 3.0",
+   "what": "View"
+  }
+ ],
+ "w1308624588": [
+  {
+   "img": "img/789995f815b7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sigiriya_Village_(5).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/3e9afcc80714.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sigiriya_Village_(4).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  },
+  {
+   "img": "img/e777de611538.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sigiriya_Village_(6).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  }
+ ],
+ "n3385743320": [
+  {
+   "img": "img/b268c57a2d2f.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Hotel,_Nuwara_Eliya.jpg",
+   "credit": "Dan arndt",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/4c82cf151455.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:LK-nuwara-eliya-st-andr-01.jpg",
+   "credit": "Balou46",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  }
+ ],
+ "w276375907": [
+  {
+   "img": "img/c915f18e73b9.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suissefacade.jpg",
+   "credit": "Chcdavid",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/273631fb46e6.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suissepoolside.jpg",
+   "credit": "Chcdavid",
+   "license": "CC BY-SA 4.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/8f238ff41021.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Suisse_Lounge.jpg",
+   "credit": "Chcdavid",
+   "license": "CC BY-SA 4.0",
+   "what": "Lounge"
+  }
+ ],
+ "w341944267": [
+  {
+   "img": "img/86417fb3eb4f.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Taj_Samudra_2.jpg",
+   "credit": "Harsh15 at English Wikipedia",
+   "license": "CC BY-SA 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/6e0e46a7e27c.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Taj_Samudra_Hotel.jpg",
+   "credit": "AKS.9955",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  }
+ ],
+ "n3084241151": [
+  {
+   "img": "img/c96eba4e1a62.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamarind_Hill_-_panoramio.jpg",
+   "credit": "Daibo Taku",
+   "license": "CC BY 3.0",
+   "what": ""
+  },
+  {
+   "img": "img/b4e8804dfc2c.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamarind_Hill_-_panoramio_(2).jpg",
+   "credit": "Daibo Taku",
+   "license": "CC BY 3.0",
+   "what": "Garden"
+  }
+ ],
+ "w915773365": [
+  {
+   "img": "img/74b3da999d0e.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Fortress_Resort.jpg",
+   "credit": "Rameez Sadikot",
+   "license": "CC BY-SA 2.0",
+   "what": "Pool"
+  }
+ ],
+ "w1005873142": [
+  {
+   "img": "img/6b306d32b6b5.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Last_House_001.jpg",
+   "credit": "Konradr",
+   "license": "CC BY-SA 4.0",
+   "what": ""
+  },
+  {
+   "img": "img/3db04d45d686.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Last_House_006.jpg",
+   "credit": "Konradr",
+   "license": "CC BY-SA 4.0",
+   "what": "Veranda"
+  },
+  {
+   "img": "img/5d221481ac94.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Last_House_008.jpg",
+   "credit": "Konradr",
+   "license": "CC BY-SA 4.0",
+   "what": "Bathroom"
+  }
+ ],
+ "n6819010572": [
+  {
+   "img": "img/af7ed5259327.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yapahuwa_Paradise_Hotel-Piscine_(2).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/6151cafbec98.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yapahuwa_Paradise_Hotel-Piscine_(1).jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/3fa6262dd4fc.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yapahuwa_Paradise_Hotel.jpg",
+   "credit": "Ji-Elle",
+   "license": "CC BY-SA 3.0",
+   "what": "Garden"
+  }
+ ],
+ "n2523909663": [
+  {
+   "img": "img/06f9fbecd39c.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Garden_of_Colonial-Era_Bandarawela_Hotel_-_Bandarawela_-_Hill_Country_-_Sri_Lanka_-_01_(14141591473).jpg",
+   "credit": "Adam Jones from Kelowna, BC, Canada",
+   "license": "CC BY-SA 2.0",
+   "what": "Garden"
+  },
+  {
+   "img": "img/60fe30af3403.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Interior_of_Colonial-Era_Bandarawela_Hotel_-_Bandarawela_-_Hill_Country_-_Sri_Lanka_(14121733604).jpg",
+   "credit": "Adam Jones from Kelowna, BC, Canada",
+   "license": "CC BY-SA 2.0",
+   "what": "Interior"
+  }
+ ],
+ "n2019617926": [
+  {
+   "img": "img/7c452da2ab58.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SL_Kandy_asv2020-01_img27_Empire_Hotel.jpg",
+   "credit": "A.Savin",
+   "license": "Free Art License",
+   "what": ""
+  }
+ ],
+ "w128600912": [
+  {
+   "img": "img/0ba93c2289d7.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Centara_hotel.jpg",
+   "credit": "Paranikanth02",
+   "license": "CC BY-SA 4.0",
+   "what": "Pool"
+  }
+ ],
+ "n901010016": [
+  {
+   "img": "img/f88bcb3022fd.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Swimming_pool_of_Lilaveli_Beach_hotel_at_Nilaveli_beach..jpg",
+   "credit": "Rudolph.A.furtado",
+   "license": "CC0",
+   "what": "Pool"
+  }
+ ],
+ "n2051260971": [
+  {
+   "img": "img/d96d0aa3fd4f.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jetwing_Vil_Uyana.jpg",
+   "credit": "Rohan Kar",
+   "license": "CC BY 2.0",
+   "what": ""
+  },
+  {
+   "img": "img/775ff77330c2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jetwing_Vil_Uyana_lake.jpg",
+   "credit": "the very honest man",
+   "license": "CC BY 2.0",
+   "what": "Lake"
+  }
+ ],
+ "w943770390": [
+  {
+   "img": "img/80de651272e4.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Jetwing_Lagoon.jpg",
+   "credit": "uemura",
+   "license": "CC BY 2.0",
+   "what": ""
+  }
+ ],
+ "n1880451735": [
+  {
+   "img": "img/e436563d5926.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Maalu_Maalu_Beach_Resort,_Pasikuda,_Sri_Lanka.jpg",
+   "credit": "Sarala Gamage",
+   "license": "CC BY-SA 4.0",
+   "what": "Pool"
+  }
+ ],
+ "n3000057643": [
+  {
+   "img": "img/e7c98bf15a05.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Uga_Bay_Hotel_Entrance_at_Night.jpg",
+   "credit": "Chirang85",
+   "license": "CC BY-SA 4.0",
+   "what": "Entrance"
+  }
+ ],
+ "n1164676569": [
+  {
+   "img": "img/55bb3d7b44c9.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Earl%27s_Regency_Hotel-Kandy_Sri_Lanka_I.jpg",
+   "credit": "MediaJet",
+   "license": "CC BY-SA 3.0",
+   "what": "Pool"
+  },
+  {
+   "img": "img/4ad844641534.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Earl%27s_Regency_Hotel-Kandy_Sri_Lanka_I_I.jpg",
+   "credit": "MediaJet",
+   "license": "CC BY-SA 3.0",
+   "what": "View"
+  }
+ ],
+ "w540439779": [
+  {
+   "img": "img/46b0d238370e.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:CASTELO_HOTEL_AND_RESTAURANT_KANDY_LAKE_SRI_LANKA_JAN_2013_(9364952234).jpg",
+   "credit": "calflier001",
+   "license": "CC BY-SA 2.0",
+   "what": "Entrance"
   }
  ]
 }
