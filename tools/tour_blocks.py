@@ -2,29 +2,34 @@
 Only for pages with real writing of their own: thin pages full of affiliate links are what Google calls low value."""
 from html import escape as e
 from title_case import title
-from tours_data import TOURS, WHERE, SEASON, SEA, GUIDES, ROUTE_TOURS, ALL_TOURS, link
+from tours_data import TOURS, WHERE, SEASON, SEA, GUIDES, ROUTE_TOURS, ALL_TOURS, PHOTOS, link, photo
 
 T = [dict(slug=s, title=t, where=w, time=d, path=p, code=p.rsplit("-", 1)[1], ll=WHERE[w][:2], district=WHERE[w][2], places=WHERE[w][3],
           season=SEASON.get(w) if s in SEA else None) for s, L in TOURS.items() for t, w, d, p in L]
 CODE = {t["code"]: t for t in T}
-assert len(CODE) == len(T)
+assert len(CODE) == len(T) and set(CODE) == set(PHOTOS)
 
 def attrs(path, code, campaign):
     """rel="sponsored" tells search engines that the link is paid. The click is counted as tour_click."""
     return (f'href="{e(link(path, campaign))}" rel="sponsored nofollow noopener" target="_blank" data-tour="{e(code)}" '
             f"""onclick="window.dataLayer&amp;&amp;dataLayer.push({{event:'tour_click',tour:'{code}',page:location.pathname}})\"""")
 
+def pic(code, few):
+    """Square on phones and in boxes of one or two tours, wide above the text otherwise. A photo that fails to load is taken out."""
+    wide = "" if few else f'<source media="(min-width:761px)" srcset="{photo(code, "360x240")} 1x, {photo(code, "540x360")} 2x" width="360" height="240">'
+    return f'<picture>{wide}<img src="{photo(code, "200x200")}" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></picture>'
+
 def box(heading, tours, campaign, up, notes=None, all_link=False, tag="h2"):
     """notes: text per product code shown before the place, such as the day of a route."""
     if not tours and not all_link: return ""
     def row(t):
         sub = " · ".join(x for x in ((notes or {}).get(t["code"]), t["where"], t["time"], f'best {t["season"]}' if t["season"] else None) if x)
-        return f'<li><a class="tour" {attrs(t["path"], t["code"], campaign)}><span><b>{e(title(t["title"]))}</b><small>{e(sub)}</small></span><span class="tgo">Check Price</span></a></li>'
+        return f'<li><a class="tour" {attrs(t["path"], t["code"], campaign)}>{pic(t["code"], len(tours) < 3)}<span class="tx"><b>{e(title(t["title"]))}</b><small>{e(sub)}</small><span class="tgo">Check Price</span></span></a></li>'
     more = f'<a class="tour tall" {attrs(ALL_TOURS, "all", campaign)}><span><b>All Sri Lanka Tours on Viator</b><small>Search by place and date</small></span><span class="tgo">See Tours</span></a>' if all_link else ""
     return (f'<section class="tourbox" id="tours"><{tag}>{e(heading)}</{tag}>'
             f'<p class="affnote">Affiliate links to Viator: if you book, we may earn a commission, at no extra cost to you. <a href="{up}terms.html#tours">How this works</a></p>'
-            + (f'<ul class="tours">{"".join(row(t) for t in tours)}</ul>' if tours else "") + more
-            + '<p class="affnote">We have not taken these tours ourselves. Read the recent reviews and the cancellation terms before you pay.</p></section>')
+            + (f'<ul class="tours n{len(tours)}">{"".join(row(t) for t in tours)}</ul>' if tours else "") + more
+            + f'<p class="affnote">We have not taken these tours ourselves. Read the recent reviews and the cancellation terms before you pay.{" Photos: the tour operators, through Viator." if tours else ""}</p></section>')
 
 def vary(tours, limit):
     """At most one tour per activity first, so a page does not show three cooking classes."""
