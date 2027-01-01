@@ -72,3 +72,7 @@ Static site, no build step. Served with GitHub Pages.
 ## Things to do (experiences)
 
 `experiences/` is built by `tools/experience_pages.py` from `tools/experiences_data.py` (ten activities, their places, good months, questions to ask and safety notes). The same data fills "Things to do nearby" on place pages, district pages and in the map's place panel (`XP` in `index.html`). `now` notes and `CHECKED` need a look every three weeks; pages warn readers by themselves after 21 days.
+
+## Hotel prices (Stay22)
+
+`tools/hotel_blocks.py` writes the hotel price maps, the hotel links and the tag for Stay22's script; `assets/stay22.js` runs them in the browser. The partner ID and script ID are at the top of the Python file. The script is not on the home page, legal pages, single stays or the owner form. Stay22's "Nova" feature (opens new tabs) is switched off in `assets/stay22.js`.

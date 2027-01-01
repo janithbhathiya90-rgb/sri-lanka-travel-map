@@ -11,7 +11,7 @@ const km = (a, b, c, d) => { const r = Math.PI / 180, x = (d - b) * r * Math.cos
 const fmt = d => (d < .975 ? Math.max(50, Math.round(d * 20) * 50) + " m" : d < 10 ? d.toFixed(1) + " km" : Math.round(d) + " km").replace(" ", "\u00a0");
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const add = (p, tag, text, href) => { const x = document.createElement(tag); if (text) x.textContent = text; if (href) x.href = href; p.append(x); return x; };
-const btn = (text, href, go, main) => { const a = add($("d-btns"), "a", text, href); a.className = "btn" + (main ? " go" : ""); a.dataset.go = go; if (!href.startsWith("tel:")) { a.target = "_blank"; a.rel = "noopener nofollow"; } };
+const btn = (text, href, go, main) => { const a = add($("d-btns"), "a", text, href); a.className = "btn" + (main ? " go" : ""); a.dataset.go = go; if (!href.startsWith("tel:")) { a.target = "_blank"; a.rel = "noopener nofollow"; } return a; };
 const get = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.json(); });
 const say = (h, t) => { $("d-h").textContent = h; $("d-lead").textContent = t + " "; add($("d-lead"), "a", "See all places to stay", "../stays/"); };
 if (!mine) addEventListener("hashchange", () => location.reload());
@@ -57,7 +57,9 @@ Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]
   const n = h.tel && h.tel.startsWith("+94") ? "0" + h.tel.slice(3) : h.tel || "", tel = n.length === 10 ? `${n.slice(0, 3)} ${n.slice(3, 6)} ${n.slice(6)}` : n;
   if (tel) btn("Call " + tel, "tel:" + h.tel, "call", true);
   btn("Get Directions", `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lon}`, "directions", !tel);
-  btn("Check Prices", "https://www.google.com/travel/search?q=" + encodeURIComponent(`${h.name} ${town} Sri Lanka`), "prices");
+  // The same affiliate link as for_stay() in tools/hotel_blocks.py
+  const pr = btn("Check Prices", "https://www.stay22.com/allez/roam?" + new URLSearchParams({ aid: "jbholdings", hotelname: h.name, address: `${at || town}, Sri Lanka`, campaign: ("stay-" + location.pathname.split("/").pop().replace(".html", "")).slice(0, 60) }), "prices");
+  pr.classList.add("hprice"); pr.rel = "sponsored nofollow noopener";
   if (/^https?:\/\//.test(h.web || "")) btn(SOCIAL.test(h.web) ? "Facebook or Instagram" : SHARED.test(h.web) ? "Online Page" : "Website", h.web, "website");
   const fac = Object.keys(FAC).filter(k => h.facilities.includes(k)).map(k => FAC[k]).join(", ");
   for (const [k, v] of [["Type", kind[0].toUpperCase() + kind.slice(1)], [td < 2 ? "Town" : at && at !== town ? "Nearest main town" : "Nearest town", town], ["Phone", tel], ["Stars", r[6] ? String(r[6]) : ""], ["Facilities", fac]]) if (v) { const d = add($("d-facts"), "div"); add(d, "dt", k); add(d, "dd", v); }
