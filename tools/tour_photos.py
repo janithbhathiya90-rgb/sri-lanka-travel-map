@@ -2,13 +2,18 @@
 Prints one JSON line per photo with its sizes, and a small copy (base64) of the first ones to look at. Needs VIATOR_API_KEY; never print the key."""
 import base64, json, os, time, urllib.request
 from check_tours import product
-from tours_data import TOURS
+from tours_data import TOURS, PHOTOS, photo
 
 if __name__ == "__main__":
     key = os.environ["VIATOR_API_KEY"].strip()
     for L in TOURS.values():
         for *_, path in L:
             code = path.rsplit("-", 1)[1]
+            # The photo in use, asked for the way a visitor's browser does.
+            if code in PHOTOS:
+                for size in ("200x200", "360x240", "720x480"):
+                    rq = urllib.request.Request(photo(code, size), headers={"Referer": "https://srilankatravelmap.com/", "User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(rq, timeout=30) as r: b = r.read(); print("IN USE", code, size, r.status, r.headers.get("content-type"), len(b), base64.b64encode(b).decode() if size == "360x240" else "")
             im = sorted(product(code, key).get("images") or [], key=lambda i: not i.get("isCover"))
             for n, i in enumerate(im[:5]):
                 V = sorted(i["variants"], key=lambda v: v["width"])

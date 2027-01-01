@@ -92,3 +92,38 @@ ROUTE_TOURS = {
  "wildlife-and-nature-route": [(2, "227066P136"), (5, "337947P1"), (6, "86951P2"), (7, "420368P1")],
  "adventure-route": [(7, "345879P4")],
 }
+
+# Viator's own photo of each tour, chosen by eye with tools/tour_photos.py. Viator's partner terms let us show them next to the tour link, unchanged.
+# So they load from Viator's server in the sizes it offers, and we keep no copies. check_tours.py reports a photo that Viator has taken away.
+def photo(code, size): return f"https://media-cdn.tripadvisor.com/media/attractions-splice-spp-{size}/{PHOTOS[code]}"
+PHOTOS = {
+ "345879P4": "r/35/7d/32/38/caption.jpg",
+ "411209P1": "11/22/89/cf.jpg",
+ "5508206P1": "r/33/1a/2b/00/caption.jpg",
+ "180321P3": "11/e7/af/0b.jpg",
+ "139033P1": "0a/38/69/35.jpg",
+ "124100P12": "0e/fc/11/b7.jpg",
+ "124100P31": "0e/fc/15/2b.jpg",
+ "145088P4": "r/33/da/1a/74/caption.jpg",
+ "420368P1": "11/85/09/0e.jpg",
+ "117305P1": "r/33/c9/1e/51/caption.jpg",
+ "337947P1": "0d/ec/4b/c7.jpg",
+ "86951P2": "10/3f/4d/07.jpg",
+ "227066P136": "13/d1/56/28.jpg",
+ "323105P2": "0d/09/9f/df.jpg",
+ "5527354P1": "14/64/b1/d1.jpg",
+ "139611P1": "0b/d2/52/7e.jpg",
+ "367462P1": "0f/92/cb/3c.jpg",
+ "218001P2": "12/20/81/87.jpg",
+ "16052P188": "r/35/4c/62/5a/caption.jpg",
+ "184419P7": "09/37/ab/aa.jpg",
+ "234013P1": "0a/0d/73/1f.jpg",
+ "366731P6": "17/11/fe/54.jpg",
+ "329396P1": "0d/0a/cf/f4.jpg",
+ "8037P1": "15/4f/3f/9c.jpg",
+ "5597366P4": "16/2f/8d/8e.jpg",
+ "5570430P1": "15/7b/53/07.jpg",
+ "232261P2": "0a/05/f3/5d.jpg",
+ "108917P220": "0b/08/6c/22.jpg",
+ "420105P19": "17/0f/e1/43.jpg",
+}
