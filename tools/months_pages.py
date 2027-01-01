@@ -86,6 +86,7 @@ def build(g):
 <p class="small">Tap a town for its live weather and 5-day forecast. Averages: <a href="{SOURCE_URL}" rel="noopener">WMO climate normals 1991 to 2020</a>. Ella uses the Bandarawela station.</p>
 <h2>Six places at their best in {nm}</h2>
 <div class="mpicks">{''.join(f'<div>{card(by[x], 1)}<p>{e(why)}</p></div>' for x, why in m["picks"])}</div>
+%%BOOK%%
 <h2>What to leave for another month</h2><p>{e(m["avoid"])}</p>
 {f'<h2>Festivals and seasons in {nm} 2027</h2><ul class="more">' + ''.join(f'<li><b>{e(x[2])}</b>, {e(x[1] if x[1].split()[0] in FULL else x[1][:1].lower() + x[1][1:])}: {e(x[3])}{"" if x[4] == "ok" else " (expected, not announced)"}</li>' for x in evs) + '</ul><p><a href="../events/">All festivals and events in 2027</a></p>' if evs else ''}
 <h2>Crowds and long weekends</h2><p>{e(m["crowd"])}</p>

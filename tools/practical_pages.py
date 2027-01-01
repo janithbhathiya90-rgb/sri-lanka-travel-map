@@ -81,6 +81,7 @@ def build(c):
 <div class="quick"><strong>Quick answer</strong><p>Sri Lankans pay little or nothing at most places: about Rs 120 at Sigiriya, Rs 200 at Peradeniya Botanical Gardens, Rs 295 at Dehiwala Zoo and Pinnawala, and nothing at the Temple of the Tooth. Foreign adults pay US$35 at Sigiriya, US$30 each at Anuradhapura and Polonnaruwa, and Rs 3,000 at the Temple of the Tooth.</p></div>
 <p>Adult ticket prices for {n} places, for Sri Lankans and foreign visitors. Tap a place for child prices and directions. Prices marked * are what recent visitors and travel guides report, because we could not read an official price list.</p>
 {''.join(secs)}
+%%BOOK%%
 <h2>What a park visit really costs</h2>
 <p>The entry ticket is only part of the bill at a national park. These examples use the higher tourist season price.</p>
 <ul><li><b>Sri Lankan family at Horton Plains</b>, two adults and two children in their own car: about Rs {fam:,}, with the service charge, car fee and VAT.</li>
@@ -133,6 +134,7 @@ def build(c):
 <h2>Train fares</h2>
 {fares(allf)}
 <p>Children pay half. Intercity trains and reserved seats cost more.</p>
+%%BOOK%%
 {BOOKING}
 <h2>When will the hill line reopen?</h2>
 <p>Cyclone Ditwah damaged the line in late 2025, and a landslide closed it again on 25 October 2026. The November 2026 budget speech set a target of January to March 2027 for trains to Kandy, and mid-2027 for the full line. In December, railway officials told Parliament that {ext("https://www.ft.lk/news/Badulla-rail-services-to-resume-by-15-January/56-801075", "services to Badulla should resume by 15 January 2027")}. These are targets and may slip.</p>
@@ -169,6 +171,7 @@ def build(c):
 {BOOKING if tabs else ''}
 <h2>Places to visit when you arrive</h2>
 <div class="grid">{''.join(c['card'](by[i], 1) for i in r['places'])}</div>
+%%BOOK%%
 <h2>Frequently asked questions</h2>
 {faq_html(rfaq)}
 <h2>More train timetables</h2>
@@ -197,6 +200,7 @@ def build(c):
 <h2>Bus timetable: first and last buses</h2>
 {tbl("Bus times on popular routes", ["Route", "First", "Last", "How often", "Trip time"], [(f"{e(a)}<br><small>{e(b)}</small>", e(x), e(y), e(z), e(w)) for a, b, x, y, z, w in T.BUS_TIMES])}
 <p>These times come from published timetables, and very early or late buses may not run every day. For other routes, ask at the bus stand. We only list times we could find a source for.</p>
+%%BOOK%%
 <h2>Which bus to take</h2>
 <ul><li><b>Normal:</b> the cheapest. No reserved seats, and it stops often.</li><li><b>Semi-luxury:</b> softer seats, no AC.</li><li><b>AC:</b> fewer stops, and usually a seat for everyone.</li><li><b>Highway:</b> AC buses that use the expressway. The fastest choice for Galle and Matara.</li></ul>
 <p>If you get off before the last stop, you may pay less on normal buses. The fare chart inside the bus is the official one.</p>

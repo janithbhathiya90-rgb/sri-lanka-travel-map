@@ -86,6 +86,7 @@ def body(P_by, up="../"):
 <script defer src="{up}assets/budget.js?v={ver('assets/budget.js')}"></script>
 <h2>Example Sri Lanka trip budgets</h2>
 <div class="tblwrap"><table class="tbl"><thead><tr><th>Trip</th><th>Ticket prices</th><th>Per person</th><th>Whole group</th></tr></thead><tbody>{ex}</tbody></table></div>
+%%BOOK%%
 <h2>Prices behind the calculator</h2>
 <p>These are typical prices, last checked on {CHECKED}, at about Rs {USD} to one US dollar. Real prices change with the season, the town and how early you book, so allow 20 to 25 percent either way.</p>
 <div class="tblwrap"><table class="tbl"><caption>Accommodation, food and transport</caption><tbody>

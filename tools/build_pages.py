@@ -20,7 +20,7 @@ import planner_pages, months_pages, route_pages, map_pages, stays_page
 from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
-import experience_pages, plan_page, near_page, tour_blocks, hotel_blocks
+import experience_pages, plan_page, near_page, tour_blocks, hotel_blocks, book_blocks
 try:
     from PIL import Image
 except ImportError:
@@ -156,7 +156,9 @@ STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
 
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
+    body = book_blocks.fill(path, body, "noindex" in (robots or ""))
     tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n' if 'class="tourbox' in body or 'hprice' in body or path.startswith("stay/") else ""
+    if "bookbox" in body or "wkbook" in body: tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n<link rel="stylesheet" href="{"../"*depth}assets/book.css">\n'
     s22 = f'<script defer src="{"../"*depth}assets/stay22.js" {" data-lma=" + chr(34) + hotel_blocks.LMA + chr(34) if hotel_blocks.use_script(path) else ""}></script>\n' if hotel_blocks.use_script(path) or path.startswith("stay/") else ""
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
@@ -327,6 +329,7 @@ def linkify(text, self_id=None, depth=1, limit=5, seen=None):
     return LINK_RE.sub(sub, e(text))
 
 ALL_WEATHER = TOWN_WEATHER + SMALL_TOWNS
+book_blocks.KM = km; book_blocks.AT = {**{t[0]: (t[1], t[2], slug(t[0])) for t in TOWNS}, **{w["town"]: (w["lat"], w["lon"], w["slug"]) for w in ALL_WEATHER}}
 WXT = {w["town"]: w for w in ALL_WEATHER}
 assert len(WXT) == len({w["slug"] for w in ALL_WEATHER}) == len(ALL_WEATHER), "a town is listed twice"
 HEIGHT.update({t: a for t, (_, _, a) in EXTRA_LIVE.items() if a})
@@ -508,7 +511,7 @@ for c, col in CATS:
 <p>Tap a place for photos, directions, the best time to visit and what's nearby, or <a href="../">see them all on the map</a>.</p>
 <div class="btns"><a class="btn go" href="../#c={CSLUG[c]}">Show {e(c.lower())} on the map</a>{MAPBTN.get(c, "")}</div>
 <nav class="jump" aria-label="Jump to province">{''.join(f'<a href="#{slug(pv)}">{e(pv)} <small>{len(xs)}</small></a>' for pv,xs in provs)}</nav>
-{''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs if not thin(x))+'</div>'+more_on_map([x for x in xs if thin(x)]) for pv,xs in provs)}
+{''.join(f'<h2 id="{slug(pv)}">{e(c)} in {e(pv)} Province <small>({len(xs)})</small></h2><div class="grid">'+''.join(card(x,1) for x in xs if not thin(x))+'</div>'+more_on_map([x for x in xs if thin(x)]) + ("%%BOOK%%" if k == 0 else "") for k, (pv,xs) in enumerate(provs))}
 {experience_pages.category_block(globals(), c)}
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
@@ -636,6 +639,7 @@ for h in DHUB:
 <ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a>: {e(lead2(p["description"]))}</li>' for p in top)}</ul>
 <h2 id="weather">Weather in {e(dt)} now and for the next 5 days</h2>
 {live_box(dt)}
+%%BOOK%%
 {lists}
 </section>"""
     thin_hub = len(good) < 5
@@ -734,6 +738,7 @@ for w in ALL_WEATHER:
 <h2>Where to go on a dry day</h2><p>{e(w["dry_tip"])}</p>{cards_(w["dry"])}
 <h2>Where to go when it rains</h2><p>{e(w["rain_tip"])}</p>{cards_(w["rain"])}
 <div class="cta"><strong>Planning a day in {e(t)}?</strong><span>{gt[2]}</span><a class="btn go" href="{gt[0]}">{e(gt[1])}</a></div>
+%%BOOK%%
 <h2>Questions about {e(t)} weather</h2>
 {faq_html(w["faq"])}
 <h2>Weather in other towns</h2><ul class="more">{''.join(f'<li><a href="{x["slug"]}.html">{e(x["town"])} weather</a></li>' for x in near_w)}{f'<li><a href="../stays/{w["slug"]}.html">Where to stay in {e(t)}</a></li>' if f'stays/{w["slug"]}.html' in STAY_PATHS else ''}<li><a href="./">Live weather in all {len(LIVE)} towns</a></li><li><a href="../blog/best-time-to-visit-sri-lanka.html">Best time to visit Sri Lanka</a></li></ul>
@@ -826,6 +831,7 @@ for post, items, intro, outro in BUILT:
 {table}
 {tour_blocks.for_guide(post['slug'])}
 {''.join(secs)}
+%%BOOK%%
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li>{maplink(it["p"])} · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
 {''.join(f'<p>{out_links(linkify(x, limit=lim, seen=seen), post["slug"])}</p>' for x in outro)}
 {('<h2>Frequently asked questions</h2>' + faq_html(pfaq)) if pfaq else ''}

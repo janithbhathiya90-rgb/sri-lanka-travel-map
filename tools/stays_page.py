@@ -99,6 +99,7 @@ def build(g):
 <div class="cta"><strong>Do you own a place to stay?</strong><span>Add your prices, facilities and photos to this list. It is free.</span><a class="btn go" href="owner.html">Add your place</a></div>
 <script defer src="../assets/stays.js?v={ver('assets/stays.js')}"></script>
 <h2>Stays in popular towns</h2><div class="grid">{town}</div>
+%%BOOK%%
 <h2>Which type of stay suits you?</h2>
 <ul><li><b>Guesthouses and homestays</b> are usually the cheapest private rooms. In a homestay you live with a family, often with home-cooked meals.</li>
 <li><b>Villas and bungalows</b> are often rented as a whole house, which can work out cheaper per person for a family or group.</li>
@@ -172,6 +173,7 @@ def towns(g, mine, slugs, full):
 <p>Our list has <b>{len(rows)} places to stay</b> in and around {e(n)}: {words(rows, 4)}.{f" Of these, {have}." if have else ""}</p>
 <div class="btns"><a class="btn go" href="{finder}">See stays in {e(n)} on the map</a></div>
 {hotel_blocks.map_box(n, la, lo, f'stays-{tslug(n)}')}
+%%BOOK%%
 <h2>Which area of {e(n)} to stay in</h2>{areas}
 {f'<h2>Stays close to the sights</h2><div class="tblwrap"><table class="tbl"><thead><tr><th scope="col">Sight</th><th scope="col">Stays within 1 km</th><th scope="col">Closest stays</th></tr></thead><tbody>{sights}</tbody></table></div><p class="small">Distances are straight lines, so the way by road is longer.</p>' if sights else ""}
 <h2>Hotels and other stays in {e(n)}</h2>
