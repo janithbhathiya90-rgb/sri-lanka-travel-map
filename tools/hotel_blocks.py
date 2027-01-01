@@ -1,8 +1,9 @@
 """Hotel prices and links through Stay22 (affiliate), chosen by Janith on 2027-01-01. Partner ID AID, script ID LMA (Stay22 Hub > Script Builder).
 Three parts, all on through this file and assets/stay22.js:
 1. map_box(): Stay22's map with live hotel prices, on the "Where to stay" pages, the town guides and the full page of each stay.
-2. for_route(), for_place() and for_stay(): links to a hotel search for a town or a place, or to one stay by name.
+2. for_route(), for_weekend(), for_place() and for_stay(): links to a hotel search for a town or a place, or to one stay by name.
 3. use_script(): the pages that load Stay22's own script, which adds hotel links to the text and turns links to booking sites into affiliate links."""
+import datetime as dt
 from html import escape as e
 from urllib.parse import urlencode
 AID, LMA = "jbholdings", "6b37b873ad340f03bb81cf3e"
@@ -30,6 +31,18 @@ def for_route(r, nights):
     for b, x, y, _ in nights: seen.setdefault(b, []).append(f"Night {x}" if x == y else f"Nights {x} to {y}")
     row = lambda b, n: f'<li><a class="tour" {attrs(hotels(camp, address=f"{b}, Sri Lanka"), "route")}><span class="tx"><b>Hotels in {e(b)}</b><small>{e(", ".join(n))}</small></span><span class="tgo">See Prices</span></a></li>'
     return f'<section class="tourbox hotelbox" id="hotels"><h2>Hotels for this route</h2>{note("../")}<ul class="tours n1">{"".join(row(b, n) for b, n in seen.items())}</ul></section>'
+
+def for_weekend(stays, start, slug, extra=""):
+    """Hotel buttons for one trip of a long weekend, with the dates filled in. extra = tour links to show beside them. stays = [(place, lat, lng, nights)], start = the first day.
+    assets/planner.js takes the dates out of the link once they have passed."""
+    out, d = "", start
+    for name, lat, lng, n in stays:
+        to = d + dt.timedelta(n)
+        when = f"{d.day} to {to.day} {to:%B}" if d.month == to.month else f"{d.day} {d:%B} to {to.day} {to:%B}"
+        url = hotels(f"weekend-{slug}"[:60], lat=lat, lng=lng, checkin=d.isoformat(), checkout=to.isoformat())
+        out += f'<a class="tour hoteltile" data-in="{d.isoformat()}" {attrs(url, "weekend")}><span class="tx"><b>Hotels in {e(name)}</b><small>{when}, {n} night{"s" if n > 1 else ""}</small></span><span class="tgo">See Prices</span></a>'
+        d = to
+    return f'<div class="wkbook">{out}{extra}</div>'
 
 def for_place(p, campaign):
     """A button for the "Stays nearby" part of a place page."""

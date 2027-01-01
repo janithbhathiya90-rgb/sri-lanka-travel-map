@@ -1,0 +1,8 @@
+/* Hotels and tours together (tools/book_blocks.py), and the booking links under each long weekend trip. Loads after tours.css. */
+.bookbox .hotelbox{margin:0 0 10px}.bookbox .hotelbox li:only-child{grid-column:1/-1}
+.wkbook{display:grid;gap:10px;margin:16px 0 0}
+.wkbook .tour{height:auto;min-height:72px;background:#fff8e8;border:2px solid var(--acc)}
+.wkbook .hoteltile{padding-left:16px}
+.wkbook .tour img{width:72px;height:72px}
+.wkbook .tx .tgo{margin-top:8px}
+@media(min-width:761px){.wkbook{grid-template-columns:1fr 1fr}}

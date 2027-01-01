@@ -76,3 +76,5 @@ Static site, no build step. Served with GitHub Pages.
 ## Hotel prices (Stay22)
 
 `tools/hotel_blocks.py` writes the hotel price maps, the hotel links and the tag for Stay22's script; `assets/stay22.js` runs them in the browser. The partner ID and script ID are at the top of the Python file. The script is not on the home page, legal pages, single stays or the owner form. Stay22's "Nova" feature (opens new tabs) is switched off in `assets/stay22.js`.
+
+Hotels and tours in one box (`tools/book_blocks.py`): guides, months, weather, trains, buses, ticket prices, budget, events and district pages. A template holds `%%BOOK%%` where the box belongs, and `PAGES` and `GUIDES` say which towns and tours it shows. A new guide needs an entry there. Long weekend trips use `SLEEP` and `TRIP_TOURS` in `tools/planner_data.py`.

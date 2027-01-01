@@ -19,16 +19,20 @@ def pic(code, few):
     wide = "" if few else f'<source media="(min-width:761px)" srcset="{photo(code, "360x240")} 1x, {photo(code, "540x360")} 2x" width="360" height="240">'
     return f'<picture>{wide}<img src="{photo(code, "200x200")}" alt="" width="200" height="200" loading="lazy" decoding="async" onerror="this.parentNode.remove()"></picture>'
 
+def rows(tours, campaign, notes=None, small=False):
+    def row(t):
+        sub = " · ".join(x for x in ((notes or {}).get(t["code"]), t["where"], t["time"], f'best {t["season"]}' if t["season"] else None) if x)
+        return f'<a class="tour" {attrs(t["path"], t["code"], campaign)}>{pic(t["code"], small or len(tours) < 3)}<span class="tx"><b>{e(title(t["title"]))}</b><small>{e(sub)}</small><span class="tgo">Check Price</span></span></a>'
+    if small: return "".join(row(t) for t in tours)
+    return f'<ul class="tours n{len(tours)}">{"".join(f"<li>{row(t)}</li>" for t in tours)}</ul>'
+
 def box(heading, tours, campaign, up, notes=None, all_link=False, tag="h2"):
     """notes: text per product code shown before the place, such as the day of a route."""
     if not tours and not all_link: return ""
-    def row(t):
-        sub = " · ".join(x for x in ((notes or {}).get(t["code"]), t["where"], t["time"], f'best {t["season"]}' if t["season"] else None) if x)
-        return f'<li><a class="tour" {attrs(t["path"], t["code"], campaign)}>{pic(t["code"], len(tours) < 3)}<span class="tx"><b>{e(title(t["title"]))}</b><small>{e(sub)}</small><span class="tgo">Check Price</span></span></a></li>'
     more = f'<a class="tour tall" {attrs(ALL_TOURS, "all", campaign)}><span><b>All Sri Lanka Tours on Viator</b><small>Search by place and date</small></span><span class="tgo">See Tours</span></a>' if all_link else ""
     return (f'<section class="tourbox" id="tours"><{tag}>{e(heading)}</{tag}>'
             f'<p class="affnote">Affiliate links to Viator: if you book, we may earn a commission, at no extra cost to you. <a href="{up}terms.html#tours">How this works</a></p>'
-            + (f'<ul class="tours n{len(tours)}">{"".join(row(t) for t in tours)}</ul>' if tours else "") + more
+            + (rows(tours, campaign, notes) if tours else "") + more
             + f'<p class="affnote">We have not taken these tours ourselves. Read the recent reviews and the cancellation terms before you pay.{" Photos: the tour operators, through Viator." if tours else ""}</p></section>')
 
 def vary(tours, limit):

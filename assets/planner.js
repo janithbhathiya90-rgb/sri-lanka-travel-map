@@ -5,6 +5,8 @@
  var now=new Date(Date.now()+330*6e4),today=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate());
  function days(s){return Math.round((Date.parse(s+"T00:00:00Z")-today)/864e5)}
  function left(a,b){var n=days(a),m=days(b);return m<0?"Finished":n<=0?"On now":n===1?"Tomorrow":n+" days to go"}
+ /* Hotel links carry the dates of the weekend. Once it has started, search without dates. */
+ all("a[data-in]").forEach(function(a){if(days(a.dataset.in)>=0)return;var u=new URL(a.href);u.searchParams.delete("checkin");u.searchParams.delete("checkout");a.href=u.href;a.querySelector("small").textContent="Choose your dates"});
  var next=null;
  all("[data-start]").forEach(function(x){var t=left(x.dataset.start,x.dataset.end),o=x.querySelector(".left");if(o)o.textContent=t;
   if(t==="Finished")x.classList.add("past");else if(!next)next=x});

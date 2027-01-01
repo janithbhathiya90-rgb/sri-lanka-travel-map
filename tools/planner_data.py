@@ -109,6 +109,17 @@ TRIPS = {
 }
 
 # The nine three-day weekends of 2027. trips = (trip, why this weekend).
+# Where you sleep on each trip: [(place, nights)], two nights in all. A place not in seo_data.TOWNS needs its position in SLEEP_AT.
+SLEEP = {"jaffna": [("Jaffna", 2)], "delft": [("Jaffna", 2)], "south": [("Galle", 1), ("Mirissa", 1)], "ella": [("Ella", 2)], "sripada": [("Nallathanniya", 2)],
+ "triangle": [("Sigiriya", 2)], "kandy": [("Kandy", 2)], "nuwaraeliya": [("Nuwara Eliya", 2)], "knuckles": [("Rattota", 2)], "kalpitiya": [("Kalpitiya", 2)],
+ "safari": [("Tissamaharama", 2)], "udawalawe": [("Udawalawe", 2)], "tangalle": [("Tangalle", 2)], "trinco": [("Trincomalee", 2)], "arugam": [("Arugam Bay", 2)],
+ "pasikudah": [("Pasikudah", 2)], "anuradhapura": [("Anuradhapura", 2)], "gathering": [("Habarana", 2)], "waterfalls": [("Haputale", 2)], "colombo": [("Colombo", 2)]}
+# One or two tours on Viator for a trip (codes from tours_data.py). Tours at sea show only in their season.
+TRIP_TOURS = {"jaffna": ["465801P1"], "south": ["420368P1", "345879P4"], "ella": ["5527354P1"], "sripada": ["329396P1"], "triangle": ["16052P188"], "kandy": ["108917P220"],
+ "nuwaraeliya": ["366731P6"], "knuckles": ["5570430P1"], "kalpitiya": ["227066P136"], "safari": ["86951P2"], "udawalawe": ["337947P1"], "tangalle": ["345879P4"],
+ "trinco": ["124100P31"], "arugam": ["143576P2", "143576P3"], "pasikudah": ["323105P4"], "anuradhapura": ["5597366P4"], "gathering": ["323105P2"], "colombo": ["180602P2"]}
+SLEEP_AT = {"Nallathanniya": (6.8215, 80.5215), "Rattota": (7.5190, 80.6790), "Udawalawe": (6.4300, 80.8500)}
+
 WEEKENDS = [
  dict(slug="january-15-17-2027", start="2027-01-15", end="2027-01-17", name="Thai Pongal weekend", holiday="2027-01-15", cover="HE-043",
     intro="The first long weekend of 2027 comes only two weeks into the year. Thai Pongal is the Tamil harvest festival: families boil milk rice in a new clay pot at sunrise and offer it to the sun.",

@@ -1,6 +1,6 @@
 """Builds the long weekend planner (long-weekends/), its calendar files and the festival calendar (events/).
 Called from build_pages.py with its helpers in `g`. Content lives in planner_data.py."""
-import thumbs
+import book_blocks, hotel_blocks, tour_blocks, thumbs
 import datetime as dt, json, os, shutil
 from urllib.parse import quote
 from planner_data import *
@@ -39,6 +39,8 @@ def build(g):
     img_size, photo_caption, thin, km, BASE, SITE, SHARE = (g[k] for k in ("img_size", "photo_caption", "thin", "km", "BASE", "SITE", "SHARE"))
     town = {t[0]: t for t in g["TOWNS"]}
     HEAD = '<link rel="stylesheet" href="../assets/planner.css"><script defer src="../assets/planner.js"></script>\n'
+    def sleep(k): return [(n, *(SLEEP_AT.get(n) or town[n][1:3]), x) for n, x in SLEEP[k]]
+    assert all(sum(x[1] for x in SLEEP[k]) == 2 for k in TRIPS)
     for d in ("long-weekends", "events"):
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
     for k, t in TRIPS.items():
@@ -69,7 +71,8 @@ def build(g):
             secs.append(f"""<section class="item trip" id="{key}"><h3>{e(t["title"])} <span class="tag t-{t["tag"]}">{TAGS[t["tag"]]}</span></h3>
 <p>{e(why)}</p>
 <ol class="days">{''.join(f'<li><b>{d:%A}</b><span>{linkify(x, limit=9, seen=seen)}</span></li>' for d, x in zip((a + dt.timedelta(n) for n in range(3)), t["days"]))}</ol>
-<div class="grid">{''.join(card(by[x], 1) for x in t["ids"])}</div></section>""")
+<div class="grid">{''.join(card(by[x], 1) for x in t["ids"])}</div>
+{hotel_blocks.for_weekend(sleep(key), a, w['slug'], tour_blocks.rows([t for t in (tour_blocks.CODE[c] for c in TRIP_TOURS.get(key, [])) if book_blocks.in_season(t, a.month)], f"weekend-{w['slug']}"[:60], small=True))}</section>""")
         titles = [TRIPS[k]["title"] for k, _ in w["trips"]]
         who = ("Shops and private offices normally get this day too, but shift work and tourism jobs differ, so check with your employer." if private(w) else
                "It is a public and bank holiday but not a mercantile holiday, so many private companies stay open. Check with your employer.")
@@ -89,6 +92,7 @@ def build(g):
 <h2>Weather this weekend</h2><p>{e(w["weather"])} This is what is usual for the season, so check the forecast a few days before you leave.</p>
 <h2>What is on</h2><ul class="more">{''.join(f'<li>{e(x)}</li>' for x in w["on"])}</ul>
 <h2>Four trip ideas</h2>
+<p class="affnote">The yellow boxes are affiliate links to hotels through Stay22 (<a href="../terms.html#hotels">how this works</a>) and tours on Viator (<a href="../terms.html#tours">how this works</a>): if you book, we may earn a commission, at no extra cost to you. We have not taken the tours ourselves, so read the recent reviews first. Tour photos: the operators, through Viator.</p>
 {''.join(secs)}
 <h2>Before you go</h2>
 <ul class="more"><li>Book rooms as early as you can. Hill country and beach towns fill up first on long weekends.</li>
@@ -179,6 +183,7 @@ def build(g):
 <nav class="jump" aria-label="Jump to month">{''.join(f'<a href="#{m.lower()}">{m}</a>' for m in months)}</nav>
 {''.join(f'<h2 id="{m.lower()}">{m}</h2><div class="evs">' + ''.join(evcard(x) for x in EVENTS if x[0] == m) + '</div>' for m in months)}
 <div class="cta"><strong>Plan the days off around them</strong><span>2027 has {n} long weekends. See trip ideas for each one and add them to your calendar.</span><a class="btn go" href="../long-weekends/">Long weekends 2027</a></div>
+%%BOOK%%
 <h2>Good manners at religious festivals</h2>
 <p>Cover shoulders and knees, take off shoes and hats where asked, and do not walk in front of a procession. Ask before photographing people at prayer. Elephants in peraheras are working in noise and crowds, so keep well back and never use a flash.</p>
 <h2>Frequently asked questions</h2>

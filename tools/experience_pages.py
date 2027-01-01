@@ -132,6 +132,7 @@ def build(g):
 <h2 id="where">Where to go</h2>
 <p class="small">Coloured months are the good ones. The current month has an outline.</p>
 <ul class="spots">{''.join(spot(s) for s in a['spots'])}</ul>
+%%BOOK%%
 <h2 id="how">What happens</h2>
 <ol class="plan">{''.join(f'<li><b>{e(x)}</b><p>{e(y)}</p></li>' for x, y in a['steps'])}</ol>
 <h2 id="book">Before you book: questions to ask</h2>
