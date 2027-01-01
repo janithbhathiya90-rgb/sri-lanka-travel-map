@@ -119,7 +119,8 @@
     if (o && !(history.state && history.state.lmOverlay)) { marked = null; shut(o); e.stopImmediatePropagation(); }
   }, true);
   new MutationObserver(function () { setTimeout(sync, 0); }).observe(document.body, { childList: true, subtree: false });
-  addEventListener("DOMContentLoaded", function () {
+  /* lm:app: the map app's other files have run, so the assistant's panel exists */
+  document.addEventListener("lm:app", function () {
     ["drawer", "assistant"].forEach(function (id) {
       var d = document.getElementById(id);
       if (d) new MutationObserver(function () { setTimeout(sync, 0); }).observe(d, { attributes: true, attributeFilter: ["class"] });
