@@ -4,10 +4,9 @@
 <!-- Google Consent Mode v2: ads and analytics wait for a choice in the EEA, UK and Switzerland (Google's consent message updates it) -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});gtag('set','ads_data_redaction',true);window.lmConsent=function(){var g=window.googlefc;if(g&&g.callbackQueue){g.callbackQueue.push(function(){googlefc.showRevocationMessage()});return false}return true};</script>
 <!-- Google Tag Manager -->
-<!-- On the map page the tag manager, ads and heatmaps start once the page itself has loaded, so they don't slow the map on weak connections. Events wait in dataLayer. -->
-<script>dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});addEventListener('load',function(){[['https://www.googletagmanager.com/gtm.js?id=GTM-WWQ9JD6Z'],['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855',1]].forEach(function(u){var j=document.createElement('script');j.async=true;if(u[1])j.crossOrigin='anonymous';j.src=u[0];document.head.appendChild(j)})});</script>
+<!-- The tag manager starts once the page itself has loaded, so it doesn't slow the first view. Events wait in dataLayer. -->
+<script>dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});addEventListener('load',function(){var j=document.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-WWQ9JD6Z';document.head.appendChild(j)});</script>
 <!-- End Google Tag Manager -->
-<script defer src="assets/hotjar.js?v=66ad4554"></script>
 <meta charset="utf-8">
 <meta name="google-adsense-account" content="ca-pub-1171012712253855">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -29,15 +28,20 @@
 <meta name="twitter:description" content="Waterfalls, beaches, hikes, campsites, wildlife and heritage on one free map. Save places, track where you've been and unlock badges.">
 <meta name="twitter:image" content="https://srilankatravelmap.com/icons/share.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://srilankatravelmap.com/#org", "name": "Sri Lanka Travel Map", "alternateName": ["Lanka Map", "srilankatravelmap.com"], "url": "https://srilankatravelmap.com/", "logo": {"@type": "ImageObject", "url": "https://srilankatravelmap.com/icons/icon-512.png", "width": 512, "height": 512}, "email": "info@srilankatravelmap.com", "description": "A free interactive travel map and guide to places to visit in Sri Lanka, built for local and visiting travellers."}, {"@type": "WebSite", "@id": "https://srilankatravelmap.com/#website", "name": "Sri Lanka Travel Map", "alternateName": "Lanka Map", "url": "https://srilankatravelmap.com/", "description": "Free interactive travel map of Sri Lanka: waterfalls, beaches, hikes, campsites, wildlife and heritage sites, with directions and travel guides.", "inLanguage": "en", "publisher": {"@id": "https://srilankatravelmap.com/#org"}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
-<link rel="preload" href="maplibre-gl.js" as="script" fetchpriority="high">
-<link rel="preload" href="map-style-app.json" as="fetch" crossorigin>
-<link rel="preload" href="places.json" as="fetch" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
-<link rel="stylesheet" href="maplibre-gl.css">
+<link rel="preload" href="assets/fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Is this a first visit that gets the welcome screen? Shown at most once per 30 days, never to visitors coming from our own pages; /?welcome forces it.
+   With the welcome screen the map waits (see "Starting the map app" below). Without it the map files are fetched first of all. */
+window.lmIntro=(function(){try{var t=+localStorage.getItem("lm_intro")||0,r="";try{r=new URL(document.referrer).host}catch(_){}
+ return /[?&]welcome\b/.test(location.search)||!location.hash&&!/[?&](install|ask)\b/.test(location.search)&&r!==location.host&&Date.now()-t>30*864e5}catch(e){return true}})();
+window.lmFetch=function(){if(lmFetch.done)return;lmFetch.done=1;[["preconnect","https://tiles.openfreemap.org"],["preload","maplibre-gl.js","script"],["preload","maplibre-gl.css","style"],["preload","map-style-app.json","fetch"],["preload","places.json","fetch"],["preload","https://tiles.openfreemap.org/planet","fetch"],["preload","https://tiles.openfreemap.org/fonts/Noto%20Sans%20Bold/0-255.pbf","fetch"]].forEach(function(x){var l=document.createElement("link");l.rel=x[0];if(x[2])l.as=x[2];if(x[2]!=="script"&&x[2]!=="style")l.crossOrigin="anonymous";l.href=x[1];document.head.appendChild(l)})};
+if(!lmIntro)lmFetch();</script>
 <style>
+/* Lato from our own server: no extra connection, and nothing blocks the first view */
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(assets/fonts/lato-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(assets/fonts/lato-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Lato;font-weight:400;font-display:swap;src:url(assets/fonts/lato-400-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Lato;font-weight:700;font-display:swap;src:url(assets/fonts/lato-700-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:only light;/* light for everyone, also on phones in dark mode (Janith, 2026-12-26) */
  --bg:#fff;--ink:#13233a;--mute:#50627a;--line:#dce6ef;--soft:#f0f6fc;--glass:rgba(255,255,255,.94);--sea:#c5e6f7;
  --btn:#5cbdf0;--on:#102f40;/* main buttons: sky blue with dark text. The same pair is in assets/site.css */
@@ -469,20 +473,20 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
  <div class="scene" aria-hidden="true">
   <div class="isle" id="isle">
    <svg viewBox="0 0 555 1000"><defs><radialGradient id="ild" cx=".47" cy=".74" r=".5"><stop offset="0" stop-color="var(--hill)"/><stop offset="1" stop-color="var(--land)"/></radialGradient></defs><path class="land" pathLength="1" d="M554 641L555 730L528 825L496 871L413 928L382 939L378 934L375 942L359 950L306 962L296 970L282 972L258 991L243 991L227 1000L214 995L195 996L190 988L163 988L129 974L101 946L85 913L68 860L71 858L69 844L42 774L38 753L42 722L30 679L31 672L38 694L42 682L33 671L21 571L24 571L27 557L0 444L0 413L21 379L12 397L21 402L12 416L8 441L14 455L9 466L29 472L35 468L24 450L33 434L28 408L45 331L56 321L62 304L64 279L58 263L56 228L89 206L104 163L107 135L94 127L90 112L127 91L118 79L90 59L136 75L146 83L144 92L150 96L185 84L233 98L196 77L171 76L153 61L124 46L122 52L128 58L124 62L106 49L101 47L111 57L66 36L54 15L70 3L108 2L110 13L133 19L163 51L190 64L158 39L140 18L112 7L117 1L140 0L181 54L266 120L280 137L264 133L278 148L284 151L281 143L286 143L301 175L290 172L289 176L298 180L299 186L304 182L309 197L320 208L317 212L299 202L314 222L309 227L318 230L325 218L343 243L354 251L360 264L369 270L376 290L381 288L390 302L382 313L388 311L394 329L388 330L385 322L384 339L371 332L365 341L374 336L385 348L402 349L406 347L403 341L415 337L424 346L429 376L420 365L421 376L432 382L444 436L440 443L433 420L431 434L441 445L448 439L463 469L466 466L468 473L473 469L473 480L482 490L477 498L480 506L485 512L492 511L512 543L506 545L490 531L482 539L498 540L511 559L511 566L512 560L521 566L527 580L523 596L529 604L526 608L532 606L536 620L540 604L548 620L554 641ZM518 556L515 536L535 572L540 594L536 603L530 598L530 573L518 556ZM26 200L0 189L4 186L37 193L56 207L40 202L54 219L26 200ZM9 84L5 88L-8 86L-10 70L6 78L9 84ZM51 54L37 33L42 18L47 17L50 36L71 52L51 54Z"/><path class="leg" pathLength="1" d="M194 995Q177 859 241 738"/><path class="leg" pathLength="1" d="M241 738Q51 413 84 39"/><path class="leg" pathLength="1" d="M84 39Q248 230 270 480"/><path class="leg" pathLength="1" d="M270 480Q352 606 346 757"/><path class="leg" pathLength="1" d="M346 757Q339 810 302 850"/><path class="leg" pathLength="1" d="M302 850Q271 940 194 995"/></svg>
-   <div class="stop l" style="--x:35.0%;--y:99.5%;--t:84%;--c:#e08a12"><i class="ipin" data-ico="sun"></i><a class="icard" href="place/mirissa-beach-b-025.html" data-id="B-025" tabindex="-1"><img data-src="img/t/a599d3e8a382.webp" alt="Mirissa Beach, Matara" decoding="async" width="500" height="375"><span>Mirissa Beach<small>Matara</small></span></a></div>
-   <div class="stop l" style="--x:43.5%;--y:73.8%;--t:50%;--c:#1f7fd6"><i class="ipin" data-ico="drop"></i><a class="icard" href="place/st-clair-s-falls-w-008.html" data-id="W-008" tabindex="-1"><img data-src="img/t/f0d67b41109b.webp" alt="St. Clair's Falls, Nuwara Eliya" decoding="async" width="500" height="574"><span>St. Clair's Falls<small>Nuwara Eliya</small></span></a></div>
-   <div class="stop l" style="--x:15.2%;--y:3.9%;--t:15%;--c:#8d153a"><i class="ipin" data-ico="stupa"></i><a class="icard" href="place/nallur-kandaswamy-kovil-he-043.html" data-id="HE-043" tabindex="-1"><img data-src="img/t/ae40ec9c19a5.webp" alt="Nallur Kovil, Jaffna" decoding="async" width="500" height="375"><span>Nallur Kovil<small>Jaffna</small></span></a></div>
-   <div class="stop r" style="--x:48.6%;--y:48.0%;--t:20%;--c:#9a5b25"><i class="ipin" data-ico="peak"></i><a class="icard" href="place/sigiriya-rock-fortress-he-001.html" data-id="HE-001" tabindex="-1"><img data-src="img/t/4cffa47da516.webp" alt="Sigiriya Rock, Matale" decoding="async" width="500" height="333"><span>Sigiriya Rock<small>Matale</small></span></a></div>
-   <div class="stop r" style="--x:62.4%;--y:75.7%;--t:53%;--c:#3f8f2f"><i class="ipin" data-ico="leaf"></i><a class="icard" href="place/nine-arches-bridge-h-030.html" data-id="H-030" tabindex="-1"><img data-src="img/t/e5bfd38b3b21.webp" alt="Nine Arches Bridge, Badulla" decoding="async" width="500" height="667"><span>Nine Arches Bridge<small>Badulla</small></span></a></div>
-   <div class="stop r" style="--x:54.4%;--y:85.0%;--t:86%;--c:#2b8a4e"><i class="ipin" data-ico="paw"></i><a class="icard" href="place/udawalawe-national-park-wl-002.html" data-id="WL-002" tabindex="-1"><img data-src="img/t/a4918f2f6f16.webp" alt="Udawalawe, Monaragala" decoding="async" width="500" height="375"><span>Udawalawe<small>Monaragala</small></span></a></div>
+   <div class="stop l" style="--x:35.0%;--y:99.5%;--t:84%;--c:#e08a12"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="10" r="4" fill="currentColor"/><path d="M3 19c3-2 6-2 9 0s6 2 9 0" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></i><a class="icard" href="place/mirissa-beach-b-025.html" data-id="B-025" tabindex="-1"><img data-src="img/t/a599d3e8a382.webp" alt="Mirissa Beach, Matara" decoding="async" width="500" height="375"><span>Mirissa Beach<small>Matara</small></span></a></div>
+   <div class="stop l" style="--x:43.5%;--y:73.8%;--t:50%;--c:#1f7fd6"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z" fill="currentColor"/></svg></i><a class="icard" href="place/st-clair-s-falls-w-008.html" data-id="W-008" tabindex="-1"><img data-src="img/t/f0d67b41109b.webp" alt="St. Clair's Falls, Nuwara Eliya" decoding="async" width="500" height="574"><span>St. Clair's Falls<small>Nuwara Eliya</small></span></a></div>
+   <div class="stop l" style="--x:15.2%;--y:3.9%;--t:15%;--c:#8d153a"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18" stroke="currentColor" stroke-width="2" fill="currentColor" stroke-linecap="round"/></svg></i><a class="icard" href="place/nallur-kandaswamy-kovil-he-043.html" data-id="HE-043" tabindex="-1"><img data-src="img/t/ae40ec9c19a5.webp" alt="Nallur Kovil, Jaffna" decoding="async" width="500" height="375"><span>Nallur Kovil<small>Jaffna</small></span></a></div>
+   <div class="stop r" style="--x:48.6%;--y:48.0%;--t:20%;--c:#9a5b25"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M2 20 9 7l4 6 3-4 6 11z" fill="currentColor"/></svg></i><a class="icard" href="place/sigiriya-rock-fortress-he-001.html" data-id="HE-001" tabindex="-1"><img data-src="img/t/4cffa47da516.webp" alt="Sigiriya Rock, Matale" decoding="async" width="500" height="333"><span>Sigiriya Rock<small>Matale</small></span></a></div>
+   <div class="stop r" style="--x:62.4%;--y:75.7%;--t:53%;--c:#3f8f2f"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 4C9 4 4 9 4 16c0 2 1 4 1 4s2-7 9-10c-5 4-7 8-7 10 7 0 13-5 13-16z" fill="currentColor"/></svg></i><a class="icard" href="place/nine-arches-bridge-h-030.html" data-id="H-030" tabindex="-1"><img data-src="img/t/e5bfd38b3b21.webp" alt="Nine Arches Bridge, Badulla" decoding="async" width="500" height="667"><span>Nine Arches Bridge<small>Badulla</small></span></a></div>
+   <div class="stop r" style="--x:54.4%;--y:85.0%;--t:86%;--c:#2b8a4e"><i class="ipin"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="12" cy="6.5" r="2.2" fill="currentColor"/><circle cx="17" cy="9" r="2.2" fill="currentColor"/><path d="M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z" fill="currentColor"/></svg></i><a class="icard" href="place/udawalawe-national-park-wl-002.html" data-id="WL-002" tabindex="-1"><img data-src="img/t/a4918f2f6f16.webp" alt="Udawalawe, Monaragala" decoding="async" width="500" height="375"><span>Udawalawe<small>Monaragala</small></span></a></div>
   </div>
  </div>
  <div class="copy">
-  <span class="ibrand"><i data-ico="pin"></i>Sri Lanka Travel Map</span>
+  <span class="ibrand"><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--bg)"/></svg></i>Sri Lanka Travel Map</span>
   <p class="ih" id="introh">Find Your Next<br><span class="rot" aria-hidden="true"><span class="on">Beach</span><span>Waterfall</span><span>Temple</span><span>Climb</span><span>Train Ride</span><span>Safari</span></span><span class="sr">Place to Explore</span><br>in Sri Lanka</p>
   <p class="lede">Pick a place on one free map, then plan the whole trip around it.</p>
   <div class="stats"><div><b data-n="700" id="istatp">700+</b><span>Attractions</span></div><div><b data-n="7800" id="istats">7,800+</b><span>Services</span></div><div><b data-n="4700" id="istata">4,700+</b><span>Places to Stay</span></div></div>
-  <div class="also"><span><i data-ico="cloud"></i>Live Weather</span><span><i data-ico="trips"></i>Ready-Made Routes</span></div>
+  <div class="also"><span><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 19a5 5 0 0 1-.4-10A7 7 0 0 1 20 11a4.1 4.1 0 0 1-1 8z" fill="currentColor"/></svg></i>Live Weather</span><span><i><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></i>Ready-Made Routes</span></div>
   <div class="ctas">
    <button class="go pri" type="button" data-go="map">Open the Map <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
    <button class="go sec" type="button" data-go="plan">Plan My Trip</button>
@@ -490,9 +494,31 @@ html.app [data-act=install],html.installed [data-act=install]{display:none!impor
   <p class="more"><a href="#" data-go="near">Places Near Me</a><a href="trip-quiz/" data-go="quiz">Take the Trip Quiz</a><a href="#" data-act="install">Get the Free App</a></p>
  </div>
 </div>
-<script>(function(){try{var k="lm_intro",t=+localStorage.getItem(k)||0;var r="";try{r=new URL(document.referrer).host}catch(_){}if(/[?&]welcome\b/.test(location.search)||!location.hash&&!/[?&](install|ask)\b/.test(location.search)&&r!==location.host&&Date.now()-t>30*864e5)document.getElementById("intro").hidden=false}catch(e){document.getElementById("intro").hidden=false}
-/* On a slow connection people tap before the map code has arrived: keep the tap, say so on the button, and run it when the app is ready (see "Welcome intro" below) */
-document.getElementById("intro").addEventListener("click",function(e){if(window.LM)return;var b=e.target.closest("[data-go],[data-act],.icard");if(!b||b.dataset.go==="quiz")return;e.preventDefault();var o=document.querySelector(".intro .wait");if(o)o.classList.remove("wait");b.classList.add("wait");window.lmTap=b})})()</script>
+<script>/* Welcome screen: everything here runs without the map app, so it shows and moves at once, also on slow phones */
+(function(){const el=document.getElementById("intro");if(!window.lmIntro)return;el.hidden=false;
+ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const words=[...el.querySelectorAll(".rot span")],stops=[...el.querySelectorAll(".stop")],legs=[...el.querySelectorAll(".leg")];let wi=0;
+ /* Each stop: its pin drops, its photo opens and the headline names it, while the route is drawn on to the next one */
+ const pic=i=>{const m=stops[i%stops.length].querySelector("img");if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}};pic(0);/* photos load one stop ahead */
+ function show(i){pic(i);pic(i+1);stops.forEach((s,j)=>s.classList.toggle("now",j===i));stops[i].classList.add("in")}
+ function next(){const a=words[wi];legs[wi].classList.add("on");wi=(wi+1)%words.length;const b=words[wi];
+  a.classList.remove("on");a.classList.add("off");b.classList.remove("off");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("off"),650);show(wi)}
+ let rt=0,st=0;
+ if(RM){stops.forEach((s,i)=>{pic(i);s.classList.add("in")});legs.forEach(l=>l.classList.add("on"));show(0)}
+ else{st=setTimeout(()=>{show(0);rt=setInterval(next,2300)},900);
+  el.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now()+400;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1200));b.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("en-US")+(k<1?"":"+");if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)})}
+ el.focus({preventScroll:true});
+ const note=item=>dataLayer.push({event:"welcome_click",item});
+ const seen=()=>{try{localStorage.setItem("lm_intro",String(Date.now()))}catch(_){}};
+ function key(e){if(e.key==="Escape")el.querySelector(".skip").click();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]:not([tabindex='-1'])")].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
+ document.addEventListener("keydown",key);
+ /* A tap made before the map app runs: say so on the button, keep it, and the app carries it out (see "Welcome screen: leaving it" below) */
+ el.addEventListener("click",e=>{if(window.LM)return;const b=e.target.closest("[data-go],[data-act],.icard");if(!b)return;
+  if(b.dataset.go==="quiz"){note("quiz");seen();return}/* a normal link */
+  e.preventDefault();if(b.dataset.act){addEventListener("DOMContentLoaded",()=>b.click(),{once:true});return}/* pwa.js answers this one */
+  const o=el.querySelector(".wait");if(o)o.classList.remove("wait");b.classList.add("wait");window.lmTap=b;if(window.lmStart)lmStart()});
+ window.lmWelcome={el,note,seen,stop(){clearTimeout(st);clearInterval(rt);document.removeEventListener("keydown",key)}};
+})()</script>
 
 <header class="top">
  <div class="ptop" id="ptop"><button class="pfab" id="pmenu" type="button" aria-label="Open menu: places, travel guides and more" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><button class="pfab" id="psearch" type="button" aria-label="Search places or towns"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span><i class="pdot" id="pdot" hidden></i></button><button class="papp" type="button" data-act="install"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 10l4.5 4.5 4.5-4.5M5 20h14"/></svg>Get App</button><button class="pfab" id="pfilt" type="button" aria-label="Filters"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><b id="pfcount"></b></button><button class="pfab me" id="pme" type="button" aria-label="Sign in or view your profile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button></div>
@@ -553,17 +579,20 @@ if(!matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)").mat
 <div class="toast" id="toast" role="status"></div>
 <noscript><p style="position:fixed;inset:auto 0 0;background:#fff;padding:16px;z-index:99">Sri Lanka Travel Map needs JavaScript for the map. Browse <a href="explore/">all places</a> or read our <a href="blog/">Sri Lanka travel guides</a>.</p></noscript>
 
-<script src="maplibre-gl.js"></script>
-<script src="pwa.js?v=69b38805" defer></script>
-<script src="supabase.js?v=54aa9c3d" defer fetchpriority="low"></script>
-<script src="social.js?v=f7ee9403" defer fetchpriority="low"></script>
-<script src="services.js?v=def5c129" defer></script>
-<script src="assets/weather.js?v=5d7b116a" defer></script>
-<script src="map-weather.js?v=f10b4751" defer></script>
-<script src="trips.js?v=c8e776a8" defer fetchpriority="low"></script>
-<script src="assistant.js?v=3684f2db" defer fetchpriority="low"></script>
+<script src="pwa.js?v=9ebefa8e" defer></script>
+<!-- Files that need the map app, run in this order after it by "Starting the map app" at the end of this page -->
+<template id="lmjs">
+<script src="supabase.js?v=54aa9c3d"></script>
+<script src="social.js?v=f7ee9403"></script>
+<script src="services.js?v=def5c129"></script>
+<script src="assets/weather.js?v=5d7b116a"></script>
+<script src="map-weather.js?v=f10b4751"></script>
+<script src="trips.js?v=c8e776a8"></script>
+<script src="assistant.js?v=3684f2db"></script>
+<script src="assets/hotjar.js?v=66ad4554"></script>
+</template>
 <script>
-{
+function lmApp(){
 const ICON={
  chat:'<path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
  drop:'<path d="M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z" fill="currentColor"/>',
@@ -1058,40 +1087,24 @@ if(!location.hash)map.fitBounds(LK,{padding:pad(),duration:0});
 (function(){const mq=matchMedia("(min-width:800px),(min-width:640px) and (max-height:500px)"),bar=document.querySelector(".searchbar");
  function place(){if(mq.matches)$("handle").after(bar);else $("chips").before(bar)}
  place();mq.addEventListener("change",()=>{place();map.resize();lockMap()});})();
-/* Welcome intro */
-(function(){const el=$("intro");if(!el||el.hidden)return;
- const words=[...el.querySelectorAll(".rot span")],stops=[...el.querySelectorAll(".stop")],legs=[...el.querySelectorAll(".leg")],isle=$("isle");let wi=0;
- el.querySelectorAll("[data-ico]").forEach(e=>{e.innerHTML=svg(e.dataset.ico,e.classList.contains("ipin")?17:20)});
- /* Each stop: its pin drops, its photo opens and the headline names it, while the route is drawn on to the next one */
- const pic=i=>{const m=stops[i%stops.length].querySelector("img");if(m.dataset.src){m.src=m.dataset.src;delete m.dataset.src}};pic(0);/* photos load one stop ahead, so they don't hold up the map code */
- function show(i){pic(i);pic(i+1);stops.forEach((s,j)=>s.classList.toggle("now",j===i));stops[i].classList.add("in")}
- function next(){const a=words[wi];legs[wi].classList.add("on");wi=(wi+1)%words.length;const b=words[wi];
-  a.classList.remove("on");a.classList.add("off");b.classList.remove("off");void b.offsetWidth;b.classList.add("on");setTimeout(()=>a.classList.remove("off"),650);show(wi)}
- let rt=0,st=0;
- if(RM){stops.forEach((s,i)=>{pic(i);s.classList.add("in")});legs.forEach(l=>l.classList.add("on"));show(0)}
- else{st=setTimeout(()=>{show(0);rt=setInterval(next,2300)},900);
-  el.querySelectorAll(".stats b").forEach(b=>{const n=+b.dataset.n,t0=performance.now()+400;const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/1200));b.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString("en-US")+(k<1?"":"+");if(k<1)requestAnimationFrame(f)};b.textContent="0";requestAnimationFrame(f)})}
- el.focus({preventScroll:true});
+/* Welcome screen: leaving it */
+(function(){const W=window.lmWelcome;if(!W)return;const el=W.el,isle=$("isle");
  /* Put the drawn island exactly over the island on the real map */
  function land(){map.setPadding(0);const c=map.getContainer(),f=islandFit(pad(),c.clientWidth,c.clientHeight);if(!f)return false;map.jumpTo(f);
   const m=c.getBoundingClientRect(),r=isle.getBoundingClientRect(),a=map.project([79.697,9.826]),b=map.project([81.885,5.924]);if(!r.width||!(b.x>a.x))return false;
   isle.style.transform=`translate(${m.left+a.x-r.left}px,${m.top+a.y-r.top}px) scale(${(b.x-a.x)/r.width})`;return true}
- function seen(){try{localStorage.setItem("lm_intro",String(Date.now()))}catch(_){}}
- function close(then){if(el.classList.contains("out"))return;seen();
-  clearTimeout(st);clearInterval(rt);document.removeEventListener("keydown",key);
+ function close(then){if(el.classList.contains("out"))return;W.seen();W.stop();
   let fly=false;if(!then&&!RM)try{fly=land()}catch(_){}
   if(fly)el.classList.add("land-on");el.classList.add("out");
   setTimeout(()=>{el.hidden=true;el.remove()},RM?0:fly?1300:380);
   if(then)then();else if(desktop())setTimeout(()=>$("q").focus({preventScroll:true}),RM?0:1300);/* not on phones: focusing search opens the list full screen */}
- function key(e){if(e.key==="Escape")close();else if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([tabindex='-1']),a[href]:not([tabindex='-1'])")].filter(x=>x.offsetParent);const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i===-1||i===f.length-1)){e.preventDefault();f[0].focus()}}}
- document.addEventListener("keydown",key);
  el.addEventListener("click",e=>{const c=e.target.closest(".icard"),g=e.target.closest("[data-go]");
-  if(c||g)(window.dataLayer=window.dataLayer||[]).push({event:"welcome_click",item:c?"photo":g.dataset.go});
+  if(c||g)W.note(c?"photo":g.dataset.go);
   if(c){e.preventDefault();close(()=>{const go=()=>byId[c.dataset.id]&&openPlace(c.dataset.id);P.length?go():setTimeout(go,800)});return}
-  if(!g)return;const v=g.dataset.go;if(v==="quiz"){seen();return}/* a normal link */
+  if(!g)return;const v=g.dataset.go;if(v==="quiz"){W.seen();return}/* a normal link */
   e.preventDefault();if(v==="near")close(()=>$("near").click());else if(v==="plan")close(()=>goTab("plan"));else close()});
- /* A tap made before this code arrived */
- const w=window.lmTap;if(w){w.classList.remove("wait");const go=()=>w.click();w.dataset.act?addEventListener("DOMContentLoaded",go,{once:true}):setTimeout(go,0)}
+ /* A tap made before this code ran: carry it out once the map has its places, so the island lands on a finished map. After 2.5 seconds, don't wait any longer. */
+ const t0=Date.now();(function run(){const w=window.lmTap;if(!w)return;if(!(ready&&P.length)&&Date.now()-t0<2500)return setTimeout(run,60);w.classList.remove("wait");w.click()})()
 })();
 fetch("places.json").then(r=>r.json()).then(list=>{
  const dup=list.filter(p=>p.dup_of);P=list.filter(p=>!p.dup_of).map((p,i)=>(p.n=i,p._s=(p.name+" "+p.district+" "+p.nearest_town+" "+p.subcategory+" "+p.category+alsoFind(p)).toLowerCase(),p));
@@ -1103,6 +1116,26 @@ fetch("places.json").then(r=>r.json()).then(list=>{
  document.dispatchEvent(new CustomEvent("lm:ready"));
 }).catch(()=>{$("count").textContent="Couldn't load places. Please refresh."});
 }
+/* ---------- Starting the map app ----------
+   Drawing the map keeps a phone's processor busy for seconds, so it doesn't start behind the welcome screen, where nobody sees it and it makes the animation stutter.
+   It starts at the first touch or key press, when the mouse reaches a button, or after the animation has gone round once. Its files are fetched before that, once the page has loaded.
+   Without the welcome screen it starts straight away. */
+(function(){let begun=false;const H=document.head,loaded=new Promise(f=>document.readyState==="complete"?f():addEventListener("load",f,{once:true}));
+ const add=(src,o)=>new Promise((ok,no)=>{const s=document.createElement("script");s.async=false;Object.assign(s,o);s.onload=ok;s.onerror=no;s.src=src;H.appendChild(s)});
+ const css=()=>new Promise(ok=>{const l=document.createElement("link");l.rel="stylesheet";l.href="maplibre-gl.css";l.onload=l.onerror=ok;H.insertBefore(l,H.querySelector("style"))});/* before our own styles, which adjust it */
+ window.lmStart=function(){if(begun)return;begun=true;lmFetch();
+  const files=[...document.getElementById("lmjs").content.querySelectorAll("script")].map(s=>s.getAttribute("src"));
+  Promise.all([add("maplibre-gl.js"),css()]).then(()=>{lmApp();
+   return Promise.all(files.filter(f=>!/hotjar/.test(f)).map(f=>add(f).catch(()=>{})))}).then(()=>{document.dispatchEvent(new CustomEvent("lm:app"));return loaded}).then(()=>{
+   /* Ads, Google's consent message and heatmaps come last */
+   add("https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855",{async:true,crossOrigin:"anonymous"}).catch(()=>{});files.filter(f=>/hotjar/.test(f)).forEach(f=>add(f).catch(()=>{}))})
+  .catch(e=>{if(window.LM)throw e;/* no connection: let the visitor tap again */begun=false;const w=document.querySelector(".intro .wait");if(w)w.classList.remove("wait");window.lmTap=null})};
+ if(!window.lmWelcome||window.lmTap)return lmStart();
+ const el=lmWelcome.el;loaded.then(()=>setTimeout(lmFetch,300));
+ ["pointerdown","keydown"].forEach(n=>addEventListener(n,lmStart,{once:true,passive:true}));
+ el.addEventListener("pointerover",e=>{if(e.target.closest("button,.icard"))lmStart()},{passive:true});
+ setTimeout(lmStart,15000);
+})();
 </script>
 </body>
 </html>
