@@ -2,9 +2,11 @@
 Called from build_pages.py with its helpers in `g`. Also gives place pages, district pages, category pages and the map app their
 "Things to do nearby" links."""
 import json, os
+from title_case import title
 from urllib.parse import quote
 from experiences_data import ACT, PHOTOS, CHECKED, ALL
 from practical_pages import nice, stale
+from tours_data import TOURS, ALL_TOURS, link as viator
 
 MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 POT = '<svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM2 11h20M9 7c0-1.500 1.500-1.500 1.500-3M13.500 7c0-1.500 1.500-1.500 1.500-3"/></svg>'
@@ -40,6 +42,16 @@ def link(g, a, sub, up):
     """Small card that links to an activity page."""
     e = g["e"]
     return f'<a class="xp" href="{up}experiences/{a["slug"]}.html" style="--c:{a["color"]}"><i>{g["icon"](a.get("ico", a["cat"]), 20)}</i><span><b>{e(a["name"])}</b><small>{e(sub)}</small></span></a>'
+
+NOTE = '<p class="affnote">These are affiliate links to Viator. If you book through one, we may earn a commission, at no extra cost to you. <a href="../terms.html#tours">How this works</a></p>'
+def tour_block(g, a):
+    """Tours on Viator for one activity. rel="sponsored" tells search engines that these are paid links."""
+    e = g["e"]
+    L = "".join(f'<li><a class="tour" href="{e(viator(p, a["slug"]))}" rel="sponsored nofollow noopener" target="_blank" data-tour="{e(p.rsplit("-", 1)[1])}"><span><b>{e(title(t))}</b><small>{e(w)} · {e(d)}</small></span><span class="tgo">See on Viator</span></a></li>' for t, w, d, p in TOURS.get(a["slug"], []))
+    return f"""<h2 id="tours">Tours you can book</h2>
+{NOTE}
+<ul class="tours">{L}</ul>
+<p class="small">We have not taken these tours ourselves. Before you pay, read the recent reviews on Viator and check the price, what is included and the cancellation terms.</p>""" if L else ""
 
 def place_block(g, p):
     L = nearby(p["lat"], p["lon"], g["by"], g["km"])
@@ -124,7 +136,7 @@ def build(g):
 {hero}
 <div class="quick"><strong>Quick answer</strong><p>{e(a['quick'])}</p></div>
 <dl class="facts">{''.join(f'<div><dt>{e(x)}</dt><dd>{e(y)}</dd></div>' for x, y in a['facts'])}</dl>
-<nav class="jump" aria-label="On this page"><a href="#where">Where to go</a><a href="#how">What happens</a><a href="#book">Before you book</a><a href="#safe">Stay safe</a><a href="#faq">Questions</a></nav>
+<nav class="jump" aria-label="On this page"><a href="#where">Where to go</a><a href="#how">What happens</a><a href="#book">Before you book</a>{"<a href=" + chr(34) + "#tours" + chr(34) + ">Tours</a>" if slug in TOURS else ""}<a href="#safe">Stay safe</a><a href="#faq">Questions</a></nav>
 {''.join(f'<p>{e(x)}</p>' for x in a['intro'])}
 {now}
 <h2 id="where">Where to go</h2>
@@ -135,6 +147,7 @@ def build(g):
 <h2 id="book">Before you book: questions to ask</h2>
 <ul class="picks">{ul(a['ask'])}</ul>
 <p>{cost}</p>
+{tour_block(g, a)}
 <h2 id="safe">Stay safe and be kind</h2>
 <ul class="picks">{ul(a['safe'])}</ul>{src}
 <p>In an emergency, call 1990 for an ambulance. Sri Lanka Tourism answers questions on 1912, day and night.</p>
@@ -147,7 +160,7 @@ def build(g):
 <div class="acards">{''.join(acard(BY[x]) for x in a['related'])}</div>
 <p><a href="./">All things to do in Sri Lanka</a></p>
 <h2>Guides for your trip</h2><ul class="more">{extra}{''.join(f'<li><a href="../blog/{x}.html">{e(PBY[x]["title"])}</a></li>' for x in a['guides'])}</ul>
-<p class="small">We are not a tour company, and nobody pays to be on this page. Know a good local operator, or see a mistake? <a href="mailto:{g['CONTACT']}?subject={quote(a['name'])}">Tell us</a>.</p>
+<p class="small">We are not a tour company. We choose the places and the advice on this page ourselves, and only the Viator links earn us a commission. Know a good local operator, or see a mistake? <a href="mailto:{g['CONTACT']}?subject={quote(a['name'])}">Tell us</a>.</p>
 </article>
 {JS}"""
         assert len(a["title"]) <= 60 and len(a["desc"]) <= 155, (slug, len(a["title"]), len(a["desc"]))
@@ -186,7 +199,8 @@ def build(g):
 <h2>Frequently asked questions</h2>
 {faq_html(faq)}
 <h2>Plan the rest</h2><ul class="more"><li><a href="../routes/">Ready-made routes, 3 to 21 days</a></li><li><a href="../months/">Where to go this month</a></li><li><a href="../ticket-prices/">Ticket prices and opening hours</a></li><li><a href="../budget/">Travel budget calculator</a></li></ul>
-<p class="small">We are not a tour company, and nobody pays to be on these pages. Last updated %%UPDATED%%</p>
+<h2>Book a tour</h2><p>Each guide above lists a few tours you can book online. You can also <a href="{e(viator(ALL_TOURS, "things-to-do"))}" rel="sponsored nofollow noopener" target="_blank" data-tour="all">see all Sri Lanka tours on Viator</a>.</p>{NOTE}
+<p class="small">We are not a tour company. We choose the places and the advice on these pages ourselves, and only the Viator links earn us a commission. Last updated %%UPDATED%%</p>
 </section>
 {JS}"""
     il = {"@context": "https://schema.org", "@type": "ItemList", "name": "Things to do in Sri Lanka", "itemListElement": [{"@type": "ListItem", "position": i, "name": a["name"], "url": f'{BASE}experiences/{a["slug"]}.html'} for i, a in enumerate(ACT, 1)]}

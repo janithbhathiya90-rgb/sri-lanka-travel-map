@@ -2,6 +2,10 @@
 (function(){
   var now=new Date().getMonth()+1;
   document.querySelectorAll('.mbar [data-m="'+now+'"]').forEach(function(x){x.classList.add("cur")});
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest&&ev.target.closest("a[data-tour]");
+    if(a&&window.dataLayer)dataLayer.push({event:"tour_click",tour:a.dataset.tour,page:location.pathname});
+  });
   var sel=document.getElementById("xm");if(!sel)return;
   var cards=[].slice.call(document.querySelectorAll("#acards .acard"));
   cards.forEach(function(c,i){c._i=i;c._w=c.querySelector(".when").textContent;c._s=JSON.parse(c.dataset.spots)});
