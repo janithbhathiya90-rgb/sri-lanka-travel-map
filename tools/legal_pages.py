@@ -28,9 +28,8 @@ def pages():
 </ul>
 <p>We use this only to run Sri Lanka Travel Map: to show your posts, keep your trips in sync across devices, rank the leaderboard, and keep the community safe. We don't sell your data and we don't use it for advertising.</p>
 <p>Photos are resized in your browser before upload. Resizing usually removes hidden photo details such as GPS location, but check your photo if that matters to you.</p>
-<h2 id="hotjar">How we see what works on the site</h2>
-<p>We use Hotjar, a service from Contentsquare, to learn how people use the site so we can improve it. It records things like the pages you open, taps, clicks and scrolling, and your device and browser type, and it can replay a visit. It uses cookies and browser storage to recognise repeat visits for up to 13 months. What you type into forms is hidden before it is sent. Contentsquare explains more in its <a href="https://contentsquare.com/privacy-center/" rel="noopener">privacy center</a>.</p>
-<p>If you visit from the European Economic Area, the UK or Switzerland, Hotjar only runs if you accept analytics cookies in the consent message. You can change your choice with "Cookie settings" at the bottom of any place or guide page, or in the map menu.</p>
+<h2 id="analytics">How we see what works on the site</h2>
+<p>We use Google Analytics to count visits and see which pages and buttons are used, so we can improve the site. It uses cookies and receives details such as the pages you open, your device and browser type and your approximate location. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>. The consent rules under "Advertising" below cover these cookies too.</p>
 <h2>Links to hotels and booking sites</h2>
 <p>Our <a href="stays/">places to stay</a> list and the page of each stay link to hotels' own websites. These are ordinary links and we don't earn a commission from them. Those sites have their own privacy policies.</p>
 <h2 id="hotels">Hotel prices and links through Stay22</h2>
