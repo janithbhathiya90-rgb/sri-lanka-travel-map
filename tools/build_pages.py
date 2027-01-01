@@ -20,7 +20,7 @@ import planner_pages, months_pages, route_pages, map_pages, stays_page
 from stay_towns import STAY_TOWNS
 import quiz
 from title_case import title as tcase, page as tpage
-import experience_pages, plan_page, near_page
+import experience_pages, plan_page, near_page, tour_blocks
 try:
     from PIL import Image
 except ImportError:
@@ -156,6 +156,7 @@ STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
 
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
+    tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n' if 'class="tourbox"' in body else ""
     if card: og_img = share_card(path, og_img, card)
     up = "../"*depth
     home = up or "./"
@@ -196,7 +197,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap">
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="icon" href="{up}icons/favicon-32.png" sizes="32x32"><link rel="icon" href="{up}icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{up}icons/apple-touch-icon.png"><link rel="manifest" href="{up}manifest.webmanifest"><meta name="theme-color" content="#ffffff">
-{head}{ld}
+{head}{tourcss}{ld}
 </head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWQ9JD6Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -423,6 +424,7 @@ for p in P:
 <p class="lead">{e(summary)}</p>
 {('<dl class="facts">'+''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in facts)+'</dl>') if facts else ''}
 <h2>About {e(nm)}</h2><p>{linkify(NOTES.get(p["id"], desc), p["id"])}</p>
+{tour_blocks.for_place(p, km, f"place-{p['slug']}"[:60]) if p["id"] in NOTES and not thin(p) else ""}
 {f'<h2>How to get to {e(nm)}</h2><p>{linkify(p["access"], p["id"], limit=2)}</p>' if p['access'] else ''}
 {fee_section(p) if fee else ''}
 {f'<h2>Best time to visit</h2><p>{e(p["best_time"])}</p>' if p['best_time'] else ''}
@@ -571,6 +573,7 @@ def town_guide(d, h, g, cr_html, lead, lists):
 <ol class="plan">{''.join(f'<li><b>{e(a)}</b><p>{link(b)}</p></li>' for a, b in g["plan"])}</ol>
 <p><b>How long to stay:</b> {e(g["days"])}</p>
 {''.join(f'<h2>{e(a)}</h2>' + ''.join(f'<p>{link(x)}</p>' for x in b) for a, b in g.get("extra", []))}
+{tour_blocks.for_district(d, t, f"town-{slug(t)}")}
 <h2 id="places">Best places in and around {e(t)}</h2>
 <ul class="picks">{''.join(f'<li><a href="../place/{p["slug"]}.html"><b>{e(p["name"])}</b></a> <small>({e(away(p))})</small>: {e(lead2(p["description"]))}</li>' for p in picks)}</ul>
 <p class="small">Distances are straight lines from {e(g["centre"])}, so the road is longer.</p>
@@ -819,6 +822,7 @@ for post, items, intro, outro in BUILT:
 {''.join(f'<p class="lead">{linkify(x, limit=lim, seen=seen)}</p>' if i==0 else f'<p>{linkify(x, limit=lim, seen=seen)}</p>' for i,x in enumerate(intro))}
 {before}
 {table}
+{tour_blocks.for_guide(post['slug'])}
 {''.join(secs)}
 {('<h2>More places on the map</h2><p>These spots are on the map but we have not checked their details yet. If you visit one, share a photo and tips.</p><ul class="more">' + ''.join(f'<li>{maplink(it["p"])} · {e(it["p"]["subcategory"])}, {e(it["p"]["district"])} District</li>' for it in more) + '</ul>') if more else ''}
 {''.join(f'<p>{out_links(linkify(x, limit=lim, seen=seen), post["slug"])}</p>' for x in outro)}

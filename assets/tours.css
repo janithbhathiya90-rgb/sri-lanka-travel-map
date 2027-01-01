@@ -1,0 +1,11 @@
+/* Bookable tours (tools/tour_blocks.py). The golden yellow is for these buttons too, so that they stand out from the sky blue ones (Janith, 2027-01-01). */
+.tourbox{margin:26px 0;padding:18px;border:2px solid var(--acc);border-radius:22px;background:#fff8e8;scroll-margin-top:80px}
+.tourbox h2{margin:0 0 4px}
+.affnote{margin:0 0 12px;color:var(--mute);font-size:14px;line-height:1.5}.affnote:last-child{margin:12px 0 0}
+.tours{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tour{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px;padding:12px 14px 12px 16px;border:1px solid #f0dfb4;border-radius:16px;background:#fff;color:inherit;text-decoration:none}
+.tour:hover{border-color:var(--acc)}.tour:hover .tgo{filter:brightness(1.05)}
+.tour b{display:block;font-size:17px;line-height:1.3}.tour small{display:block;color:var(--mute);font-size:14px;line-height:1.4;margin-top:3px}
+.tgo{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:var(--ink);font-weight:700;font-size:15px;white-space:nowrap}
+.jump .tchip{background:var(--acc);border-color:var(--acc)}
+@media(max-width:600px){.tourbox{padding:16px 12px}.tgo{padding:0 14px}}
