@@ -3,7 +3,7 @@ Called from build_pages.py with its helpers in `g`.
 
 routes.json (repo root) is the source for the route text and is also read by other features, such as the trip quiz.
 After changing a day's stops or base, run tools/route_legs.py to refresh distances and the lines in routes/geo/."""
-import thumbs
+import thumbs, tour_blocks
 import base64, json, os
 
 # Places reached on foot, by boat or by jeep: directions go to the trailhead, jetty or park gate instead.
@@ -158,6 +158,7 @@ def build(g):
 <h2 id="plan">The plan at a glance</h2>
 <div class="tblwrap"><table class="tbl"><caption>{e(r['title'].split(':')[0])}: day by day</caption><thead><tr><th scope="col">Day</th><th scope="col">Plan</th><th scope="col">Driving</th><th scope="col">Night</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p class="small">Distances and times are our estimates for normal daytime traffic, without stops. Add time for rain, long weekends and hill roads.</p>
+{tour_blocks.for_route(r)}
 {''.join(secs)}
 <h2>When to do this route</h2>
 <p><b>Best time: {e(r['best_time'])}.</b> {linkify(r['notes']['season'], limit=400, seen=seen)}</p>

@@ -17,7 +17,7 @@ TOURS = {
   ("Surf school lesson on the bay", "Weligama", "1.5 hours", "/tours/Galle/Ride-a-Wave-Surf-School/d22288-411209P1"),
   ("Private lesson or surf guiding", "Weligama", "1.5 hours", "/tours/Galle/Surf-with-Apple/d22288-5508206P1")],
  "scuba-diving": [
-  ("First dive for beginners", "Unawatuna", "3 hours", "/tours/Galle/Discover-SCUBA-Diving-in-Beautiful-Unawatuna-Bay/d22288-180321P3"),
+  ("First scuba dive for beginners", "Unawatuna", "3 hours", "/tours/Galle/Discover-SCUBA-Diving-in-Beautiful-Unawatuna-Bay/d22288-180321P3"),
   ("Dive trip from Unawatuna", "Unawatuna", "4 hours", "/tours/Galle/Scuba-Diving-at-Unawatuna/d22288-139033P1"),
   ("PADI Open Water course", "Nilaveli", "4 days", "/tours/Sri-Lanka/PADI-OPEN-WATER-DIVER-COURSE/d19-124100P12")],
  "snorkelling": [
@@ -34,14 +34,14 @@ TOURS = {
  "cooking-classes": [
   ("Cooking class in town", "Ella", "2 hours", "/tours/Ella/Ella-Sri-Lanka-Cooking-Class/d60470-5527354P1"),
   ("Cooking class in a family restaurant", "Unawatuna", "3 hours", "/tours/Galle/cooking-class/d22288-139611P1"),
-  ("Private class with hotel transfers", "Kandy", "3 hours", "/tours/Kandy/Private-Traditional-Sri-Lankan-Cooking-Class-in-Kandy-with-Hotel-Transfers/d22283-367462P1"),
-  ("Organic cooking in a home kitchen", "Sigiriya", "2 hours", "/tours/Sigiriya/Organic-cooking-class-and-lessons/d25903-218001P2")],
+  ("Private cooking class with transfers", "Kandy", "3 hours", "/tours/Kandy/Private-Traditional-Sri-Lankan-Cooking-Class-in-Kandy-with-Hotel-Transfers/d22283-367462P1"),
+  ("Cooking class in a home kitchen", "Sigiriya", "2 hours", "/tours/Sigiriya/Organic-cooking-class-and-lessons/d25903-218001P2")],
  "village-experiences": [
   ("Village tour with ox cart, boat and lunch", "Sigiriya", "3 hours", "/tours/Sigiriya/Private-Village-Tour-Including-Traditional-Sri-Lankan-Lunch/d25903-16052P188"),
-  ("Village by bicycle, with lunch", "Sigiriya", "2.5 hours", "/tours/Sigiriya/Sigiriya-Cycle-Tour-Explore-Village-Life-in-Sigiriya-and-Enjoy-a-Village-Lunch/d25903-184419P7")],
+  ("Village bike tour with lunch", "Sigiriya", "2.5 hours", "/tours/Sigiriya/Sigiriya-Cycle-Tour-Explore-Village-Life-in-Sigiriya-and-Enjoy-a-Village-Lunch/d25903-184419P7")],
  "tea-factory-tours": [
   ("Halpewatte tea factory tour", "Ella", "1 hour", "/tours/Ella/Uva-Halpewatta-Tea-Factory-Tour-in-Ella-Srilanka/d60470-234013P1"),
-  ("Labookellie factory and tasting", "Nuwara Eliya", "1 hour 45 minutes", "/tours/Nuwara-Eliya/Labookellie-Tea-Factory-Tour-from-Nuwara-Eliya/d33889-366731P6"),
+  ("Labookellie tea factory and tasting", "Nuwara Eliya", "1 hour 45 minutes", "/tours/Nuwara-Eliya/Labookellie-Tea-Factory-Tour-from-Nuwara-Eliya/d33889-366731P6"),
   ("Tea fields and factory walk", "Hatton", "3 hours", "/tours/Central-Sri-Lanka/Tea-Tour-and-Tea-Factoury/d28132-329396P1")],
  "cycling-and-trekking": [
   ("Lagoon and village bike ride", "Galle", "2 to 3 hours", "/tours/Galle/Lagoon-and-Village-Cycling-Tour/d22288-8037P1"),
@@ -51,4 +51,44 @@ TOURS = {
  "cultural-shows": [
   ("Dance and fire show with tuk-tuk ride", "Kandy", "1 hour", "/tours/Kandy/Exciting-evening-with-Fire-Dancing-cultural-show/d22283-108917P220"),
   ("Lake Club dance show", "Kandy", "2 hours", "/tours/Kandy/Kandy-Lake-Club-Cultural-Dance-Show-Experience/d22283-420105P19")],
+}
+
+# Where each tour happens: (lat, lon, district, place ids it visits). Used to show a tour on pages about places close to it.
+WHERE = {
+ "Weligama": (5.971, 80.425, "Matara", {"B-024", "WS-002"}), "Mirissa": (5.948, 80.455, "Matara", {"B-025", "WL-026"}),
+ "Unawatuna": (6.010, 80.248, "Galle", {"B-017", "WS-010"}), "Galle": (6.032, 80.217, "Galle", {"HE-056"}),
+ "Nilaveli": (8.690, 81.190, "Trincomalee", {"WS-009"}), "Trincomalee": (8.610, 81.220, "Trincomalee", {"WS-009"}),
+ "Udawalawe": (6.4745, 80.8786, "Ratnapura", {"WL-002"}), "Yala": (6.281, 81.404, "Hambantota", {"WL-001"}), "Wilpattu": (8.334, 80.165, "Puttalam", {"WL-007"}),
+ "Minneriya or Kaudulla": (8.0365, 80.800, "Polonnaruwa", {"WL-004", "WL-005"}),
+ "Ella": (6.8745, 81.0465, "Badulla", set()), "Nuwara Eliya": (6.970, 80.770, "Nuwara Eliya", set()), "Hatton": (6.840, 80.620, "Nuwara Eliya", set()),
+ "Kandy": (7.2936, 80.6413, "Kandy", {"HE-013"}), "From Kandy": (7.450, 80.800, "Kandy", set()), "Knuckles": (7.450, 80.800, "Kandy", set()),
+ "Sigiriya": (7.957, 80.760, "Matale", {"HE-001"}), "Anuradhapura": (8.350, 80.396, "Anuradhapura", {"HE-003", "HE-004"}),
+}
+# Tours at sea only run well in season.
+SEASON = {"Weligama": "November to April", "Mirissa": "November to April", "Unawatuna": "November to April", "Nilaveli": "May to September", "Trincomalee": "May to September"}
+SEA = {"surfing-lessons", "scuba-diving", "snorkelling", "whale-watching"}
+# Travel guides (blog/) that show tours: slug -> (heading, product codes).
+GUIDES = {
+ "things-to-do-in-ella": ("Tours in Ella", ["5527354P1", "234013P1"]),
+ "things-to-do-in-mirissa": ("Tours in Mirissa and Weligama", ["420368P1", "345879P4", "117305P1"]),
+ "places-to-visit-in-sigiriya-and-dambulla": ("Tours near Sigiriya", ["16052P188", "323105P2", "218001P2"]),
+ "cultural-triangle-sri-lanka-guide": ("Tours in the Cultural Triangle", ["5597366P4", "323105P2", "16052P188"]),
+ "sri-lanka-national-parks-and-wildlife": ("Safaris you can book", ["337947P1", "86951P2", "227066P136", "323105P2"]),
+ "hiking-places-near-kandy": ("Guided hikes near Kandy", ["5570430P1", "232261P2"]),
+ "best-beaches-in-sri-lanka-by-season": ("Tours on the coast", ["345879P4", "420368P1", "124100P31"]),
+}
+# Ready-made routes: (day, product code), chosen to fit where the route is that day. Check them when a route's days change.
+ROUTE_TOURS = {
+ "sri-lanka-3-day-itinerary": [(1, "218001P2"), (2, "108917P220")],
+ "sri-lanka-5-day-itinerary": [(2, "108917P220"), (3, "366731P6"), (4, "5527354P1")],
+ "sri-lanka-7-day-itinerary": [(2, "323105P2"), (3, "108917P220"), (4, "366731P6"), (6, "5527354P1")],
+ "sri-lanka-10-day-itinerary": [(2, "323105P2"), (3, "108917P220"), (5, "366731P6"), (7, "5527354P1"), (9, "86951P2"), (10, "420368P1")],
+ "sri-lanka-14-day-itinerary": [(2, "5597366P4"), (4, "323105P2"), (6, "108917P220"), (10, "5527354P1"), (12, "86951P2"), (13, "420368P1")],
+ "sri-lanka-21-day-itinerary": [(8, "124100P31"), (9, "323105P2"), (11, "108917P220"), (15, "5527354P1"), (18, "86951P2"), (20, "420368P1")],
+ "cultural-triangle-route": [(2, "5597366P4"), (3, "218001P2"), (5, "108917P220")],
+ "hill-country-route": [(2, "108917P220"), (3, "366731P6"), (5, "5527354P1")],
+ "southern-coast-route": [(2, "180321P3"), (3, "345879P4"), (4, "420368P1")],
+ "northern-sri-lanka-route": [(1, "5597366P4")],
+ "wildlife-and-nature-route": [(2, "227066P136"), (5, "337947P1"), (6, "86951P2"), (7, "420368P1")],
+ "adventure-route": [(7, "345879P4")],
 }
