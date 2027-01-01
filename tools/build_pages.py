@@ -972,6 +972,7 @@ ix2 = re.sub(r"/\*MPICKS\*/.*?/\*END\*/", lambda m: f"/*MPICKS*/{mj}/*END*/", ix
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*XP\*/.*?/\*END\*/", lambda m: f"/*XP*/{xj}/*END*/", ix2, flags=re.S)
+ix2 = re.sub(r"/\*VT\*/.*?/\*END\*/", lambda m: f"/*VT*/{json.dumps(tour_blocks.app_data(), ensure_ascii=False, separators=(chr(44), chr(58)))}/*END*/", ix2, flags=re.S)
 order = MAP_FIRST + [t for _, ts in LIVE_TOWNS for t in ts if t not in MAP_FIRST]
 wj = json.dumps([[t, LIVE[t]["lat"], LIVE[t]["lon"], LIVE[t].get("alt", 0), wlink(t, "")] for t in order], ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*WT\*/.*?/\*END\*/", lambda m: f"/*WT*/{wj}/*END*/", ix2, flags=re.S)
