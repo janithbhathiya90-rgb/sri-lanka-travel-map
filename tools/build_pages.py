@@ -155,6 +155,16 @@ WRITTEN = {f'place/{p["slug"]}.html' for p in P if p["id"] in NOTES}
 STAY_PATHS = {f"stays/{slug(t['town'])}.html" for t in STAY_TOWNS}
 GUIDE_PATHS = {f"explore/{slug(d)}-district.html" for d in TOWN_GUIDES}
 
+# The page footer: four short columns. Everything else is one tap away on /explore/, /plan/ and /blog/, so keep it at eight links a column.
+_T = {x[0]: x[1] for x in PLAN}
+FOOT = [
+    ("Explore", [(f"explore/{CSLUG[c]}.html", c) for c, _ in CATS] + [("explore/", "All places")]),
+    ("Plan your trip", [(k, _T[k]) for k in ("trip-quiz/", "routes/", "long-weekends/", "months/", "events/", "weather/", "maps/")] + [("plan/", "All planning tools")]),
+    ("Stay and get around", [(k, _T[k]) for k in ("stays/", "experiences/", "near-me/", "budget/", "ticket-prices/", "trains/", "buses/")]),
+    ("Travel guides", [("blog/places-to-visit-in-sri-lanka.html", "Best places to visit"), ("blog/best-time-to-visit-sri-lanka.html", "Best time to visit"), ("blog/things-to-do-in-ella.html", "Things to do in Ella"),
+        ("blog/kandy-to-ella-train.html", "Kandy to Ella train"), ("blog/horton-plains-worlds-end-guide.html", "Horton Plains guide"), ("magazine/", _T["magazine/"]), ("blog/", f"All {len(POSTS)} guides")]),
+]
+
 def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="website", robots=None, og_alt=None, card=None, head=""):
     body = book_blocks.fill(path, body, "noindex" in (robots or ""))
     tourcss = f'<link rel="stylesheet" href="{"../"*depth}assets/tours.css">\n' if 'class="tourbox' in body or 'hprice' in body or path.startswith("stay/") else ""
@@ -165,10 +175,8 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     home = up or "./"
     sec = path.split("/")[0]
     cur = lambda k: ' aria-current="page"' if sec == k else ''
-    foot_cats = " · ".join(f'<a href="{up}explore/{CSLUG[c]}.html">{e(c)}</a>' for c,_ in CATS)
-    foot_plan = "".join(f'<p><b>{e(t)}</b>' + " · ".join(f'<a href="{up}{x[0]}">{e(x[1])}</a>' for x in rows) + '</p>' for t, _, rows in GROUPS)
-    foot_post = [f'<li><a href="{up}blog/{q["slug"]}.html">{e(q["title"])}</a></li>' for q in POSTS]
-    foot_posts = f'<ul>{"".join(foot_post[:5])}</ul><details><summary>{len(foot_post)-5} more guides</summary><ul>{"".join(foot_post[5:])}</ul></details>'
+    fcol = lambda t, links: f'<div><h2 class="fh">{e(t)}</h2><ul>' + "".join(f'<li><a href="{up}{h}">{e(n)}</a></li>' for h, n in links) + '</ul></div>'
+    foot_cols = "".join(fcol(t, links) for t, links in FOOT)
     keep = "" if path in NO_HOTJAR else plan_page.keep_planning(path, up)
     canon = BASE + path
     og = BASE + og_img if og_img else BASE + "icons/share.jpg"
@@ -178,7 +186,7 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
     # Google AdSense (Janith, 2026-12-16): content pages only, never the map app, 404 or legal pages. See has_ads().
     show_ads = has_ads(path, robots)
     ads = "" if not show_ads else '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1171012712253855" crossorigin="anonymous"></script>\n'
-    cookie = "" if not show_ads else ' · <a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
+    cookie = "" if not show_ads else '<a href="'+up+'privacy.html#advertising" onclick="return lmConsent()">Cookie settings</a>'
     hotjar = "" if path in NO_HOTJAR or path.startswith("stay/") else f'<script defer src="{up}assets/hotjar.js"></script>\n'
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     return f"""<!DOCTYPE html>
@@ -208,11 +216,10 @@ def layout(title, desc, path, body, depth, og_img=None, jsonld=None, kind="websi
 <header class="nav"><div class="wrap"><a class="logo" href="{home}"><i></i>{SITE}</a>
 <nav aria-label="Main"><a href="{home}">Map</a><a href="{up}explore/"{cur("explore")}>Places</a><a href="{up}plan/"{' aria-current="page"' if sec in PLAN_SECS else ""}>Plan</a><a href="{up}magazine/"{cur("magazine") or cur("blog")}>Magazine</a></nav></div></header>
 <main>{body}</main>
-{keep}<footer class="foot"><div class="wrap"><p><strong>{SITE}</strong> is a free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage, made for travellers.</p>
-<div class="fcols"><div><h2 class="fh">Explore</h2><p><a href="{home}">Open the map</a> · <a href="{up}explore/">All places</a> · <a href="{up}blog/">All travel guides</a></p><p>{foot_cats}</p><h2 class="fh"><a href="{up}plan/">Plan your trip</a></h2>{foot_plan}</div>
-<div><h2 class="fh">Travel guides</h2>{foot_posts}</div></div>
-<p class="small"><a href="{home}?install">Get the free app</a> · <a href="{up}about.html">About us</a> · <a href="mailto:{CONTACT}">Contact</a> · <a href="{up}privacy.html">Privacy</a> · <a href="{up}terms.html">Terms</a> · <a href="{up}community.html">Community rules</a>{cookie}</p>
-<p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.</p>{'<p class="small">Some hotel and tour links are affiliate links. If you book through one, we may earn a commission, at no extra cost to you. <a href="' + up + 'terms.html#hotels">How this works</a></p>' if s22 else ''}</div></footer>
+{keep}<footer class="foot"><div class="wrap"><p class="fbrand"><strong>{SITE}</strong><span>A free map of Sri Lanka's waterfalls, beaches, hikes, campsites, wildlife and heritage.</span></p>
+<div class="fgrid">{foot_cols}</div>
+<p class="flegal"><a href="{home}?install">Get the free app</a><a href="{up}about.html">About us</a><a href="mailto:{CONTACT}">Contact</a><a href="{up}privacy.html">Privacy</a><a href="{up}terms.html">Terms</a><a href="{up}community.html">Community rules</a>{cookie}</p>
+<p class="small">Place data: OpenStreetMap contributors, Wikidata, GeoNames. Photos: Wikimedia Commons (credited on each page). Always check local conditions before you go.{' Some hotel and tour links are affiliate links. If you book through one, we may earn a commission, at no extra cost to you. <a href="' + up + 'terms.html#hotels">How this works</a>' if s22 else ''}</p></div></footer>
 </body></html>"""
 
 SHARE = '<button class="btn" type="button" onclick="var t=this,c=document.querySelector(\'link[rel=canonical]\'),u=c?c.href:location.href;if(navigator.share){navigator.share({title:document.title,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){t.textContent=\'Link copied\'})}">Share</button>'
