@@ -65,6 +65,9 @@ Promise.all([get("../stays.json"), get("near.json"), get("../stays/pages.json")]
   enquiry(id, h.name);
   const list = (box, rows, fill) => { if (!rows.length) return $(box).remove(); const ul = $(box).querySelector("ul"); rows.forEach(x => fill(add(ul, "li"), x)); };
   list("d-sights", sights, (li, [d, p]) => { add(li, "a", p[0], `../place/${p[3]}.html`); li.append(": " + fmt(d)); });
+  const pics = by(N.sights, 1, 2).filter(x => x[0] <= 25).slice(0, 12).filter(x => x[1][5]).slice(0, 4), pbox = document.querySelector("#d-sights .nph");
+  if (pbox) pics.forEach(([d, p]) => { const a = add(pbox, "a", "", `../place/${p[3]}.html`), m = add(a, "img"); m.loading = "lazy"; m.width = 210; m.height = 150; m.alt = p[0]; m.src = "../" + p[5]; add(a, "b", p[0].split(" (")[0]); add(a, "small", fmt(d) + " away"); });
+  if (pbox && !pics.length) pbox.remove();
   const near = (L, m) => by(L, 0, 1).filter(x => x[0] <= m && x[1][2]), rail = near(N.rail, 25)[0], bus = near(N.bus, 25)[0], way = $("d-there").querySelector("p");
   if (td >= 2) way.append(`${h.name} is ${fmt(td)} from the middle of ${town}. `);
   if (rail) { way.append(`The nearest railway station is ${rail[1][2]}, ${fmt(rail[0])} away. Some lines are closed for repairs, so `); add(way, "a", "check which trains run", "../trains/"); way.append(" first. "); }

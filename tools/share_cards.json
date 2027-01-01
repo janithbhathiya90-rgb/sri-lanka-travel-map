@@ -432,7 +432,7 @@
 "explore-beaches": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "img/0c7775c3848b.jpg",
+"img": "img/fde497d10384.jpg",
 "kicker": "77 Places on the Map",
 "sub": "Photos, directions and the best time to visit",
 "title": "Beaches in Sri Lanka"
@@ -1024,7 +1024,7 @@
 "place-agrabopath-pk-027": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/68ebf8e3dfed.jpg",
 "kicker": "Peak",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Agrabopath"
@@ -1032,7 +1032,7 @@
 "place-ahangama-beach-b-022": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/fde497d10384.jpg",
 "kicker": "Beach and Surf",
 "sub": "Galle District, Southern Province",
 "title": "Ahangama Beach"
@@ -1056,7 +1056,7 @@
 "place-alagalla-mountain-h-017": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/1c7039a5ec3d.jpg",
 "kicker": "Hike",
 "sub": "Kandy District, Central Province",
 "title": "Alagalla Mountain"
@@ -1080,7 +1080,7 @@
 "place-alankuda-beach-b-064": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/a50289928d14.jpg",
 "kicker": "Beach",
 "sub": "Puttalam District, North Western Province",
 "title": "Alankuda Beach"
@@ -1112,7 +1112,7 @@
 "place-alupola-ella-w-059": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/3ac8639b79be.jpg",
 "kicker": "Waterfall",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Alupola Ella"
@@ -1136,7 +1136,7 @@
 "place-ambalangoda-beach-b-012": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/bc1f34f2b56a.jpg",
 "kicker": "Beach",
 "sub": "Galle District, Southern Province",
 "title": "Ambalangoda Beach"
@@ -1176,7 +1176,7 @@
 "place-anuradhapura-archaeological-museum-he-072": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/8ecf46713d43.jpg",
 "kicker": "Museum",
 "sub": "Anuradhapura District, North Central Province",
 "title": "Anuradhapura Archaeological Museum"
@@ -1184,7 +1184,7 @@
 "place-anuradhapura-sacred-city-he-002": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/512d51265110.jpg",
 "kicker": "Ancient City",
 "sub": "Anuradhapura District, North Central Province",
 "title": "Anuradhapura Sacred City"
@@ -1256,7 +1256,7 @@
 "place-asupini-ella-w-068": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/25a34b2d457b.jpg",
 "kicker": "Waterfall",
 "sub": "Kandy District, Central Province",
 "title": "Asupini Ella"
@@ -1464,7 +1464,7 @@
 "place-beruwala-beach-b-007": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/bd9e1e6306a8.jpg",
 "kicker": "Beach",
 "sub": "Kalutara District, Western Province",
 "title": "Beruwala Beach"
@@ -1504,7 +1504,7 @@
 "place-bolgoda-lake-h-044": {
 "color": "#0f9c9c",
 "icon": "<path d=\"M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/6517bfc84fd2.jpg",
 "kicker": "Lake",
 "sub": "Kalutara District, Western Province",
 "title": "Bolgoda Lake"
@@ -1536,7 +1536,7 @@
 "place-brahmana-ella-w-090": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/b92678460158.jpg",
 "kicker": "Waterfall",
 "sub": "Galle District, Southern Province",
 "title": "Brahmana Ella"
@@ -1624,7 +1624,7 @@
 "place-chariot-path-cs-010": {
 "color": "#5f7d1f",
 "icon": "<path d=\"M12 4 3 20h18zM12 11l-3 9h6z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>",
-"img": "",
+"img": "img/e59efeb50abd.jpg",
 "kicker": "Campsite",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Chariot Path"
@@ -1888,7 +1888,7 @@
 "place-demodara-view-point-v-060": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/50dbdc918cba.jpg",
 "kicker": "Viewpoint",
 "sub": "Badulla District, Uva Province",
 "title": "Demodara View Point"
@@ -2160,7 +2160,7 @@
 "place-duwili-ella-sinharaja-w-065": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/aca38395dbec.jpg",
 "kicker": "Waterfall",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Duwili Ella (Sinharaja)"
@@ -2232,7 +2232,7 @@
 "place-elephant-transit-home-wl-003": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/ca3762b2f3ca.jpg",
 "kicker": "Wildlife Centre",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Elephant Transit Home"
@@ -2304,7 +2304,7 @@
 "place-ella-town-hc-021": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/1f5c2da37e46.jpg",
 "kicker": "Hill Town",
 "sub": "Badulla District, Uva Province",
 "title": "Ella Town"
@@ -2400,7 +2400,7 @@
 "place-gal-oya-national-park-wl-010": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/f34d3ba85431.jpg",
 "kicker": "National Park",
 "sub": "Ampara District, Eastern Province",
 "title": "Gal Oya National Park"
@@ -2536,7 +2536,7 @@
 "place-gartmore-falls-w-023": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/cc9c9f843f7b.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Gartmore Falls"
@@ -2552,7 +2552,7 @@
 "place-gerandi-ella-w-016": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/d0a2310beddd.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Gerandi Ella"
@@ -2624,7 +2624,7 @@
 "place-gongala-pk-004": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/b88b35548b24.jpg",
 "kicker": "Peak",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Gongala"
@@ -2640,7 +2640,7 @@
 "place-great-western-peak-pk-016": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/b36ccae8e510.jpg",
 "kicker": "Peak",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Great Western Peak"
@@ -2704,7 +2704,7 @@
 "place-hakgala-peak-pk-015": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/17b6b0399cb9.jpg",
 "kicker": "Peak",
 "sub": "Badulla District, Uva Province",
 "title": "Hakgala Peak"
@@ -2752,7 +2752,7 @@
 "place-hammenhiel-fort-x-009": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/a3995aa36778.jpg",
 "kicker": "Fort",
 "sub": "Jaffna District, Northern Province",
 "title": "Hammenhiel Fort"
@@ -2976,7 +2976,7 @@
 "place-hunnas-falls-w-070": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/940cd86cee59.jpg",
 "kicker": "Waterfall",
 "sub": "Kandy District, Central Province",
 "title": "Hunnas Falls"
@@ -3008,7 +3008,7 @@
 "place-hurulu-eco-park-wl-006": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/759d7ed6da12.jpg",
 "kicker": "National Park",
 "sub": "Anuradhapura District, North Central Province",
 "title": "Hurulu Eco Park"
@@ -3200,7 +3200,7 @@
 "place-kahandamodara-beach-b-037": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/36ad2307535e.jpg",
 "kicker": "Beach",
 "sub": "Hambantota District, Southern Province",
 "title": "Kahandamodara Beach"
@@ -3248,7 +3248,7 @@
 "place-kalkudah-beach-b-047": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/88e9015db9fb.jpg",
 "kicker": "Beach",
 "sub": "Batticaloa District, Eastern Province",
 "title": "Kalkudah Beach"
@@ -3256,7 +3256,7 @@
 "place-kallady-beach-b-048": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/59034418eafd.jpg",
 "kicker": "Beach",
 "sub": "Batticaloa District, Eastern Province",
 "title": "Kallady Beach"
@@ -3280,7 +3280,7 @@
 "place-kalpitiya-dolphin-watching-wl-028": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/f99b4eacbb73.jpg",
 "kicker": "Whale Watching",
 "sub": "Puttalam District, North Western Province",
 "title": "Kalpitiya Dolphin Watching"
@@ -3304,7 +3304,7 @@
 "place-kaludiya-pokuna-ar-022": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/937ff8baf7bf.jpg",
 "kicker": "Archaeological Site",
 "sub": "Matale District, Central Province",
 "title": "Kaludiya Pokuna"
@@ -3384,7 +3384,7 @@
 "place-kanneliya-forest-reserve-wl-016": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/5af09377ebcb.jpg",
 "kicker": "Rainforest",
 "sub": "Galle District, Southern Province",
 "title": "Kanneliya Forest Reserve"
@@ -3392,7 +3392,7 @@
 "place-kanniya-hot-springs-h-048": {
 "color": "#0f9c9c",
 "icon": "<path d=\"M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/63dd9c204a27.jpg",
 "kicker": "Hot Spring",
 "sub": "Trincomalee District, Eastern Province",
 "title": "Kanniya Hot Springs"
@@ -3440,7 +3440,7 @@
 "place-katusu-konda-v-031": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/ff217776ad79.jpg",
 "kicker": "Viewpoint",
 "sub": "Kandy District, Central Province",
 "title": "Katusu Konda"
@@ -3560,7 +3560,7 @@
 "place-kiribathgala-pk-005": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/2cad4be611f2.jpg",
 "kicker": "Peak",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Kiribathgala"
@@ -3584,7 +3584,7 @@
 "place-kirinda-beach-b-039": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/396ddcab3600.jpg",
 "kicker": "Beach",
 "sub": "Hambantota District, Southern Province",
 "title": "Kirinda Beach"
@@ -3608,7 +3608,7 @@
 "place-kirivehera-he-028": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/4cf86799808e.jpg",
 "kicker": "Temple",
 "sub": "Monaragala District, Uva Province",
 "title": "Kirivehera"
@@ -3672,7 +3672,7 @@
 "place-knuckles-forest-reserve-wl-017": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/5746f132f707.jpg",
 "kicker": "Forest Reserve",
 "sub": "Matale District, Central Province",
 "title": "Knuckles Forest Reserve"
@@ -3712,7 +3712,7 @@
 "place-koggala-beach-b-021": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/13aa9cf19e0e.jpg",
 "kicker": "Beach",
 "sub": "Galle District, Southern Province",
 "title": "Koggala Beach"
@@ -3800,7 +3800,7 @@
 "place-kosgoda-turtle-hatchery-wl-029": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/ecf8c9d981a8.jpg",
 "kicker": "Turtle Hatchery",
 "sub": "Galle District, Southern Province",
 "title": "Kosgoda Turtle Hatchery"
@@ -3808,7 +3808,7 @@
 "place-kota-vihara-stupa-ar-121": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/ef2966bc69fc.jpg",
 "kicker": "Ruins",
 "sub": "Ampara District, Eastern Province",
 "title": "Kota Vihara Stupa"
@@ -3888,7 +3888,7 @@
 "place-kumana-national-park-wl-008": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/36af36da0e26.jpg",
 "kicker": "National Park",
 "sub": "Ampara District, Eastern Province",
 "title": "Kumana National Park"
@@ -3960,7 +3960,7 @@
 "place-lahugala-kitulana-national-park-x-032": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/11f37e28cc87.jpg",
 "kicker": "National Park",
 "sub": "Ampara District, Eastern Province",
 "title": "Lahugala Kitulana National Park"
@@ -4056,7 +4056,7 @@
 "place-lover-s-leap-falls-w-014": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/1704d04e046b.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Lover's Leap Falls"
@@ -4096,7 +4096,7 @@
 "place-madiha-beach-b-028": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/0b6038f036cb.jpg",
 "kicker": "Beach and Surf",
 "sub": "Matara District, Southern Province",
 "title": "Madiha Beach"
@@ -4376,7 +4376,7 @@
 "place-marakolliya-beach-b-036": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/6495655d6ae2.jpg",
 "kicker": "Beach",
 "sub": "Hambantota District, Southern Province",
 "title": "Marakolliya Beach"
@@ -4392,7 +4392,7 @@
 "place-marawila-beach-b-066": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/ecc4c7180009.jpg",
 "kicker": "Beach",
 "sub": "Puttalam District, North Western Province",
 "title": "Marawila Beach"
@@ -4400,7 +4400,7 @@
 "place-marble-beach-b-050": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/17658ee0ee8f.jpg",
 "kicker": "Beach",
 "sub": "Trincomalee District, Eastern Province",
 "title": "Marble Beach"
@@ -4448,7 +4448,7 @@
 "place-medirigiriya-watadageya-ar-021": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/e06f7f47b466.jpg",
 "kicker": "Archaeological Site",
 "sub": "Polonnaruwa District, North Central Province",
 "title": "Medirigiriya Watadageya"
@@ -4488,7 +4488,7 @@
 "place-midigama-beach-b-023": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/edcdc0686980.jpg",
 "kicker": "Beach and Surf",
 "sub": "Matara District, Southern Province",
 "title": "Midigama Beach"
@@ -4568,7 +4568,7 @@
 "place-mirissa-whale-watching-wl-026": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/0f15e3177ddd.jpg",
 "kicker": "Whale Watching",
 "sub": "Matara District, Southern Province",
 "title": "Mirissa Whale Watching"
@@ -4600,7 +4600,7 @@
 "place-mohini-falls-w-027": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/792ea2dadf1e.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Mohini Falls"
@@ -4728,7 +4728,7 @@
 "place-naguleswaram-temple-he-045": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/08462e1e6bc9.jpg",
 "kicker": "Kovil",
 "sub": "Jaffna District, Northern Province",
 "title": "Naguleswaram Temple"
@@ -4808,7 +4808,7 @@
 "place-nanu-oya-falls-w-022": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/f35907e7f455.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Nanu Oya Falls"
@@ -5040,7 +5040,7 @@
 "place-pahanthudawa-falls-w-051": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/74612fc5b299.jpg",
 "kicker": "Waterfall",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Pahanthudawa Falls"
@@ -5200,7 +5200,7 @@
 "place-peacock-hill-pk-032": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/c5f807a1895f.jpg",
 "kicker": "Peak",
 "sub": "Kandy District, Central Province",
 "title": "Peacock Hill"
@@ -5264,7 +5264,7 @@
 "place-pettigala-view-point-v-030": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/d9e4e0776eef.jpg",
 "kicker": "Viewpoint",
 "sub": "Kandy District, Central Province",
 "title": "Pettigala View Point"
@@ -5328,7 +5328,7 @@
 "place-pink-quartz-mountain-view-point-v-051": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/597308b477cf.jpg",
 "kicker": "Viewpoint",
 "sub": "Anuradhapura District, North Central Province",
 "title": "Pink Quartz Mountain View Point"
@@ -5408,7 +5408,7 @@
 "place-pottuvil-point-b-041": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/49e41c40f9c6.jpg",
 "kicker": "Beach and Surf",
 "sub": "Ampara District, Eastern Province",
 "title": "Pottuvil Point"
@@ -5536,7 +5536,7 @@
 "place-ramboda-upper-falls-w-106": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/65cc9df94a4c.jpg",
 "kicker": "Waterfall",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Ramboda Upper Falls"
@@ -5544,7 +5544,7 @@
 "place-randenigala-reservoir-h-042": {
 "color": "#0f9c9c",
 "icon": "<path d=\"M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/9cc323f21f52.jpg",
 "kicker": "Lake",
 "sub": "Kandy District, Central Province",
 "title": "Randenigala Reservoir"
@@ -5624,7 +5624,7 @@
 "place-ridi-viharaya-he-021": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/73b93827f8b6.jpg",
 "kicker": "Temple",
 "sub": "Kurunegala District, North Western Province",
 "title": "Ridi Viharaya"
@@ -5720,7 +5720,7 @@
 "place-samangala-caves-ar-048": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/335a586cbbd1.jpg",
 "kicker": "Archaeological Site",
 "sub": "Ampara District, Eastern Province",
 "title": "Samangala Caves"
@@ -5800,7 +5800,7 @@
 "place-senanayake-samudra-boat-safari-ws-015": {
 "color": "#0f9c9c",
 "icon": "<path d=\"M2 10c3-3 5-3 7 0s4 3 7 0 4-3 6 0M2 16c3-3 5-3 7 0s4 3 7 0 4-3 6 0\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/ef11f38de161.jpg",
 "kicker": "Kayaking",
 "sub": "Ampara District, Eastern Province",
 "title": "Senanayake Samudra Boat Safari"
@@ -5856,7 +5856,7 @@
 "place-seven-virgins-1-pk-003": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/846bb5d00a53.jpg",
 "kicker": "Peak",
 "sub": "Nuwara Eliya District, Central Province",
 "title": "Seven Virgins 1"
@@ -5912,7 +5912,7 @@
 "place-sinharaja-forest-reserve-wl-015": {
 "color": "#2b8a4e",
 "icon": "<circle cx=\"7\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"6.5\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"17\" cy=\"9\" r=\"2.2\" fill=\"currentColor\"/><path d=\"M12 11c3 0 6 4 6 7 0 2-2 2-3 2s-2-1-3-1-2 1-3 1-3 0-3-2c0-3 3-7 6-7z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/55352baa225a.jpg",
 "kicker": "Rainforest",
 "sub": "Ratnapura District, Sabaragamuwa Province",
 "title": "Sinharaja Forest Reserve"
@@ -6056,7 +6056,7 @@
 "place-talaimannar-pier-and-lighthouse-x-022": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/496551cfddbd.jpg",
 "kicker": "Landmark",
 "sub": "Mannar District, Northern Province",
 "title": "Talaimannar Pier and Lighthouse"
@@ -6064,7 +6064,7 @@
 "place-talalla-beach-b-029": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/e28f0bada70d.jpg",
 "kicker": "Beach",
 "sub": "Matara District, Southern Province",
 "title": "Talalla Beach"
@@ -6120,7 +6120,7 @@
 "place-thalaimannar-beach-b-061": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/6c035406d973.jpg",
 "kicker": "Beach",
 "sub": "Mannar District, Northern Province",
 "title": "Thalaimannar Beach"
@@ -6128,7 +6128,7 @@
 "place-thalaimannar-islands-viewpoint-v-003": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/d5e263aa9101.jpg",
 "kicker": "Viewpoint",
 "sub": "Mannar District, Northern Province",
 "title": "Thalaimannar Islands Viewpoint"
@@ -6320,7 +6320,7 @@
 "place-udaweriya-pk-010": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/004ca285a5d3.jpg",
 "kicker": "Peak",
 "sub": "Badulla District, Uva Province",
 "title": "Udaweriya"
@@ -6336,7 +6336,7 @@
 "place-uduwara-falls-w-034": {
 "color": "#1f7fd6",
 "icon": "<path d=\"M12 3c3 4.2 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.8 6-11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/586b252761a7.jpg",
 "kicker": "Waterfall",
 "sub": "Badulla District, Uva Province",
 "title": "Uduwara Falls"
@@ -6448,7 +6448,7 @@
 "place-vallipuram-vishnu-kovil-x-011": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/00325327503a.jpg",
 "kicker": "Hindu Temple",
 "sub": "Jaffna District, Northern Province",
 "title": "Vallipuram Vishnu Kovil"
@@ -6736,7 +6736,7 @@
 "place-wewatenna-camping-site-cs-008": {
 "color": "#5f7d1f",
 "icon": "<path d=\"M12 4 3 20h18zM12 11l-3 9h6z\" fill=\"currentColor\" fill-rule=\"evenodd\"/>",
-"img": "",
+"img": "img/5b8153ac027b.jpg",
 "kicker": "Campsite",
 "sub": "Kandy District, Central Province",
 "title": "Wewatenna Camping Site"
@@ -6752,7 +6752,7 @@
 "place-whiskey-point-b-042": {
 "color": "#e08a12",
 "icon": "<circle cx=\"12\" cy=\"10\" r=\"4\" fill=\"currentColor\"/><path d=\"M3 19c3-2 6-2 9 0s6 2 9 0\" stroke=\"currentColor\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/d023057cbcd5.jpg",
 "kicker": "Beach and Surf",
 "sub": "Ampara District, Eastern Province",
 "title": "Whiskey Point"
@@ -6824,7 +6824,7 @@
 "place-yahangala-archaeological-ruins-ar-085": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/191474fd7573.jpg",
 "kicker": "Ruins",
 "sub": "Hambantota District, Southern Province",
 "title": "Yahangala Archaeological Ruins"
@@ -6840,7 +6840,7 @@
 "place-yahangala-peak-kandy-pk-046": {
 "color": "#9a5b25",
 "icon": "<path d=\"M2 20 9 7l4 6 3-4 6 11z\" fill=\"currentColor\"/>",
-"img": "",
+"img": "img/57ed5521ef0e.jpg",
 "kicker": "Peak",
 "sub": "Kandy District, Central Province",
 "title": "Yahangala Peak (Kandy)"
@@ -6888,7 +6888,7 @@
 "place-yudaganawa-stupa-ar-026": {
 "color": "#8d153a",
 "icon": "<path d=\"M12 2v3M8 11a4 4 0 0 1 8 0zM5 19c0-4 3-7 7-7s7 3 7 7zM3 21h18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"currentColor\" stroke-linecap=\"round\"/>",
-"img": "",
+"img": "img/84ea5e582838.jpg",
 "kicker": "Archaeological Site",
 "sub": "Monaragala District, Uva Province",
 "title": "Yudaganawa Stupa"
@@ -7056,7 +7056,7 @@
 "stays-ella": {
 "color": "#1a56a0",
 "icon": "",
-"img": "img/e5bfd38b3b21.jpg",
+"img": "img/1f5c2da37e46.jpg",
 "kicker": "Places to Stay",
 "sub": "209 stays and the best areas",
 "title": "Where to Stay in Ella"
@@ -7192,7 +7192,7 @@
 "trains-colombo-to-anuradhapura": {
 "color": "#1a56a0",
 "icon": "",
-"img": "img/098efea9bbb0.jpg",
+"img": "img/512d51265110.jpg",
 "kicker": "Train Times",
 "sub": "Timetable, fares and booking",
 "title": "Colombo to Anuradhapura Train Timetable and Fares"
@@ -7264,7 +7264,7 @@
 "weather-ahangama": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "",
+"img": "img/fde497d10384.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Ahangama Weather"
@@ -7280,7 +7280,7 @@
 "weather-ampara": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "",
+"img": "img/ef11f38de161.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Ampara Weather"
@@ -7312,7 +7312,7 @@
 "weather-balangoda": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/32fd6734bf2f.jpg",
+"img": "img/74612fc5b299.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Balangoda Weather"
@@ -7336,7 +7336,7 @@
 "weather-belihuloya": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/32fd6734bf2f.jpg",
+"img": "img/74612fc5b299.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Belihuloya Weather"
@@ -7376,7 +7376,7 @@
 "weather-deniyaya": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "",
+"img": "img/55352baa225a.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Deniyaya Weather"
@@ -7472,7 +7472,7 @@
 "weather-kalpitiya": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/e473fbebbc63.jpg",
+"img": "img/f99b4eacbb73.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Kalpitiya Weather"
@@ -7544,7 +7544,7 @@
 "weather-mannar": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/e6b32e7d4bb2.jpg",
+"img": "img/496551cfddbd.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Rain and temperature for every month",
 "title": "Mannar Weather"
@@ -7568,7 +7568,7 @@
 "weather-mirissa": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/a599d3e8a382.jpg",
+"img": "img/0f15e3177ddd.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Mirissa Weather"
@@ -7632,7 +7632,7 @@
 "weather-puttalam": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/fd1d19cf2568.jpg",
+"img": "img/a50289928d14.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Rain and temperature for every month",
 "title": "Puttalam Weather"
@@ -7640,7 +7640,7 @@
 "weather-ratnapura": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/b3f088a88204.jpg",
+"img": "img/55352baa225a.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Rain and temperature for every month",
 "title": "Ratnapura Weather"
@@ -7656,7 +7656,7 @@
 "weather-talawakele": {
 "color": "#1f7fd6",
 "icon": "",
-"img": "img/f0d67b41109b.jpg",
+"img": "img/b36ccae8e510.jpg",
 "kicker": "5-Day Forecast",
 "sub": "Live now, with the best months to visit",
 "title": "Talawakele Weather"

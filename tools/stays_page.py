@@ -67,6 +67,7 @@ def build(g):
     chip = lambda name, k, t, sub="": f'<label class="schip"><input type="checkbox" name="{name}" value="{k}"><span>{t}{f"<small>{sub}</small>" if sub else ""}</span></label>'
     mine = by_town(km)
     picked, slugs = stay_pages.pick(S, mine, km, [(p["lat"], p["lon"]) for p in g["INDEXED"]])
+    json.dump({i: [os.path.basename(p["img"])[:-4] for p in L[:3]] for i, L in stay_pages.PH.items()}, open("stays/photos.json", "w", encoding="utf-8"), separators=(",", ":"))  # small pictures for the finder
     json.dump(slugs, open("stays/pages.json", "w", encoding="utf-8"), separators=(",", ":"))  # the finder links names to these pages
     town = "".join(f'<a class="wtown" href="{tslug(n)}.html"><b>Where to stay in {e(n)}</b><br><small>{len(mine[n])} stays: {words([s for s, _ in mine[n]], 2)}</small></a>' for n in (t["town"] for t in STAY_TOWNS))
     faq = [("How do I find a place to stay near a waterfall, beach or hike?", "Type the name of the place in the Where box, or tap \"See stays near\" on any place page. The list then shows the nearest stays first."),
@@ -152,7 +153,8 @@ def towns(g, mine, slugs, full):
                 listed.append((s, k)); f = fac(s)
                 star = f'{s[6]} star{"s" if s[6] > 1 else ""}' if s[6] else ""
                 line = " · ".join(x for x in (e(t["areas"][i][0]) if i >= 0 else "", star, ", ".join(f)) if x)
-                lists += f'<li><b>{link(s)}</b><span class="stf">{line}</span><a class="btn" href="{stay_pages.href(s, slugs)}" aria-label="Find out more about {e(s[2])}">Find out more</a></li>'
+                pic = stay_pages.PH.get(s[10]); pic = f'<a class="stp" href="{stay_pages.href(s, slugs)}" tabindex="-1" aria-hidden="true"><img src="../{stay_pages.thumbs.small(pic[0]["img"])}" alt="" width="360" height="200" loading="lazy" decoding="async"></a>' if pic else ""
+                lists += f'<li>{pic}<b>{link(s)}</b><span class="stf">{line}</span><a class="btn" href="{stay_pages.href(s, slugs)}" aria-label="Find out more about {e(s[2])}">Find out more</a></li>'
             lists += "</ul>"
         rest = sorted((s for s in rows if s[10] in full and s not in [x for x, _ in listed]), key=lambda s: s[2].lower())
         if rest: lists += f'<h3>More stays you can contact</h3><p>{" · ".join(link(s) for s in rest)}</p>'
