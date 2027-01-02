@@ -15,6 +15,7 @@ def tool(row, colour, up):
 def keep_planning(path, up):
     """The other tools of the same group, shown between the page and the footer."""
     sec = path.split("/")[0] + "/"
+    if sec == "blog/": return ""  # guides have their own links to related guides
     for title, colour, rows in GROUPS:
         mine = [r for r in rows if r[0].split("/")[0] + "/" == sec and not r[0].startswith(".")]
         if not mine: continue

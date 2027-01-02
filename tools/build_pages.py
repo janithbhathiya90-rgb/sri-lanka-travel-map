@@ -118,7 +118,7 @@ def article(sub):
 
 PLAN_CRUMBS = {"Weather", "Things to do", "Printable maps", "Where to go by month", "Long weekends 2027", "Festivals and events 2027", "Routes", "Trip quiz",
                "Places to stay", "Travel budget calculator", "Ticket prices", "Trains", "Buses"}
-PLAN_SECS = {x[0].split("/")[0] for x in PLAN} - {".", "magazine"} | {"plan", "stay"}
+PLAN_SECS = {x[0].split("/")[0] for x in PLAN} - {".", "magazine", "blog"} | {"plan", "stay"}
 def crumbs(trail, depth):
     """trail: list of (name, path-from-root or None). Returns (html, jsonld)."""
     up = "../"*depth
@@ -972,11 +972,7 @@ ix2 = re.sub(r"/\*GUIDES\*/.*?/\*END\*/", lambda m: f"/*GUIDES*/{gj}/*END*/", ix
 ix2 = re.sub(r"/\*PLAN\*/.*?/\*END\*/", lambda m: f"/*PLAN*/{json.dumps([[tcase(t), c, [[u, tcase(n), i, d] for u, n, i, d in rows]] for t, c, rows in GROUPS], ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 ix2 = re.sub(r"/\*WEEKENDS\*/.*?/\*END\*/", lambda m: f"/*WEEKENDS*/{json.dumps([[*w[:3], tcase(w[3]), *w[4:]] for w in WEEKENDS_JS], ensure_ascii=False)}/*END*/", ix2, flags=re.S)
 from months_data import MONTHS as MONTH_GUIDES
-def month_line(q):
-    """The first sentence of a month's summary, or two when the first is very short ("Go east.")."""
-    t = re.split(r"(?<=\.)\s+", q)
-    return t[0] if len(t[0]) > 25 else " ".join(t[:2])
-mj = json.dumps([[m["name"], month_line(m["quick"]), m["picks"]] for m in MONTH_GUIDES], ensure_ascii=False, separators=(",", ":"))
+mj = json.dumps([[m["name"], [x[0] for x in m["picks"]]] for m in MONTH_GUIDES], ensure_ascii=False, separators=(",", ":"))
 ix2 = re.sub(r"/\*MPICKS\*/.*?/\*END\*/", lambda m: f"/*MPICKS*/{mj}/*END*/", ix2, flags=re.S)
 fj = json.dumps({i: [*f["short"], f["hours"], f["checked"]] for i, f in FEES.items()}, ensure_ascii=False, separators=(",", ":"))
 xj = json.dumps(experience_pages.app_data(globals()), ensure_ascii=False, separators=(",", ":"))
