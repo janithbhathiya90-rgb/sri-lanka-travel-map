@@ -27,6 +27,7 @@ GROUPS = [
         ("buses/", "Bus fares", "bus", "Normal, AC and highway buses"),
     ]),
     ("Maps and reading", "#8d153a", [
+        ("blog/", "Travel guides", "list", "Best time to go, costs and tips"),
         ("magazine/", "Travel magazine", "book", "Best places, food, beaches and tips"),
         ("maps/", "Printable maps", "map", "Districts, roads, rivers, beaches"),
         ("maps/my-sri-lanka-map.html", "My Sri Lanka map", "pin", "Tap the districts you have visited"),
